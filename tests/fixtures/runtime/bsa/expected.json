@@ -1,0 +1,42 @@
+{
+ "a.bsa": {
+  "files": {
+   "meshes\\upper.nif": "555050455231",
+   "meshes\\x\\box.nif": "424f5831",
+   "textures\\tx_a.dds": "54584131"
+  },
+  "names": [
+   "meshes\\upper.nif",
+   "meshes\\x\\box.nif",
+   "textures\\tx_a.dds"
+  ]
+ },
+ "b.bsa": {
+  "files": {
+   "icons\\i.tga": "49434f4e",
+   "textures\\tx_a.dds": "54584132"
+  },
+  "names": [
+   "icons\\i.tga",
+   "textures\\tx_a.dds"
+  ]
+ },
+ "lookup": {
+  "icons\\i.tga": {
+   "hex": "49434f4e",
+   "source": "b.bsa"
+  },
+  "meshes\\upper.nif": {
+   "hex": "555050455231",
+   "source": "a.bsa"
+  },
+  "meshes\\x\\box.nif": {
+   "hex": "424f5831",
+   "source": "a.bsa"
+  },
+  "textures\\tx_a.dds": {
+   "hex": "4c4f4f5345",
+   "source": "loose"
+  }
+ }
+}

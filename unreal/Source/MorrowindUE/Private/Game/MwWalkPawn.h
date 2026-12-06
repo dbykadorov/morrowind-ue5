@@ -1,0 +1,144 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "Game/MwDoorLook.h"
+#include "InputActionValue.h"
+#include "Components/CapsuleComponent.h"
+#include "MwWalkPawn.generated.h"
+
+class UCameraComponent;
+class UInputAction;
+class UInputMappingContext;
+
+UCLASS()
+class AMwWalkPawn : public ACharacter
+{
+	GENERATED_BODY()
+
+public:
+	AMwWalkPawn(const FObjectInitializer& ObjectInitializer);
+
+	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
+	virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
+	virtual void PawnClientRestart() override;
+
+	void SetWaterLevelZ(TOptional<double> Z);
+	TOptional<double> GetWaterLevelZ() const { return WaterLevelZ; }
+	// The eye above the capsule centre, cm (MwWalkRules eye height minus capsule half height).
+	static double EyeAboveCentreCm();
+	static double CapsuleHalfHeightCmDefault();
+	int32 GetRecoveries() const { return Recoveries; }
+	static bool MwFellThrough(double LastStableZ, double Z);
+	// What the look ray of the pawn stopped at (mw.look and mw.activate, runtime step 22).
+	const FMwLookTarget& MwLookedAt() const { return DoorState.Target; }
+
+	// ACharacter: a jump started - one use of Acrobatics and the fatigue of a jump (runtime step 42).
+	virtual void OnJumped_Implementation() override;
+	/* mw.run (runtime step 42): the pawn runs forward for Seconds as if W and Shift were held, and jumps Jumps times
+	   spread over the run; then it logs the fatigue and the progress of Athletics and Acrobatics. */
+	void StartScriptRun(float Seconds, int32 Jumps);
+	// The speeds the growth gave the pawn last frame (cm/s), for the log and the tests.
+	double CurrentRunSpeedCm() const { return RunSpeedCm; }
+	double CurrentWalkSpeedCm() const { return WalkSpeedCm; }
+
+protected:
+	void Move(const FInputActionValue& Value);
+	void Look(const FInputActionValue& Value);
+	void JumpInput();
+	void SwimUpInput();
+	void SwimDownInput();
+	void Activate();
+	void ToggleCellList();
+	// Tab: the inventory window, as the menu mode of the original (runtime step 22).
+	void ToggleInventory();
+	// J: the journal book (runtime step 27 portion 3, apps/gui/journalwindow.cpp). While the book is open the
+	// window itself answers J and Esc, since a modal window keeps the pawn from getting any key.
+	void ToggleJournal();
+	// T: the rest and wait window (runtime step 42).
+	void OpenRest();
+	void RequestFly();
+	/* F5 and F9 of spec 6.5: the quick save into the slot "quicksave" and the quick load from it. The save is not
+	   written here: it goes to the queue of the world subsystem and runs at the end of the frame (spec 9 point 5). */
+	void QuickSave();
+	void QuickLoad();
+	/* Esc of spec 6.4 (roadmap stage 9 portion S5): the main menu of the game. A window of the interface holds the
+	 input, so the key only reaches the pawn when no window is open; Esc in an open window still closes it. */
+	void OpenMenu();
+	void ShiftStarted();
+	void ShiftCompleted();
+
+private:
+	UPROPERTY()
+	TObjectPtr<UCameraComponent> Camera;
+	UPROPERTY()
+	TObjectPtr<UInputMappingContext> Mapping;
+	UPROPERTY()
+	TObjectPtr<UInputAction> MoveAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> LookAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> JumpAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> SwimDownAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> ActivateAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> CellListAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> InventoryAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> JournalAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> RestAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> FlyAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> ShiftAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> SaveAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> LoadAction;
+	UPROPERTY()
+	TObjectPtr<UInputAction> MenuAction;
+
+	bool bShiftHeld = false;
+	// Steps (runtime step 12): the way walked or swum since the start, cm, and the steps taken.
+	double StepTravelledCm = 0.0;
+	int32 StepCount = 0;
+	FVector StepLastLocation = FVector::ZeroVector;
+	bool bStepLocationSet = false;
+
+	TOptional<double> WaterLevelZ;
+	TOptional<double> WaterLevelSet;
+
+	FMwDoorLookState DoorState;
+
+	double CapsuleHalfHeightCm;
+	double WalkSpeedCm;
+	double RunSpeedCm;
+	double SwimWalkSpeedCm;
+	double SwimRunSpeedCm;
+	double JumpVelocityCm;
+	double GravityCm;
+	double StepUpCm;
+	double MaxSlopeDeg;
+	double AirControlFactorVal;
+
+	int32 Recoveries = 0;
+	FVector LastStableLocation;
+
+	// Runtime step 42: the growth of the player every frame (Data/MwGrowth.h TickPlayer) and the speeds from it.
+	void TickGrowth(float DeltaSeconds, class UCharacterMovementComponent* MoveComp);
+	bool bJumpedSinceTick = false;
+	float ScriptRunSeconds = 0.f;
+	float ScriptRunTotal = 0.f;
+	int32 ScriptJumpsLeft = 0;
+	int32 ScriptJumpsTotal = 0;
+	float ScriptFatigueStart = 0.f;
+	float ScriptAthleticsStart = 0.f;
+	float ScriptAcrobaticsStart = 0.f;
+	FVector ScriptRunFrom = FVector::ZeroVector;
+
+};

@@ -1,0 +1,6563 @@
+{
+ "moons": [
+  {
+   "alpha": 1.0,
+   "angle": 61.87499999999997,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 0.0,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 86.62499999999997,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 3.0,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 109.31249999999997,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 5.75,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.8333333333333334,
+   "angle": 115.49999999999997,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 6.5,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.5833333333333334,
+   "angle": 121.68749999999997,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 7.25,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.16666666666666666,
+   "angle": 131.99999999999997,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 8.5,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.6500000000000015
+  },
+  {
+   "alpha": 0.0,
+   "angle": 160.87499999999997,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 12.0,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 16.2,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 17.5,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 10.724999999999977,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 18.9,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 16.5,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 19.6,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 25.57499999999998,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 20.7,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 44.54999999999999,
+   "axis_offset": 38.0,
+   "days_passed": 0,
+   "hour": 23.0,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.4774999999999995
+  },
+  {
+   "alpha": 1.0,
+   "angle": 52.79999999999999,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 0.0,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.8899999999999995
+  },
+  {
+   "alpha": 1.0,
+   "angle": 77.54999999999998,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 3.0,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 100.23749999999998,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 5.75,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.8333333333333334,
+   "angle": 106.42499999999998,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 6.5,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.5833333333333334,
+   "angle": 112.61249999999998,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 7.25,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.16666666666666666,
+   "angle": 122.92499999999998,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 8.5,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 151.79999999999998,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 12.0,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 16.2,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 17.5,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 1.6499999999999648,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 18.9,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 7.424999999999988,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 19.6,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 16.49999999999997,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 20.7,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 35.47499999999998,
+   "axis_offset": 38.0,
+   "days_passed": 1,
+   "hour": 23.0,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.023749999999999005
+  },
+  {
+   "alpha": 1.0,
+   "angle": 43.72499999999998,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 0.0,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.436249999999999
+  },
+  {
+   "alpha": 1.0,
+   "angle": 68.47499999999998,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 3.0,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 91.16249999999998,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 5.75,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.8333333333333334,
+   "angle": 97.34999999999998,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 6.5,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.5833333333333334,
+   "angle": 103.53749999999998,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 7.25,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.16666666666666666,
+   "angle": 113.84999999999998,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 8.5,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 142.72499999999997,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 12.0,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.11375000000000171
+  },
+  {
+   "alpha": 0.0,
+   "angle": 177.375,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 16.2,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 17.5,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 18.9,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 19.6,
+   "moon": "Masser",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 7.424999999999959,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 20.7,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 26.399999999999963,
+   "axis_offset": 38.0,
+   "days_passed": 2,
+   "hour": 23.0,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 16.49999999999997,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 0.0,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 41.24999999999997,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 3.0,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 0.31249999999999856
+  },
+  {
+   "alpha": 1.0,
+   "angle": 63.93749999999997,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 5.75,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.8333333333333334,
+   "angle": 70.12499999999997,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 6.5,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.5833333333333334,
+   "angle": 76.31249999999997,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 7.25,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.16666666666666666,
+   "angle": 86.62499999999997,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 8.5,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 115.49999999999997,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 12.0,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 150.14999999999998,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 16.2,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 160.87499999999997,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 17.5,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 172.42499999999995,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 18.9,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 178.2,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 19.6,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 20.7,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 38.0,
+   "days_passed": 5,
+   "hour": 23.0,
+   "moon": "Masser",
+   "phase": 1,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 105.6,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 0.0,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 130.35,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 3.0,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.7325000000000003
+  },
+  {
+   "alpha": 0.0,
+   "angle": 153.0375,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 5.75,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 159.225,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 6.5,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 165.4125,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 7.25,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 175.725,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 8.5,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 12.0,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 32.174999999999976,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 16.2,
+   "moon": "Masser",
+   "phase": 6,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.5,
+   "angle": 42.89999999999998,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 17.5,
+   "moon": "Masser",
+   "phase": 6,
+   "shadow_blend": 0.39499999999999885
+  },
+  {
+   "alpha": 0.9666666666666662,
+   "angle": 54.44999999999997,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 18.9,
+   "moon": "Masser",
+   "phase": 6,
+   "shadow_blend": 0.9724999999999984
+  },
+  {
+   "alpha": 1.0,
+   "angle": 60.224999999999994,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 19.6,
+   "moon": "Masser",
+   "phase": 6,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 69.29999999999997,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 20.7,
+   "moon": "Masser",
+   "phase": 6,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 88.27499999999998,
+   "axis_offset": 38.0,
+   "days_passed": 17,
+   "hour": 23.0,
+   "moon": "Masser",
+   "phase": 6,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 94.87499999999996,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 0.0,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 119.62499999999996,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 3.0,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 142.31249999999994,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 5.75,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.13437500000000285
+  },
+  {
+   "alpha": 0.0,
+   "angle": 148.49999999999994,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 6.5,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 154.68749999999994,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 7.25,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 164.99999999999994,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 8.5,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 12.0,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 21.44999999999994,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 16.2,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 32.17499999999995,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 17.5,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.9666666666666662,
+   "angle": 43.72499999999993,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 18.9,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.43624999999999653
+  },
+  {
+   "alpha": 1.0,
+   "angle": 49.49999999999996,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 19.6,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 0.7249999999999979
+  },
+  {
+   "alpha": 1.0,
+   "angle": 58.57499999999994,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 20.7,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 77.54999999999994,
+   "axis_offset": 38.0,
+   "days_passed": 40,
+   "hour": 23.0,
+   "moon": "Masser",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 43.875,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 0.0,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.69375
+  },
+  {
+   "alpha": 1.0,
+   "angle": 73.125,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 3.0,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.9166666666666666,
+   "angle": 99.9375,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 5.75,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.6666666666666666,
+   "angle": 107.25,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 6.5,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.4166666666666667,
+   "angle": 114.5625,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 7.25,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 126.75,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 8.5,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 160.875,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 12.0,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 16.2,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 17.5,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 18.9,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 19.6,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 20.7,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 21.449999999999992,
+   "axis_offset": 52.0,
+   "days_passed": 0,
+   "hour": 23.0,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 31.199999999999992,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 0.0,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.05999999999999961
+  },
+  {
+   "alpha": 1.0,
+   "angle": 60.44999999999999,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 3.0,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.9166666666666666,
+   "angle": 87.26249999999999,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 5.75,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.6666666666666666,
+   "angle": 94.57499999999999,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 6.5,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.4166666666666667,
+   "angle": 101.88749999999999,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 7.25,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 114.07499999999999,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 8.5,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 148.2,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 12.0,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.09000000000000057
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 16.2,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 17.5,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 18.9,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 19.6,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 20.7,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 8.774999999999986,
+   "axis_offset": 52.0,
+   "days_passed": 1,
+   "hour": 23.0,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 18.524999999999984,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 0.0,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 47.774999999999984,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 3.0,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.8887499999999993
+  },
+  {
+   "alpha": 0.9166666666666666,
+   "angle": 74.58749999999998,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 5.75,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.6666666666666666,
+   "angle": 81.89999999999998,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 6.5,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.4166666666666667,
+   "angle": 89.21249999999998,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 7.25,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 101.39999999999998,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 8.5,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 135.52499999999998,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 12.0,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.7237500000000011
+  },
+  {
+   "alpha": 0.0,
+   "angle": 176.47499999999997,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 16.2,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 17.5,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 18.9,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 19.6,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 20.7,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 2,
+   "hour": 23.0,
+   "moon": "Secunda",
+   "phase": 0,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 0.0,
+   "moon": "Secunda",
+   "phase": 1,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 3.0,
+   "moon": "Secunda",
+   "phase": 1,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 23.887500000000003,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 5.75,
+   "moon": "Secunda",
+   "phase": 2,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.6666666666666666,
+   "angle": 31.200000000000003,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 6.5,
+   "moon": "Secunda",
+   "phase": 2,
+   "shadow_blend": 0.060000000000000143
+  },
+  {
+   "alpha": 0.4166666666666667,
+   "angle": 38.5125,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 7.25,
+   "moon": "Secunda",
+   "phase": 2,
+   "shadow_blend": 0.42562500000000014
+  },
+  {
+   "alpha": 0.0,
+   "angle": 50.7,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 8.5,
+   "moon": "Secunda",
+   "phase": 2,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 84.82499999999999,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 12.0,
+   "moon": "Secunda",
+   "phase": 2,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 125.77499999999999,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 16.2,
+   "moon": "Secunda",
+   "phase": 2,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.16666666666666666,
+   "angle": 138.45,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 17.5,
+   "moon": "Secunda",
+   "phase": 2,
+   "shadow_blend": 0.5775000000000006
+  },
+  {
+   "alpha": 0.0,
+   "angle": 152.09999999999997,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 18.9,
+   "moon": "Secunda",
+   "phase": 2,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 158.925,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 19.6,
+   "moon": "Secunda",
+   "phase": 2,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 169.64999999999998,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 20.7,
+   "moon": "Secunda",
+   "phase": 2,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 5,
+   "hour": 23.0,
+   "moon": "Secunda",
+   "phase": 2,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 62.39999999999995,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 0.0,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 91.64999999999995,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 3.0,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.9166666666666666,
+   "angle": 118.46249999999995,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 5.75,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.6666666666666666,
+   "angle": 125.77499999999995,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 6.5,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.4166666666666667,
+   "angle": 133.08749999999995,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 7.25,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.8456250000000025
+  },
+  {
+   "alpha": 0.0,
+   "angle": 145.27499999999995,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 8.5,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.23625000000000257
+  },
+  {
+   "alpha": 0.0,
+   "angle": 179.39999999999995,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 12.0,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 16.2,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 17.5,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 18.9,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 6.824999999999993,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 19.6,
+   "moon": "Secunda",
+   "phase": 6,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 17.549999999999972,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 20.7,
+   "moon": "Secunda",
+   "phase": 6,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 39.97499999999998,
+   "axis_offset": 52.0,
+   "days_passed": 17,
+   "hour": 23.0,
+   "moon": "Secunda",
+   "phase": 6,
+   "shadow_blend": 0.498749999999999
+  },
+  {
+   "alpha": 0.0,
+   "angle": 4.874999999999965,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 0.0,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 1.0,
+   "angle": 34.124999999999964,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 3.0,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.2062499999999982
+  },
+  {
+   "alpha": 0.9166666666666666,
+   "angle": 60.937499999999964,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 5.75,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.6666666666666666,
+   "angle": 68.24999999999997,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 6.5,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.4166666666666667,
+   "angle": 75.56249999999997,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 7.25,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 87.74999999999997,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 8.5,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 121.87499999999997,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 12.0,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 162.82499999999996,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 16.2,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 175.49999999999997,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 17.5,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 18.9,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 19.6,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 20.7,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.0
+  },
+  {
+   "alpha": 0.0,
+   "angle": 0.0,
+   "axis_offset": 52.0,
+   "days_passed": 40,
+   "hour": 23.0,
+   "moon": "Secunda",
+   "phase": 5,
+   "shadow_blend": 0.0
+  }
+ ],
+ "results": [
+  {
+   "ambient": [
+    0.11764705882352941,
+    0.13725490196078433,
+    0.17647058823529413
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.0392156862745098,
+    0.047058823529411764,
+    0.0784313725490196
+   ],
+   "fog_depth": 0.7,
+   "glare_view": 1.0,
+   "hour": 0.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.03137254901960784,
+    0.0392156862745098,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.23529411764705882,
+    0.35294117647058826,
+    0.5882352941176471
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.11764705882352941,
+    0.13725490196078433,
+    0.17647058823529413
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.0392156862745098,
+    0.047058823529411764,
+    0.0784313725490196
+   ],
+   "fog_depth": 0.7,
+   "glare_view": 1.0,
+   "hour": 3.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.03137254901960784,
+    0.0392156862745098,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.23529411764705882,
+    0.35294117647058826,
+    0.5882352941176471
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.11764705882352941,
+    0.13725490196078433,
+    0.17647058823529413
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.0392156862745098,
+    0.047058823529411764,
+    0.0784313725490196
+   ],
+   "fog_depth": 0.7,
+   "glare_view": 1.0,
+   "hour": 5.75,
+   "night": true,
+   "night_fade": 0.625,
+   "sky": [
+    0.03137254901960784,
+    0.0392156862745098,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.23529411764705882,
+    0.35294117647058826,
+    0.5882352941176471
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.1512605042016807,
+    0.18207282913165268,
+    0.2380952380952381
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.35294117647058826,
+    0.2797385620915033,
+    0.24836601307189543
+   ],
+   "fog_depth": 0.6666666666666666,
+   "glare_view": 1.0,
+   "hour": 6.5,
+   "night": false,
+   "night_fade": 0.25,
+   "sky": [
+    0.1777777777777778,
+    0.22222222222222224,
+    0.2888888888888889
+   ],
+   "sun": [
+    0.38431372549019605,
+    0.41568627450980394,
+    0.5647058823529412
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.20168067226890757,
+    0.24929971988795518,
+    0.33053221288515405
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.8235294117647058,
+    0.6287581699346405,
+    0.5032679738562091
+   ],
+   "fog_depth": 0.6166666666666667,
+   "glare_view": 1.0,
+   "hour": 7.25,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.39738562091503266,
+    0.49673202614379086,
+    0.6163398692810457
+   ],
+   "sun": [
+    0.8313725490196078,
+    0.6039215686274509,
+    0.49411764705882355
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.75,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.3445378151260504,
+    0.3949579831932773,
+    0.48459383753501395
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.849673202614379,
+    0.8235294117647058,
+    0.8366013071895424
+   ],
+   "fog_depth": 0.6,
+   "glare_view": 1.0,
+   "hour": 8.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.36601307189542487,
+    0.522875816993464,
+    0.7647058823529411
+   ],
+   "sun": [
+    0.996078431372549,
+    0.9176470588235294,
+    0.815686274509804
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.49019607843137253,
+    0.5294117647058824,
+    0.6078431372549019
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.7843137254901961,
+    0.8627450980392157,
+    0.9607843137254902
+   ],
+   "fog_depth": 0.6,
+   "glare_view": 1.0,
+   "hour": 12.0,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.3137254901960784,
+    0.49019607843137253,
+    0.7843137254901961
+   ],
+   "sun": [
+    1.0,
+    0.9803921568627451,
+    0.9019607843137255
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.49019607843137253,
+    0.5294117647058824,
+    0.6078431372549019
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.7843137254901961,
+    0.8627450980392157,
+    0.9607843137254902
+   ],
+   "fog_depth": 0.6,
+   "glare_view": 1.0,
+   "hour": 16.2,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.3137254901960784,
+    0.49019607843137253,
+    0.7843137254901961
+   ],
+   "sun": [
+    1.0,
+    0.9803921568627451,
+    0.9019607843137255
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.49019607843137253,
+    0.5294117647058824,
+    0.6078431372549019
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.8333333333333334,
+    0.8137254901960784,
+    0.8480392156862745
+   ],
+   "fog_depth": 0.6,
+   "glare_view": 1.0,
+   "hour": 17.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.3137254901960784,
+    0.49019607843137253,
+    0.7843137254901961
+   ],
+   "sun": [
+    1.0,
+    0.9803921568627451,
+    0.9019607843137255
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.34901960784313735,
+    0.37254901960784326,
+    0.4509803921568629
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.9705882352941174,
+    0.6764705882352943,
+    0.5323529411764709
+   ],
+   "fog_depth": 0.6,
+   "glare_view": 1.0,
+   "hour": 18.9,
+   "night": true,
+   "night_fade": 0.0,
+   "sky": [
+    0.277124183006536,
+    0.39869281045751637,
+    0.6013071895424839
+   ],
+   "sun": [
+    1.0,
+    0.5540106951871663,
+    0.37718360071301316
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    0.8535178777393311
+   ],
+   "sun_disc_alpha": 0.9288888888888894,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.27450980392156843,
+    0.2941176470588234,
+    0.364705882352941
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.6980392156862738,
+    0.48078431372548974,
+    0.38039215686274475
+   ],
+   "fog_depth": 0.63,
+   "glare_view": 1.0,
+   "hour": 19.6,
+   "night": true,
+   "night_fade": 0.05000000000000071,
+   "sky": [
+    0.17725490196078406,
+    0.2509803921568624,
+    0.3811764705882348
+   ],
+   "sun": [
+    0.7358288770053467,
+    0.429946524064171,
+    0.3828877005347597
+   ],
+   "sun_disc": [
+    1.0,
+    0.9642445213379469,
+    0.8027681660899653
+   ],
+   "sun_disc_alpha": 0.46222222222222087,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.15126050420168075,
+    0.17086834733893566,
+    0.21680672268907575
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.18039215686274543,
+    0.1400000000000002,
+    0.14313725490196094
+   ],
+   "fog_depth": 0.6849999999999999,
+   "glare_view": 1.0,
+   "hour": 20.7,
+   "night": true,
+   "night_fade": 0.5999999999999996,
+   "sky": [
+    0.03137254901960784,
+    0.0392156862745098,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.23529411764705882,
+    0.35294117647058826,
+    0.5882352941176471
+   ],
+   "sun_disc": [
+    1.0,
+    0.8724117097819521,
+    0.7157686604053387
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.11764705882352941,
+    0.13725490196078433,
+    0.17647058823529413
+   ],
+   "cloud_speed": 1.0,
+   "cloud_texture": "Tx_Sky_Clear.dds",
+   "fog": [
+    0.0392156862745098,
+    0.047058823529411764,
+    0.0784313725490196
+   ],
+   "fog_depth": 0.7,
+   "glare_view": 1.0,
+   "hour": 23.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.03137254901960784,
+    0.0392156862745098,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.23529411764705882,
+    0.35294117647058826,
+    0.5882352941176471
+   ],
+   "sun_disc": [
+    1.0,
+    0.8473663975394079,
+    0.6920415224913495
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 0,
+   "wind_speed": 0.1
+  },
+  {
+   "ambient": [
+    0.12549019607843137,
+    0.1411764705882353,
+    0.17254901960784313
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.047058823529411764,
+    0.054901960784313725,
+    0.0784313725490196
+   ],
+   "fog_depth": 0.8,
+   "glare_view": 0.75,
+   "hour": 0.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.0392156862745098,
+    0.047058823529411764,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.2549019607843137,
+    0.3333333333333333,
+    0.5098039215686274
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.12549019607843137,
+    0.1411764705882353,
+    0.17254901960784313
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.047058823529411764,
+    0.054901960784313725,
+    0.0784313725490196
+   ],
+   "fog_depth": 0.8,
+   "glare_view": 0.75,
+   "hour": 3.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.0392156862745098,
+    0.047058823529411764,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.2549019607843137,
+    0.3333333333333333,
+    0.5098039215686274
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.12549019607843137,
+    0.1411764705882353,
+    0.17254901960784313
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.047058823529411764,
+    0.054901960784313725,
+    0.0784313725490196
+   ],
+   "fog_depth": 0.8,
+   "glare_view": 0.75,
+   "hour": 5.75,
+   "night": true,
+   "night_fade": 0.625,
+   "sky": [
+    0.0392156862745098,
+    0.047058823529411764,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.2549019607843137,
+    0.3333333333333333,
+    0.5098039215686274
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.16246498599439774,
+    0.1815126050420168,
+    0.2218487394957983
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.338562091503268,
+    0.2980392156862745,
+    0.27450980392156865
+   ],
+   "fog_depth": 0.7666666666666666,
+   "glare_view": 0.75,
+   "hour": 6.5,
+   "night": false,
+   "night_fade": 0.25,
+   "sky": [
+    0.16993464052287582,
+    0.20130718954248367,
+    0.2496732026143791
+   ],
+   "sun": [
+    0.388235294117647,
+    0.403921568627451,
+    0.5019607843137255
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.21792717086834734,
+    0.24201680672268908,
+    0.2957983193277311
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.7758169934640522,
+    0.6627450980392157,
+    0.5686274509803921
+   ],
+   "fog_depth": 0.7166666666666667,
+   "glare_view": 0.75,
+   "hour": 7.25,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.36601307189542487,
+    0.4326797385620915,
+    0.5183006535947712
+   ],
+   "sun": [
+    0.7882352941176471,
+    0.615686274509804,
+    0.4784313725490196
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.75,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.33893557422969184,
+    0.3663865546218487,
+    0.42408963585434173
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.869281045751634,
+    0.8366013071895424,
+    0.8104575163398692
+   ],
+   "fog_depth": 0.7,
+   "glare_view": 0.75,
+   "hour": 8.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.40522875816993464,
+    0.5098039215686274,
+    0.6470588235294117
+   ],
+   "sun": [
+    0.9372549019607843,
+    0.8588235294117648,
+    0.7529411764705882
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.45098039215686275,
+    0.47843137254901963,
+    0.5294117647058824
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.8431372549019608,
+    0.8627450980392157,
+    0.8823529411764706
+   ],
+   "fog_depth": 0.7,
+   "glare_view": 0.75,
+   "hour": 12.0,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.39215686274509803,
+    0.5098039215686274,
+    0.6666666666666666
+   ],
+   "sun": [
+    0.9411764705882353,
+    0.9019607843137255,
+    0.8235294117647058
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.45098039215686275,
+    0.47843137254901963,
+    0.5294117647058824
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.8431372549019608,
+    0.8627450980392157,
+    0.8823529411764706
+   ],
+   "fog_depth": 0.7,
+   "glare_view": 0.75,
+   "hour": 16.2,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.39215686274509803,
+    0.5098039215686274,
+    0.6666666666666666
+   ],
+   "sun": [
+    0.9411764705882353,
+    0.9019607843137255,
+    0.8235294117647058
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.45098039215686275,
+    0.47843137254901963,
+    0.5294117647058824
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.8578431372549019,
+    0.823529411764706,
+    0.8088235294117647
+   ],
+   "fog_depth": 0.7,
+   "glare_view": 0.75,
+   "hour": 17.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.39215686274509803,
+    0.5098039215686274,
+    0.6666666666666666
+   ],
+   "sun": [
+    0.9411764705882353,
+    0.9019607843137255,
+    0.8235294117647058
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.3349019607843139,
+    0.35294117647058837,
+    0.4039215686274511
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.8990196078431373,
+    0.7137254901960786,
+    0.6029411764705884
+   ],
+   "fog_depth": 0.7,
+   "glare_view": 0.75,
+   "hour": 18.9,
+   "night": true,
+   "night_fade": 0.0,
+   "sky": [
+    0.3738562091503268,
+    0.4183006535947713,
+    0.5202614379084969
+   ],
+   "sun": [
+    0.9411764705882352,
+    0.5739750445632803,
+    0.4135472370766493
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    0.9359477124183007
+   ],
+   "sun_disc_alpha": 0.9288888888888894,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.2698039215686273,
+    0.28549019607843124,
+    0.332549019607843
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.6454901960784308,
+    0.5105882352941172,
+    0.4352941176470585
+   ],
+   "fog_depth": 0.7300000000000001,
+   "glare_view": 0.75,
+   "hour": 19.6,
+   "night": true,
+   "night_fade": 0.05000000000000071,
+   "sky": [
+    0.23921568627450945,
+    0.26588235294117607,
+    0.3341176470588231
+   ],
+   "sun": [
+    0.7040998217468798,
+    0.44884135472370745,
+    0.3942959001782533
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    0.8883660130718953
+   ],
+   "sun_disc_alpha": 0.46222222222222087,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.15641456582633062,
+    0.17210084033613451,
+    0.2068347338935575
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.17529411764705913,
+    0.1525490196078434,
+    0.1549019607843139
+   ],
+   "fog_depth": 0.7849999999999999,
+   "glare_view": 0.75,
+   "hour": 20.7,
+   "night": true,
+   "night_fade": 0.5999999999999996,
+   "sky": [
+    0.0392156862745098,
+    0.047058823529411764,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.2549019607843137,
+    0.3333333333333333,
+    0.5098039215686274
+   ],
+   "sun_disc": [
+    1.0,
+    0.9192947767342231,
+    0.8045564892623716
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.12549019607843137,
+    0.1411764705882353,
+    0.17254901960784313
+   ],
+   "cloud_speed": 1.8,
+   "cloud_texture": "Tx_Sky_Cloudy.dds",
+   "fog": [
+    0.047058823529411764,
+    0.054901960784313725,
+    0.0784313725490196
+   ],
+   "fog_depth": 0.8,
+   "glare_view": 0.75,
+   "hour": 23.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.0392156862745098,
+    0.047058823529411764,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.2549019607843137,
+    0.3333333333333333,
+    0.5098039215686274
+   ],
+   "sun_disc": [
+    1.0,
+    0.895040369088812,
+    0.7816993464052288
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 1,
+   "wind_speed": 0.2
+  },
+  {
+   "ambient": [
+    0.10980392156862745,
+    0.11764705882352941,
+    0.12549019607843137
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.0784313725490196,
+    0.08627450980392157,
+    0.09411764705882353
+   ],
+   "fog_depth": 1.6,
+   "glare_view": 0.2,
+   "hour": 0.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "sun": [
+    0.27450980392156865,
+    0.3137254901960784,
+    0.37254901960784315
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.10980392156862745,
+    0.11764705882352941,
+    0.12549019607843137
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.0784313725490196,
+    0.08627450980392157,
+    0.09411764705882353
+   ],
+   "fog_depth": 1.6,
+   "glare_view": 0.2,
+   "hour": 3.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "sun": [
+    0.27450980392156865,
+    0.3137254901960784,
+    0.37254901960784315
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.10980392156862745,
+    0.11764705882352941,
+    0.12549019607843137
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.0784313725490196,
+    0.08627450980392157,
+    0.09411764705882353
+   ],
+   "fog_depth": 1.6,
+   "glare_view": 0.2,
+   "hour": 5.75,
+   "night": true,
+   "night_fade": 0.625,
+   "sky": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "sun": [
+    0.27450980392156865,
+    0.3137254901960784,
+    0.37254901960784315
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.1400560224089636,
+    0.14565826330532214,
+    0.14789915966386555
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.28104575163398693,
+    0.27712418300653596,
+    0.265359477124183
+   ],
+   "fog_depth": 1.5333333333333332,
+   "glare_view": 0.2,
+   "hour": 6.5,
+   "night": false,
+   "night_fade": 0.25,
+   "sky": [
+    0.26274509803921575,
+    0.26143790849673204,
+    0.2535947712418301
+   ],
+   "sun": [
+    0.3607843137254902,
+    0.38431372549019605,
+    0.4156862745098039
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.1854341736694678,
+    0.1876750700280112,
+    0.18151260504201683
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.5849673202614379,
+    0.5633986928104575,
+    0.5222222222222221
+   ],
+   "fog_depth": 1.4333333333333333,
+   "glare_view": 0.2,
+   "hour": 7.25,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.5509803921568628,
+    0.5359477124183006,
+    0.5045751633986928
+   ],
+   "sun": [
+    0.619607843137255,
+    0.596078431372549,
+    0.5450980392156863
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.75,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.28291316526610644,
+    0.2946778711484594,
+    0.2980392156862745
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.6470588235294117,
+    0.677124183006536,
+    0.6862745098039216
+   ],
+   "fog_depth": 1.4,
+   "glare_view": 0.2,
+   "hour": 8.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.607843137254902,
+    0.6405228758169935,
+    0.6535947712418301
+   ],
+   "sun": [
+    0.611764705882353,
+    0.6352941176470588,
+    0.6509803921568628
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.37254901960784315,
+    0.4,
+    0.4235294117647059
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.6274509803921569,
+    0.6862745098039216,
+    0.7254901960784313
+   ],
+   "fog_depth": 1.4,
+   "glare_view": 0.2,
+   "hour": 12.0,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.5882352941176471,
+    0.6470588235294118,
+    0.6862745098039216
+   ],
+   "sun": [
+    0.5882352941176471,
+    0.6274509803921569,
+    0.6666666666666666
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.37254901960784315,
+    0.4,
+    0.4235294117647059
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.6274509803921569,
+    0.6862745098039216,
+    0.7254901960784313
+   ],
+   "fog_depth": 1.4,
+   "glare_view": 0.2,
+   "hour": 16.2,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.5882352941176471,
+    0.6470588235294118,
+    0.6862745098039216
+   ],
+   "sun": [
+    0.5882352941176471,
+    0.6274509803921569,
+    0.6666666666666666
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.37254901960784315,
+    0.4,
+    0.4235294117647059
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.6127450980392157,
+    0.6598039215686274,
+    0.6911764705882353
+   ],
+   "fog_depth": 1.4,
+   "glare_view": 0.2,
+   "hour": 17.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.5882352941176471,
+    0.6470588235294118,
+    0.6862745098039216
+   ],
+   "sun": [
+    0.5882352941176471,
+    0.6274509803921569,
+    0.6666666666666666
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.2627450980392158,
+    0.27450980392156876,
+    0.2854901960784315
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.5715686274509804,
+    0.5856862745098042,
+    0.5950980392156864
+   ],
+   "fog_depth": 1.4,
+   "glare_view": 0.2,
+   "hour": 18.9,
+   "night": true,
+   "night_fade": 0.0,
+   "sky": [
+    0.5333333333333333,
+    0.5555555555555557,
+    0.5764705882352942
+   ],
+   "sun": [
+    0.6210338680926916,
+    0.5946524064171124,
+    0.5682709447415332
+   ],
+   "sun_disc": [
+    0.9903883121876202,
+    0.9996155324875049,
+    1.0
+   ],
+   "sun_disc_alpha": 0.9288888888888894,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.21019607843137245,
+    0.21803921568627438,
+    0.22588235294117637
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.42156862745098,
+    0.43215686274509774,
+    0.43999999999999967
+   ],
+   "fog_depth": 1.4600000000000002,
+   "glare_view": 0.2,
+   "hour": 19.6,
+   "night": true,
+   "night_fade": 0.05000000000000071,
+   "sky": [
+    0.34588235294117603,
+    0.3607843137254897,
+    0.3756862745098034
+   ],
+   "sun": [
+    0.5055258467023169,
+    0.49340463458110484,
+    0.4880570409982173
+   ],
+   "sun_disc": [
+    0.9491733948481352,
+    0.9553248750480583,
+    0.9614763552479815
+   ],
+   "sun_disc_alpha": 0.46222222222222087,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.1313165266106443,
+    0.13915966386554626,
+    0.14700280112044822
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.15196078431372567,
+    0.16039215686274527,
+    0.16823529411764723
+   ],
+   "fog_depth": 1.5699999999999998,
+   "glare_view": 0.2,
+   "hour": 20.7,
+   "night": true,
+   "night_fade": 0.5999999999999996,
+   "sky": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "sun": [
+    0.27450980392156865,
+    0.3137254901960784,
+    0.37254901960784315
+   ],
+   "sun_disc": [
+    0.887307079694623,
+    0.893458559894546,
+    0.8996100400944692
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.10980392156862745,
+    0.11764705882352941,
+    0.12549019607843137
+   ],
+   "cloud_speed": 0.8,
+   "cloud_texture": "Tx_Sky_Foggy.dds",
+   "fog": [
+    0.0784313725490196,
+    0.08627450980392157,
+    0.09411764705882353
+   ],
+   "fog_depth": 1.6,
+   "glare_view": 0.2,
+   "hour": 23.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "sun": [
+    0.27450980392156865,
+    0.3137254901960784,
+    0.37254901960784315
+   ],
+   "sun_disc": [
+    0.8704344482891195,
+    0.8765859284890427,
+    0.8827374086889658
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 2,
+   "wind_speed": 0.05
+  },
+  {
+   "ambient": [
+    0.14901960784313725,
+    0.1568627450980392,
+    0.17254901960784313
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.06274509803921569,
+    0.06666666666666667,
+    0.0784313725490196
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 0.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.054901960784313725,
+    0.058823529411764705,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.17647058823529413,
+    0.21568627450980393,
+    0.29411764705882354
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.14901960784313725,
+    0.1568627450980392,
+    0.17254901960784313
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.06274509803921569,
+    0.06666666666666667,
+    0.0784313725490196
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 3.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.054901960784313725,
+    0.058823529411764705,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.17647058823529413,
+    0.21568627450980393,
+    0.29411764705882354
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.14901960784313725,
+    0.1568627450980392,
+    0.17254901960784313
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.06274509803921569,
+    0.06666666666666667,
+    0.0784313725490196
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 5.75,
+   "night": true,
+   "night_fade": 0.625,
+   "sky": [
+    0.054901960784313725,
+    0.058823529411764705,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.17647058823529413,
+    0.21568627450980393,
+    0.29411764705882354
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.18487394957983194,
+    0.1949579831932773,
+    0.21288515406162464
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.17908496732026144,
+    0.18823529411764706,
+    0.20653594771241834
+   ],
+   "fog_depth": 0.8666666666666667,
+   "glare_view": 0.0,
+   "hour": 6.5,
+   "night": false,
+   "night_fade": 0.25,
+   "sky": [
+    0.1607843137254902,
+    0.16993464052287582,
+    0.18823529411764708
+   ],
+   "sun": [
+    0.23529411764705882,
+    0.27058823529411763,
+    0.3411764705882353
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.23865546218487396,
+    0.25210084033613445,
+    0.27338935574229695
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.3535947712418301,
+    0.3705882352941177,
+    0.39869281045751637
+   ],
+   "fog_depth": 0.8166666666666668,
+   "glare_view": 0.0,
+   "hour": 7.25,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.31960784313725493,
+    0.3366013071895425,
+    0.3647058823529412
+   ],
+   "sun": [
+    0.4117647058823529,
+    0.43529411764705883,
+    0.48235294117647065
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.75,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.3165266106442577,
+    0.33053221288515405,
+    0.35574229691876746
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.4640522875816993,
+    0.4836601307189542,
+    0.515032679738562
+   ],
+   "fog_depth": 0.8,
+   "glare_view": 0.0,
+   "hour": 8.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.42483660130718953,
+    0.4444444444444444,
+    0.47581699346405226
+   ],
+   "sun": [
+    0.5647058823529412,
+    0.584313725490196,
+    0.6235294117647059
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.37254901960784315,
+    0.3843137254901961,
+    0.4117647058823529
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.49019607843137253,
+    0.5098039215686274,
+    0.5411764705882353
+   ],
+   "fog_depth": 0.8,
+   "glare_view": 0.0,
+   "hour": 12.0,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.45098039215686275,
+    0.47058823529411764,
+    0.5019607843137255
+   ],
+   "sun": [
+    0.5882352941176471,
+    0.6078431372549019,
+    0.6470588235294118
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.37254901960784315,
+    0.3843137254901961,
+    0.4117647058823529
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.49019607843137253,
+    0.5098039215686274,
+    0.5411764705882353
+   ],
+   "fog_depth": 0.8,
+   "glare_view": 0.0,
+   "hour": 16.2,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.45098039215686275,
+    0.47058823529411764,
+    0.5019607843137255
+   ],
+   "sun": [
+    0.5882352941176471,
+    0.6078431372549019,
+    0.6470588235294118
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.37254901960784315,
+    0.3843137254901961,
+    0.4117647058823529
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.47352941176470587,
+    0.49019607843137253,
+    0.5196078431372549
+   ],
+   "fog_depth": 0.8,
+   "glare_view": 0.0,
+   "hour": 17.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.45098039215686275,
+    0.47058823529411764,
+    0.5019607843137255
+   ],
+   "sun": [
+    0.5882352941176471,
+    0.6078431372549019,
+    0.6470588235294118
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.3003921568627452,
+    0.3090196078431373,
+    0.32705882352941185
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.4268627450980393,
+    0.4352941176470589,
+    0.45921568627450987
+   ],
+   "fog_depth": 0.8,
+   "glare_view": 0.0,
+   "hour": 18.9,
+   "night": true,
+   "night_fade": 0.0,
+   "sky": [
+    0.39607843137254906,
+    0.40470588235294125,
+    0.4360784313725491
+   ],
+   "sun": [
+    0.5062388591800357,
+    0.5192869875222818,
+    0.5585026737967915
+   ],
+   "sun_disc": [
+    0.7649365628604383,
+    0.7700115340253749,
+    0.7806228373702423
+   ],
+   "sun_disc_alpha": 0.9288888888888894,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.2556862745098038,
+    0.2635294117647058,
+    0.2792156862745097
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.31529411764705856,
+    0.3219607843137252,
+    0.34196078431372523
+   ],
+   "fog_depth": 0.8300000000000001,
+   "glare_view": 0.0,
+   "hour": 19.6,
+   "night": true,
+   "night_fade": 0.05000000000000071,
+   "sky": [
+    0.257254901960784,
+    0.26352941176470557,
+    0.2870588235294114
+   ],
+   "sun": [
+    0.38181818181818145,
+    0.4030659536541886,
+    0.45582887700534724
+   ],
+   "sun_disc": [
+    0.738638985005767,
+    0.7432525951557093,
+    0.752479815455594
+   ],
+   "sun_disc_alpha": 0.46222222222222087,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.17187675070028016,
+    0.17971988795518212,
+    0.19540616246498604
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.11686274509803934,
+    0.12137254901960798,
+    0.13490196078431385
+   ],
+   "fog_depth": 0.885,
+   "glare_view": 0.0,
+   "hour": 20.7,
+   "night": true,
+   "night_fade": 0.5999999999999996,
+   "sky": [
+    0.054901960784313725,
+    0.058823529411764705,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.17647058823529413,
+    0.21568627450980393,
+    0.29411764705882354
+   ],
+   "sun_disc": [
+    0.6893392651178119,
+    0.6939528752677542,
+    0.7031800955676388
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.14901960784313725,
+    0.1568627450980392,
+    0.17254901960784313
+   ],
+   "cloud_speed": 1.4,
+   "cloud_texture": "Tx_Sky_Overcast.dds",
+   "fog": [
+    0.06274509803921569,
+    0.06666666666666667,
+    0.0784313725490196
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 23.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.054901960784313725,
+    0.058823529411764705,
+    0.07058823529411765
+   ],
+   "sun": [
+    0.17647058823529413,
+    0.21568627450980393,
+    0.29411764705882354
+   ],
+   "sun_disc": [
+    0.6758938869665514,
+    0.6805074971164937,
+    0.6897347174163784
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 3,
+   "wind_speed": 0.25
+  },
+  {
+   "ambient": [
+    0.16470588235294117,
+    0.17647058823529413,
+    0.19607843137254902
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "fog_depth": 1.0,
+   "glare_view": 0.0,
+   "hour": 0.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.06274509803921569,
+    0.06666666666666667,
+    0.07450980392156863
+   ],
+   "sun": [
+    0.19607843137254902,
+    0.22745098039215686,
+    0.2823529411764706
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.16470588235294117,
+    0.17647058823529413,
+    0.19607843137254902
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "fog_depth": 1.0,
+   "glare_view": 0.0,
+   "hour": 3.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.06274509803921569,
+    0.06666666666666667,
+    0.07450980392156863
+   ],
+   "sun": [
+    0.19607843137254902,
+    0.22745098039215686,
+    0.2823529411764706
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.16470588235294117,
+    0.17647058823529413,
+    0.19607843137254902
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "fog_depth": 1.0,
+   "glare_view": 0.0,
+   "hour": 5.75,
+   "night": true,
+   "night_fade": 0.625,
+   "sky": [
+    0.06274509803921569,
+    0.06666666666666667,
+    0.07450980392156863
+   ],
+   "sun": [
+    0.19607843137254902,
+    0.22745098039215686,
+    0.2823529411764706
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.2072829131652661,
+    0.22016806722689078,
+    0.23865546218487393
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.1516339869281046,
+    0.1647058823529412,
+    0.17777777777777778
+   ],
+   "fog_depth": 0.9666666666666667,
+   "glare_view": 0.0,
+   "hour": 6.5,
+   "night": false,
+   "night_fade": 0.25,
+   "sky": [
+    0.13333333333333336,
+    0.14248366013071895,
+    0.1542483660130719
+   ],
+   "sun": [
+    0.24313725490196075,
+    0.2698039215686274,
+    0.3168627450980392
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.27114845938375354,
+    0.2857142857142857,
+    0.3025210084033614
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.273202614379085,
+    0.2941176470588236,
+    0.3150326797385621
+   ],
+   "fog_depth": 0.9166666666666666,
+   "glare_view": 0.0,
+   "hour": 7.25,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.23921568627450981,
+    0.2562091503267974,
+    0.2738562091503268
+   ],
+   "sun": [
+    0.38431372549019616,
+    0.3968627450980392,
+    0.4203921568627451
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.75,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.3473389355742297,
+    0.36470588235294116,
+    0.38207282913165264
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.3660130718954248,
+    0.3947712418300654,
+    0.42091503267973857
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 8.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.32679738562091504,
+    0.34901960784313724,
+    0.3712418300653595
+   ],
+   "sun": [
+    0.4941176470588235,
+    0.5145098039215686,
+    0.5364705882352941
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.39215686274509803,
+    0.4117647058823529,
+    0.43137254901960786
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.39215686274509803,
+    0.4235294117647059,
+    0.45098039215686275
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 12.0,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.35294117647058826,
+    0.3764705882352941,
+    0.4
+   ],
+   "sun": [
+    0.5098039215686274,
+    0.5333333333333333,
+    0.5568627450980392
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.39215686274509803,
+    0.4117647058823529,
+    0.43137254901960786
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.39215686274509803,
+    0.4235294117647059,
+    0.45098039215686275
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 16.2,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.35294117647058826,
+    0.3764705882352941,
+    0.4
+   ],
+   "sun": [
+    0.5098039215686274,
+    0.5333333333333333,
+    0.5568627450980392
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.39215686274509803,
+    0.4117647058823529,
+    0.43137254901960786
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.3764705882352941,
+    0.403921568627451,
+    0.4303921568627451
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 17.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.35294117647058826,
+    0.3764705882352941,
+    0.4
+   ],
+   "sun": [
+    0.5098039215686274,
+    0.5333333333333333,
+    0.5568627450980392
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.335686274509804,
+    0.3521568627450981,
+    0.36862745098039224
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.33254901960784317,
+    0.3490196078431373,
+    0.37274509803921574
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 18.9,
+   "night": true,
+   "night_fade": 0.0,
+   "sky": [
+    0.29803921568627456,
+    0.3105882352941177,
+    0.32679738562091515
+   ],
+   "sun": [
+    0.4507664884135473,
+    0.4611764705882354,
+    0.4781461675579324
+   ],
+   "sun_disc": [
+    0.6809381007304882,
+    0.6893348712033833,
+    0.6977316416762783
+   ],
+   "sun_disc_alpha": 0.9288888888888894,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.2901960784313724,
+    0.3050980392156862,
+    0.32156862745098025
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.2517647058823527,
+    0.2650980392156861,
+    0.28392156862745077
+   ],
+   "fog_depth": 0.93,
+   "glare_view": 0.0,
+   "hour": 19.6,
+   "night": true,
+   "night_fade": 0.05000000000000071,
+   "sky": [
+    0.20156862745098017,
+    0.2101960784313723,
+    0.22274509803921544
+   ],
+   "sun": [
+    0.35522281639928666,
+    0.37119429590017805,
+    0.40042780748663076
+   ],
+   "sun_disc": [
+    0.657747020376778,
+    0.6653440984236831,
+    0.6737408688965781
+   ],
+   "sun_disc_alpha": 0.46222222222222087,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.19159663865546223,
+    0.20403361344537824,
+    0.2229691876750701
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.10941176470588244,
+    0.1184313725490197,
+    0.12862745098039227
+   ],
+   "fog_depth": 0.985,
+   "glare_view": 0.0,
+   "hour": 20.7,
+   "night": true,
+   "night_fade": 0.5999999999999996,
+   "sky": [
+    0.06274509803921569,
+    0.06666666666666667,
+    0.07450980392156863
+   ],
+   "sun": [
+    0.19607843137254902,
+    0.22745098039215686,
+    0.2823529411764706
+   ],
+   "sun_disc": [
+    0.6074806393145493,
+    0.6138210578348987,
+    0.6234744878343494
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.16470588235294117,
+    0.17647058823529413,
+    0.19607843137254902
+   ],
+   "cloud_speed": 2.2,
+   "cloud_texture": "Tx_Sky_Rainy.dds",
+   "fog": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "fog_depth": 1.0,
+   "glare_view": 0.0,
+   "hour": 23.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.06274509803921569,
+    0.06666666666666667,
+    0.07450980392156863
+   ],
+   "sun": [
+    0.19607843137254902,
+    0.22745098039215686,
+    0.2823529411764706
+   ],
+   "sun_disc": [
+    0.5937716262975778,
+    0.5997693194925029,
+    0.6097654748173779
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 4,
+   "wind_speed": 0.35
+  },
+  {
+   "ambient": [
+    0.11764705882352941,
+    0.12549019607843137,
+    0.1411764705882353
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.047058823529411764,
+    0.050980392156862744,
+    0.058823529411764705
+   ],
+   "fog_depth": 1.25,
+   "glare_view": 0.0,
+   "hour": 0.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.0392156862745098,
+    0.043137254901960784,
+    0.050980392156862744
+   ],
+   "sun": [
+    0.1568627450980392,
+    0.18823529411764706,
+    0.24313725490196078
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.11764705882352941,
+    0.12549019607843137,
+    0.1411764705882353
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.047058823529411764,
+    0.050980392156862744,
+    0.058823529411764705
+   ],
+   "fog_depth": 1.25,
+   "glare_view": 0.0,
+   "hour": 3.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.0392156862745098,
+    0.043137254901960784,
+    0.050980392156862744
+   ],
+   "sun": [
+    0.1568627450980392,
+    0.18823529411764706,
+    0.24313725490196078
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.11764705882352941,
+    0.12549019607843137,
+    0.1411764705882353
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.047058823529411764,
+    0.050980392156862744,
+    0.058823529411764705
+   ],
+   "fog_depth": 1.25,
+   "glare_view": 0.0,
+   "hour": 5.75,
+   "night": true,
+   "night_fade": 0.625,
+   "sky": [
+    0.0392156862745098,
+    0.043137254901960784,
+    0.050980392156862744
+   ],
+   "sun": [
+    0.1568627450980392,
+    0.18823529411764706,
+    0.24313725490196078
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.13445378151260506,
+    0.142296918767507,
+    0.15910364145658262
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.09019607843137256,
+    0.09673202614379087,
+    0.11111111111111112
+   ],
+   "fog_depth": 1.2,
+   "glare_view": 0.0,
+   "hour": 6.5,
+   "night": false,
+   "night_fade": 0.25,
+   "sky": [
+    0.07189542483660132,
+    0.0784313725490196,
+    0.09150326797385622
+   ],
+   "sun": [
+    0.1803921568627451,
+    0.20941176470588235,
+    0.2611764705882353
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.1596638655462185,
+    0.16750700280112046,
+    0.18599439775910365
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.15490196078431373,
+    0.165359477124183,
+    0.18954248366013074
+   ],
+   "fog_depth": 1.125,
+   "glare_view": 0.0,
+   "hour": 7.25,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.12091503267973858,
+    0.13137254901960785,
+    0.15228758169934642
+   ],
+   "sun": [
+    0.25098039215686274,
+    0.27294117647058824,
+    0.31529411764705884
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.75,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.21008403361344535,
+    0.2196078431372549,
+    0.2425770308123249
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.22091503267973855,
+    0.24052287581699344,
+    0.2758169934640523
+   ],
+   "fog_depth": 1.1,
+   "glare_view": 0.0,
+   "hour": 8.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.1895424836601307,
+    0.2065359477124183,
+    0.2405228758169935
+   ],
+   "sun": [
+    0.33725490196078434,
+    0.3568627450980392,
+    0.396078431372549
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.2549019607843137,
+    0.26666666666666666,
+    0.29411764705882354
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.24313725490196078,
+    0.26666666666666666,
+    0.3058823529411765
+   ],
+   "fog_depth": 1.1,
+   "glare_view": 0.0,
+   "hour": 12.0,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.21568627450980393,
+    0.23529411764705882,
+    0.27450980392156865
+   ],
+   "sun": [
+    0.35294117647058826,
+    0.37254901960784315,
+    0.4117647058823529
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.2549019607843137,
+    0.26666666666666666,
+    0.29411764705882354
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.24313725490196078,
+    0.26666666666666666,
+    0.3058823529411765
+   ],
+   "fog_depth": 1.1,
+   "glare_view": 0.0,
+   "hour": 16.2,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.21568627450980393,
+    0.23529411764705882,
+    0.27450980392156865
+   ],
+   "sun": [
+    0.35294117647058826,
+    0.37254901960784315,
+    0.4117647058823529
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.2549019607843137,
+    0.26666666666666666,
+    0.29411764705882354
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.22941176470588234,
+    0.24901960784313726,
+    0.28431372549019607
+   ],
+   "fog_depth": 1.1,
+   "glare_view": 0.0,
+   "hour": 17.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.21568627450980393,
+    0.23529411764705882,
+    0.27450980392156865
+   ],
+   "sun": [
+    0.35294117647058826,
+    0.37254901960784315,
+    0.4117647058823529
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.20156862745098045,
+    0.2101960784313726,
+    0.2313725490196079
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.1909803921568628,
+    0.19960784313725496,
+    0.22392156862745105
+   ],
+   "fog_depth": 1.1,
+   "glare_view": 0.0,
+   "hour": 18.9,
+   "night": true,
+   "night_fade": 0.0,
+   "sky": [
+    0.16078431372549024,
+    0.1694117647058824,
+    0.19398692810457524
+   ],
+   "sun": [
+    0.29390374331550806,
+    0.31023172905525853,
+    0.3494474153297683
+   ],
+   "sun_disc": [
+    0.47120338331411,
+    0.47458669742406767,
+    0.4828911956939639
+   ],
+   "sun_disc_alpha": 0.9288888888888894,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.1741176470588235,
+    0.18196078431372542,
+    0.20078431372549013
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.14588235294117638,
+    0.152549019607843,
+    0.17137254901960775
+   ],
+   "fog_depth": 1.145,
+   "glare_view": 0.0,
+   "hour": 19.6,
+   "night": true,
+   "night_fade": 0.05000000000000071,
+   "sky": [
+    0.10980392156862732,
+    0.11607843137254889,
+    0.1333333333333332
+   ],
+   "sun": [
+    0.23900178253119414,
+    0.2601069518716576,
+    0.304741532976827
+   ],
+   "sun_disc": [
+    0.4604382929642445,
+    0.463514033064206,
+    0.4708958093041138
+   ],
+   "sun_disc_alpha": 0.46222222222222087,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.1297478991596639,
+    0.13759103641456585,
+    0.1539495798319328
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.0682352941176471,
+    0.07274509803921574,
+    0.0829411764705883
+   ],
+   "fog_depth": 1.2275,
+   "glare_view": 0.0,
+   "hour": 20.7,
+   "night": true,
+   "night_fade": 0.5999999999999996,
+   "sky": [
+    0.0392156862745098,
+    0.043137254901960784,
+    0.050980392156862744
+   ],
+   "sun": [
+    0.1568627450980392,
+    0.18823529411764706,
+    0.24313725490196078
+   ],
+   "sun_disc": [
+    0.4430383918273192,
+    0.4461141319272807,
+    0.4525292469929148
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.11764705882352941,
+    0.12549019607843137,
+    0.1411764705882353
+   ],
+   "cloud_speed": 3.2,
+   "cloud_texture": "Tx_Sky_Thunder.dds",
+   "fog": [
+    0.047058823529411764,
+    0.050980392156862744,
+    0.058823529411764705
+   ],
+   "fog_depth": 1.25,
+   "glare_view": 0.0,
+   "hour": 23.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.0392156862745098,
+    0.043137254901960784,
+    0.050980392156862744
+   ],
+   "sun": [
+    0.1568627450980392,
+    0.18823529411764706,
+    0.24313725490196078
+   ],
+   "sun_disc": [
+    0.43829296424452135,
+    0.4413687043444829,
+    0.447520184544406
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 5,
+   "wind_speed": 0.55
+  },
+  {
+   "ambient": [
+    0.12549019607843137,
+    0.10196078431372549,
+    0.08627450980392157
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.08627450980392157,
+    0.07058823529411765,
+    0.06274509803921569
+   ],
+   "fog_depth": 1.35,
+   "glare_view": 0.0,
+   "hour": 0.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.0784313725490196,
+    0.06274509803921569,
+    0.054901960784313725
+   ],
+   "sun": [
+    0.23529411764705882,
+    0.21568627450980393,
+    0.23529411764705882
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.12549019607843137,
+    0.10196078431372549,
+    0.08627450980392157
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.08627450980392157,
+    0.07058823529411765,
+    0.06274509803921569
+   ],
+   "fog_depth": 1.35,
+   "glare_view": 0.0,
+   "hour": 3.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.0784313725490196,
+    0.06274509803921569,
+    0.054901960784313725
+   ],
+   "sun": [
+    0.23529411764705882,
+    0.21568627450980393,
+    0.23529411764705882
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.12549019607843137,
+    0.10196078431372549,
+    0.08627450980392157
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.08627450980392157,
+    0.07058823529411765,
+    0.06274509803921569
+   ],
+   "fog_depth": 1.35,
+   "glare_view": 0.0,
+   "hour": 5.75,
+   "night": true,
+   "night_fade": 0.625,
+   "sky": [
+    0.0784313725490196,
+    0.06274509803921569,
+    0.054901960784313725
+   ],
+   "sun": [
+    0.23529411764705882,
+    0.21568627450980393,
+    0.23529411764705882
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.1568627450980392,
+    0.12324929971988796,
+    0.1042016806722689
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.20130718954248367,
+    0.13594771241830067,
+    0.10718954248366014
+   ],
+   "fog_depth": 1.3,
+   "glare_view": 0.0,
+   "hour": 6.5,
+   "night": false,
+   "night_fade": 0.25,
+   "sky": [
+    0.16993464052287582,
+    0.11372549019607844,
+    0.09150326797385622
+   ],
+   "sun": [
+    0.3372549019607843,
+    0.25882352941176473,
+    0.25098039215686274
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.20392156862745098,
+    0.15518207282913168,
+    0.13109243697478992
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.37385620915032686,
+    0.23398692810457516,
+    0.1738562091503268
+   ],
+   "fog_depth": 1.225,
+   "glare_view": 0.0,
+   "hour": 7.25,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.30718954248366015,
+    0.19019607843137257,
+    0.14640522875816994
+   ],
+   "sun": [
+    0.6431372549019607,
+    0.3882352941176471,
+    0.2980392156862745
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.75,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.2773109243697479,
+    0.20504201680672268,
+    0.169187675070028
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.49673202614379086,
+    0.3032679738562092,
+    0.2222222222222222
+   ],
+   "fog_depth": 1.2,
+   "glare_view": 0.0,
+   "hour": 8.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.41830065359477125,
+    0.25490196078431376,
+    0.19084967320261437
+   ],
+   "sun": [
+    0.8235294117647058,
+    0.5254901960784314,
+    0.39215686274509803
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.3333333333333333,
+    0.24313725490196078,
+    0.19607843137254902
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.5294117647058824,
+    0.3215686274509804,
+    0.23529411764705882
+   ],
+   "fog_depth": 1.2,
+   "glare_view": 0.0,
+   "hour": 12.0,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.45098039215686275,
+    0.27450980392156865,
+    0.20392156862745098
+   ],
+   "sun": [
+    0.8431372549019608,
+    0.5490196078431373,
+    0.4117647058823529
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.3333333333333333,
+    0.24313725490196078,
+    0.19607843137254902
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.5294117647058824,
+    0.3215686274509804,
+    0.23529411764705882
+   ],
+   "fog_depth": 1.2,
+   "glare_view": 0.0,
+   "hour": 16.2,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.45098039215686275,
+    0.27450980392156865,
+    0.20392156862745098
+   ],
+   "sun": [
+    0.8431372549019608,
+    0.5490196078431373,
+    0.4117647058823529
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.3333333333333333,
+    0.24313725490196078,
+    0.19607843137254902
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.5098039215686275,
+    0.30980392156862746,
+    0.22745098039215683
+   ],
+   "fog_depth": 1.2,
+   "glare_view": 0.0,
+   "hour": 17.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.45098039215686275,
+    0.27450980392156865,
+    0.20392156862745098
+   ],
+   "sun": [
+    0.8431372549019608,
+    0.5490196078431373,
+    0.4117647058823529
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.26117647058823534,
+    0.19294117647058828,
+    0.16156862745098044
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.4549019607843138,
+    0.2768627450980393,
+    0.2054901960784314
+   ],
+   "fog_depth": 1.2,
+   "glare_view": 0.0,
+   "hour": 18.9,
+   "night": true,
+   "night_fade": 0.0,
+   "sky": [
+    0.3777777777777779,
+    0.23058823529411768,
+    0.17464052287581702
+   ],
+   "sun": [
+    0.7775401069518717,
+    0.4670231729055259,
+    0.33632798573975053
+   ],
+   "sun_disc": [
+    0.9891580161476355,
+    0.6549480968858132,
+    0.5010688196847367
+   ],
+   "sun_disc_alpha": 0.9288888888888894,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.2196078431372548,
+    0.1647058823529411,
+    0.13960784313725486
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.34156862745098016,
+    0.2133333333333332,
+    0.16156862745098027
+   ],
+   "fog_depth": 1.245,
+   "glare_view": 0.0,
+   "hour": 19.6,
+   "night": true,
+   "night_fade": 0.05000000000000071,
+   "sky": [
+    0.25490196078431343,
+    0.16156862745098022,
+    0.12549019607843126
+   ],
+   "sun": [
+    0.5818181818181811,
+    0.3696969696969694,
+    0.29176470588235287
+   ],
+   "sun_disc": [
+    0.956555171088043,
+    0.639446366782007,
+    0.4915955401768551
+   ],
+   "sun_disc_alpha": 0.46222222222222087,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.14565826330532217,
+    0.11540616246498603,
+    0.09770308123249302
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.14098039215686287,
+    0.10117647058823537,
+    0.08392156862745102
+   ],
+   "fog_depth": 1.3275,
+   "glare_view": 0.0,
+   "hour": 20.7,
+   "night": true,
+   "night_fade": 0.5999999999999996,
+   "sky": [
+    0.0784313725490196,
+    0.06274509803921569,
+    0.054901960784313725
+   ],
+   "sun": [
+    0.23529411764705882,
+    0.21568627450980393,
+    0.23529411764705882
+   ],
+   "sun_disc": [
+    0.8985555006316253,
+    0.6123798539023453,
+    0.4735189762179382
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.12549019607843137,
+    0.10196078431372549,
+    0.08627450980392157
+   ],
+   "cloud_speed": 5.5,
+   "cloud_texture": "Tx_Sky_Ashstorm.dds",
+   "fog": [
+    0.08627450980392157,
+    0.07058823529411765,
+    0.06274509803921569
+   ],
+   "fog_depth": 1.35,
+   "glare_view": 0.0,
+   "hour": 23.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.0784313725490196,
+    0.06274509803921569,
+    0.054901960784313725
+   ],
+   "sun": [
+    0.23529411764705882,
+    0.21568627450980393,
+    0.23529411764705882
+   ],
+   "sun_disc": [
+    0.8827374086889658,
+    0.6049980776624376,
+    0.4685890042291427
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 6,
+   "wind_speed": 0.82
+  },
+  {
+   "ambient": [
+    0.11764705882352941,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.09411764705882353,
+    0.054901960784313725,
+    0.06274509803921569
+   ],
+   "fog_depth": 1.3,
+   "glare_view": 0.0,
+   "hour": 0.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.08627450980392157,
+    0.047058823529411764,
+    0.054901960784313725
+   ],
+   "sun": [
+    0.21568627450980393,
+    0.17647058823529413,
+    0.23529411764705882
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.11764705882352941,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.09411764705882353,
+    0.054901960784313725,
+    0.06274509803921569
+   ],
+   "fog_depth": 1.3,
+   "glare_view": 0.0,
+   "hour": 3.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.08627450980392157,
+    0.047058823529411764,
+    0.054901960784313725
+   ],
+   "sun": [
+    0.21568627450980393,
+    0.17647058823529413,
+    0.23529411764705882
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.11764705882352941,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.09411764705882353,
+    0.054901960784313725,
+    0.06274509803921569
+   ],
+   "fog_depth": 1.3,
+   "glare_view": 0.0,
+   "hour": 5.75,
+   "night": true,
+   "night_fade": 0.625,
+   "sky": [
+    0.08627450980392157,
+    0.047058823529411764,
+    0.054901960784313725
+   ],
+   "sun": [
+    0.21568627450980393,
+    0.17647058823529413,
+    0.23529411764705882
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.14565826330532214,
+    0.09523809523809523,
+    0.1042016806722689
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.1934640522875817,
+    0.08888888888888889,
+    0.10065359477124183
+   ],
+   "fog_depth": 1.25,
+   "glare_view": 0.0,
+   "hour": 6.5,
+   "night": false,
+   "night_fade": 0.25,
+   "sky": [
+    0.16862745098039217,
+    0.07712418300653595,
+    0.08888888888888889
+   ],
+   "sun": [
+    0.3058823529411765,
+    0.20392156862745098,
+    0.2549019607843137
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.1876750700280112,
+    0.1204481792717087,
+    0.13109243697478992
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.34248366013071896,
+    0.13986928104575164,
+    0.15751633986928104
+   ],
+   "fog_depth": 1.1749999999999998,
+   "glare_view": 0.0,
+   "hour": 7.25,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.29215686274509806,
+    0.12222222222222223,
+    0.13986928104575164
+   ],
+   "sun": [
+    0.5764705882352941,
+    0.28627450980392155,
+    0.3137254901960784
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.75,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.25770308123249297,
+    0.16246498599439774,
+    0.17591036414565825
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.457516339869281,
+    0.18823529411764706,
+    0.21045751633986928
+   ],
+   "fog_depth": 1.15,
+   "glare_view": 0.0,
+   "hour": 8.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.3856209150326797,
+    0.16339869281045752,
+    0.1830065359477124
+   ],
+   "sun": [
+    0.7607843137254902,
+    0.3607843137254902,
+    0.3803921568627451
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.3137254901960784,
+    0.19607843137254902,
+    0.21176470588235294
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.49019607843137253,
+    0.20392156862745098,
+    0.22745098039215686
+   ],
+   "fog_depth": 1.15,
+   "glare_view": 0.0,
+   "hour": 12.0,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.4117647058823529,
+    0.17647058823529413,
+    0.19607843137254902
+   ],
+   "sun": [
+    0.7843137254901961,
+    0.37254901960784315,
+    0.39215686274509803
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.3137254901960784,
+    0.19607843137254902,
+    0.21176470588235294
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.49019607843137253,
+    0.20392156862745098,
+    0.22745098039215686
+   ],
+   "fog_depth": 1.15,
+   "glare_view": 0.0,
+   "hour": 16.2,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.4117647058823529,
+    0.17647058823529413,
+    0.19607843137254902
+   ],
+   "sun": [
+    0.7843137254901961,
+    0.37254901960784315,
+    0.39215686274509803
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.3137254901960784,
+    0.19607843137254902,
+    0.21176470588235294
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.4676470588235294,
+    0.19411764705882353,
+    0.21568627450980393
+   ],
+   "fog_depth": 1.15,
+   "glare_view": 0.0,
+   "hour": 17.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.4117647058823529,
+    0.17647058823529413,
+    0.19607843137254902
+   ],
+   "sun": [
+    0.7843137254901961,
+    0.37254901960784315,
+    0.39215686274509803
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.24470588235294122,
+    0.15215686274509807,
+    0.167843137254902
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.4045098039215687,
+    0.16666666666666669,
+    0.18274509803921574
+   ],
+   "fog_depth": 1.15,
+   "glare_view": 0.0,
+   "hour": 18.9,
+   "night": true,
+   "night_fade": 0.0,
+   "sky": [
+    0.3495424836601308,
+    0.1508496732026144,
+    0.16679738562091503
+   ],
+   "sun": [
+    0.7023172905525847,
+    0.3299108734402853,
+    0.35279857397504455
+   ],
+   "sun_disc": [
+    0.9274279123414072,
+    0.4518262206843522,
+    0.48087658592848903
+   ],
+   "sun_disc_alpha": 0.9288888888888894,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.20549019607843128,
+    0.1286274509803921,
+    0.14274509803921562
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.3082352941176469,
+    0.13176470588235287,
+    0.14509803921568618
+   ],
+   "fog_depth": 1.195,
+   "glare_view": 0.0,
+   "hour": 19.6,
+   "night": true,
+   "night_fade": 0.05000000000000071,
+   "sky": [
+    0.24156862745098012,
+    0.10823529411764696,
+    0.12078431372549008
+   ],
+   "sun": [
+    0.523707664884135,
+    0.27144385026737955,
+    0.3071657754010694
+   ],
+   "sun_disc": [
+    0.8982083813917723,
+    0.4425990003844675,
+    0.4705420991926182
+   ],
+   "sun_disc_alpha": 0.46222222222222087,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.13647058823529418,
+    0.08918767507002803,
+    0.09837535014005605
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.1400000000000001,
+    0.07137254901960788,
+    0.08039215686274515
+   ],
+   "fog_depth": 1.2774999999999999,
+   "glare_view": 0.0,
+   "hour": 20.7,
+   "night": true,
+   "night_fade": 0.5999999999999996,
+   "sky": [
+    0.08627450980392157,
+    0.047058823529411764,
+    0.054901960784313725
+   ],
+   "sun": [
+    0.21568627450980393,
+    0.17647058823529413,
+    0.23529411764705882
+   ],
+   "sun_disc": [
+    0.8467820069204153,
+    0.42713242159608944,
+    0.4522722029988466
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.11764705882352941,
+    0.0784313725490196,
+    0.08627450980392157
+   ],
+   "cloud_speed": 6.5,
+   "cloud_texture": "Tx_Sky_Blight.dds",
+   "fog": [
+    0.09411764705882353,
+    0.054901960784313725,
+    0.06274509803921569
+   ],
+   "fog_depth": 1.3,
+   "glare_view": 0.0,
+   "hour": 23.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.08627450980392157,
+    0.047058823529411764,
+    0.054901960784313725
+   ],
+   "sun": [
+    0.21568627450980393,
+    0.17647058823529413,
+    0.23529411764705882
+   ],
+   "sun_disc": [
+    0.8327566320645906,
+    0.4229142637447136,
+    0.44728950403690887
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 7,
+   "wind_speed": 0.93
+  },
+  {
+   "ambient": [
+    0.1568627450980392,
+    0.17254901960784313,
+    0.19607843137254902
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.0784313725490196,
+    0.08627450980392157,
+    0.10196078431372549
+   ],
+   "fog_depth": 1.05,
+   "glare_view": 0.0,
+   "hour": 0.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.09411764705882353
+   ],
+   "sun": [
+    0.21568627450980393,
+    0.24313725490196078,
+    0.3058823529411765
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.1568627450980392,
+    0.17254901960784313,
+    0.19607843137254902
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.0784313725490196,
+    0.08627450980392157,
+    0.10196078431372549
+   ],
+   "fog_depth": 1.05,
+   "glare_view": 0.0,
+   "hour": 3.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.09411764705882353
+   ],
+   "sun": [
+    0.21568627450980393,
+    0.24313725490196078,
+    0.3058823529411765
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.1568627450980392,
+    0.17254901960784313,
+    0.19607843137254902
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.0784313725490196,
+    0.08627450980392157,
+    0.10196078431372549
+   ],
+   "fog_depth": 1.05,
+   "glare_view": 0.0,
+   "hour": 5.75,
+   "night": true,
+   "night_fade": 0.625,
+   "sky": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.09411764705882353
+   ],
+   "sun": [
+    0.21568627450980393,
+    0.24313725490196078,
+    0.3058823529411765
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.19607843137254902,
+    0.21288515406162464,
+    0.23865546218487393
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.20261437908496732,
+    0.21437908496732028,
+    0.23790849673202613
+   ],
+   "fog_depth": 1.0,
+   "glare_view": 0.0,
+   "hour": 6.5,
+   "night": false,
+   "night_fade": 0.25,
+   "sky": [
+    0.17777777777777778,
+    0.1895424836601307,
+    0.21307189542483662
+   ],
+   "sun": [
+    0.2823529411764706,
+    0.30823529411764705,
+    0.36627450980392157
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.2549019607843137,
+    0.27338935574229695,
+    0.3025210084033614
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.3888888888888889,
+    0.4065359477124183,
+    0.4418300653594771
+   ],
+   "fog_depth": 0.925,
+   "glare_view": 0.0,
+   "hour": 7.25,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.338562091503268,
+    0.3562091503267974,
+    0.3915032679738562
+   ],
+   "sun": [
+    0.48235294117647065,
+    0.5035294117647059,
+    0.5474509803921569
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.75,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.3361344537815126,
+    0.35574229691876746,
+    0.38543417366946775
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.5294117647058824,
+    0.5542483660130719,
+    0.5934640522875816
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 8.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.47058823529411764,
+    0.5032679738562091,
+    0.5555555555555556
+   ],
+   "sun": [
+    0.6431372549019607,
+    0.672156862745098,
+    0.7176470588235293
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.39215686274509803,
+    0.4117647058823529,
+    0.4392156862745098
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.5686274509803921,
+    0.596078431372549,
+    0.6352941176470588
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 12.0,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.5098039215686274,
+    0.5490196078431373,
+    0.6078431372549019
+   ],
+   "sun": [
+    0.6666666666666666,
+    0.6980392156862745,
+    0.7450980392156863
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.39215686274509803,
+    0.4117647058823529,
+    0.4392156862745098
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.5686274509803921,
+    0.596078431372549,
+    0.6352941176470588
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 16.2,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.5098039215686274,
+    0.5490196078431373,
+    0.6078431372549019
+   ],
+   "sun": [
+    0.6666666666666666,
+    0.6980392156862745,
+    0.7450980392156863
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.39215686274509803,
+    0.4117647058823529,
+    0.4392156862745098
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.542156862745098,
+    0.5666666666666667,
+    0.6058823529411764
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 17.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.5098039215686274,
+    0.5490196078431373,
+    0.6078431372549019
+   ],
+   "sun": [
+    0.6666666666666666,
+    0.6980392156862745,
+    0.7450980392156863
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.3231372549019609,
+    0.33960784313725495,
+    0.37019607843137264
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.4680392156862746,
+    0.4843137254901962,
+    0.523529411764706
+   ],
+   "fog_depth": 0.9,
+   "glare_view": 0.0,
+   "hour": 18.9,
+   "night": true,
+   "night_fade": 0.0,
+   "sky": [
+    0.4183006535947713,
+    0.4392156862745099,
+    0.4870588235294119
+   ],
+   "sun": [
+    0.574830659536542,
+    0.593083778966132,
+    0.633582887700535
+   ],
+   "sun_disc": [
+    0.8302037677816225,
+    0.8405382545174933,
+    0.8865974625144176
+   ],
+   "sun_disc_alpha": 0.9288888888888894,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.2760784313725489,
+    0.2917647058823528,
+    0.32156862745098025
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.3474509803921566,
+    0.3607843137254899,
+    0.39294117647058796
+   ],
+   "fog_depth": 0.9450000000000001,
+   "glare_view": 0.0,
+   "hour": 19.6,
+   "night": true,
+   "night_fade": 0.05000000000000071,
+   "sky": [
+    0.27529411764705847,
+    0.2901960784313722,
+    0.32470588235294084
+   ],
+   "sun": [
+    0.43900178253119393,
+    0.45875222816399247,
+    0.5060962566844917
+   ],
+   "sun_disc": [
+    0.8006766628219915,
+    0.8105190311418684,
+    0.8551326412918108
+   ],
+   "sun_disc_alpha": 0.46222222222222087,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.18240896358543424,
+    0.19809523809523816,
+    0.2229691876750701
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.13607843137254916,
+    0.14509803921568643,
+    0.16431372549019624
+   ],
+   "fog_depth": 1.0274999999999999,
+   "glare_view": 0.0,
+   "hour": 20.7,
+   "night": true,
+   "night_fade": 0.5999999999999996,
+   "sky": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.09411764705882353
+   ],
+   "sun": [
+    0.21568627450980393,
+    0.24313725490196078,
+    0.3058823529411765
+   ],
+   "sun_disc": [
+    0.7419036634261548,
+    0.7517460317460318,
+    0.7913330037897512
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.1568627450980392,
+    0.17254901960784313,
+    0.19607843137254902
+   ],
+   "cloud_speed": 1.6,
+   "cloud_texture": "Tx_Sky_Snow.dds",
+   "fog": [
+    0.0784313725490196,
+    0.08627450980392157,
+    0.10196078431372549
+   ],
+   "fog_depth": 1.05,
+   "glare_view": 0.0,
+   "hour": 23.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.07058823529411765,
+    0.0784313725490196,
+    0.09411764705882353
+   ],
+   "sun": [
+    0.21568627450980393,
+    0.24313725490196078,
+    0.3058823529411765
+   ],
+   "sun_disc": [
+    0.7258746635909266,
+    0.7357170319108035,
+    0.7739331026528259
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 8,
+   "wind_speed": 0.15
+  },
+  {
+   "ambient": [
+    0.13725490196078433,
+    0.14901960784313725,
+    0.17254901960784313
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.06666666666666667,
+    0.07450980392156863,
+    0.08627450980392157
+   ],
+   "fog_depth": 2.5,
+   "glare_view": 0.0,
+   "hour": 0.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.058823529411764705,
+    0.06274509803921569,
+    0.07450980392156863
+   ],
+   "sun": [
+    0.18823529411764706,
+    0.21568627450980393,
+    0.26666666666666666
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 9,
+   "wind_speed": 0.9
+  },
+  {
+   "ambient": [
+    0.13725490196078433,
+    0.14901960784313725,
+    0.17254901960784313
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.06666666666666667,
+    0.07450980392156863,
+    0.08627450980392157
+   ],
+   "fog_depth": 2.5,
+   "glare_view": 0.0,
+   "hour": 3.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.058823529411764705,
+    0.06274509803921569,
+    0.07450980392156863
+   ],
+   "sun": [
+    0.18823529411764706,
+    0.21568627450980393,
+    0.26666666666666666
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 9,
+   "wind_speed": 0.9
+  },
+  {
+   "ambient": [
+    0.13725490196078433,
+    0.14901960784313725,
+    0.17254901960784313
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.06666666666666667,
+    0.07450980392156863,
+    0.08627450980392157
+   ],
+   "fog_depth": 2.5,
+   "glare_view": 0.0,
+   "hour": 5.75,
+   "night": true,
+   "night_fade": 0.625,
+   "sky": [
+    0.058823529411764705,
+    0.06274509803921569,
+    0.07450980392156863
+   ],
+   "sun": [
+    0.18823529411764706,
+    0.21568627450980393,
+    0.26666666666666666
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 9,
+   "wind_speed": 0.9
+  },
+  {
+   "ambient": [
+    0.17086834733893558,
+    0.18487394957983194,
+    0.21064425770308126
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.16862745098039217,
+    0.18300653594771243,
+    0.20130718954248367
+   ],
+   "fog_depth": 2.4,
+   "glare_view": 0.0,
+   "hour": 6.5,
+   "night": false,
+   "night_fade": 0.25,
+   "sky": [
+    0.14379084967320263,
+    0.1542483660130719,
+    0.17254901960784316
+   ],
+   "sun": [
+    0.2329411764705882,
+    0.2603921568627451,
+    0.30901960784313726
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 9,
+   "wind_speed": 0.9
+  },
+  {
+   "ambient": [
+    0.22128851540616246,
+    0.23865546218487396,
+    0.2677871148459384
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.3215686274509804,
+    0.34575163398692815,
+    0.37385620915032686
+   ],
+   "fog_depth": 2.25,
+   "glare_view": 0.0,
+   "hour": 7.25,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.2712418300653595,
+    0.2915032679738563,
+    0.31960784313725493
+   ],
+   "sun": [
+    0.36705882352941177,
+    0.39450980392156865,
+    0.4360784313725491
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 0.75,
+   "weather": 9,
+   "wind_speed": 0.9
+  },
+  {
+   "ambient": [
+    0.29355742296918763,
+    0.31484593837535013,
+    0.346218487394958
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.42483660130718953,
+    0.45751633986928103,
+    0.49411764705882355
+   ],
+   "fog_depth": 2.2,
+   "glare_view": 0.0,
+   "hour": 8.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.3660130718954248,
+    0.3947712418300654,
+    0.43137254901960786
+   ],
+   "sun": [
+    0.49019607843137253,
+    0.5207843137254902,
+    0.56
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 9,
+   "wind_speed": 0.9
+  },
+  {
+   "ambient": [
+    0.34509803921568627,
+    0.3686274509803922,
+    0.4
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.45098039215686275,
+    0.48627450980392156,
+    0.5254901960784314
+   ],
+   "fog_depth": 2.2,
+   "glare_view": 0.0,
+   "hour": 12.0,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.39215686274509803,
+    0.4235294117647059,
+    0.4627450980392157
+   ],
+   "sun": [
+    0.5098039215686274,
+    0.5411764705882353,
+    0.5803921568627451
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 9,
+   "wind_speed": 0.9
+  },
+  {
+   "ambient": [
+    0.34509803921568627,
+    0.3686274509803922,
+    0.4
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.45098039215686275,
+    0.48627450980392156,
+    0.5254901960784314
+   ],
+   "fog_depth": 2.2,
+   "glare_view": 0.0,
+   "hour": 16.2,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.39215686274509803,
+    0.4235294117647059,
+    0.4627450980392157
+   ],
+   "sun": [
+    0.5098039215686274,
+    0.5411764705882353,
+    0.5803921568627451
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 9,
+   "wind_speed": 0.9
+  },
+  {
+   "ambient": [
+    0.34509803921568627,
+    0.3686274509803922,
+    0.4
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.4343137254901961,
+    0.4666666666666667,
+    0.503921568627451
+   ],
+   "fog_depth": 2.2,
+   "glare_view": 0.0,
+   "hour": 17.5,
+   "night": false,
+   "night_fade": 0.0,
+   "sky": [
+    0.39215686274509803,
+    0.4235294117647059,
+    0.4627450980392157
+   ],
+   "sun": [
+    0.5098039215686274,
+    0.5411764705882353,
+    0.5803921568627451
+   ],
+   "sun_disc": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sun_disc_alpha": 1.0,
+   "weather": 9,
+   "wind_speed": 0.9
+  },
+  {
+   "ambient": [
+    0.28235294117647064,
+    0.29960784313725497,
+    0.3309803921568628
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.38764705882352946,
+    0.41176470588235303,
+    0.44352941176470595
+   ],
+   "fog_depth": 2.2,
+   "glare_view": 0.0,
+   "hour": 18.9,
+   "night": true,
+   "night_fade": 0.0,
+   "sky": [
+    0.33359477124183007,
+    0.350326797385621,
+    0.3822222222222223
+   ],
+   "sun": [
+    0.43764705882352944,
+    0.46245989304812846,
+    0.5016755793226382
+   ],
+   "sun_disc": [
+    0.6537485582468281,
+    0.6625451749327181,
+    0.7046366782006921
+   ],
+   "sun_disc_alpha": 0.9288888888888894,
+   "weather": 9,
+   "wind_speed": 0.9
+  },
+  {
+   "ambient": [
+    0.24078431372549008,
+    0.2556862745098038,
+    0.28549019607843124
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.28901960784313707,
+    0.3078431372549017,
+    0.3333333333333331
+   ],
+   "fog_depth": 2.29,
+   "glare_view": 0.0,
+   "hour": 19.6,
+   "night": true,
+   "night_fade": 0.05000000000000071,
+   "sky": [
+    0.221176470588235,
+    0.23215686274509775,
+    0.25568627450980363
+   ],
+   "sun": [
+    0.34224598930481254,
+    0.3671301247771834,
+    0.4104099821746878
+   ],
+   "sun_disc": [
+    0.6325567089580929,
+    0.640153787004998,
+    0.680553633217993
+   ],
+   "sun_disc_alpha": 0.46222222222222087,
+   "weather": 9,
+   "wind_speed": 0.9
+  },
+  {
+   "ambient": [
+    0.1594397759103642,
+    0.17187675070028016,
+    0.1967507002801121
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.1143137254901962,
+    0.12450980392156874,
+    0.13921568627450992
+   ],
+   "fog_depth": 2.455,
+   "glare_view": 0.0,
+   "hour": 20.7,
+   "night": true,
+   "night_fade": 0.5999999999999996,
+   "sky": [
+    0.058823529411764705,
+    0.06274509803921569,
+    0.07450980392156863
+   ],
+   "sun": [
+    0.18823529411764706,
+    0.21568627450980393,
+    0.26666666666666666
+   ],
+   "sun_disc": [
+    0.5910869445817543,
+    0.5974273631021035,
+    0.6335739001482946
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 9,
+   "wind_speed": 0.9
+  },
+  {
+   "ambient": [
+    0.13725490196078433,
+    0.14901960784313725,
+    0.17254901960784313
+   ],
+   "cloud_speed": 7.0,
+   "cloud_texture": "Tx_Sky_Blizzard.dds",
+   "fog": [
+    0.06666666666666667,
+    0.07450980392156863,
+    0.08627450980392157
+   ],
+   "fog_depth": 2.5,
+   "glare_view": 0.0,
+   "hour": 23.0,
+   "night": true,
+   "night_fade": 1.0,
+   "sky": [
+    0.058823529411764705,
+    0.06274509803921569,
+    0.07450980392156863
+   ],
+   "sun": [
+    0.18823529411764706,
+    0.21568627450980393,
+    0.26666666666666666
+   ],
+   "sun_disc": [
+    0.5797770088427527,
+    0.5857747020376778,
+    0.6207612456747404
+   ],
+   "sun_disc_alpha": 0.0,
+   "weather": 9,
+   "wind_speed": 0.9
+  }
+ ],
+ "sun": [
+  {
+   "disc_visible": false,
+   "glare_fade": 0.0,
+   "hour": 0.0,
+   "is_night": true,
+   "position": [
+    -0.3653410243663949,
+    -0.268,
+    0.9308737486442044
+   ]
+  },
+  {
+   "disc_visible": false,
+   "glare_fade": 0.0,
+   "hour": 3.0,
+   "is_night": true,
+   "position": [
+    0.4999999999999999,
+    -0.268,
+    0.8660254037844387
+   ]
+  },
+  {
+   "disc_visible": false,
+   "glare_fade": 0.0,
+   "hour": 5.75,
+   "is_night": true,
+   "position": [
+    0.9749279121818236,
+    -0.268,
+    0.2225209339563144
+   ]
+  },
+  {
+   "disc_visible": false,
+   "glare_fade": 0.0,
+   "hour": 6.5,
+   "is_night": false,
+   "position": [
+    1.0,
+    -0.268,
+    0.0
+   ]
+  },
+  {
+   "disc_visible": true,
+   "glare_fade": 0.11111111111111116,
+   "hour": 7.25,
+   "is_night": false,
+   "position": [
+    0.984807753012208,
+    -0.268,
+    0.17364817766693033
+   ]
+  },
+  {
+   "disc_visible": true,
+   "glare_fade": 0.2962962962962963,
+   "hour": 8.5,
+   "is_night": false,
+   "position": [
+    0.8936326403234123,
+    -0.268,
+    0.44879918020046217
+   ]
+  },
+  {
+   "disc_visible": true,
+   "glare_fade": 0.8148148148148149,
+   "hour": 12.0,
+   "is_night": false,
+   "position": [
+    0.2868032327110903,
+    -0.268,
+    0.9579895123154889
+   ]
+  },
+  {
+   "disc_visible": true,
+   "glare_fade": 0.5629629629629631,
+   "hour": 16.2,
+   "is_night": false,
+   "position": [
+    -0.63383096739871,
+    -0.268,
+    0.7734715927339642
+   ]
+  },
+  {
+   "disc_visible": true,
+   "glare_fade": 0.37037037037037035,
+   "hour": 17.5,
+   "is_night": false,
+   "position": [
+    -0.8354878114129363,
+    -0.268,
+    0.5495089780708062
+   ]
+  },
+  {
+   "disc_visible": true,
+   "glare_fade": 0.1629629629629632,
+   "hour": 18.9,
+   "is_night": false,
+   "position": [
+    -0.9674152194628637,
+    -0.268,
+    0.25319516810480247
+   ]
+  },
+  {
+   "disc_visible": true,
+   "glare_fade": 0.05925925925925901,
+   "hour": 19.6,
+   "is_night": false,
+   "position": [
+    -0.9956707906498045,
+    -0.268,
+    0.09294986092939173
+   ]
+  },
+  {
+   "disc_visible": false,
+   "glare_fade": 0.0,
+   "hour": 20.7,
+   "is_night": true,
+   "position": [
+    -0.9781476007338057,
+    -0.268,
+    0.20791169081775931
+   ]
+  },
+  {
+   "disc_visible": false,
+   "glare_fade": 0.0,
+   "hour": 23.0,
+   "is_night": true,
+   "position": [
+    -0.6234898018587335,
+    -0.268,
+    0.7818314824680299
+   ]
+  }
+ ],
+ "weathers": [
+  {
+   "name": "Clear",
+   "transition_delta": 0.02
+  },
+  {
+   "name": "Cloudy",
+   "transition_delta": 0.02
+  },
+  {
+   "name": "Foggy",
+   "transition_delta": 0.02
+  },
+  {
+   "name": "Overcast",
+   "transition_delta": 0.02
+  },
+  {
+   "name": "Rain",
+   "transition_delta": 0.025
+  },
+  {
+   "name": "Thunderstorm",
+   "transition_delta": 0.04
+  },
+  {
+   "name": "Ashstorm",
+   "transition_delta": 0.045
+  },
+  {
+   "name": "Blight",
+   "transition_delta": 0.05
+  },
+  {
+   "name": "Snow",
+   "transition_delta": 0.02
+  },
+  {
+   "name": "Blizzard",
+   "transition_delta": 0.05
+  }
+ ]
+}

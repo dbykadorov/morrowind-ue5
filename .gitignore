@@ -1,0 +1,89 @@
+# Runtime environment — never commit
+runtime/
+# Synthetic golden files for the C++ runtime tests (no game data) are tracked
+!tests/fixtures/runtime/
+
+# Python venv (optional; tools/tes3tool can use system Python)
+venv/
+.venv/
+
+# Config with local paths — commit only paths.example.json
+config/paths.json
+config/mods.cfg
+config/remote.json
+
+# Unreal Engine 5
+unreal/Binaries/
+unreal/Intermediate/
+unreal/Saved/
+unreal/*.sln
+unreal/*.vcxproj
+unreal/*.vcxproj.filters
+unreal/.vs/
+unreal/DerivedDataCache/
+unreal/Plugins/*/Binaries/
+unreal/Plugins/*/Intermediate/
+
+# Build outputs
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.exp
+*.lib
+*.a
+*.lo
+*.la
+*.al
+*.so.*
+*.dll
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Large binary assets (use Git LFS when adding our own)
+# *.uasset
+# *.umap
+
+# Derived from game data or third-party binaries - never commit
+/vendor/*
+.pytest_cache/
+__pycache__/
+
+# Plan execution scratch
+.superpowers/
+
+# Unreal packaged/intermediate build output
+unreal/Build/
+
+# Local player of the first scene (runtime step 23) - commit only player.example.json
+config/player.json
+
+# Public checkout scratch
+/.vault/
+/_archive/
+/.scratch/
+/RESULT.md
+/TASK_D1.md
+/unreal/Content/Probes/
+/.env
+/.env.*
+!/.env.example
+# Locally generated reference derived from the user's ESM files
+/tests/fixtures/stats_reference.json

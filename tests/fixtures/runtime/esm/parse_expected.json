@@ -1,0 +1,61 @@
+[
+ {
+  "object_id_lower": "objbackslash",
+  "object_model": "meshes/model.nif",
+  "type": "STAT"
+ },
+ {
+  "object_id_lower": "miscnomodl",
+  "object_model": "",
+  "type": "MISC"
+ },
+ {
+  "light_color": [
+   255,
+   128,
+   0
+  ],
+  "light_flags": 0,
+  "light_id_lower": "light1",
+  "light_radius": 256,
+  "type": "LIGH"
+ },
+ {
+  "cell_header_flags": 0,
+  "cell_header_grid": [
+   0,
+   0
+  ],
+  "cell_header_name": "TestCell",
+  "cell_header_valid": true,
+  "cell_refs": [
+   {
+    "base_id": "Base1",
+    "deleted": false,
+    "frmr": 1,
+    "has_door": false,
+    "pos_x": 1.0,
+    "pos_y": 2.0,
+    "pos_z": 3.0,
+    "rot_x": 0.0,
+    "rot_y": 0.0,
+    "rot_z": 0.0,
+    "scale": 1.0
+   }
+  ],
+  "type": "CELL"
+ },
+ {
+  "land_exists": true,
+  "land_grid": [
+   0,
+   0
+  ],
+  "type": "LAND"
+ },
+ {
+  "land_texture": "textures/tx_test.tga",
+  "land_texture_index": 5,
+  "type": "LTEX"
+ }
+]

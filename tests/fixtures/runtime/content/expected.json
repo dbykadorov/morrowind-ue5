@@ -1,0 +1,172 @@
+{
+ "exteriors": {
+  "0,0": {
+   "header_file": 1,
+   "name": "Town Plugin",
+   "refs": [
+    {
+     "key_file": 0,
+     "key_ref": 1,
+     "pos": {
+      "x": 10.0,
+      "y": 10.0,
+      "z": 10.0
+     }
+    },
+    {
+     "key_file": 1,
+     "key_ref": 1,
+     "pos": {
+      "x": 7.0,
+      "y": 7.0,
+      "z": 7.0
+     }
+    }
+   ]
+  },
+  "1,0": {
+   "header_file": 0,
+   "name": "",
+   "refs": [
+    {
+     "key_file": 0,
+     "key_ref": 4,
+     "pos": {
+      "x": 4.0,
+      "y": 4.0,
+      "z": 4.0
+     }
+    },
+    {
+     "key_file": 0,
+     "key_ref": 3,
+     "pos": {
+      "x": 30.0,
+      "y": 30.0,
+      "z": 30.0
+     }
+    }
+   ]
+  },
+  "2,0": {
+   "header_file": 0,
+   "name": "",
+   "refs": [
+    {
+     "key_file": 0,
+     "key_ref": 6,
+     "pos": {
+      "x": 6.0,
+      "y": 7.0,
+      "z": 8.0
+     }
+    },
+    {
+     "key_file": 0,
+     "key_ref": 7,
+     "pos": {
+      "x": 9.0,
+      "y": 9.0,
+      "z": 9.0
+     }
+    },
+    {
+     "key_file": 0,
+     "key_ref": 8,
+     "pos": {
+      "x": 11.0,
+      "y": 12.0,
+      "z": 13.0
+     }
+    }
+   ]
+  }
+ },
+ "files": [
+  "M.esm",
+  "P.esp"
+ ],
+ "interiors": {
+  "room": {
+   "header_file": 1,
+   "name": "room",
+   "refs": [
+    {
+     "key_file": 0,
+     "key_ref": 5
+    },
+    {
+     "key_file": 1,
+     "key_ref": 2
+    }
+   ]
+  }
+ },
+ "land_textures": {
+  "0": {
+   "0": "a.tga"
+  },
+  "1": {
+   "0": "b.tga"
+  }
+ },
+ "lands": {
+  "0,0": {
+   "file": 1
+  }
+ },
+ "lights": {
+  "lamp": {
+   "color": [
+    255,
+    128,
+    0
+   ],
+   "flags": 0,
+   "radius": 256
+  }
+ },
+ "objects": {
+  "b_n_wood elf_m_head_02": {
+   "model": "b/head2.nif",
+   "type": "BODY"
+  },
+  "ex_crab_lev+0": {
+   "model": "",
+   "type": "LEVC"
+  },
+  "fargoth": {
+   "model": "",
+   "type": "NPC_"
+  },
+  "lamp": {
+   "model": "l/lamp.nif",
+   "type": "LIGH"
+  },
+  "mudcrab": {
+   "model": "r/crab.nif",
+   "type": "CREA"
+  },
+  "rock": {
+   "model": "x/rock2.nif",
+   "type": "STAT"
+  }
+ },
+ "races": {
+  "wood elf": {
+   "beast": true,
+   "height": {
+    "female": 1.0499999523162842,
+    "male": 1.100000023841858
+   },
+   "id": "wood elf",
+   "name": "Wood Elf the Beast",
+   "parts": [],
+   "playable": true,
+   "weight": {
+    "female": 1.100000023841858,
+    "male": 1.2000000476837158
+   }
+  }
+ }
+}

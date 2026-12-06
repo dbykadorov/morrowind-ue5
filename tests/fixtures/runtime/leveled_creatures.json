@@ -1,0 +1,2542 @@
+{
+ "cases": [
+  {
+   "again_id": "cliff racer",
+   "again_kind": "creature",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_crab_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "cliff racer",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "cliff racer",
+   "again_kind": "creature",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_crab_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "cliff racer",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "cliff racer",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_crab_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "cliff racer",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "cliff racer",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_crab_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "cliff racer",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "cliff racer",
+   "again_kind": "creature",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_crab_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "cliff racer",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "cliff racer",
+   "again_kind": "creature",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_crab_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "cliff racer",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "16778366799416887897",
+   "base_id": "ex_none_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1000",
+   "state": "16778366799416887897",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "16778366799416887897",
+   "base_id": "ex_none_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "ref": "1000",
+   "state": "16778366799416887897",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "3794758302647647070",
+   "base_id": "ex_none_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1007",
+   "state": "3794758302647647070",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "3794758302647647070",
+   "base_id": "ex_none_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "ref": "1007",
+   "state": "3794758302647647070",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "10028301203457417670",
+   "base_id": "ex_none_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1014",
+   "state": "10028301203457417670",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "10028301203457417670",
+   "base_id": "ex_none_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "ref": "1014",
+   "state": "10028301203457417670",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "16778366799416887897",
+   "base_id": "ex_quarter_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1000",
+   "state": "16778366799416887897",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "16778366799416887897",
+   "base_id": "ex_quarter_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "ref": "1000",
+   "state": "16778366799416887897",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_quarter_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_quarter_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "10028301203457417670",
+   "base_id": "ex_quarter_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1014",
+   "state": "10028301203457417670",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "10028301203457417670",
+   "base_id": "ex_quarter_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "ref": "1014",
+   "state": "10028301203457417670",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "16778366799416887897",
+   "base_id": "ex_high_lev+2",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1000",
+   "state": "16778366799416887897",
+   "why": "no_entry_for_level"
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_high_lev+2",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "3794758302647647070",
+   "base_id": "ex_high_lev+2",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1007",
+   "state": "3794758302647647070",
+   "why": "no_entry_for_level"
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_high_lev+2",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "10028301203457417670",
+   "base_id": "ex_high_lev+2",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1014",
+   "state": "10028301203457417670",
+   "why": "no_entry_for_level"
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_high_lev+2",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_all_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_all_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_all_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_all_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_low_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_low_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_low_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_low_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "slaughterfish",
+   "again_kind": "creature",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_zero_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "slaughterfish",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_zero_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "slaughterfish",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_zero_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "slaughterfish",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_zero_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "slaughterfish",
+   "again_kind": "creature",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_zero_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "slaughterfish",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_zero_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "14087023109967380120",
+   "base_id": "ex_nested_lev+0",
+   "cell": "-2,-9",
+   "depth": 1,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1000",
+   "state": "14087023109967380120",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_nested_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "cliff racer",
+   "again_kind": "creature",
+   "again_state": "1103414613198139293",
+   "base_id": "ex_nested_lev+0",
+   "cell": "-1,-8",
+   "depth": 1,
+   "id": "cliff racer",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1007",
+   "state": "1103414613198139293",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_nested_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "cliff racer",
+   "again_kind": "creature",
+   "again_state": "7336957514007909893",
+   "base_id": "ex_nested_lev+0",
+   "cell": "Test Room",
+   "depth": 1,
+   "id": "cliff racer",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1014",
+   "state": "7336957514007909893",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_nested_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "2686308290644181635",
+   "base_id": "ex_nested_none_lev+0",
+   "cell": "-2,-9",
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1000",
+   "state": "2686308290644181635",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "2686308290644181635",
+   "base_id": "ex_nested_none_lev+0",
+   "cell": "-2,-9",
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "ref": "1000",
+   "state": "2686308290644181635",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "8149443867584492424",
+   "base_id": "ex_nested_none_lev+0",
+   "cell": "-1,-8",
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1007",
+   "state": "8149443867584492424",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "8149443867584492424",
+   "base_id": "ex_nested_none_lev+0",
+   "cell": "-1,-8",
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "ref": "1007",
+   "state": "8149443867584492424",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "14382986768394263024",
+   "base_id": "ex_nested_none_lev+0",
+   "cell": "Test Room",
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1014",
+   "state": "14382986768394263024",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "14382986768394263024",
+   "base_id": "ex_nested_none_lev+0",
+   "cell": "Test Room",
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "ref": "1014",
+   "state": "14382986768394263024",
+   "why": "chance_none"
+  },
+  {
+   "again_id": "cattle_red_m01",
+   "again_kind": "npc",
+   "again_state": "9732337545030534766",
+   "base_id": "in_vamp_cattle_aun",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "cattle_red_m01",
+   "kind": "npc",
+   "level": 1,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "cattle_red_m01",
+   "again_kind": "npc",
+   "again_state": "9732337545030534766",
+   "base_id": "in_vamp_cattle_aun",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "cattle_red_m01",
+   "kind": "npc",
+   "level": 6,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": ""
+  },
+  {
+   "again_id": "cattle_red_m01",
+   "again_kind": "npc",
+   "again_state": "15195473121970845555",
+   "base_id": "in_vamp_cattle_aun",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "cattle_red_m01",
+   "kind": "npc",
+   "level": 1,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "cattle_red_m01",
+   "again_kind": "npc",
+   "again_state": "15195473121970845555",
+   "base_id": "in_vamp_cattle_aun",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "cattle_red_m01",
+   "kind": "npc",
+   "level": 6,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": ""
+  },
+  {
+   "again_id": "cattle_red_m01",
+   "again_kind": "npc",
+   "again_state": "2982271949071064539",
+   "base_id": "in_vamp_cattle_aun",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "cattle_red_m01",
+   "kind": "npc",
+   "level": 1,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "cattle_red_m01",
+   "again_kind": "npc",
+   "again_state": "2982271949071064539",
+   "base_id": "in_vamp_cattle_aun",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "cattle_red_m01",
+   "kind": "npc",
+   "level": 6,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": ""
+  },
+  {
+   "again_id": "no_such_creature",
+   "again_kind": "fail",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_broken_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "no_such_creature",
+   "kind": "fail",
+   "level": 1,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": "missing_record"
+  },
+  {
+   "again_id": "no_such_creature",
+   "again_kind": "fail",
+   "again_state": "9732337545030534766",
+   "base_id": "ex_broken_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "no_such_creature",
+   "kind": "fail",
+   "level": 6,
+   "ref": "1000",
+   "state": "9732337545030534766",
+   "why": "missing_record"
+  },
+  {
+   "again_id": "no_such_creature",
+   "again_kind": "fail",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_broken_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "no_such_creature",
+   "kind": "fail",
+   "level": 1,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": "missing_record"
+  },
+  {
+   "again_id": "no_such_creature",
+   "again_kind": "fail",
+   "again_state": "15195473121970845555",
+   "base_id": "ex_broken_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "no_such_creature",
+   "kind": "fail",
+   "level": 6,
+   "ref": "1007",
+   "state": "15195473121970845555",
+   "why": "missing_record"
+  },
+  {
+   "again_id": "no_such_creature",
+   "again_kind": "fail",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_broken_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "no_such_creature",
+   "kind": "fail",
+   "level": 1,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": "missing_record"
+  },
+  {
+   "again_id": "no_such_creature",
+   "again_kind": "fail",
+   "again_state": "2982271949071064539",
+   "base_id": "ex_broken_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "no_such_creature",
+   "kind": "fail",
+   "level": 6,
+   "ref": "1014",
+   "state": "2982271949071064539",
+   "why": "missing_record"
+  },
+  {
+   "again_id": "ex_cycle_lev+0",
+   "again_kind": "fail",
+   "again_state": "1265644724245008612",
+   "base_id": "ex_cycle_lev+0",
+   "cell": "-2,-9",
+   "depth": 15,
+   "id": "ex_cycle_lev+0",
+   "kind": "fail",
+   "level": 1,
+   "ref": "1000",
+   "state": "1265644724245008612",
+   "why": "list_cycle"
+  },
+  {
+   "again_id": "ex_cycle_lev+0",
+   "again_kind": "fail",
+   "again_state": "1265644724245008612",
+   "base_id": "ex_cycle_lev+0",
+   "cell": "-2,-9",
+   "depth": 15,
+   "id": "ex_cycle_lev+0",
+   "kind": "fail",
+   "level": 6,
+   "ref": "1000",
+   "state": "1265644724245008612",
+   "why": "list_cycle"
+  },
+  {
+   "again_id": "ex_cycle_lev+0",
+   "again_kind": "fail",
+   "again_state": "6728780301185319401",
+   "base_id": "ex_cycle_lev+0",
+   "cell": "-1,-8",
+   "depth": 15,
+   "id": "ex_cycle_lev+0",
+   "kind": "fail",
+   "level": 1,
+   "ref": "1007",
+   "state": "6728780301185319401",
+   "why": "list_cycle"
+  },
+  {
+   "again_id": "ex_cycle_lev+0",
+   "again_kind": "fail",
+   "again_state": "6728780301185319401",
+   "base_id": "ex_cycle_lev+0",
+   "cell": "-1,-8",
+   "depth": 15,
+   "id": "ex_cycle_lev+0",
+   "kind": "fail",
+   "level": 6,
+   "ref": "1007",
+   "state": "6728780301185319401",
+   "why": "list_cycle"
+  },
+  {
+   "again_id": "ex_cycle_lev+0",
+   "again_kind": "fail",
+   "again_state": "12962323201995090001",
+   "base_id": "ex_cycle_lev+0",
+   "cell": "Test Room",
+   "depth": 15,
+   "id": "ex_cycle_lev+0",
+   "kind": "fail",
+   "level": 1,
+   "ref": "1014",
+   "state": "12962323201995090001",
+   "why": "list_cycle"
+  },
+  {
+   "again_id": "ex_cycle_lev+0",
+   "again_kind": "fail",
+   "again_state": "12962323201995090001",
+   "base_id": "ex_cycle_lev+0",
+   "cell": "Test Room",
+   "depth": 15,
+   "id": "ex_cycle_lev+0",
+   "kind": "fail",
+   "level": 6,
+   "ref": "1014",
+   "state": "12962323201995090001",
+   "why": "list_cycle"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "16778366799416887897",
+   "base_id": "ex_empty_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1000",
+   "state": "16778366799416887897",
+   "why": "no_entry_for_level"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "16778366799416887897",
+   "base_id": "ex_empty_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "ref": "1000",
+   "state": "16778366799416887897",
+   "why": "no_entry_for_level"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "3794758302647647070",
+   "base_id": "ex_empty_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1007",
+   "state": "3794758302647647070",
+   "why": "no_entry_for_level"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "3794758302647647070",
+   "base_id": "ex_empty_lev+0",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "ref": "1007",
+   "state": "3794758302647647070",
+   "why": "no_entry_for_level"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "10028301203457417670",
+   "base_id": "ex_empty_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "ref": "1014",
+   "state": "10028301203457417670",
+   "why": "no_entry_for_level"
+  },
+  {
+   "again_id": "",
+   "again_kind": "none",
+   "again_state": "10028301203457417670",
+   "base_id": "ex_empty_lev+0",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "ref": "1014",
+   "state": "10028301203457417670",
+   "why": "no_entry_for_level"
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "5377651980093689412",
+   "base_id": "mudcrab",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1000",
+   "state": "5377651980093689412",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "5377651980093689412",
+   "base_id": "mudcrab",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1000",
+   "state": "5377651980093689412",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "10840787557034000201",
+   "base_id": "mudcrab",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1007",
+   "state": "10840787557034000201",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "10840787557034000201",
+   "base_id": "mudcrab",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1007",
+   "state": "10840787557034000201",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "17074330457843770801",
+   "base_id": "mudcrab",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 1,
+   "ref": "1014",
+   "state": "17074330457843770801",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "17074330457843770801",
+   "base_id": "mudcrab",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 6,
+   "ref": "1014",
+   "state": "17074330457843770801",
+   "why": ""
+  },
+  {
+   "again_id": "cattle_red_m01",
+   "again_kind": "npc",
+   "again_state": "5377651980093689412",
+   "base_id": "cattle_red_m01",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "cattle_red_m01",
+   "kind": "npc",
+   "level": 1,
+   "ref": "1000",
+   "state": "5377651980093689412",
+   "why": ""
+  },
+  {
+   "again_id": "cattle_red_m01",
+   "again_kind": "npc",
+   "again_state": "5377651980093689412",
+   "base_id": "cattle_red_m01",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "cattle_red_m01",
+   "kind": "npc",
+   "level": 6,
+   "ref": "1000",
+   "state": "5377651980093689412",
+   "why": ""
+  },
+  {
+   "again_id": "cattle_red_m01",
+   "again_kind": "npc",
+   "again_state": "10840787557034000201",
+   "base_id": "cattle_red_m01",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "cattle_red_m01",
+   "kind": "npc",
+   "level": 1,
+   "ref": "1007",
+   "state": "10840787557034000201",
+   "why": ""
+  },
+  {
+   "again_id": "cattle_red_m01",
+   "again_kind": "npc",
+   "again_state": "10840787557034000201",
+   "base_id": "cattle_red_m01",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "cattle_red_m01",
+   "kind": "npc",
+   "level": 6,
+   "ref": "1007",
+   "state": "10840787557034000201",
+   "why": ""
+  },
+  {
+   "again_id": "cattle_red_m01",
+   "again_kind": "npc",
+   "again_state": "17074330457843770801",
+   "base_id": "cattle_red_m01",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "cattle_red_m01",
+   "kind": "npc",
+   "level": 1,
+   "ref": "1014",
+   "state": "17074330457843770801",
+   "why": ""
+  },
+  {
+   "again_id": "cattle_red_m01",
+   "again_kind": "npc",
+   "again_state": "17074330457843770801",
+   "base_id": "cattle_red_m01",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "cattle_red_m01",
+   "kind": "npc",
+   "level": 6,
+   "ref": "1014",
+   "state": "17074330457843770801",
+   "why": ""
+  },
+  {
+   "again_id": "no_such_record",
+   "again_kind": "fail",
+   "again_state": "5377651980093689412",
+   "base_id": "no_such_record",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "no_such_record",
+   "kind": "fail",
+   "level": 1,
+   "ref": "1000",
+   "state": "5377651980093689412",
+   "why": "no_record"
+  },
+  {
+   "again_id": "no_such_record",
+   "again_kind": "fail",
+   "again_state": "5377651980093689412",
+   "base_id": "no_such_record",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "no_such_record",
+   "kind": "fail",
+   "level": 6,
+   "ref": "1000",
+   "state": "5377651980093689412",
+   "why": "no_record"
+  },
+  {
+   "again_id": "no_such_record",
+   "again_kind": "fail",
+   "again_state": "10840787557034000201",
+   "base_id": "no_such_record",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "no_such_record",
+   "kind": "fail",
+   "level": 1,
+   "ref": "1007",
+   "state": "10840787557034000201",
+   "why": "no_record"
+  },
+  {
+   "again_id": "no_such_record",
+   "again_kind": "fail",
+   "again_state": "10840787557034000201",
+   "base_id": "no_such_record",
+   "cell": "-1,-8",
+   "depth": 0,
+   "id": "no_such_record",
+   "kind": "fail",
+   "level": 6,
+   "ref": "1007",
+   "state": "10840787557034000201",
+   "why": "no_record"
+  },
+  {
+   "again_id": "no_such_record",
+   "again_kind": "fail",
+   "again_state": "17074330457843770801",
+   "base_id": "no_such_record",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "no_such_record",
+   "kind": "fail",
+   "level": 1,
+   "ref": "1014",
+   "state": "17074330457843770801",
+   "why": "no_record"
+  },
+  {
+   "again_id": "no_such_record",
+   "again_kind": "fail",
+   "again_state": "17074330457843770801",
+   "base_id": "no_such_record",
+   "cell": "Test Room",
+   "depth": 0,
+   "id": "no_such_record",
+   "kind": "fail",
+   "level": 6,
+   "ref": "1014",
+   "state": "17074330457843770801",
+   "why": "no_record"
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277005152835728705",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2000",
+   "state": "4277005152835728705",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277004053324100494",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2001",
+   "state": "4277004053324100494",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "4277007351858985127",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2002",
+   "state": "4277007351858985127",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "4277006252347356916",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2003",
+   "state": "4277006252347356916",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277000754789215861",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2004",
+   "state": "4277000754789215861",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "4276999655277587650",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2005",
+   "state": "4276999655277587650",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "4277002953812472283",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2006",
+   "state": "4277002953812472283",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "4277001854300844072",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2007",
+   "state": "4277001854300844072",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "4276996356742703017",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2008",
+   "state": "4276996356742703017",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "4276995257231074806",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2009",
+   "state": "4276995257231074806",
+   "why": ""
+  },
+  {
+   "again_id": "mudcrab",
+   "again_kind": "creature",
+   "again_state": "4276154130835682616",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "mudcrab",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2010",
+   "state": "4276154130835682616",
+   "why": ""
+  },
+  {
+   "again_id": "guar",
+   "again_kind": "creature",
+   "again_state": "4276155230347310827",
+   "base_id": "ex_all_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "guar",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2011",
+   "state": "4276155230347310827",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277005152835728705",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2000",
+   "state": "4277005152835728705",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277004053324100494",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2001",
+   "state": "4277004053324100494",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277007351858985127",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2002",
+   "state": "4277007351858985127",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277006252347356916",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2003",
+   "state": "4277006252347356916",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277000754789215861",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2004",
+   "state": "4277000754789215861",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4276999655277587650",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2005",
+   "state": "4276999655277587650",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277002953812472283",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2006",
+   "state": "4277002953812472283",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277001854300844072",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2007",
+   "state": "4277001854300844072",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4276996356742703017",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2008",
+   "state": "4276996356742703017",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4276995257231074806",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2009",
+   "state": "4276995257231074806",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4276154130835682616",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2010",
+   "state": "4276154130835682616",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4276155230347310827",
+   "base_id": "ex_low_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2011",
+   "state": "4276155230347310827",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277005152835728705",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2000",
+   "state": "4277005152835728705",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277004053324100494",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2001",
+   "state": "4277004053324100494",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277007351858985127",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2002",
+   "state": "4277007351858985127",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277006252347356916",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2003",
+   "state": "4277006252347356916",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277000754789215861",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2004",
+   "state": "4277000754789215861",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4276999655277587650",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2005",
+   "state": "4276999655277587650",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277002953812472283",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2006",
+   "state": "4277002953812472283",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4277001854300844072",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2007",
+   "state": "4277001854300844072",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4276996356742703017",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2008",
+   "state": "4276996356742703017",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4276995257231074806",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2009",
+   "state": "4276995257231074806",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4276154130835682616",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2010",
+   "state": "4276154130835682616",
+   "why": ""
+  },
+  {
+   "again_id": "scamp",
+   "again_kind": "creature",
+   "again_state": "4276155230347310827",
+   "base_id": "ex_item_flag_lev+0",
+   "cell": "-2,-9",
+   "depth": 0,
+   "id": "scamp",
+   "kind": "creature",
+   "level": 6,
+   "ref": "2011",
+   "state": "4276155230347310827",
+   "why": ""
+  }
+ ],
+ "creatures": [
+  {
+   "flags": 72,
+   "flags_named": {
+    "base": true,
+    "bipedal": false,
+    "essential": false,
+    "flies": false,
+    "other": [],
+    "respawn": false,
+    "swims": false,
+    "walks": true,
+    "weapon": false
+   },
+   "has_scale": false,
+   "hex": "4e414d45080000006d756463726162004d4f444c12000000725c436176654d7564637261622e4e494600464e414d080000004d75646372616200464c41470400000048000000",
+   "id": "mudcrab",
+   "items": [],
+   "model": "r\\CaveMudcrab.NIF",
+   "name": "Mudcrab",
+   "npdt": [],
+   "packages": 0,
+   "race": "",
+   "scale": 1.0,
+   "script": "",
+   "spells": 0
+  },
+  {
+   "flags": 40,
+   "flags_named": {
+    "base": true,
+    "bipedal": false,
+    "essential": false,
+    "flies": true,
+    "other": [],
+    "respawn": false,
+    "swims": false,
+    "walks": false,
+    "weapon": false
+   },
+   "has_scale": false,
+   "hex": "4e414d450c000000636c696666207261636572004d4f444c11000000725c436c69666652616365722e4e494600464e414d0c000000436c69666620526163657200464c41470400000028000000",
+   "id": "cliff racer",
+   "items": [],
+   "model": "r\\CliffRacer.NIF",
+   "name": "Cliff Racer",
+   "npdt": [],
+   "packages": 0,
+   "race": "",
+   "scale": 1.0,
+   "script": "",
+   "spells": 0
+  },
+  {
+   "flags": 72,
+   "flags_named": {
+    "base": true,
+    "bipedal": false,
+    "essential": false,
+    "flies": false,
+    "other": [],
+    "respawn": false,
+    "swims": false,
+    "walks": true,
+    "weapon": false
+   },
+   "has_scale": false,
+   "hex": "4e414d450500000067756172004d4f444c0b000000725c477561722e4e494600464e414d050000004775617200464c41470400000048000000",
+   "id": "guar",
+   "items": [],
+   "model": "r\\Guar.NIF",
+   "name": "Guar",
+   "npdt": [],
+   "packages": 0,
+   "race": "",
+   "scale": 1.0,
+   "script": "",
+   "spells": 0
+  },
+  {
+   "flags": 72,
+   "flags_named": {
+    "base": true,
+    "bipedal": false,
+    "essential": false,
+    "flies": false,
+    "other": [],
+    "respawn": false,
+    "swims": false,
+    "walks": true,
+    "weapon": false
+   },
+   "has_scale": false,
+   "hex": "4e414d45060000007363616d70004d4f444c12000000725c5363616d705f46657463682e4e494600464e414d060000005363616d7000464c41470400000048000000",
+   "id": "scamp",
+   "items": [],
+   "model": "r\\Scamp_Fetch.NIF",
+   "name": "Scamp",
+   "npdt": [],
+   "packages": 0,
+   "race": "",
+   "scale": 1.0,
+   "script": "",
+   "spells": 0
+  },
+  {
+   "flags": 24,
+   "flags_named": {
+    "base": true,
+    "bipedal": false,
+    "essential": false,
+    "flies": false,
+    "other": [],
+    "respawn": false,
+    "swims": true,
+    "walks": false,
+    "weapon": false
+   },
+   "has_scale": false,
+   "hex": "4e414d450e000000736c6175676874657266697368004d4f444c14000000725c536c61756768746572666973682e4e494600464e414d0e000000536c617567687465726669736800464c41470400000018000000",
+   "id": "slaughterfish",
+   "items": [],
+   "model": "r\\Slaughterfish.NIF",
+   "name": "Slaughterfish",
+   "npdt": [],
+   "packages": 0,
+   "race": "",
+   "scale": 1.0,
+   "script": "",
+   "spells": 0
+  },
+  {
+   "flags": 200,
+   "flags_named": {
+    "base": true,
+    "bipedal": false,
+    "essential": true,
+    "flies": false,
+    "other": [],
+    "respawn": false,
+    "swims": false,
+    "walks": true,
+    "weapon": false
+   },
+   "has_scale": false,
+   "hex": "4e414d450e00000079616772756d2062616761726e004d4f444c0b000000725c477561722e4e494600464e414d0e00000059616772756d2042616761726e00464c414704000000c8000000",
+   "id": "yagrum bagarn",
+   "items": [],
+   "model": "r\\Guar.NIF",
+   "name": "Yagrum Bagarn",
+   "npdt": [],
+   "packages": 0,
+   "race": "",
+   "scale": 1.0,
+   "script": "",
+   "spells": 0
+  },
+  {
+   "flags": 7,
+   "flags_named": {
+    "base": false,
+    "bipedal": true,
+    "essential": false,
+    "flies": false,
+    "other": [],
+    "respawn": true,
+    "swims": false,
+    "walks": false,
+    "weapon": true
+   },
+   "has_scale": false,
+   "hex": "4e414d450a00000061726d6564206d616e004d4f444c0c000000725c41726d65642e4e494600464e414d0a00000041726d6564204d616e00464c41470400000007000000",
+   "id": "armed man",
+   "items": [],
+   "model": "r\\Armed.NIF",
+   "name": "Armed Man",
+   "npdt": [],
+   "packages": 0,
+   "race": "",
+   "scale": 1.0,
+   "script": "",
+   "spells": 0
+  },
+  {
+   "flags": 0,
+   "flags_named": {
+    "base": false,
+    "bipedal": false,
+    "essential": false,
+    "flies": false,
+    "other": [],
+    "respawn": false,
+    "swims": false,
+    "walks": false,
+    "weapon": false
+   },
+   "has_scale": false,
+   "hex": "4e414d450e00000062617265206372656174757265004d4f444c0b000000725c426172652e4e494600",
+   "id": "bare creature",
+   "items": [],
+   "model": "r\\Bare.NIF",
+   "name": "",
+   "npdt": [],
+   "packages": 0,
+   "race": "",
+   "scale": 1.0,
+   "script": "",
+   "spells": 0
+  }
+ ],
+ "lists": [
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "mudcrab",
+     "level": 1
+    },
+    {
+     "id": "cliff racer",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "other": []
+   },
+   "hex": "4e414d450e00000065785f637261625f6c65762b30004441544104000000000000004e4e414d0100000000494e44580400000002000000434e414d080000006d75646372616200494e5456020000000100434e414d0c000000636c69666620726163657200494e5456020000000100",
+   "id": "ex_crab_lev+0"
+  },
+  {
+   "chance_none": 100,
+   "entries": [
+    {
+     "id": "mudcrab",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "other": []
+   },
+   "hex": "4e414d450e00000065785f6e6f6e655f6c65762b30004441544104000000000000004e4e414d0100000064494e44580400000001000000434e414d080000006d75646372616200494e5456020000000100",
+   "id": "ex_none_lev+0"
+  },
+  {
+   "chance_none": 25,
+   "entries": [
+    {
+     "id": "guar",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "other": []
+   },
+   "hex": "4e414d451100000065785f717561727465725f6c65762b30004441544104000000000000004e4e414d0100000019494e44580400000001000000434e414d050000006775617200494e5456020000000100",
+   "id": "ex_quarter_lev+0"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "scamp",
+     "level": 5
+    },
+    {
+     "id": "guar",
+     "level": 7
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "other": []
+   },
+   "hex": "4e414d450e00000065785f686967685f6c65762b32004441544104000000000000004e4e414d0100000000494e44580400000002000000434e414d060000007363616d7000494e5456020000000500434e414d050000006775617200494e5456020000000700",
+   "id": "ex_high_lev+2"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "mudcrab",
+     "level": 1
+    },
+    {
+     "id": "guar",
+     "level": 1
+    },
+    {
+     "id": "scamp",
+     "level": 5
+    }
+   ],
+   "flags": 1,
+   "flags_named": {
+    "all_levels": true,
+    "other": []
+   },
+   "hex": "4e414d450d00000065785f616c6c5f6c65762b30004441544104000000010000004e4e414d0100000000494e44580400000003000000434e414d080000006d75646372616200494e5456020000000100434e414d050000006775617200494e5456020000000100434e414d060000007363616d7000494e5456020000000500",
+   "id": "ex_all_lev+0"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "mudcrab",
+     "level": 1
+    },
+    {
+     "id": "guar",
+     "level": 1
+    },
+    {
+     "id": "scamp",
+     "level": 5
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "other": []
+   },
+   "hex": "4e414d450d00000065785f6c6f775f6c65762b30004441544104000000000000004e4e414d0100000000494e44580400000003000000434e414d080000006d75646372616200494e5456020000000100434e414d050000006775617200494e5456020000000100434e414d060000007363616d7000494e5456020000000500",
+   "id": "ex_low_lev+0"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "mudcrab",
+     "level": 1
+    },
+    {
+     "id": "guar",
+     "level": 1
+    },
+    {
+     "id": "scamp",
+     "level": 5
+    }
+   ],
+   "flags": 2,
+   "flags_named": {
+    "all_levels": false,
+    "other": [
+     "0x0002"
+    ]
+   },
+   "hex": "4e414d451300000065785f6974656d5f666c61675f6c65762b30004441544104000000020000004e4e414d0100000000494e44580400000003000000434e414d080000006d75646372616200494e5456020000000100434e414d050000006775617200494e5456020000000100434e414d060000007363616d7000494e5456020000000500",
+   "id": "ex_item_flag_lev+0"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "slaughterfish",
+     "level": 0
+    },
+    {
+     "id": "scamp",
+     "level": 5
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "other": []
+   },
+   "hex": "4e414d450e00000065785f7a65726f5f6c65762b30004441544104000000000000004e4e414d0100000000494e44580400000002000000434e414d0e000000736c617567687465726669736800494e5456020000000000434e414d060000007363616d7000494e5456020000000500",
+   "id": "ex_zero_lev+0"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "ex_crab_lev+0",
+     "level": 1
+    },
+    {
+     "id": "guar",
+     "level": 5
+    }
+   ],
+   "flags": 1,
+   "flags_named": {
+    "all_levels": true,
+    "other": []
+   },
+   "hex": "4e414d451000000065785f6e65737465645f6c65762b30004441544104000000010000004e4e414d0100000000494e44580400000002000000434e414d0e00000065785f637261625f6c65762b3000494e5456020000000100434e414d050000006775617200494e5456020000000500",
+   "id": "ex_nested_lev+0"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "ex_none_lev+0",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "other": []
+   },
+   "hex": "4e414d451500000065785f6e65737465645f6e6f6e655f6c65762b30004441544104000000000000004e4e414d0100000000494e44580400000001000000434e414d0e00000065785f6e6f6e655f6c65762b3000494e5456020000000100",
+   "id": "ex_nested_none_lev+0"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "cattle_red_m01",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "other": []
+   },
+   "hex": "4e414d4513000000696e5f76616d705f636174746c655f61756e004441544104000000000000004e4e414d0100000000494e44580400000001000000434e414d0f000000636174746c655f7265645f6d303100494e5456020000000100",
+   "id": "in_vamp_cattle_aun"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "no_such_creature",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "other": []
+   },
+   "hex": "4e414d451000000065785f62726f6b656e5f6c65762b30004441544104000000000000004e4e414d0100000000494e44580400000001000000434e414d110000006e6f5f737563685f637265617475726500494e5456020000000100",
+   "id": "ex_broken_lev+0"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "ex_cycle_lev+0",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "other": []
+   },
+   "hex": "4e414d450f00000065785f6379636c655f6c65762b30004441544104000000000000004e4e414d0100000000494e44580400000001000000434e414d0f00000065785f6379636c655f6c65762b3000494e5456020000000100",
+   "id": "ex_cycle_lev+0"
+  },
+  {
+   "chance_none": 0,
+   "entries": [],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "other": []
+   },
+   "hex": "4e414d450f00000065785f656d7074795f6c65762b30004441544104000000000000004e4e414d0100000000494e44580400000000000000",
+   "id": "ex_empty_lev+0"
+  }
+ ],
+ "npcs": [
+  {
+   "class": "",
+   "female": false,
+   "hair": "",
+   "head": "",
+   "hex": "4e414d450f000000636174746c655f7265645f6d303100464e414d04000000436f7700464c41470400000018000000",
+   "id": "cattle_red_m01",
+   "items": [],
+   "model": "",
+   "name": "Cow",
+   "race": ""
+  }
+ ],
+ "rng": [
+  {
+   "cell": "-2,-9",
+   "next": [
+    "2219471148706984631",
+    "16838434423703554928",
+    "605016878747055339",
+    "1309946873291679844"
+   ],
+   "ref": "1000",
+   "roll0to99": [
+    3,
+    76,
+    79,
+    74
+   ],
+   "roll_dice": [
+    {
+     "count": 1,
+     "value": 0
+    },
+    {
+     "count": 2,
+     "value": 1
+    },
+    {
+     "count": 3,
+     "value": 1
+    },
+    {
+     "count": 6,
+     "value": 1
+    },
+    {
+     "count": 100,
+     "value": 7
+    }
+   ],
+   "seed": "5377651980093689412"
+  },
+  {
+   "cell": "-1,-8",
+   "next": [
+    "17165535038138376757",
+    "16337314947069841836",
+    "1369428933794067749",
+    "12936895417808104507"
+   ],
+   "ref": "1007",
+   "roll0to99": [
+    54,
+    32,
+    99,
+    26
+   ],
+   "roll_dice": [
+    {
+     "count": 1,
+     "value": 0
+    },
+    {
+     "count": 2,
+     "value": 0
+    },
+    {
+     "count": 3,
+     "value": 1
+    },
+    {
+     "count": 6,
+     "value": 2
+    },
+    {
+     "count": 100,
+     "value": 55
+    }
+   ],
+   "seed": "10840787557034000201"
+  },
+  {
+   "cell": "Test Room",
+   "next": [
+    "1723807395115062295",
+    "15146440131889826732",
+    "12933533341340652801",
+    "14806685356383163617"
+   ],
+   "ref": "1014",
+   "roll0to99": [
+    96,
+    33,
+    93,
+    67
+   ],
+   "roll_dice": [
+    {
+     "count": 1,
+     "value": 0
+    },
+    {
+     "count": 2,
+     "value": 1
+    },
+    {
+     "count": 3,
+     "value": 0
+    },
+    {
+     "count": 6,
+     "value": 3
+    },
+    {
+     "count": 100,
+     "value": 77
+    }
+   ],
+   "seed": "17074330457843770801"
+  }
+ ]
+}

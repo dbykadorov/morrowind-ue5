@@ -1,0 +1,51 @@
+{
+ "cells": [
+  [
+   0,
+   0
+  ]
+ ],
+ "format_version": 3,
+ "index": {
+  "exterior_names": [
+   {
+    "grid": [
+     0,
+     0
+    ],
+    "name": "Fixture"
+   }
+  ],
+  "interiors": [
+   {
+    "entry": {
+     "pos": {
+      "x": 100.0,
+      "y": 200.0,
+      "z": 50.0
+     },
+     "rot": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 90.0
+     }
+    },
+    "file": "interior/test_room_4fd8df83.cell.json",
+    "name": "Test Room"
+   }
+  ]
+ },
+ "name": "fixture",
+ "no_collision_models": [
+  "x/grass.nif"
+ ],
+ "player_start": {
+  "rot_z": 90.0,
+  "x": 100.0,
+  "y": 200.0,
+  "z": 50.0
+ },
+ "skip_models": [
+  "x/skipped.nif"
+ ]
+}

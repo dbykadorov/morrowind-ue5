@@ -1,0 +1,2166 @@
+{
+ "cases": [
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Wood Cup",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": false,
+    "has_tool_tip": true,
+    "icon": "i\\m\\cup.tga",
+    "id": "ex_misc_wood_cup",
+    "kind": "misc",
+    "lines": [
+     "Wood Cup",
+     "Weight: 1",
+     "Value: 2"
+    ],
+    "missing_gmst": [],
+    "record": "MISC",
+    "text": "\nWeight: 1\nValue: 2",
+    "value": 2,
+    "weapon_class": null
+   },
+   "hex": "4e414d451100000065785f6d6973635f776f6f645f637570004d4f444c1500000065785f6d6973635f776f6f645f6375702e4e494600464e414d09000000576f6f6420437570004d4344540c0000000000803f0200000000000000495445580c000000695c6d5c6375702e74676100",
+   "id": "ex_misc_wood_cup",
+   "name": "misc_cup",
+   "owned": false,
+   "record": "MISC",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 5,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Wood Cup (5)",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": false,
+    "has_tool_tip": true,
+    "icon": "i\\m\\cup.tga",
+    "id": "ex_misc_wood_cup",
+    "kind": "misc",
+    "lines": [
+     "Wood Cup (5)",
+     "Weight: 1",
+     "Value: 2"
+    ],
+    "missing_gmst": [],
+    "record": "MISC",
+    "text": "\nWeight: 1\nValue: 2",
+    "value": 2,
+    "weapon_class": null
+   },
+   "hex": "4e414d451100000065785f6d6973635f776f6f645f637570004d4f444c1500000065785f6d6973635f776f6f645f6375702e4e494600464e414d09000000576f6f6420437570004d4344540c0000000000803f0200000000000000495445580c000000695c6d5c6375702e74676100",
+   "id": "ex_misc_wood_cup",
+   "name": "misc_cup_five",
+   "owned": false,
+   "record": "MISC",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Ramsaybe Bar Home Key",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": false,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_key_ramsaybe",
+    "kind": "misc",
+    "lines": [
+     "Ramsaybe Bar Home Key"
+    ],
+    "missing_gmst": [],
+    "record": "MISC",
+    "text": "",
+    "value": 100,
+    "weapon_class": null
+   },
+   "hex": "4e414d451000000065785f6b65795f72616d7361796265004d4f444c1400000065785f6b65795f72616d73617962652e4e494600464e414d1600000052616d73617962652042617220486f6d65204b6579004d4344540c000000000000006400000001000000495445580100000000",
+   "id": "ex_key_ramsaybe",
+   "name": "misc_key",
+   "owned": false,
+   "record": "MISC",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d4509000000676f6c645f303035004441544118000000000000000000000000000000000000000000000000000000494e545604000000010000004e414d390400000005000000",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "gold_005 (5)",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": true,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "gold_005",
+    "kind": "misc",
+    "lines": [
+     "gold_005 (5)"
+    ],
+    "missing_gmst": [],
+    "record": "MISC",
+    "text": "",
+    "value": 5,
+    "weapon_class": null
+   },
+   "hex": "4e414d4509000000676f6c645f303035004d4f444c0d000000676f6c645f3030352e4e494600464e414d01000000004d4344540c000000000000000100000000000000495445580100000000",
+   "id": "gold_005",
+   "name": "misc_gold",
+   "owned": false,
+   "record": "MISC",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d4509000000676f6c645f303035004441544118000000000000000000000000000000000000000000000000000000494e5456040000001e000000",
+   "count": 30,
+   "expected": {
+    "armor_rating": null,
+    "caption": "gold_005 (30)",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": true,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "gold_005",
+    "kind": "misc",
+    "lines": [
+     "gold_005 (30)"
+    ],
+    "missing_gmst": [],
+    "record": "MISC",
+    "text": "",
+    "value": 1,
+    "weapon_class": null
+   },
+   "hex": "4e414d4509000000676f6c645f303035004d4f444c0d000000676f6c645f3030352e4e494600464e414d01000000004d4344540c000000000000000100000000000000495445580100000000",
+   "id": "gold_005",
+   "name": "misc_gold_stack",
+   "owned": false,
+   "record": "MISC",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d451100000065785f6d6973635f736f756c5f67656d00444154411800000000000000000000000000000000000000000000000000000058534f4c0c00000065785f637265615f72617400",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Greater Soul Gem (Rat)",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": false,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_misc_soul_gem",
+    "kind": "misc",
+    "lines": [
+     "Greater Soul Gem (Rat)",
+     "Weight: 0.1",
+     "Value: 12500"
+    ],
+    "missing_gmst": [],
+    "record": "MISC",
+    "text": "\nWeight: 0.1\nValue: 12500",
+    "value": 12500,
+    "weapon_class": null
+   },
+   "hex": "4e414d451100000065785f6d6973635f736f756c5f67656d004d4f444c1500000065785f6d6973635f736f756c5f67656d2e4e494600464e414d110000004772656174657220536f756c2047656d004d4344540c000000cdcccc3d1900000000000000495445580100000000",
+   "id": "ex_misc_soul_gem",
+   "name": "misc_soul_gem",
+   "owned": false,
+   "record": "MISC",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d451100000065785f6d6973635f736f756c5f67656d00444154411800000000000000000000000000000000000000000000000000000058534f4c0c00000065785f637265615f72617400",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Greater Soul Gem (Rat)",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": false,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_misc_soul_gem",
+    "kind": "misc",
+    "lines": [
+     "Greater Soul Gem (Rat)",
+     "Weight: 0.1",
+     "Value: 13500"
+    ],
+    "missing_gmst": [],
+    "record": "MISC",
+    "text": "\nWeight: 0.1\nValue: 13500",
+    "value": 13500,
+    "weapon_class": null
+   },
+   "hex": "4e414d451100000065785f6d6973635f736f756c5f67656d004d4f444c1500000065785f6d6973635f736f756c5f67656d2e4e494600464e414d110000004772656174657220536f756c2047656d004d4344540c000000cdcccc3d1900000000000000495445580100000000",
+   "id": "ex_misc_soul_gem",
+   "name": "misc_soul_gem_rebalanced",
+   "owned": false,
+   "record": "MISC",
+   "settings": {
+    "rebalance_soul_gem_values": true
+   }
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Iron Longsword",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "i\\l\\iron_longsword.tga",
+    "id": "ex_iron_longsword",
+    "kind": "weapon",
+    "lines": [
+     "Iron Longsword",
+     "Type Long Blade, One Handed",
+     "Chop: 5 - 8",
+     "Slash: 6 - 9",
+     "Thrust: 4 - 7",
+     "Condition: 200/200",
+     "Weight: 5",
+     "Value: 100"
+    ],
+    "missing_gmst": [],
+    "record": "WEAP",
+    "text": "\nType Long Blade, One Handed\nChop: 5 - 8\nSlash: 6 - 9\nThrust: 4 - 7\nCondition: 200/200\nWeight: 5\nValue: 100",
+    "value": null,
+    "weapon_class": "Melee"
+   },
+   "hex": "4e414d451200000065785f69726f6e5f6c6f6e6773776f7264004d4f444c1600000065785f69726f6e5f6c6f6e6773776f72642e4e494600464e414d0f00000049726f6e204c6f6e6773776f72640057504454200000000000a040640000000100c8000000803f0000c03f0000050806090407000000004954455817000000695c6c5c69726f6e5f6c6f6e6773776f72642e74676100",
+   "id": "ex_iron_longsword",
+   "name": "weap_longsword",
+   "owned": false,
+   "record": "WEAP",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "War Axe",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_war_axe",
+    "kind": "weapon",
+    "lines": [
+     "War Axe",
+     "Type Axe, Two Handed",
+     "Chop: 11 - 16",
+     "Slash: 12 - 18",
+     "Thrust: 9 - 13",
+     "Condition: 400/400",
+     "Weight: 12",
+     "Value: 450"
+    ],
+    "missing_gmst": [],
+    "record": "WEAP",
+    "text": "\nType Axe, Two Handed\nChop: 11 - 16\nSlash: 12 - 18\nThrust: 9 - 13\nCondition: 400/400\nWeight: 12\nValue: 450",
+    "value": null,
+    "weapon_class": "Melee"
+   },
+   "hex": "4e414d450b00000065785f7761725f617865004d4f444c0f00000065785f7761725f6178652e4e494600464e414d080000005761722041786500575044542000000000004041c2010000080090010000803f0000004000000b100c12090d00000000495445580100000000",
+   "id": "ex_war_axe",
+   "name": "weap_war_axe",
+   "owned": false,
+   "record": "WEAP",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Hunting Bow",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_bow",
+    "kind": "weapon",
+    "lines": [
+     "Hunting Bow",
+     "Type Marksman",
+     "Attack: 7 - 12",
+     "Condition: 150/150",
+     "Weight: 6",
+     "Value: 300"
+    ],
+    "missing_gmst": [],
+    "record": "WEAP",
+    "text": "\nType Marksman\nAttack: 7 - 12\nCondition: 150/150\nWeight: 6\nValue: 300",
+    "value": null,
+    "weapon_class": "Ranged"
+   },
+   "hex": "4e414d450700000065785f626f77004d4f444c0b00000065785f626f772e4e494600464e414d0c00000048756e74696e6720426f770057504454200000000000c0402c010000090096000000803f0000803f0000070c0000000000000000495445580100000000",
+   "id": "ex_bow",
+   "name": "weap_bow",
+   "owned": false,
+   "record": "WEAP",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 12,
+   "expected": {
+    "armor_rating": null,
+    "caption": "ex_iron_arrow (12)",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_iron_arrow",
+    "kind": "weapon",
+    "lines": [
+     "ex_iron_arrow (12)",
+     "Weight: 0.3",
+     "Value: 1"
+    ],
+    "missing_gmst": [],
+    "record": "WEAP",
+    "text": "\nWeight: 0.3\nValue: 1",
+    "value": null,
+    "weapon_class": "Ammo"
+   },
+   "hex": "4e414d450e00000065785f69726f6e5f6172726f77004d4f444c1200000065785f69726f6e5f6172726f772e4e494600464e414d010000000057504454200000009a99993e010000000c0000000000000000000000000001020000000000000000495445580100000000",
+   "id": "ex_iron_arrow",
+   "name": "weap_arrow",
+   "owned": false,
+   "record": "WEAP",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "ex_iron_arrow",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_iron_arrow",
+    "kind": "weapon",
+    "lines": [
+     "ex_iron_arrow",
+     "Type Marksman",
+     "Attack: 1 - 2",
+     "Weight: 0.3",
+     "Value: 1"
+    ],
+    "missing_gmst": [],
+    "record": "WEAP",
+    "text": "\nType Marksman\nAttack: 1 - 2\nWeight: 0.3\nValue: 1",
+    "value": null,
+    "weapon_class": "Ammo"
+   },
+   "hex": "4e414d450e00000065785f69726f6e5f6172726f77004d4f444c1200000065785f69726f6e5f6172726f772e4e494600464e414d010000000057504454200000009a99993e010000000c0000000000000000000000000001020000000000000000495445580100000000",
+   "id": "ex_iron_arrow",
+   "name": "weap_arrow_projectile_damage",
+   "owned": false,
+   "record": "WEAP",
+   "settings": {
+    "show_projectile_damage": true
+   }
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Throwing Dagger",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_dagger_thrown",
+    "kind": "weapon",
+    "lines": [
+     "Throwing Dagger",
+     "Type Marksman",
+     "Attack: 6 - 10",
+     "Weight: 1.5",
+     "Value: 200"
+    ],
+    "missing_gmst": [],
+    "record": "WEAP",
+    "text": "\nType Marksman\nAttack: 6 - 10\nWeight: 1.5\nValue: 200",
+    "value": null,
+    "weapon_class": "Thrown"
+   },
+   "hex": "4e414d451100000065785f6461676765725f7468726f776e004d4f444c1500000065785f6461676765725f7468726f776e2e4e494600464e414d100000005468726f77696e67204461676765720057504454200000000000c03fc80000000b0000000000000000000000000003050000000000000000495445580100000000",
+   "id": "ex_dagger_thrown",
+   "name": "weap_thrown",
+   "owned": false,
+   "record": "WEAP",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Iron Longsword",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "i\\l\\iron_longsword.tga",
+    "id": "ex_iron_longsword",
+    "kind": "weapon",
+    "lines": [
+     "Iron Longsword",
+     "Type Long Blade, One Handed",
+     "Chop: 5 - 8",
+     "Slash: 6 - 9",
+     "Thrust: 4 - 7",
+     "Condition: 200/200",
+     "Range: 12 #{sfeet}",
+     "Speed: 100%",
+     "Weight: 5",
+     "Value: 100"
+    ],
+    "missing_gmst": [
+     "sfeet"
+    ],
+    "record": "WEAP",
+    "text": "\nType Long Blade, One Handed\nChop: 5 - 8\nSlash: 6 - 9\nThrust: 4 - 7\nCondition: 200/200\nRange: 12 #{sfeet}\nSpeed: 100%\nWeight: 5\nValue: 100",
+    "value": null,
+    "weapon_class": "Melee"
+   },
+   "hex": "4e414d451200000065785f69726f6e5f6c6f6e6773776f7264004d4f444c1600000065785f69726f6e5f6c6f6e6773776f72642e4e494600464e414d0f00000049726f6e204c6f6e6773776f72640057504454200000000000a040640000000100c8000000803f0000c03f0000050806090407000000004954455817000000695c6c5c69726f6e5f6c6f6e6773776f72642e74676100",
+   "id": "ex_iron_longsword",
+   "name": "weap_melee_info",
+   "owned": false,
+   "record": "WEAP",
+   "settings": {
+    "show_melee_info": true
+   }
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d451200000065785f69726f6e5f6c6f6e6773776f7264004441544118000000000000000000000000000000000000000000000000000000494e54560400000032000000",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Iron Longsword",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "i\\l\\iron_longsword.tga",
+    "id": "ex_iron_longsword",
+    "kind": "weapon",
+    "lines": [
+     "Iron Longsword",
+     "Type Long Blade, One Handed",
+     "Chop: 5 - 8",
+     "Slash: 6 - 9",
+     "Thrust: 4 - 7",
+     "Condition: 50/200",
+     "Weight: 5",
+     "Value: 100"
+    ],
+    "missing_gmst": [],
+    "record": "WEAP",
+    "text": "\nType Long Blade, One Handed\nChop: 5 - 8\nSlash: 6 - 9\nThrust: 4 - 7\nCondition: 50/200\nWeight: 5\nValue: 100",
+    "value": null,
+    "weapon_class": "Melee"
+   },
+   "hex": "4e414d451200000065785f69726f6e5f6c6f6e6773776f7264004d4f444c1600000065785f69726f6e5f6c6f6e6773776f72642e4e494600464e414d0f00000049726f6e204c6f6e6773776f72640057504454200000000000a040640000000100c8000000803f0000c03f0000050806090407000000004954455817000000695c6c5c69726f6e5f6c6f6e6773776f72642e74676100",
+   "id": "ex_iron_longsword",
+   "name": "weap_intv",
+   "owned": false,
+   "record": "WEAP",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d451800000065785f65626f6e795f6461676765725f6f665f66697265004441544118000000000000000000000000000000000000000000000000000000584348470400000000004841",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Ebony Dagger of Fire",
+    "charge": {
+     "label": "Charge:",
+     "max": 100,
+     "value": 12
+    },
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "ex_en_fire",
+    "enchant_type": "WhenStrikes",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_ebony_dagger_of_fire",
+    "kind": "weapon",
+    "lines": [
+     "Ebony Dagger of Fire",
+     "Type Short Blade, One Handed",
+     "Chop: 3 - 5",
+     "Slash: 4 - 6",
+     "Thrust: 2 - 4",
+     "Condition: 150/150",
+     "Weight: 1.5",
+     "Value: 950",
+     "Cast When Strikes"
+    ],
+    "missing_gmst": [],
+    "record": "WEAP",
+    "text": "\nType Short Blade, One Handed\nChop: 3 - 5\nSlash: 4 - 6\nThrust: 2 - 4\nCondition: 150/150\nWeight: 1.5\nValue: 950\nCast When Strikes",
+    "value": null,
+    "weapon_class": "Melee"
+   },
+   "hex": "4e414d451800000065785f65626f6e795f6461676765725f6f665f66697265004d4f444c1c00000065785f65626f6e795f6461676765725f6f665f666972652e4e494600464e414d1500000045626f6e7920446167676572206f6620466972650057504454200000000000c03fb6030000000096006666663f0000803f640003050406020401000000495445580100000000454e414d0b00000065785f656e5f6669726500",
+   "id": "ex_ebony_dagger_of_fire",
+   "name": "weap_enchanted",
+   "owned": false,
+   "record": "WEAP",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": 10,
+    "caption": "Newtscale Cuirass",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "i\\a\\cuirass.tga",
+    "id": "ex_newtscale_cuirass",
+    "kind": "armor",
+    "lines": [
+     "Newtscale Cuirass",
+     "Armor Rating: 10",
+     "Condition: 200/200",
+     "Weight: 25 (Heavy)",
+     "Value: 300"
+    ],
+    "missing_gmst": [],
+    "record": "ARMO",
+    "text": "\nArmor Rating: 10\nCondition: 200/200\nWeight: 25 (Heavy)\nValue: 300",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d451500000065785f6e6577747363616c655f63756972617373004d4f444c1900000065785f6e6577747363616c655f637569726173732e4e494600464e414d120000004e6577747363616c65204375697261737300414f445418000000010000000000c8412c010000c8000000000000000a0000004954455810000000695c615c637569726173732e74676100",
+   "id": "ex_newtscale_cuirass",
+   "name": "armo_cuirass",
+   "owned": false,
+   "record": "ARMO",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": 3,
+    "caption": "Iron Boots",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_iron_boots",
+    "kind": "armor",
+    "lines": [
+     "Iron Boots",
+     "Armor Rating: 3",
+     "Condition: 150/150",
+     "Weight: 3 (Light)",
+     "Value: 25"
+    ],
+    "missing_gmst": [],
+    "record": "ARMO",
+    "text": "\nArmor Rating: 3\nCondition: 150/150\nWeight: 3 (Light)\nValue: 25",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450e00000065785f69726f6e5f626f6f7473004d4f444c1200000065785f69726f6e5f626f6f74732e4e494600464e414d0b00000049726f6e20426f6f747300414f445418000000050000000000404019000000960000000000000003000000495445580100000000",
+   "id": "ex_iron_boots",
+   "name": "armo_iron_boots",
+   "owned": false,
+   "record": "ARMO",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": 0,
+    "caption": "Amulet",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_amulet_no_weight",
+    "kind": "armor",
+    "lines": [
+     "Amulet",
+     "Armor Rating: 0",
+     "Condition: 0/0",
+     "Value: 50"
+    ],
+    "missing_gmst": [],
+    "record": "ARMO",
+    "text": "\nArmor Rating: 0\nCondition: 0/0\nValue: 50",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d451400000065785f616d756c65745f6e6f5f776569676874004d4f444c1800000065785f616d756c65745f6e6f5f7765696768742e4e494600464e414d07000000416d756c657400414f445418000000090000000000000032000000000000000000000000000000495445580100000000",
+   "id": "ex_amulet_no_weight",
+   "name": "armo_no_weight",
+   "owned": false,
+   "record": "ARMO",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d450e00000065785f69726f6e5f626f6f7473004441544118000000000000000000000000000000000000000000000000000000494e54560400000028000000",
+   "count": 1,
+   "expected": {
+    "armor_rating": 3,
+    "caption": "Iron Boots",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_iron_boots",
+    "kind": "armor",
+    "lines": [
+     "Iron Boots",
+     "Armor Rating: 3",
+     "Condition: 40/150",
+     "Weight: 3 (Light)",
+     "Value: 25"
+    ],
+    "missing_gmst": [],
+    "record": "ARMO",
+    "text": "\nArmor Rating: 3\nCondition: 40/150\nWeight: 3 (Light)\nValue: 25",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450e00000065785f69726f6e5f626f6f7473004d4f444c1200000065785f69726f6e5f626f6f74732e4e494600464e414d0b00000049726f6e20426f6f747300414f445418000000050000000000404019000000960000000000000003000000495445580100000000",
+   "id": "ex_iron_boots",
+   "name": "armo_intv",
+   "owned": false,
+   "record": "ARMO",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Common Shirt",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "i\\c\\shirt.tga",
+    "id": "ex_cloth_shirt",
+    "kind": "clothing",
+    "lines": [
+     "Common Shirt",
+     "Weight: 1",
+     "Value: 10"
+    ],
+    "missing_gmst": [],
+    "record": "CLOT",
+    "text": "\nWeight: 1\nValue: 10",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450f00000065785f636c6f74685f7368697274004d4f444c1300000065785f636c6f74685f73686972742e4e494600464e414d0d000000436f6d6d6f6e20536869727400435444540c000000080000000000803f0a000000495445580e000000695c635c73686972742e74676100",
+   "id": "ex_cloth_shirt",
+   "name": "clot_shirt",
+   "owned": false,
+   "record": "CLOT",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 2,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Engraved Ring of Healing (2)",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "ex_en_heal",
+    "enchant_type": "ConstantEffect",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "i\\r\\ring.tga",
+    "id": "ex_ring_keley",
+    "kind": "clothing",
+    "lines": [
+     "Engraved Ring of Healing (2)",
+     "Weight: 0.1",
+     "Value: 200",
+     "Constant Effect"
+    ],
+    "missing_gmst": [],
+    "record": "CLOT",
+    "text": "\nWeight: 0.1\nValue: 200\nConstant Effect",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450e00000065785f72696e675f6b656c6579004d4f444c1200000065785f72696e675f6b656c65792e4e494600464e414d19000000456e6772617665642052696e67206f66204865616c696e6700435444540c00000008000000cdcccc3dc8000000495445580d000000695c725c72696e672e74676100454e414d0b00000065785f656e5f6865616c00",
+   "id": "ex_ring_keley",
+   "name": "clot_ring",
+   "owned": false,
+   "record": "CLOT",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Gloves",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_gloves_no_weight",
+    "kind": "clothing",
+    "lines": [
+     "Gloves",
+     "Value: 5"
+    ],
+    "missing_gmst": [],
+    "record": "CLOT",
+    "text": "\nValue: 5",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d451400000065785f676c6f7665735f6e6f5f776569676874004d4f444c1800000065785f676c6f7665735f6e6f5f7765696768742e4e494600464e414d07000000476c6f76657300435444540c000000080000000000000005000000495445580100000000",
+   "id": "ex_gloves_no_weight",
+   "name": "clot_no_weight",
+   "owned": false,
+   "record": "CLOT",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "The Anticipations, Part II",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "i\\b\\book.tga",
+    "id": "ex_book_lor",
+    "kind": "book",
+    "lines": [
+     "The Anticipations, Part II",
+     "Weight: 1",
+     "Value: 50"
+    ],
+    "missing_gmst": [],
+    "record": "BOOK",
+    "text": "\nWeight: 1\nValue: 50",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450c00000065785f626f6f6b5f6c6f72004d4f444c1000000065785f626f6f6b5f6c6f722e4e494600464e414d1b00000054686520416e74696369706174696f6e732c205061727420494900424b4454140000000000803f32000000000000000c00000000000000495445580d000000695c625c626f6f6b2e74676100544558541c00000054686520416e74696369706174696f6e732c20706172742049492e00",
+   "id": "ex_book_lor",
+   "name": "book_lor",
+   "owned": false,
+   "record": "BOOK",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Scroll of Flight",
+    "charge": {
+     "label": "Charge:",
+     "max": 100,
+     "value": 100
+    },
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "ex_en_fire",
+    "enchant_type": "WhenStrikes",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_scroll_enchanted",
+    "kind": "book",
+    "lines": [
+     "Scroll of Flight",
+     "Value: 25",
+     "Cast When Strikes"
+    ],
+    "missing_gmst": [],
+    "record": "BOOK",
+    "text": "\nValue: 25\nCast When Strikes",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d451400000065785f7363726f6c6c5f656e6368616e746564004d4f444c1800000065785f7363726f6c6c5f656e6368616e7465642e4e494600464e414d110000005363726f6c6c206f6620466c6967687400424b445414000000000000001900000001000000ffffffff00000000495445580100000000544558540d000000466c792c206d6f7274616c2e00454e414d0b00000065785f656e5f6669726500",
+   "id": "ex_scroll_enchanted",
+   "name": "book_enchanted",
+   "owned": false,
+   "record": "BOOK",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Red Ear",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [
+     85,
+     26,
+     17,
+     999
+    ],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "i\\i\\red_ear.tga",
+    "id": "ex_ing_red_ear",
+    "kind": "ingredient",
+    "lines": [
+     "Red Ear",
+     "Weight: 0.5",
+     "Value: 25"
+    ],
+    "missing_gmst": [],
+    "record": "INGR",
+    "text": "\nWeight: 0.5\nValue: 25",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450f00000065785f696e675f7265645f656172004d4f444c1300000065785f696e675f7265645f6561722e4e494600464e414d08000000526564204561720049524454380000000000003f19000000550000001a00000011000000e703000000000000010000000200000003000000000000000100000002000000030000004954455810000000695c695c7265645f6561722e74676100",
+   "id": "ex_ing_red_ear",
+   "name": "ingr_red_ear",
+   "owned": false,
+   "record": "INGR",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Cure Common Disease",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [
+     17,
+     22
+    ],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "i\\p\\cure.tga",
+    "id": "ex_potion_cure",
+    "kind": "potion",
+    "lines": [
+     "Cure Common Disease",
+     "Weight: 0.5",
+     "Value: 25"
+    ],
+    "missing_gmst": [],
+    "record": "ALCH",
+    "text": "\nWeight: 0.5\nValue: 25",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450f00000065785f706f74696f6e5f63757265004d4f444c1300000065785f706f74696f6e5f637572652e4e494600464e414d140000004375726520436f6d6d6f6e204469736561736500414c44540c0000000000003f1900000000000000454e414d180000001100040800000000000000003c0000000100000001000000454e414d18000000160003070000000000000000780000000200000003000000544558540d000000695c705c637572652e74676100",
+   "id": "ex_potion_cure",
+   "name": "alch_cure",
+   "owned": false,
+   "record": "ALCH",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Potion of Nothing",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [
+     1
+    ],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_potion_free",
+    "kind": "potion",
+    "lines": [
+     "Potion of Nothing",
+     "Weight: 0"
+    ],
+    "missing_gmst": [],
+    "record": "ALCH",
+    "text": "\nWeight: 0",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450f00000065785f706f74696f6e5f66726565004d4f444c1300000065785f706f74696f6e5f667265652e4e494600464e414d12000000506f74696f6e206f66204e6f7468696e6700414c44540c000000000000000000000000000000454e414d180000000100ffff0000000000000000010000000000000000000000544558540100000000",
+   "id": "ex_potion_free",
+   "name": "alch_zero_weight",
+   "owned": false,
+   "record": "ALCH",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Candle",
+    "charge": null,
+    "duration": 600.0,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "i\\l\\candle.tga",
+    "id": "ex_light_candle",
+    "kind": "light",
+    "lines": [
+     "Candle",
+     "Weight: 0.5",
+     "Value: 25"
+    ],
+    "missing_gmst": [],
+    "record": "LIGH",
+    "text": "\nWeight: 0.5\nValue: 25",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d451000000065785f6c696768745f63616e646c65004d4f444c1400000065785f6c696768745f63616e646c652e4e494600464e414d0700000043616e646c65004c484454180000000000003f190000005802000000010000fff0c8000a000000495445580f000000695c6c5c63616e646c652e74676100",
+   "id": "ex_light_candle",
+   "name": "ligh_candle",
+   "owned": false,
+   "record": "LIGH",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Candle",
+    "charge": null,
+    "duration": 600.0,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "i\\l\\candle.tga",
+    "id": "ex_light_candle",
+    "kind": "light",
+    "lines": [
+     "Candle",
+     "Duration: 10 min ",
+     "Weight: 0.5",
+     "Value: 25"
+    ],
+    "missing_gmst": [],
+    "record": "LIGH",
+    "text": "\nDuration: 10 min \nWeight: 0.5\nValue: 25",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d451000000065785f6c696768745f63616e646c65004d4f444c1400000065785f6c696768745f63616e646c652e4e494600464e414d0700000043616e646c65004c484454180000000000003f190000005802000000010000fff0c8000a000000495445580f000000695c6c5c63616e646c652e74676100",
+   "id": "ex_light_candle",
+   "name": "ligh_candle_duration",
+   "owned": false,
+   "record": "LIGH",
+   "settings": {
+    "show_effect_duration": true
+   }
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Everlight",
+    "charge": null,
+    "duration": -1.0,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_light_infinite",
+    "kind": "light",
+    "lines": [
+     "Everlight",
+     "Weight: 1",
+     "Value: 10"
+    ],
+    "missing_gmst": [],
+    "record": "LIGH",
+    "text": "\nWeight: 1\nValue: 10",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d451200000065785f6c696768745f696e66696e697465004d4f444c1600000065785f6c696768745f696e66696e6974652e4e494600464e414d0a000000457665726c69676874004c484454180000000000803f0a000000ffffffff80000000ffffff0002000000495445580100000000",
+   "id": "ex_light_infinite",
+   "name": "ligh_infinite_duration",
+   "owned": false,
+   "record": "LIGH",
+   "settings": {
+    "show_effect_duration": true
+   }
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "",
+    "charge": null,
+    "duration": -1.0,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": false,
+    "icon": "",
+    "id": "ex_lamp_of_the_watch",
+    "kind": "light",
+    "lines": [],
+    "missing_gmst": [],
+    "record": "LIGH",
+    "text": "",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d451500000065785f6c616d705f6f665f7468655f7761746368004d4f444c1900000065785f6c616d705f6f665f7468655f77617463682e4e494600464e414d0a00000057616c6c206c616d70004c484454180000000000000000000000ffffffff00020000ffffff0020000000495445580100000000",
+   "id": "ex_lamp_of_the_watch",
+   "name": "ligh_lamp",
+   "owned": false,
+   "record": "LIGH",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Mortar and Pestle",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_mortar_pestle",
+    "kind": "apparatus",
+    "lines": [
+     "Mortar and Pestle",
+     "Quality: 30",
+     "Weight: 2",
+     "Value: 5"
+    ],
+    "missing_gmst": [],
+    "record": "APPA",
+    "text": "\nQuality: 30\nWeight: 2\nValue: 5",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d451100000065785f6d6f727461725f706573746c65004d4f444c1500000065785f6d6f727461725f706573746c652e4e494600464e414d120000004d6f7274617220616e6420506573746c65004141445410000000000000000000f0410000004005000000",
+   "id": "ex_mortar_pestle",
+   "name": "appa_mortar",
+   "owned": false,
+   "record": "APPA",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Silver Lockpick",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_lockpick_b",
+    "kind": "lockpick",
+    "lines": [
+     "Silver Lockpick",
+     "Uses: 10",
+     "Quality: 20",
+     "Weight: 0.2",
+     "Value: 20"
+    ],
+    "missing_gmst": [],
+    "record": "LOCK",
+    "text": "\nUses: 10\nQuality: 20\nWeight: 0.2\nValue: 20",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450e00000065785f6c6f636b7069636b5f62004d4f444c1200000065785f6c6f636b7069636b5f622e4e494600464e414d1000000053696c766572204c6f636b7069636b004c4b445410000000cdcc4c3e140000000000a0410a000000",
+   "id": "ex_lockpick_b",
+   "name": "lock_pick",
+   "owned": false,
+   "record": "LOCK",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d450e00000065785f6c6f636b7069636b5f62004441544118000000000000000000000000000000000000000000000000000000494e54560400000003000000",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Silver Lockpick",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_lockpick_b",
+    "kind": "lockpick",
+    "lines": [
+     "Silver Lockpick",
+     "Uses: 3",
+     "Quality: 20",
+     "Weight: 0.2",
+     "Value: 20"
+    ],
+    "missing_gmst": [],
+    "record": "LOCK",
+    "text": "\nUses: 3\nQuality: 20\nWeight: 0.2\nValue: 20",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450e00000065785f6c6f636b7069636b5f62004d4f444c1200000065785f6c6f636b7069636b5f622e4e494600464e414d1000000053696c766572204c6f636b7069636b004c4b445410000000cdcc4c3e140000000000a0410a000000",
+   "id": "ex_lockpick_b",
+   "name": "lock_intv",
+   "owned": false,
+   "record": "LOCK",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Silver Probe",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_probe_b",
+    "kind": "probe",
+    "lines": [
+     "Silver Probe",
+     "Uses: 12",
+     "Quality: 25",
+     "Weight: 0.4",
+     "Value: 30"
+    ],
+    "missing_gmst": [],
+    "record": "PROB",
+    "text": "\nUses: 12\nQuality: 25\nWeight: 0.4\nValue: 30",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450b00000065785f70726f62655f62004d4f444c0f00000065785f70726f62655f622e4e494600464e414d0d00000053696c7665722050726f6265005042445410000000cdcccc3e1e0000000000c8410c000000",
+   "id": "ex_probe_b",
+   "name": "prob",
+   "owned": false,
+   "record": "PROB",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Adamite Repair",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_repair_b",
+    "kind": "repair",
+    "lines": [
+     "Adamite Repair",
+     "Uses: 15",
+     "Quality: 40",
+     "Weight: 1.5",
+     "Value: 30"
+    ],
+    "missing_gmst": [],
+    "record": "REPA",
+    "text": "\nUses: 15\nQuality: 40\nWeight: 1.5\nValue: 30",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450c00000065785f7265706169725f62004d4f444c1000000065785f7265706169725f622e4e494600464e414d0f0000004164616d697465205265706169720052494454100000000000c03f1e0000000f00000000002042",
+   "id": "ex_repair_b",
+   "name": "repa",
+   "owned": false,
+   "record": "REPA",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d450f00000065785f62617272656c5f72696e67004441544118000000000000000000000000000000000000000000000000000000464c54560400000032000000544e414d0800000065785f7472617000",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Barrel",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_barrel_ring",
+    "kind": "container",
+    "lines": [
+     "Barrel",
+     "Lock Level: 50",
+     "Trapped"
+    ],
+    "missing_gmst": [],
+    "record": "CONT",
+    "text": "\nLock Level: 50\nTrapped",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450f00000065785f62617272656c5f72696e6700464e414d0700000042617272656c004d4f444c1300000065785f62617272656c5f72696e672e4e494600434e4454040000000000c841464c4147040000000800000053435249150000004368617247656e4661746967756542617272656c00",
+   "id": "ex_barrel_ring",
+   "name": "cont_barrel",
+   "owned": false,
+   "record": "CONT",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "ex_barrel_nameless",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_barrel_nameless",
+    "kind": "container",
+    "lines": [
+     "ex_barrel_nameless"
+    ],
+    "missing_gmst": [],
+    "record": "CONT",
+    "text": "",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d451300000065785f62617272656c5f6e616d656c65737300464e414d01000000004d4f444c1700000065785f62617272656c5f6e616d656c6573732e4e494600434e4454040000000000c841464c41470400000008000000",
+   "id": "ex_barrel_nameless",
+   "name": "cont_nameless",
+   "owned": false,
+   "record": "CONT",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d450f00000065785f62617272656c5f72696e67004441544118000000000000000000000000000000000000000000000000000000464c545604000000ffffffff",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Barrel",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_barrel_ring",
+    "kind": "container",
+    "lines": [
+     "Barrel",
+     "Unlocked"
+    ],
+    "missing_gmst": [],
+    "record": "CONT",
+    "text": "\nUnlocked",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450f00000065785f62617272656c5f72696e6700464e414d0700000042617272656c004d4f444c1300000065785f62617272656c5f72696e672e4e494600434e4454040000000000c841464c4147040000000800000053435249150000004368617247656e4661746967756542617272656c00",
+   "id": "ex_barrel_ring",
+   "name": "cont_unlocked",
+   "owned": false,
+   "record": "CONT",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d450f00000065785f62617272656c5f72696e67004441544118000000000000000000000000000000000000000000000000000000464c545604000000000000004b4e414d1000000065785f6b65795f72616d736179626500544e414d0800000065785f7472617000",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Barrel",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_barrel_ring",
+    "kind": "container",
+    "lines": [
+     "Barrel"
+    ],
+    "missing_gmst": [],
+    "record": "CONT",
+    "text": "",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450f00000065785f62617272656c5f72696e6700464e414d0700000042617272656c004d4f444c1300000065785f62617272656c5f72696e672e4e494600434e4454040000000000c841464c4147040000000800000053435249150000004368617247656e4661746967756542617272656c00",
+   "id": "ex_barrel_ring",
+   "name": "cont_key",
+   "owned": false,
+   "record": "CONT",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d450f00000065785f62617272656c5f72696e67004441544118000000000000000000000000000000000000000000000000000000464c54560400000032000000544e414d0800000065785f7472617000",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Barrel",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_barrel_ring",
+    "kind": "container",
+    "lines": [
+     "Barrel",
+     "Lock Level: 50"
+    ],
+    "missing_gmst": [],
+    "record": "CONT",
+    "text": "\nLock Level: 50",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450f00000065785f62617272656c5f72696e6700464e414d0700000042617272656c004d4f444c1300000065785f62617272656c5f72696e672e4e494600434e4454040000000000c841464c4147040000000800000053435249150000004368617247656e4661746967756542617272656c00",
+   "id": "ex_barrel_ring",
+   "name": "cont_no_trapped",
+   "owned": false,
+   "record": "CONT",
+   "settings": {
+    "show_trapped": false
+   }
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d450f00000065785f646f6f725f6f6666696365004441544118000000000000000000000000000000000000000000000000000000444f4454180000000000803f000000400000404000000000000000000000b442444e414d280000005365796461204e65656e2c2043656e73757320616e64204578636973652057617265686f75736500",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Door to the Warehouse",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_door_office",
+    "kind": "door",
+    "lines": [
+     "Door to the Warehouse",
+     "To",
+     "Seyda Neen, Census and Excise Warehouse"
+    ],
+    "missing_gmst": [],
+    "record": "DOOR",
+    "text": "\nTo\nSeyda Neen, Census and Excise Warehouse",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450f00000065785f646f6f725f6f666669636500464e414d16000000446f6f7220746f207468652057617265686f757365004d4f444c1300000065785f646f6f725f6f66666963652e4e494600534352490f00000065785f646f6f725f73637269707400",
+   "id": "ex_door_office",
+   "name": "door_exit",
+   "owned": false,
+   "record": "DOOR",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d451100000065785f646f6f725f6e616d656c657373004441544118000000000000000000000000000000000000000000000000000000444f4454180000000000803f000000400000404000000000000000000000b442",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "ex_door_nameless",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_door_nameless",
+    "kind": "door",
+    "lines": [
+     "ex_door_nameless",
+     "To"
+    ],
+    "missing_gmst": [],
+    "record": "DOOR",
+    "text": "\nTo\n",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d451100000065785f646f6f725f6e616d656c65737300464e414d01000000004d4f444c1500000065785f646f6f725f6e616d656c6573732e4e494600",
+   "id": "ex_door_nameless",
+   "name": "door_nameless_exit",
+   "owned": false,
+   "record": "DOOR",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d450f00000065785f646f6f725f6f6666696365004441544118000000000000000000000000000000000000000000000000000000464c54560400000014000000",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Door to the Warehouse",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_door_office",
+    "kind": "door",
+    "lines": [
+     "Door to the Warehouse",
+     "Lock Level: 20"
+    ],
+    "missing_gmst": [],
+    "record": "DOOR",
+    "text": "\nLock Level: 20",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450f00000065785f646f6f725f6f666669636500464e414d16000000446f6f7220746f207468652057617265686f757365004d4f444c1300000065785f646f6f725f6f66666963652e4e494600534352490f00000065785f646f6f725f73637269707400",
+   "id": "ex_door_office",
+   "name": "door_locked",
+   "owned": false,
+   "record": "DOOR",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Lever",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_lever",
+    "kind": "activator",
+    "lines": [
+     "Lever"
+    ],
+    "missing_gmst": [],
+    "record": "ACTI",
+    "text": "",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450900000065785f6c65766572004d4f444c0d00000065785f6c657665722e4e494600464e414d060000004c6576657200534352491000000065785f6c657665725f73637269707400",
+   "id": "ex_lever",
+   "name": "acti_lever",
+   "owned": false,
+   "record": "ACTI",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": false,
+    "icon": "",
+    "id": "ex_lever_nameless",
+    "kind": "activator",
+    "lines": [],
+    "missing_gmst": [],
+    "record": "ACTI",
+    "text": "",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d451200000065785f6c657665725f6e616d656c657373004d4f444c1600000065785f6c657665725f6e616d656c6573732e4e494600",
+   "id": "ex_lever_nameless",
+   "name": "acti_nameless",
+   "owned": false,
+   "record": "ACTI",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Fargoth",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_fargoth",
+    "kind": "npc",
+    "lines": [
+     "Fargoth"
+    ],
+    "missing_gmst": [],
+    "record": "NPC_",
+    "text": "",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450b00000065785f666172676f746800464e414d08000000466172676f7468004d4f444c0f00000065785f666172676f74682e4e494600534352490e00000065785f6e70635f73637269707400",
+   "id": "ex_fargoth",
+   "name": "npc_fargoth",
+   "owned": false,
+   "record": "NPC_",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Rat",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_crea_rat",
+    "kind": "creature",
+    "lines": [
+     "Rat"
+    ],
+    "missing_gmst": [],
+    "record": "CREA",
+    "text": "",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450c00000065785f637265615f72617400464e414d04000000526174004d4f444c1000000065785f637265615f7261742e4e4946004e5044546000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f401000000000000000000000000000000000000000000000000000000000000000000000000000000000000464c41470400000008000000",
+   "id": "ex_crea_rat",
+   "name": "crea_rat",
+   "owned": false,
+   "record": "CREA",
+   "settings": {}
+  },
+  {
+   "cell_hex": "",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": false,
+    "icon": "",
+    "id": "ex_vase_01",
+    "kind": "static",
+    "lines": [],
+    "missing_gmst": [],
+    "record": "STAT",
+    "text": "",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450b00000065785f766173655f3031004d4f444c0f00000065785f766173655f30312e4e494600",
+   "id": "ex_vase_01",
+   "name": "stat_vase",
+   "owned": false,
+   "record": "STAT",
+   "settings": {}
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d451100000065785f6d6973635f776f6f645f637570004441544118000000000000000000000000000000000000000000000000000000414e414d0f000000496d70657269616c20477561726400434e414d0e00000054686965766573204775696c6400494e44580400000003000000424e414d1100000065785f676c6f625f6461796c6967687400",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Wood Cup",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": false,
+    "has_tool_tip": true,
+    "icon": "i\\m\\cup.tga",
+    "id": "ex_misc_wood_cup",
+    "kind": "misc",
+    "lines": [
+     "Wood Cup",
+     "Weight: 1",
+     "Value: 2",
+     "Owner: Imperial Guard",
+     "Owner Faction: Thieves Guild",
+     "Rank: 3",
+     "Global: ex_glob_daylight"
+    ],
+    "missing_gmst": [],
+    "record": "MISC",
+    "text": "\nWeight: 1\nValue: 2\nOwner: Imperial Guard\nOwner Faction: Thieves Guild\nRank: 3\nGlobal: ex_glob_daylight",
+    "value": 2,
+    "weapon_class": null
+   },
+   "hex": "4e414d451100000065785f6d6973635f776f6f645f637570004d4f444c1500000065785f6d6973635f776f6f645f6375702e4e494600464e414d09000000576f6f6420437570004d4344540c0000000000803f0200000000000000495445580c000000695c6d5c6375702e74676100",
+   "id": "ex_misc_wood_cup",
+   "name": "misc_full_help",
+   "owned": true,
+   "record": "MISC",
+   "settings": {
+    "full_help": true
+   }
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d451100000065785f6d6973635f776f6f645f637570004441544118000000000000000000000000000000000000000000000000000000434e414d0e00000054686965766573204775696c6400494e44580400000000000000",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Wood Cup",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": false,
+    "has_tool_tip": true,
+    "icon": "i\\m\\cup.tga",
+    "id": "ex_misc_wood_cup",
+    "kind": "misc",
+    "lines": [
+     "Wood Cup",
+     "Weight: 1",
+     "Value: 2",
+     "Owner Faction: Thieves Guild"
+    ],
+    "missing_gmst": [],
+    "record": "MISC",
+    "text": "\nWeight: 1\nValue: 2\nOwner Faction: Thieves Guild",
+    "value": 2,
+    "weapon_class": null
+   },
+   "hex": "4e414d451100000065785f6d6973635f776f6f645f637570004d4f444c1500000065785f6d6973635f776f6f645f6375702e4e494600464e414d09000000576f6f6420437570004d4344540c0000000000803f0200000000000000495445580c000000695c6d5c6375702e74676100",
+   "id": "ex_misc_wood_cup",
+   "name": "misc_full_help_rank_zero",
+   "owned": false,
+   "record": "MISC",
+   "settings": {
+    "full_help": true
+   }
+  },
+  {
+   "cell_hex": "4e414d451000000065785f746f6f6c7469705f63656c6c00444154410c00000001000000000000000000000046524d5204000000070000004e414d450f00000065785f62617272656c5f72696e67004441544118000000000000000000000000000000000000000000000000000000414e414d08000000466172676f746800",
+   "count": 1,
+   "expected": {
+    "armor_rating": null,
+    "caption": "Barrel",
+    "charge": null,
+    "duration": null,
+    "effect_ids": [],
+    "enchant": "",
+    "enchant_type": "",
+    "gold": null,
+    "has_tool_tip": true,
+    "icon": "",
+    "id": "ex_barrel_ring",
+    "kind": "container",
+    "lines": [
+     "Barrel",
+     "Owner: Fargoth",
+     "Script: CharGenFatigueBarrel"
+    ],
+    "missing_gmst": [],
+    "record": "CONT",
+    "text": "\nOwner: Fargoth\nScript: CharGenFatigueBarrel",
+    "value": null,
+    "weapon_class": null
+   },
+   "hex": "4e414d450f00000065785f62617272656c5f72696e6700464e414d0700000042617272656c004d4f444c1300000065785f62617272656c5f72696e672e4e494600434e4454040000000000c841464c4147040000000800000053435249150000004368617247656e4661746967756542617272656c00",
+   "id": "ex_barrel_ring",
+   "name": "cont_full_help",
+   "owned": true,
+   "record": "CONT",
+   "settings": {
+    "full_help": true
+   }
+  }
+ ],
+ "gmsts": [
+  {
+   "hex": "4e414d45080000007357656967687400535452560700000057656967687400"
+  },
+  {
+   "hex": "4e414d45070000007356616c756500535452560600000056616c756500"
+  },
+  {
+   "hex": "4e414d450b00000073436f6e646974696f6e00535452560a000000436f6e646974696f6e00"
+  },
+  {
+   "hex": "4e414d450d0000007341726d6f72526174696e6700535452560d00000041726d6f7220526174696e6700"
+  },
+  {
+   "hex": "4e414d450b000000734c6f636b4c6576656c00535452560b0000004c6f636b204c6576656c00"
+  },
+  {
+   "hex": "4e414d450a00000073556e6c6f636b6564005354525611000000556e6c6f636b6564202866697273742900"
+  },
+  {
+   "hex": "4e414d450900000073547261707065640053545256080000005472617070656400"
+  },
+  {
+   "hex": "4e414d450400000073546f005354525603000000546f00"
+  },
+  {
+   "hex": "4e414d450600000073547970650053545256050000005479706500"
+  },
+  {
+   "hex": "4e414d450b000000734f6e6548616e64656400535452560b0000004f6e652048616e64656400"
+  },
+  {
+   "hex": "4e414d450b0000007354776f48616e64656400535452560b00000054776f2048616e64656400"
+  },
+  {
+   "hex": "4e414d45060000007343686f7000535452560500000043686f7000"
+  },
+  {
+   "hex": "4e414d450700000073536c617368005354525606000000536c61736800"
+  },
+  {
+   "hex": "4e414d45080000007354687275737400535452560700000054687275737400"
+  },
+  {
+   "hex": "4e414d45080000007341747461636b00535452560700000041747461636b00"
+  },
+  {
+   "hex": "4e414d450600000073557365730053545256050000005573657300"
+  },
+  {
+   "hex": "4e414d4509000000735175616c6974790053545256080000005175616c69747900"
+  },
+  {
+   "hex": "4e414d45070000007352616e676500535452560600000052616e676500"
+  },
+  {
+   "hex": "4e414d4510000000734174747269627574655370656564005354525606000000537065656400"
+  },
+  {
+   "hex": "4e414d450a000000734475726174696f6e0053545256090000004475726174696f6e00"
+  },
+  {
+   "hex": "4e414d4507000000734c696768740053545256060000004c6967687400"
+  },
+  {
+   "hex": "4e414d4508000000734d656469756d0053545256070000004d656469756d00"
+  },
+  {
+   "hex": "4e414d4507000000734865617679005354525606000000486561767900"
+  },
+  {
+   "hex": "4e414d450e000000734974656d436173744f6e636500535452560a00000043617374204f6e636500"
+  },
+  {
+   "hex": "4e414d4515000000734974656d436173745768656e537472696b657300535452561200000043617374205768656e20537472696b657300"
+  },
+  {
+   "hex": "4e414d4512000000734974656d436173745768656e5573656400535452560f00000043617374205768656e205573656400"
+  },
+  {
+   "hex": "4e414d4512000000734974656d43617374436f6e7374616e74005354525610000000436f6e7374616e742045666665637400"
+  },
+  {
+   "hex": "4e414d451100000073536b696c6c53686f7274626c61646500535452560c00000053686f727420426c61646500"
+  },
+  {
+   "hex": "4e414d451000000073536b696c6c4c6f6e67626c61646500535452560b0000004c6f6e6720426c61646500"
+  },
+  {
+   "hex": "4e414d450a00000073536b696c6c41786500535452560400000041786500"
+  },
+  {
+   "hex": "4e414d450f00000073536b696c6c4d61726b736d616e0053545256090000004d61726b736d616e00"
+  },
+  {
+   "hex": "4e414d451200000073536b696c6c426c756e74776561706f6e00535452560d000000426c756e7420576561706f6e00"
+  },
+  {
+   "hex": "4e414d451100000073536b696c6c48616e64746f68616e6400535452560d00000048616e6420746f2048616e6400"
+  },
+  {
+   "hex": "4e414d450f00000073536b696c6c5365637572697479005354525609000000536563757269747900"
+  },
+  {
+   "hex": "4e414d4510000000694261736541726d6f72536b696c6c00494e5456040000001e000000"
+  },
+  {
+   "hex": "4e414d450c0000006948656c6d57656967687400494e54560400000003000000"
+  },
+  {
+   "hex": "4e414d450f000000694375697261737357656967687400494e5456040000000a000000"
+  },
+  {
+   "hex": "4e414d4510000000695061756c64726f6e57656967687400494e54560400000008000000"
+  },
+  {
+   "hex": "4e414d450f000000694772656176657357656967687400494e54560400000008000000"
+  },
+  {
+   "hex": "4e414d450d00000069426f6f747357656967687400494e54560400000005000000"
+  },
+  {
+   "hex": "4e414d4510000000694761756e746c657457656967687400494e54560400000005000000"
+  },
+  {
+   "hex": "4e414d450e00000069536869656c6457656967687400494e54560400000007000000"
+  },
+  {
+   "hex": "4e414d450d000000664c696768744d61784d6f6400464c5456040000009a99193f"
+  },
+  {
+   "hex": "4e414d450b000000664d65644d61784d6f6400464c5456040000006666663f"
+  },
+  {
+   "hex": "4e414d451000000066436f6d62617444697374616e636500464c54560400000000000043"
+  },
+  {
+   "hex": "4e414d450a00000073556e6c6f636b6564005354525609000000556e6c6f636b656400"
+  }
+ ],
+ "records": [
+  {
+   "hex": "4e414d451100000065785f6d6973635f776f6f645f637570004d4f444c1500000065785f6d6973635f776f6f645f6375702e4e494600464e414d09000000576f6f6420437570004d4344540c0000000000803f0200000000000000495445580c000000695c6d5c6375702e74676100",
+   "record": "MISC"
+  },
+  {
+   "hex": "4e414d451000000065785f6b65795f72616d7361796265004d4f444c1400000065785f6b65795f72616d73617962652e4e494600464e414d1600000052616d73617962652042617220486f6d65204b6579004d4344540c000000000000006400000001000000495445580100000000",
+   "record": "MISC"
+  },
+  {
+   "hex": "4e414d4509000000676f6c645f303035004d4f444c0d000000676f6c645f3030352e4e494600464e414d01000000004d4344540c000000000000000100000000000000495445580100000000",
+   "record": "MISC"
+  },
+  {
+   "hex": "4e414d451100000065785f6d6973635f736f756c5f67656d004d4f444c1500000065785f6d6973635f736f756c5f67656d2e4e494600464e414d110000004772656174657220536f756c2047656d004d4344540c000000cdcccc3d1900000000000000495445580100000000",
+   "record": "MISC"
+  },
+  {
+   "hex": "4e414d451200000065785f69726f6e5f6c6f6e6773776f7264004d4f444c1600000065785f69726f6e5f6c6f6e6773776f72642e4e494600464e414d0f00000049726f6e204c6f6e6773776f72640057504454200000000000a040640000000100c8000000803f0000c03f0000050806090407000000004954455817000000695c6c5c69726f6e5f6c6f6e6773776f72642e74676100",
+   "record": "WEAP"
+  },
+  {
+   "hex": "4e414d450b00000065785f7761725f617865004d4f444c0f00000065785f7761725f6178652e4e494600464e414d080000005761722041786500575044542000000000004041c2010000080090010000803f0000004000000b100c12090d00000000495445580100000000",
+   "record": "WEAP"
+  },
+  {
+   "hex": "4e414d450700000065785f626f77004d4f444c0b00000065785f626f772e4e494600464e414d0c00000048756e74696e6720426f770057504454200000000000c0402c010000090096000000803f0000803f0000070c0000000000000000495445580100000000",
+   "record": "WEAP"
+  },
+  {
+   "hex": "4e414d450e00000065785f69726f6e5f6172726f77004d4f444c1200000065785f69726f6e5f6172726f772e4e494600464e414d010000000057504454200000009a99993e010000000c0000000000000000000000000001020000000000000000495445580100000000",
+   "record": "WEAP"
+  },
+  {
+   "hex": "4e414d451100000065785f6461676765725f7468726f776e004d4f444c1500000065785f6461676765725f7468726f776e2e4e494600464e414d100000005468726f77696e67204461676765720057504454200000000000c03fc80000000b0000000000000000000000000003050000000000000000495445580100000000",
+   "record": "WEAP"
+  },
+  {
+   "hex": "4e414d451800000065785f65626f6e795f6461676765725f6f665f66697265004d4f444c1c00000065785f65626f6e795f6461676765725f6f665f666972652e4e494600464e414d1500000045626f6e7920446167676572206f6620466972650057504454200000000000c03fb6030000000096006666663f0000803f640003050406020401000000495445580100000000454e414d0b00000065785f656e5f6669726500",
+   "record": "WEAP"
+  },
+  {
+   "hex": "4e414d451500000065785f6e6577747363616c655f63756972617373004d4f444c1900000065785f6e6577747363616c655f637569726173732e4e494600464e414d120000004e6577747363616c65204375697261737300414f445418000000010000000000c8412c010000c8000000000000000a0000004954455810000000695c615c637569726173732e74676100",
+   "record": "ARMO"
+  },
+  {
+   "hex": "4e414d450e00000065785f69726f6e5f626f6f7473004d4f444c1200000065785f69726f6e5f626f6f74732e4e494600464e414d0b00000049726f6e20426f6f747300414f445418000000050000000000404019000000960000000000000003000000495445580100000000",
+   "record": "ARMO"
+  },
+  {
+   "hex": "4e414d451400000065785f616d756c65745f6e6f5f776569676874004d4f444c1800000065785f616d756c65745f6e6f5f7765696768742e4e494600464e414d07000000416d756c657400414f445418000000090000000000000032000000000000000000000000000000495445580100000000",
+   "record": "ARMO"
+  },
+  {
+   "hex": "4e414d450f00000065785f636c6f74685f7368697274004d4f444c1300000065785f636c6f74685f73686972742e4e494600464e414d0d000000436f6d6d6f6e20536869727400435444540c000000080000000000803f0a000000495445580e000000695c635c73686972742e74676100",
+   "record": "CLOT"
+  },
+  {
+   "hex": "4e414d450e00000065785f72696e675f6b656c6579004d4f444c1200000065785f72696e675f6b656c65792e4e494600464e414d19000000456e6772617665642052696e67206f66204865616c696e6700435444540c00000008000000cdcccc3dc8000000495445580d000000695c725c72696e672e74676100454e414d0b00000065785f656e5f6865616c00",
+   "record": "CLOT"
+  },
+  {
+   "hex": "4e414d451400000065785f676c6f7665735f6e6f5f776569676874004d4f444c1800000065785f676c6f7665735f6e6f5f7765696768742e4e494600464e414d07000000476c6f76657300435444540c000000080000000000000005000000495445580100000000",
+   "record": "CLOT"
+  },
+  {
+   "hex": "4e414d450c00000065785f626f6f6b5f6c6f72004d4f444c1000000065785f626f6f6b5f6c6f722e4e494600464e414d1b00000054686520416e74696369706174696f6e732c205061727420494900424b4454140000000000803f32000000000000000c00000000000000495445580d000000695c625c626f6f6b2e74676100544558541c00000054686520416e74696369706174696f6e732c20706172742049492e00",
+   "record": "BOOK"
+  },
+  {
+   "hex": "4e414d451400000065785f7363726f6c6c5f656e6368616e746564004d4f444c1800000065785f7363726f6c6c5f656e6368616e7465642e4e494600464e414d110000005363726f6c6c206f6620466c6967687400424b445414000000000000001900000001000000ffffffff00000000495445580100000000544558540d000000466c792c206d6f7274616c2e00454e414d0b00000065785f656e5f6669726500",
+   "record": "BOOK"
+  },
+  {
+   "hex": "4e414d450f00000065785f696e675f7265645f656172004d4f444c1300000065785f696e675f7265645f6561722e4e494600464e414d08000000526564204561720049524454380000000000003f19000000550000001a00000011000000e703000000000000010000000200000003000000000000000100000002000000030000004954455810000000695c695c7265645f6561722e74676100",
+   "record": "INGR"
+  },
+  {
+   "hex": "4e414d450f00000065785f706f74696f6e5f63757265004d4f444c1300000065785f706f74696f6e5f637572652e4e494600464e414d140000004375726520436f6d6d6f6e204469736561736500414c44540c0000000000003f1900000000000000454e414d180000001100040800000000000000003c0000000100000001000000454e414d18000000160003070000000000000000780000000200000003000000544558540d000000695c705c637572652e74676100",
+   "record": "ALCH"
+  },
+  {
+   "hex": "4e414d450f00000065785f706f74696f6e5f66726565004d4f444c1300000065785f706f74696f6e5f667265652e4e494600464e414d12000000506f74696f6e206f66204e6f7468696e6700414c44540c000000000000000000000000000000454e414d180000000100ffff0000000000000000010000000000000000000000544558540100000000",
+   "record": "ALCH"
+  },
+  {
+   "hex": "4e414d451000000065785f6c696768745f63616e646c65004d4f444c1400000065785f6c696768745f63616e646c652e4e494600464e414d0700000043616e646c65004c484454180000000000003f190000005802000000010000fff0c8000a000000495445580f000000695c6c5c63616e646c652e74676100",
+   "record": "LIGH"
+  },
+  {
+   "hex": "4e414d451500000065785f6c616d705f6f665f7468655f7761746368004d4f444c1900000065785f6c616d705f6f665f7468655f77617463682e4e494600464e414d0a00000057616c6c206c616d70004c484454180000000000000000000000ffffffff00020000ffffff0020000000495445580100000000",
+   "record": "LIGH"
+  },
+  {
+   "hex": "4e414d451200000065785f6c696768745f696e66696e697465004d4f444c1600000065785f6c696768745f696e66696e6974652e4e494600464e414d0a000000457665726c69676874004c484454180000000000803f0a000000ffffffff80000000ffffff0002000000495445580100000000",
+   "record": "LIGH"
+  },
+  {
+   "hex": "4e414d451100000065785f6d6f727461725f706573746c65004d4f444c1500000065785f6d6f727461725f706573746c652e4e494600464e414d120000004d6f7274617220616e6420506573746c65004141445410000000000000000000f0410000004005000000",
+   "record": "APPA"
+  },
+  {
+   "hex": "4e414d450e00000065785f6c6f636b7069636b5f62004d4f444c1200000065785f6c6f636b7069636b5f622e4e494600464e414d1000000053696c766572204c6f636b7069636b004c4b445410000000cdcc4c3e140000000000a0410a000000",
+   "record": "LOCK"
+  },
+  {
+   "hex": "4e414d450b00000065785f70726f62655f62004d4f444c0f00000065785f70726f62655f622e4e494600464e414d0d00000053696c7665722050726f6265005042445410000000cdcccc3e1e0000000000c8410c000000",
+   "record": "PROB"
+  },
+  {
+   "hex": "4e414d450c00000065785f7265706169725f62004d4f444c1000000065785f7265706169725f622e4e494600464e414d0f0000004164616d697465205265706169720052494454100000000000c03f1e0000000f00000000002042",
+   "record": "REPA"
+  },
+  {
+   "hex": "4e414d450f00000065785f62617272656c5f72696e6700464e414d0700000042617272656c004d4f444c1300000065785f62617272656c5f72696e672e4e494600434e4454040000000000c841464c4147040000000800000053435249150000004368617247656e4661746967756542617272656c00",
+   "record": "CONT"
+  },
+  {
+   "hex": "4e414d451300000065785f62617272656c5f6e616d656c65737300464e414d01000000004d4f444c1700000065785f62617272656c5f6e616d656c6573732e4e494600434e4454040000000000c841464c41470400000008000000",
+   "record": "CONT"
+  },
+  {
+   "hex": "4e414d450f00000065785f646f6f725f6f666669636500464e414d16000000446f6f7220746f207468652057617265686f757365004d4f444c1300000065785f646f6f725f6f66666963652e4e494600534352490f00000065785f646f6f725f73637269707400",
+   "record": "DOOR"
+  },
+  {
+   "hex": "4e414d451100000065785f646f6f725f6e616d656c65737300464e414d01000000004d4f444c1500000065785f646f6f725f6e616d656c6573732e4e494600",
+   "record": "DOOR"
+  },
+  {
+   "hex": "4e414d450900000065785f6c65766572004d4f444c0d00000065785f6c657665722e4e494600464e414d060000004c6576657200534352491000000065785f6c657665725f73637269707400",
+   "record": "ACTI"
+  },
+  {
+   "hex": "4e414d451200000065785f6c657665725f6e616d656c657373004d4f444c1600000065785f6c657665725f6e616d656c6573732e4e494600",
+   "record": "ACTI"
+  },
+  {
+   "hex": "4e414d450b00000065785f766173655f3031004d4f444c0f00000065785f766173655f30312e4e494600",
+   "record": "STAT"
+  },
+  {
+   "hex": "4e414d450b00000065785f666172676f746800464e414d08000000466172676f7468004d4f444c0f00000065785f666172676f74682e4e494600534352490e00000065785f6e70635f73637269707400",
+   "record": "NPC_"
+  },
+  {
+   "hex": "4e414d450c00000065785f637265615f72617400464e414d04000000526174004d4f444c1000000065785f637265615f7261742e4e4946004e5044546000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f401000000000000000000000000000000000000000000000000000000000000000000000000000000000000464c41470400000008000000",
+   "record": "CREA"
+  },
+  {
+   "hex": "4e414d450b00000065785f656e5f6669726500454e44541000000001000000640000006400000000000000454e414d180000001400ffff000000000000000005000000050000000a000000",
+   "record": "ENCH"
+  },
+  {
+   "hex": "4e414d450b00000065785f656e5f6865616c00454e44541000000003000000640000000000000000000000454e414d180000001000ffff0000000000000000000000000300000005000000",
+   "record": "ENCH"
+  }
+ ]
+}

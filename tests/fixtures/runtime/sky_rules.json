@@ -1,0 +1,450 @@
+{
+ "angular_sizes": [
+  {
+   "degrees": 25.36076698363964,
+   "size": 450.0
+  },
+  {
+   "degrees": 11.307718088471688,
+   "size": 198.0
+  },
+  {
+   "degrees": 4.12351538151708,
+   "size": 72.0
+  }
+ ],
+ "bad_moon_textures": [
+  {
+   "moon": "Masser",
+   "phase": 8
+  },
+  {
+   "moon": "Masser",
+   "phase": -1
+  },
+  {
+   "moon": "Sun",
+   "phase": 0
+  }
+ ],
+ "cloud_colors": [
+  {
+   "color": [
+    0.63,
+    0.38,
+    1.03
+   ],
+   "fog": [
+    0.5,
+    0.25,
+    0.9
+   ]
+  },
+  {
+   "color": [
+    0.13,
+    0.13,
+    0.13
+   ],
+   "fog": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "cloud_scrolls": [
+  {
+   "cloud_speed": 1.25,
+   "real_seconds": 10.0,
+   "timer": 1.0,
+   "value": 1.0375
+  },
+  {
+   "cloud_speed": 3.0,
+   "real_seconds": 0.016,
+   "timer": 0.0,
+   "value": 0.000144
+  },
+  {
+   "cloud_speed": 0.0,
+   "real_seconds": 2.0,
+   "timer": 5.5,
+   "value": 5.5
+  }
+ ],
+ "moon_circles": [
+  {
+   "moon": "Masser",
+   "texture": "textures/tx_mooncircle_full_m.dds"
+  },
+  {
+   "moon": "Secunda",
+   "texture": "textures/tx_mooncircle_full_s.dds"
+  },
+  {
+   "moon": "SECUNDA",
+   "texture": "textures/tx_mooncircle_full_s.dds"
+  }
+ ],
+ "moon_directions": [
+  {
+   "angle": 0.0,
+   "axis_offset": 0.0,
+   "direction": [
+    -0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "angle": 90.0,
+   "axis_offset": 0.0,
+   "direction": [
+    -0.0,
+    6.123233995736766e-17,
+    1.0
+   ]
+  },
+  {
+   "angle": 0.0,
+   "axis_offset": 90.0,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    0.0
+   ]
+  },
+  {
+   "angle": 45.0,
+   "axis_offset": 35.0,
+   "direction": [
+    -0.40557978767263886,
+    0.5792279653395692,
+    0.7071067811865476
+   ]
+  },
+  {
+   "angle": 30.0,
+   "axis_offset": 50.0,
+   "direction": [
+    -0.6634139481689384,
+    0.5566703992264195,
+    0.49999999999999994
+   ]
+  },
+  {
+   "angle": 179.0,
+   "axis_offset": 35.0,
+   "direction": [
+    0.57348907788161,
+    -0.8190272834649945,
+    0.01745240643728344
+   ]
+  },
+  {
+   "angle": 112.5,
+   "axis_offset": 50.0,
+   "direction": [
+    0.29315251683697424,
+    -0.24598416875659648,
+    0.9238795325112867
+   ]
+  }
+ ],
+ "moon_sizes": [
+  {
+   "setting": 55.0,
+   "size": 198.0
+  },
+  {
+   "setting": 20.0,
+   "size": 72.0
+  },
+  {
+   "setting": 0.0,
+   "size": 0.0
+  },
+  {
+   "setting": 125.0,
+   "size": 450.0
+  }
+ ],
+ "moon_textures": [
+  {
+   "moon": "Masser",
+   "phase": 0,
+   "texture": "textures/tx_masser_full.dds"
+  },
+  {
+   "moon": "Masser",
+   "phase": 1,
+   "texture": "textures/tx_masser_three_wan.dds"
+  },
+  {
+   "moon": "Masser",
+   "phase": 2,
+   "texture": "textures/tx_masser_half_wan.dds"
+  },
+  {
+   "moon": "Masser",
+   "phase": 3,
+   "texture": "textures/tx_masser_one_wan.dds"
+  },
+  {
+   "moon": "Masser",
+   "phase": 4,
+   "texture": "textures/tx_masser_new.dds"
+  },
+  {
+   "moon": "Masser",
+   "phase": 5,
+   "texture": "textures/tx_masser_one_wax.dds"
+  },
+  {
+   "moon": "Masser",
+   "phase": 6,
+   "texture": "textures/tx_masser_half_wax.dds"
+  },
+  {
+   "moon": "Masser",
+   "phase": 7,
+   "texture": "textures/tx_masser_three_wax.dds"
+  },
+  {
+   "moon": "Secunda",
+   "phase": 0,
+   "texture": "textures/tx_secunda_full.dds"
+  },
+  {
+   "moon": "Secunda",
+   "phase": 1,
+   "texture": "textures/tx_secunda_three_wan.dds"
+  },
+  {
+   "moon": "Secunda",
+   "phase": 2,
+   "texture": "textures/tx_secunda_half_wan.dds"
+  },
+  {
+   "moon": "Secunda",
+   "phase": 3,
+   "texture": "textures/tx_secunda_one_wan.dds"
+  },
+  {
+   "moon": "Secunda",
+   "phase": 4,
+   "texture": "textures/tx_secunda_new.dds"
+  },
+  {
+   "moon": "Secunda",
+   "phase": 5,
+   "texture": "textures/tx_secunda_one_wax.dds"
+  },
+  {
+   "moon": "Secunda",
+   "phase": 6,
+   "texture": "textures/tx_secunda_half_wax.dds"
+  },
+  {
+   "moon": "Secunda",
+   "phase": 7,
+   "texture": "textures/tx_secunda_three_wax.dds"
+  },
+  {
+   "moon": "masser",
+   "phase": 0,
+   "texture": "textures/tx_masser_full.dds"
+  },
+  {
+   "moon": "masser",
+   "phase": 1,
+   "texture": "textures/tx_masser_three_wan.dds"
+  },
+  {
+   "moon": "masser",
+   "phase": 2,
+   "texture": "textures/tx_masser_half_wan.dds"
+  },
+  {
+   "moon": "masser",
+   "phase": 3,
+   "texture": "textures/tx_masser_one_wan.dds"
+  },
+  {
+   "moon": "masser",
+   "phase": 4,
+   "texture": "textures/tx_masser_new.dds"
+  },
+  {
+   "moon": "masser",
+   "phase": 5,
+   "texture": "textures/tx_masser_one_wax.dds"
+  },
+  {
+   "moon": "masser",
+   "phase": 6,
+   "texture": "textures/tx_masser_half_wax.dds"
+  },
+  {
+   "moon": "masser",
+   "phase": 7,
+   "texture": "textures/tx_masser_three_wax.dds"
+  }
+ ],
+ "stars_rolls": [
+  {
+   "real_seconds": 11520.0,
+   "roll": 0.0,
+   "timescale": 30.0,
+   "value": 6.283185307179587
+  },
+  {
+   "real_seconds": 0.016,
+   "roll": 1.0,
+   "timescale": 30.0,
+   "value": 1.00000872664626
+  },
+  {
+   "real_seconds": 5.0,
+   "roll": 2.0,
+   "timescale": 0.0,
+   "value": 2.0
+  }
+ ],
+ "vertex_alpha": [
+  {
+   "alpha": 1.0,
+   "index": 0,
+   "kind": "atmosphere"
+  },
+  {
+   "alpha": 0.0,
+   "index": 1,
+   "kind": "atmosphere"
+  },
+  {
+   "alpha": 1.0,
+   "index": 2,
+   "kind": "atmosphere"
+  },
+  {
+   "alpha": 0.0,
+   "index": 17,
+   "kind": "atmosphere"
+  },
+  {
+   "alpha": 1.0,
+   "index": 32,
+   "kind": "atmosphere"
+  },
+  {
+   "alpha": 0.0,
+   "index": 33,
+   "kind": "atmosphere"
+  },
+  {
+   "alpha": 1.0,
+   "index": 48,
+   "kind": "atmosphere"
+  },
+  {
+   "alpha": 0.0,
+   "index": 49,
+   "kind": "atmosphere"
+  },
+  {
+   "alpha": 1.0,
+   "index": 64,
+   "kind": "atmosphere"
+  },
+  {
+   "alpha": 0.0,
+   "index": 65,
+   "kind": "atmosphere"
+  },
+  {
+   "alpha": 1.0,
+   "index": 200,
+   "kind": "atmosphere"
+  },
+  {
+   "alpha": 1.0,
+   "index": 0,
+   "kind": "clouds"
+  },
+  {
+   "alpha": 1.0,
+   "index": 1,
+   "kind": "clouds"
+  },
+  {
+   "alpha": 1.0,
+   "index": 2,
+   "kind": "clouds"
+  },
+  {
+   "alpha": 1.0,
+   "index": 17,
+   "kind": "clouds"
+  },
+  {
+   "alpha": 1.0,
+   "index": 32,
+   "kind": "clouds"
+  },
+  {
+   "alpha": 0.25098,
+   "index": 33,
+   "kind": "clouds"
+  },
+  {
+   "alpha": 0.25098,
+   "index": 48,
+   "kind": "clouds"
+  },
+  {
+   "alpha": 0.0,
+   "index": 49,
+   "kind": "clouds"
+  },
+  {
+   "alpha": 0.0,
+   "index": 64,
+   "kind": "clouds"
+  },
+  {
+   "alpha": 1.0,
+   "index": 65,
+   "kind": "clouds"
+  },
+  {
+   "alpha": 1.0,
+   "index": 200,
+   "kind": "clouds"
+  },
+  {
+   "alpha": 1.0,
+   "index": 5,
+   "kind": "stars"
+  },
+  {
+   "alpha": 1.0,
+   "index": 5,
+   "kind": "stars",
+   "original_red": 1.0
+  },
+  {
+   "alpha": 0.0,
+   "index": 5,
+   "kind": "stars",
+   "original_red": 0.5
+  },
+  {
+   "alpha": 0.0,
+   "index": 5,
+   "kind": "stars",
+   "original_red": 0.0
+  }
+ ]
+}

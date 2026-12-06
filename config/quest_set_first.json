@@ -1,0 +1,223 @@
+{
+ "version": 1,
+ "esm": [
+  "Morrowind.esm",
+  "Tribunal.esm",
+  "Bloodmoon.esm"
+ ],
+ "how": "MS_FargothRing first (the known route of the design), then the quests whose route stands in a Seyda Neen or Balmora cell, are routable and simulated ok in Python, sorted by the number of seeds they need and then by id; the first 20 of them, at most 2 per speaker, so the set is not twenty answers of the same person.",
+ "quests": [
+  "MS_FargothRing",
+  "rules_blades",
+  "A2_4_MiloCaiusGone",
+  "blades_elone2",
+  "book_OnMorrowind",
+  "FG_HungerLoose",
+  "FG_VerethiGang",
+  "B6_HlaaluBook",
+  "MS_Nuccius",
+  "MV_SkoomaCorpse",
+  "HR_HlaanoSlanders",
+  "MG_KillNecro2",
+  "blades_Elone",
+  "blades_Nine_Toes",
+  "blades_rithleen",
+  "blades_tyermaillin",
+  "IC12_Bacola",
+  "IC12_Banor",
+  "IC12_Dulnea",
+  "MG_Bowl",
+  "TG_Diamonds"
+ ],
+ "rows": [
+  {
+   "id": "MS_FargothRing",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "seyda neen"
+   ],
+   "ring_quest": true
+  },
+  {
+   "id": "rules_blades",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "seyda neen"
+   ],
+   "speaker": "elone"
+  },
+  {
+   "id": "A2_4_MiloCaiusGone",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "caius cosades"
+  },
+  {
+   "id": "blades_elone2",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "caius cosades"
+  },
+  {
+   "id": "book_OnMorrowind",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "hasphat antabolis"
+  },
+  {
+   "id": "FG_HungerLoose",
+   "seeds": 1,
+   "steps": 5,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "eydis fire-eye"
+  },
+  {
+   "id": "FG_VerethiGang",
+   "seeds": 1,
+   "steps": 5,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "eydis fire-eye"
+  },
+  {
+   "id": "B6_HlaaluBook",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "nileno dorvayn"
+  },
+  {
+   "id": "MS_Nuccius",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "seyda neen"
+   ],
+   "speaker": "darvame hleran"
+  },
+  {
+   "id": "MV_SkoomaCorpse",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "tsiya"
+  },
+  {
+   "id": "HR_HlaanoSlanders",
+   "seeds": 1,
+   "steps": 7,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "faral retheran"
+  },
+  {
+   "id": "MG_KillNecro2",
+   "seeds": 1,
+   "steps": 8,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "ranis athrys"
+  },
+  {
+   "id": "blades_Elone",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "seyda neen"
+   ],
+   "speaker": "elone"
+  },
+  {
+   "id": "blades_Nine_Toes",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "nine_toes"
+  },
+  {
+   "id": "blades_rithleen",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "rithleen"
+  },
+  {
+   "id": "blades_tyermaillin",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "tyermaillin"
+  },
+  {
+   "id": "IC12_Bacola",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "bacola closcius"
+  },
+  {
+   "id": "IC12_Banor",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "banor seran"
+  },
+  {
+   "id": "IC12_Dulnea",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "dulnea ralaal"
+  },
+  {
+   "id": "MG_Bowl",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "ajira"
+  },
+  {
+   "id": "TG_Diamonds",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "balmora"
+   ],
+   "speaker": "habasi"
+  }
+ ]
+}

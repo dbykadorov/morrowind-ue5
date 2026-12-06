@@ -1,0 +1,139 @@
+{
+ "cfg": {
+  "bad_number": "abc",
+  "bad_part": "1,x,3",
+  "spaced": "95 , 135 , 203",
+  "two_parts": "1,2",
+  "weather_clear_cloud_texture": "Tx_Sky_Clear.dds",
+  "weather_clear_sky_day_color": "095,135,203",
+  "weather_sky_pre-sunrise_time": ".5",
+  "weather_sunrise_time": "7"
+ },
+ "cfg_text": "# a comment\nfallback=Weather_Clear_Sky_Day_Color,095,135,203\n  fallback=Weather_Sunrise_Time,6  \nfallback=NoComma\nfallback=,EmptyKey\ncontent=Morrowind.esm\nfallback=Weather_Sky_Pre-Sunrise_Time,.5\nfallback=Weather_Clear_Cloud_Texture, Tx_Sky_Clear.dds\nfallback=Bad_Number,abc\nfallback=Two_Parts,1,2\nfallback=Bad_Part,1,x,3\nfallback=Spaced, 95 , 135 , 203 \nfallback=Weather_Sunrise_Time,7\n",
+ "colors": [
+  {
+   "default": [
+    0,
+    0,
+    0
+   ],
+   "key": "Weather_Clear_Sky_Day_Color",
+   "value": [
+    100,
+    140,
+    210
+   ]
+  },
+  {
+   "default": [
+    0,
+    0,
+    0
+   ],
+   "key": "Spaced",
+   "value": [
+    95,
+    135,
+    203
+   ]
+  },
+  {
+   "default": [
+    0,
+    0,
+    0
+   ],
+   "key": "Two_Parts",
+   "value": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "default": [
+    1,
+    2,
+    3
+   ],
+   "key": "Bad_Part",
+   "value": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "default": [
+    4,
+    5,
+    6
+   ],
+   "key": "Missing",
+   "value": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "default": [
+    7,
+    8,
+    9
+   ],
+   "key": "Weather_Sunrise_Time",
+   "value": [
+    7,
+    8,
+    9
+   ]
+  }
+ ],
+ "floats": [
+  {
+   "default": 0.0,
+   "key": "WEATHER_SUNRISE_TIME",
+   "value": 5.0
+  },
+  {
+   "default": 0.0,
+   "key": "Weather_Sky_Pre-Sunrise_Time",
+   "value": 0.5
+  },
+  {
+   "default": 0.0,
+   "key": "Missing",
+   "value": 0.0
+  },
+  {
+   "default": 1.5,
+   "key": "Bad_Number",
+   "value": 1.5
+  },
+  {
+   "default": -1.0,
+   "key": "Weather_Clear_Cloud_Speed",
+   "value": 1.25
+  }
+ ],
+ "ini": {
+  "general_test_value": "a=b",
+  "weather_clear_cloud_speed": "1.25",
+  "weather_clear_sky_day_color": "100,140,210",
+  "weather_sunrise_time": "5"
+ },
+ "ini_text": "; a comment\r\nBefore Any Section=ignored\r\n[Weather Clear]\r\nSky Day Color=100,140,210\r\n  Cloud Speed = 1.25 \r\n[General]\r\nNo equals sign\r\n=EmptyKey\r\nTest Value=a=b\r\n[ Weather ]\r\nSunrise Time=5",
+ "merged": {
+  "bad_number": "abc",
+  "bad_part": "1,x,3",
+  "general_test_value": "a=b",
+  "spaced": "95 , 135 , 203",
+  "two_parts": "1,2",
+  "weather_clear_cloud_speed": "1.25",
+  "weather_clear_cloud_texture": "Tx_Sky_Clear.dds",
+  "weather_clear_sky_day_color": "100,140,210",
+  "weather_sky_pre-sunrise_time": ".5",
+  "weather_sunrise_time": "5"
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "profile": "release",
+  "description": "Release build",
+  "cache_compression": "zstd",
+  "verbose_logging": false
+}

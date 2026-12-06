@@ -1,0 +1,1462 @@
+{
+ "bones": [
+  {
+   "axis_order": 0,
+   "controller": {
+    "flags": 12,
+    "frequency": 1.0,
+    "phase": 0.0,
+    "start": 0.0,
+    "stop": 20.0
+   },
+   "name": "Bone Linear",
+   "rotations": 1,
+   "scales": 1,
+   "translations": 1
+  },
+  {
+   "axis_order": 0,
+   "controller": {
+    "flags": 0,
+    "frequency": 2.0,
+    "phase": 0.25,
+    "start": 1.0,
+    "stop": 4.0
+   },
+   "name": "Bone Quadratic",
+   "rotations": 2,
+   "scales": 2,
+   "translations": 2
+  },
+  {
+   "axis_order": 0,
+   "controller": {
+    "flags": 2,
+    "frequency": 1.0,
+    "phase": 0.0,
+    "start": 0.0,
+    "stop": 3.0
+   },
+   "name": "Bone Tcb",
+   "rotations": 3,
+   "scales": 3,
+   "translations": 3
+  },
+  {
+   "axis_order": 2,
+   "controller": {
+    "flags": 12,
+    "frequency": 0.5,
+    "phase": 1.0,
+    "start": 0.0,
+    "stop": 10.0
+   },
+   "name": "Bone Xyz",
+   "rotations": 4,
+   "scales": 0,
+   "translations": 1
+  },
+  {
+   "axis_order": 0,
+   "controller": {
+    "flags": 8,
+    "frequency": 1.0,
+    "phase": 0.0,
+    "start": 0.0,
+    "stop": 2.0
+   },
+   "name": "Bone Constant",
+   "rotations": 5,
+   "scales": 5,
+   "translations": 5
+  }
+ ],
+ "groups": {
+  "idle": {
+   "loop_start": 1.0,
+   "loop_stop": 3.0,
+   "start": 0.5,
+   "stop": 4.0
+  },
+  "idle3": {
+   "loop_start": 9.0,
+   "loop_stop": 10.0,
+   "start": 9.0,
+   "stop": 10.0
+  },
+  "twice": {
+   "loop_start": 12.0,
+   "loop_stop": 13.0,
+   "start": 12.0,
+   "stop": 13.0
+  },
+  "walk forward": {
+   "loop_start": 5.0,
+   "loop_stop": 8.0,
+   "start": 5.0,
+   "stop": 8.0
+  }
+ },
+ "kf": "anim/keys.kf",
+ "kf_es3": "anim/keys_es3.kf",
+ "layers": {
+  "bones": [
+   "Bone Linear",
+   "Bone Only Layer"
+  ],
+  "groups": {
+   "idle4": {
+    "loop_start": 7.0,
+    "loop_stop": 9.0,
+    "start": 7.0,
+    "stop": 9.0
+   },
+   "walk forward": {
+    "loop_start": 1.0,
+    "loop_stop": 5.0,
+    "start": 0.0,
+    "stop": 6.0
+   }
+  },
+  "kf": "anim/layers.kf",
+  "poses": [
+   {
+    "bones": {
+     "Bone Linear": {
+      "rotation": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "scale": 3.0,
+      "time": 0.0,
+      "translation": [
+       -1.0,
+       -2.0,
+       -3.0
+      ]
+     },
+     "Bone Only Layer": {
+      "rotation": [
+       0.0,
+       0.0,
+       0.7071068,
+       0.7071068
+      ],
+      "scale": null,
+      "time": 0.0,
+      "translation": [
+       7.0,
+       8.0,
+       9.0
+      ]
+     }
+    },
+    "time": 0.0
+   },
+   {
+    "bones": {
+     "Bone Linear": {
+      "rotation": [
+       0.0,
+       0.0,
+       0.7071068,
+       0.7071068
+      ],
+      "scale": 3.0,
+      "time": 1.5,
+      "translation": [
+       -4.0,
+       -5.0,
+       -6.0
+      ]
+     },
+     "Bone Only Layer": {
+      "rotation": [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "scale": null,
+      "time": 1.5,
+      "translation": [
+       10.0,
+       11.0,
+       12.0
+      ]
+     }
+    },
+    "time": 1.5
+   },
+   {
+    "bones": {
+     "Bone Linear": {
+      "rotation": [
+       0.0,
+       0.0,
+       0.7071068,
+       0.7071068
+      ],
+      "scale": 3.0,
+      "time": 3.0,
+      "translation": [
+       -4.0,
+       -5.0,
+       -6.0
+      ]
+     },
+     "Bone Only Layer": {
+      "rotation": [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "scale": null,
+      "time": 3.0,
+      "translation": [
+       10.0,
+       11.0,
+       12.0
+      ]
+     }
+    },
+    "time": 3.0
+   },
+   {
+    "bones": {
+     "Bone Linear": {
+      "rotation": [
+       0.0,
+       0.0,
+       0.7071068,
+       0.7071068
+      ],
+      "scale": 3.0,
+      "time": 4.5,
+      "translation": [
+       -4.0,
+       -5.0,
+       -6.0
+      ]
+     },
+     "Bone Only Layer": {
+      "rotation": [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "scale": null,
+      "time": 4.5,
+      "translation": [
+       10.0,
+       11.0,
+       12.0
+      ]
+     }
+    },
+    "time": 4.5
+   }
+  ],
+  "samples": [
+   0.0,
+   1.5,
+   3.0,
+   4.5
+  ],
+  "text_keys": [
+   [
+    0.0,
+    "Walk Forward: Start"
+   ],
+   [
+    1.0,
+    "Walk Forward: Loop Start"
+   ],
+   [
+    5.0,
+    "Walk Forward: Loop Stop"
+   ],
+   [
+    6.0,
+    "Walk Forward: Stop"
+   ],
+   [
+    7.0,
+    "Idle4: Start"
+   ],
+   [
+    9.0,
+    "Idle4: Stop"
+   ]
+  ]
+ },
+ "poses": [
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "scale": 1.0,
+     "time": 0.5,
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.382683437,
+      0.92387953
+     ],
+     "scale": 1.25,
+     "time": 0.5,
+     "translation": [
+      5.0,
+      -2.5,
+      1.25
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.57735027,
+      0.211324864,
+      0.788675134
+     ],
+     "scale": 2.54296875,
+     "time": 1.25,
+     "translation": [
+      5.921875,
+      4.21875,
+      4.21875
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.382683437,
+      0.92387953
+     ],
+     "scale": 0.75,
+     "time": 0.5,
+     "translation": [
+      0.5,
+      1.0,
+      1.5
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      0.555785389,
+      -0.045041107,
+      5.2529e-05,
+      0.83010475
+     ],
+     "scale": null,
+     "time": 1.25,
+     "translation": [
+      2.25,
+      3.25,
+      4.25
+     ]
+    }
+   },
+   "time": 0.5
+  },
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 2.0,
+     "time": 0.9375,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.671558956,
+      0.740951124
+     ],
+     "scale": 1.46875,
+     "time": 0.9375,
+     "translation": [
+      9.375,
+      -4.6875,
+      2.34375
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 3.0,
+     "time": 2.125,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.671558956,
+      0.740951124
+     ],
+     "scale": 0.53125,
+     "time": 0.9375,
+     "translation": [
+      0.9375,
+      1.875,
+      2.8125
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      0.401297942,
+      -0.047756696,
+      0.06548438,
+      0.912354676
+     ],
+     "scale": null,
+     "time": 1.46875,
+     "translation": [
+      2.46875,
+      3.46875,
+      4.46875
+     ]
+    }
+   },
+   "time": 0.9375
+  },
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 2.0,
+     "time": 1.375,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.881921262,
+      0.471396742
+     ],
+     "scale": 1.6875,
+     "time": 1.375,
+     "translation": [
+      13.75,
+      -1.25,
+      0.625
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 3.0,
+     "time": 3.0,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.881921262,
+      0.471396742
+     ],
+     "scale": 0.875,
+     "time": 1.375,
+     "translation": [
+      0.25,
+      0.5,
+      0.75
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      0.229736479,
+      -0.073662943,
+      0.127197373,
+      0.962089263
+     ],
+     "scale": null,
+     "time": 1.6875,
+     "translation": [
+      2.6875,
+      3.6875,
+      4.6875
+     ]
+    }
+   },
+   "time": 1.375
+  },
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 2.0,
+     "time": 1.8125,
+     "translation": [
+      20.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.98917651,
+      0.146730477
+     ],
+     "scale": 1.90625,
+     "time": 1.8125,
+     "translation": [
+      18.125,
+      3.125,
+      -1.5625
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 3.0,
+     "time": 3.875,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.98917651,
+      0.146730477
+     ],
+     "scale": 1.3125,
+     "time": 1.8125,
+     "translation": [
+      -0.625,
+      -1.25,
+      -1.875
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      0.04869694,
+      -0.120694993,
+      0.178815605,
+      0.975236539
+     ],
+     "scale": null,
+     "time": 1.90625,
+     "translation": [
+      2.90625,
+      3.90625,
+      4.90625
+     ]
+    }
+   },
+   "time": 1.8125
+  },
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "scale": 1.0,
+     "time": 0.25,
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 2.0,
+     "time": 2.25,
+     "translation": [
+      20.0,
+      5.0,
+      -2.5
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.211324864,
+      0.57735027,
+      0.788675134
+     ],
+     "scale": 2.94140625,
+     "time": 1.75,
+     "translation": [
+      9.640625,
+      0.78125,
+      0.78125
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 1.5,
+     "time": 2.25,
+     "translation": [
+      -1.0,
+      -2.0,
+      -3.0
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      -0.029688774,
+      -0.146459319,
+      0.196438488,
+      0.969061487
+     ],
+     "scale": null,
+     "time": 2.125,
+     "translation": [
+      3.0,
+      4.0,
+      5.0
+     ]
+    }
+   },
+   "time": 2.25
+  },
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 2.0,
+     "time": 0.6875,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 2.0,
+     "time": 2.6875,
+     "translation": [
+      20.0,
+      5.0,
+      -2.5
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 3.0,
+     "time": 2.625,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 1.5,
+     "time": 2.6875,
+     "translation": [
+      -1.0,
+      -2.0,
+      -3.0
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      -0.029688774,
+      -0.146459319,
+      0.196438488,
+      0.969061487
+     ],
+     "scale": null,
+     "time": 2.34375,
+     "translation": [
+      3.0,
+      4.0,
+      5.0
+     ]
+    }
+   },
+   "time": 2.6875
+  },
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 2.0,
+     "time": 1.125,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 2.0,
+     "time": 3.125,
+     "translation": [
+      20.0,
+      5.0,
+      -2.5
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 3.0,
+     "time": 3.5,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 1.5,
+     "time": 2.875,
+     "translation": [
+      -1.0,
+      -2.0,
+      -3.0
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      -0.029688774,
+      -0.146459319,
+      0.196438488,
+      0.969061487
+     ],
+     "scale": null,
+     "time": 2.5625,
+     "translation": [
+      3.0,
+      4.0,
+      5.0
+     ]
+    }
+   },
+   "time": 3.125
+  },
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 2.0,
+     "time": 1.5625,
+     "translation": [
+      20.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 2.0,
+     "time": 3.5625,
+     "translation": [
+      20.0,
+      5.0,
+      -2.5
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.497051626,
+      0.312459714,
+      0.809511339
+     ],
+     "scale": 2.670410156,
+     "time": 1.375,
+     "translation": [
+      6.845703125,
+      3.41796875,
+      3.41796875
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 1.5,
+     "time": 2.4375,
+     "translation": [
+      -1.0,
+      -2.0,
+      -3.0
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      -0.029688774,
+      -0.146459319,
+      0.196438488,
+      0.969061487
+     ],
+     "scale": null,
+     "time": 2.78125,
+     "translation": [
+      3.0,
+      4.0,
+      5.0
+     ]
+    }
+   },
+   "time": 3.5625
+  },
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "scale": 1.0,
+     "time": 0.0,
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "scale": 1.0,
+     "time": 0.0,
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 3.0,
+     "time": 2.25,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 1.5,
+     "time": 2.0,
+     "translation": [
+      -1.0,
+      -2.0,
+      -3.0
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      0.007468794,
+      0.149251374,
+      0.049417957,
+      0.987535372
+     ],
+     "scale": null,
+     "time": 0.0,
+     "translation": [
+      1.0,
+      2.0,
+      3.0
+     ]
+    }
+   },
+   "time": -2.0
+  },
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "scale": 1.0,
+     "time": 0.0,
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "scale": 1.0,
+     "time": 0.0,
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 3.0,
+     "time": 3.25,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "scale": 1.0,
+     "time": 0.0,
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      0.703574183,
+      -0.070592885,
+      -0.070592887,
+      0.703574202
+     ],
+     "scale": null,
+     "time": 1.0,
+     "translation": [
+      2.0,
+      3.0,
+      4.0
+     ]
+    }
+   },
+   "time": 0.0
+  },
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "scale": 1.0,
+     "time": 0.5,
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 2.0,
+     "time": 4.5,
+     "translation": [
+      20.0,
+      5.0,
+      -2.5
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 3.0,
+     "time": 3.25,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.92387953,
+      0.382683437
+     ],
+     "scale": 1.0,
+     "time": 1.5,
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      -0.029688774,
+      -0.146459319,
+      0.196438488,
+      0.969061487
+     ],
+     "scale": null,
+     "time": 3.25,
+     "translation": [
+      3.0,
+      4.0,
+      5.0
+     ]
+    }
+   },
+   "time": 4.5
+  },
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 2.0,
+     "time": 1.25,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 2.0,
+     "time": 7.25,
+     "translation": [
+      20.0,
+      5.0,
+      -2.5
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 3.0,
+     "time": 2.75,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.83146961,
+      0.555570237
+     ],
+     "scale": 0.75,
+     "time": 1.25,
+     "translation": [
+      0.5,
+      1.0,
+      1.5
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      -0.029688774,
+      -0.146459319,
+      0.196438488,
+      0.969061487
+     ],
+     "scale": null,
+     "time": 4.625,
+     "translation": [
+      3.0,
+      4.0,
+      5.0
+     ]
+    }
+   },
+   "time": 7.25
+  },
+  {
+   "bones": {
+    "Bone Constant": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 2.0,
+     "time": 1.0,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Linear": {
+     "rotation": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": 2.0,
+     "time": 13.0,
+     "translation": [
+      20.0,
+      5.0,
+      -2.5
+     ]
+    },
+    "Bone Quadratic": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.7071068,
+      0.7071068
+     ],
+     "scale": 3.0,
+     "time": 2.25,
+     "translation": [
+      10.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Bone Tcb": {
+     "rotation": [
+      0.0,
+      0.0,
+      0.707106781,
+      0.707106781
+     ],
+     "scale": 0.5,
+     "time": 1.0,
+     "translation": [
+      1.0,
+      2.0,
+      3.0
+     ]
+    },
+    "Bone Xyz": {
+     "rotation": [
+      -0.029688774,
+      -0.146459319,
+      0.196438488,
+      0.969061487
+     ],
+     "scale": null,
+     "time": 7.5,
+     "translation": [
+      3.0,
+      4.0,
+      5.0
+     ]
+    }
+   },
+   "time": 13.0
+  }
+ ],
+ "resolved": {
+  "idle": {
+   "layer": 0,
+   "loop_start": 1.0,
+   "loop_stop": 3.0,
+   "start": 0.5,
+   "stop": 4.0
+  },
+  "idle3": {
+   "layer": 0,
+   "loop_start": 9.0,
+   "loop_stop": 10.0,
+   "start": 9.0,
+   "stop": 10.0
+  },
+  "idle4": {
+   "layer": 1,
+   "loop_start": 7.0,
+   "loop_stop": 9.0,
+   "start": 7.0,
+   "stop": 9.0
+  },
+  "twice": {
+   "layer": 0,
+   "loop_start": 12.0,
+   "loop_stop": 13.0,
+   "start": 12.0,
+   "stop": 13.0
+  },
+  "walk forward": {
+   "layer": 1,
+   "loop_start": 1.0,
+   "loop_stop": 5.0,
+   "start": 0.0,
+   "stop": 6.0
+  }
+ },
+ "rule": {
+  "axis_orders": [
+   "XYZ",
+   "XZY",
+   "YZX",
+   "YXZ",
+   "ZXY",
+   "ZYX",
+   "XYX",
+   "YZY",
+   "ZXZ"
+  ],
+  "extrapolation": {
+   "constant": 4,
+   "cycle": 0,
+   "reverse": 2
+  },
+  "key_types": {
+   "constant": 5,
+   "linear": 1,
+   "quadratic": 2,
+   "tcb": 3,
+   "xyz": 4
+  }
+ },
+ "samples": [
+  0.5,
+  0.9375,
+  1.375,
+  1.8125,
+  2.25,
+  2.6875,
+  3.125,
+  3.5625,
+  -2.0,
+  0.0,
+  4.5,
+  7.25,
+  13.0
+ ],
+ "text_keys": [
+  [
+   0.5,
+   "Idle: Start"
+  ],
+  [
+   1.0,
+   "Idle: Loop Start"
+  ],
+  [
+   3.0,
+   "Idle: Loop Stop"
+  ],
+  [
+   4.0,
+   "Idle: Stop\r\n"
+  ],
+  [
+   5.0,
+   "Walk Forward: Start"
+  ],
+  [
+   8.0,
+   "Walk Forward: Stop"
+  ],
+  [
+   9.0,
+   "Idle3: Start\r\nSoundGen: Roar"
+  ],
+  [
+   10.0,
+   "Idle3: Stop."
+  ],
+  [
+   11.0,
+   "Twice: Start"
+  ],
+  [
+   12.0,
+   "Twice: Start"
+  ],
+  [
+   13.0,
+   "Twice: Stop"
+  ]
+ ]
+}

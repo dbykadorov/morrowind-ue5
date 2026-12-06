@@ -1,0 +1,307 @@
+{
+ "cell_name": "Fixture",
+ "creatures": [
+  {
+   "base_id": "crab",
+   "id": "10",
+   "pos": {
+    "x": 700.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 90.0
+   },
+   "scale": 1.5
+  },
+  {
+   "base_id": "ex_crab_lev+0",
+   "id": "11",
+   "pos": {
+    "x": -700.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  }
+ ],
+ "format_version": 3,
+ "grid": {
+  "x": 0,
+  "y": 0
+ },
+ "interior": null,
+ "land": {
+  "colors": [
+   [
+    1.0,
+    1.0,
+    1.0
+   ]
+  ],
+  "heights": [
+   [
+    0.0
+   ]
+  ],
+  "normals": [
+   [
+    [
+     0,
+     0,
+     127
+    ]
+   ]
+  ],
+  "textures": [
+   [
+    "tx_fixture.tga"
+   ]
+  ]
+ },
+ "npcs": [
+  {
+   "base_id": "npc",
+   "id": "4",
+   "pos": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  }
+ ],
+ "refs": [
+  {
+   "base_id": "box_a",
+   "id": "1",
+   "model_path": "x/Box.NIF",
+   "pos": {
+    "x": 10.0,
+    "y": 20.0,
+    "z": 30.0
+   },
+   "record_type": "STAT",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 45.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "box_b",
+   "id": "2",
+   "model_path": "x/box.nif",
+   "pos": {
+    "x": -100.0,
+    "y": 50.0,
+    "z": 0.0
+   },
+   "record_type": "STAT",
+   "rot": {
+    "x": 90.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 3.0
+  },
+  {
+   "base_id": "gone",
+   "id": "3",
+   "model_path": "x/missing.nif",
+   "pos": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "record_type": "STAT",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "npc",
+   "id": "4",
+   "model_path": "b/head.nif",
+   "pos": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "record_type": "NPC_",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "mark",
+   "id": "5",
+   "model_path": "marker_arrow.nif",
+   "pos": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "record_type": "STAT",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "who",
+   "id": "6",
+   "model_path": "",
+   "pos": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "record_type": "",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "smoke",
+   "id": "7",
+   "model_path": "x/skipped.nif",
+   "pos": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "record_type": "ACTI",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "lantern",
+   "id": "8",
+   "light": {
+    "color": [
+     1.0,
+     0.5,
+     0.25
+    ],
+    "flags": {
+     "flicker": true,
+     "flicker_slow": false,
+     "negative": false,
+     "off_by_default": false,
+     "pulse": false,
+     "pulse_slow": false
+    },
+    "radius": 256.0
+   },
+   "model_path": "x/box.nif",
+   "pos": {
+    "x": 300.0,
+    "y": -400.0,
+    "z": 120.0
+   },
+   "record_type": "LIGH",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 90.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "door_to_room",
+   "door": {
+    "cell": "Test Room",
+    "pos": {
+     "x": 100.0,
+     "y": 200.0,
+     "z": 50.0
+    },
+    "rot": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 90.0
+    }
+   },
+   "id": "9",
+   "model_path": "x/box.nif",
+   "pos": {
+    "x": 500.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "record_type": "DOOR",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "crab",
+   "id": "10",
+   "model_path": "r/crab.nif",
+   "pos": {
+    "x": 700.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "record_type": "CREA",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 90.0
+   },
+   "scale": 1.5
+  },
+  {
+   "base_id": "ex_crab_lev+0",
+   "id": "11",
+   "model_path": "",
+   "pos": {
+    "x": -700.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "record_type": "LEVC",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  }
+ ],
+ "source_esms": [
+  "Fixture.esm"
+ ]
+}

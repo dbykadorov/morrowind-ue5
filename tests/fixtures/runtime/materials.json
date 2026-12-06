@@ -1,0 +1,76 @@
+{
+ "cases": [
+  {
+   "alpha": "opaque",
+   "info": {
+    "clear": 0.0,
+    "opaque": 1.0,
+    "partial": 0.0
+   },
+   "instance": "MI_tx_bark_opaque_vc",
+   "mode": "opaque",
+   "texture": "textures\\tx_bark.tga",
+   "vertex_colors": true
+  },
+  {
+   "alpha": "test",
+   "info": {
+    "clear": 0.6,
+    "opaque": 0.4,
+    "partial": 0.0
+   },
+   "instance": "MI_tx_leaves_mask",
+   "mode": "mask",
+   "texture": "tx_leaves.dds",
+   "vertex_colors": false
+  },
+  {
+   "alpha": "blend",
+   "info": {
+    "clear": 0.455,
+    "opaque": 0.44,
+    "partial": 0.1
+   },
+   "instance": "MI_tx_bc_fern_01_mask_vc",
+   "mode": "mask",
+   "texture": "tx_bc_fern_01.tga",
+   "vertex_colors": true
+  },
+  {
+   "alpha": "blend",
+   "info": {
+    "clear": 0.0499,
+    "opaque": 0.95,
+    "partial": 0.0001
+   },
+   "instance": "MI_tx_sail_blend",
+   "mode": "blend",
+   "texture": "tx_sail.tga",
+   "vertex_colors": false
+  },
+  {
+   "alpha": "blend",
+   "info": {
+    "clear": 0.0,
+    "opaque": 1.0,
+    "partial": 0.0
+   },
+   "instance": "MI_tx_glass_opaque_opaque",
+   "mode": "opaque",
+   "texture": "tx_glass_opaque.tga",
+   "vertex_colors": false
+  },
+  {
+   "alpha": "blend",
+   "info": {
+    "clear": 0.05,
+    "opaque": 0.2,
+    "partial": 0.75
+   },
+   "instance": "MI_a__tx_edge_mask_vc",
+   "mode": "mask",
+   "texture": "a/tx_edge.tga",
+   "vertex_colors": true
+  }
+ ]
+}

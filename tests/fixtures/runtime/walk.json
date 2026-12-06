@@ -1,0 +1,48 @@
+{
+ "gmst": {
+  "fAthleticsRunBonus": 1.0,
+  "fBaseRunMultiplier": 1.75,
+  "fEncumberedMoveEffect": 0.3,
+  "fFatigueBase": 1.25,
+  "fFatigueMult": 0.5,
+  "fJumpAcroMultiplier": 4.0,
+  "fJumpAcrobaticsBase": 128.0,
+  "fJumpEncumbranceBase": 0.5,
+  "fJumpEncumbranceMultiplier": 1.0,
+  "fJumpMoveBase": 0.5,
+  "fJumpMoveMult": 0.5,
+  "fJumpRunMultiplier": 1.0,
+  "fMaxWalkSpeed": 200.0,
+  "fMinWalkSpeed": 100.0,
+  "fSneakSpeedMultiplier": 0.75,
+  "fSwimRunAthleticsMult": 0.1,
+  "fSwimRunBase": 0.5
+ },
+ "inputs": {
+  "acrobatics": 30,
+  "athletics": 30,
+  "encumbrance": 0.0,
+  "fatigue_cur": 100.0,
+  "fatigue_max": 100.0,
+  "sneaking": false,
+  "speed": 50,
+  "swift_swim": 0.0
+ },
+ "results": {
+  "air_control_factor": 0.65,
+  "capsule_half_height": 66.5,
+  "capsule_radius": 29.28,
+  "eye_height": 124.0,
+  "gravity": 627.1216097664001,
+  "jump_velocity": 299.0405365888,
+  "max_slope_deg": 46.0,
+  "moving_jump_horizontal": 211.4216593682816,
+  "moving_jump_vertical": 211.4216593682816,
+  "run_speed": 307.5,
+  "step_down": 62.0,
+  "step_up": 34.0,
+  "swim_run_speed": 162.975,
+  "swim_walk_speed": 79.5,
+  "walk_speed": 150.0
+ }
+}

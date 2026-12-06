@@ -1,0 +1,5356 @@
+{
+ "inventories": [
+  {
+   "inventory": [
+    {
+     "count": 1,
+     "id": "common_shirt"
+    },
+    {
+     "count": 1,
+     "id": "iron longsword"
+    },
+    {
+     "count": 2,
+     "id": "common_shirt"
+    }
+   ],
+   "npc": "ex_levi_npc_00",
+   "picks": [
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "common_shirt",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "iron longsword",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    },
+    {
+     "count": 2,
+     "depth": 0,
+     "id": "common_shirt",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "resolved": [
+    {
+     "count": 3,
+     "id": "common_shirt"
+    },
+    {
+     "count": 1,
+     "id": "iron longsword"
+    }
+   ],
+   "seed": "5301351219376396308",
+   "state": "5301351219376396308"
+  },
+  {
+   "inventory": [
+    {
+     "count": 3,
+     "id": "ex_i_two"
+    },
+    {
+     "count": 1,
+     "id": "common_ring_04"
+    }
+   ],
+   "npc": "ex_levi_npc_01",
+   "picks": [
+    {
+     "count": 3,
+     "depth": 0,
+     "id": "iron helmet",
+     "kind": "item",
+     "list": "ex_i_two",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "common_ring_04",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "resolved": [
+    {
+     "count": 3,
+     "id": "iron helmet"
+    },
+    {
+     "count": 1,
+     "id": "common_ring_04"
+    }
+   ],
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873"
+  },
+  {
+   "inventory": [
+    {
+     "count": 6,
+     "id": "ex_i_gold"
+    },
+    {
+     "count": 1,
+     "id": "welding soap"
+    }
+   ],
+   "npc": "ex_levi_npc_02",
+   "picks": [
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "welding soap",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "resolved": [
+    {
+     "count": 6,
+     "id": "Gold_001"
+    },
+    {
+     "count": 1,
+     "id": "welding soap"
+    }
+   ],
+   "seed": "5301353418399652730",
+   "state": "12982722734311173238"
+  },
+  {
+   "inventory": [
+    {
+     "count": 2,
+     "id": "ex_i_none"
+    },
+    {
+     "count": 1,
+     "id": "ex_i_high"
+    }
+   ],
+   "npc": "ex_levi_npc_03",
+   "picks": [
+    {
+     "count": 2,
+     "depth": 0,
+     "id": "",
+     "kind": "none",
+     "list": "ex_i_none",
+     "why": "chance_none"
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "",
+     "kind": "none",
+     "list": "ex_i_high",
+     "why": "no_entry_for_level"
+    }
+   ],
+   "resolved": [],
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295"
+  },
+  {
+   "inventory": [
+    {
+     "count": 1,
+     "id": "ex_i_nested"
+    },
+    {
+     "count": 1,
+     "id": "ex_i_broken"
+    },
+    {
+     "count": 4,
+     "id": "no_such_item"
+    }
+   ],
+   "npc": "ex_levi_npc_04",
+   "picks": [
+    {
+     "count": 1,
+     "depth": 1,
+     "id": "iron helmet",
+     "kind": "item",
+     "list": "ex_i_nested",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "",
+     "kind": "fail",
+     "list": "ex_i_broken",
+     "why": "missing_record"
+    },
+    {
+     "count": 4,
+     "depth": 0,
+     "id": "no_such_item",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "resolved": [
+    {
+     "count": 1,
+     "id": "iron helmet"
+    },
+    {
+     "count": 4,
+     "id": "no_such_item"
+    }
+   ],
+   "seed": "5301346821329883464",
+   "state": "18365403516140419526"
+  },
+  {
+   "inventory": [
+    {
+     "count": 20,
+     "id": "ex_i_gold"
+    },
+    {
+     "count": 1,
+     "id": "ex_i_each_all"
+    },
+    {
+     "count": 2,
+     "id": "ex_i_low"
+    }
+   ],
+   "npc": "ex_levi_npc_05",
+   "picks": [
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "iron helmet",
+     "kind": "item",
+     "list": "ex_i_each_all",
+     "why": ""
+    },
+    {
+     "count": 2,
+     "depth": 0,
+     "id": "fur boots",
+     "kind": "item",
+     "list": "ex_i_low",
+     "why": ""
+    }
+   ],
+   "resolved": [
+    {
+     "count": 20,
+     "id": "Gold_001"
+    },
+    {
+     "count": 1,
+     "id": "iron helmet"
+    },
+    {
+     "count": 2,
+     "id": "fur boots"
+    }
+   ],
+   "seed": "5301347920841511675",
+   "state": "8870709980904351383"
+  },
+  {
+   "inventory": [
+    {
+     "count": 0,
+     "id": "ex_i_two"
+    },
+    {
+     "count": 0,
+     "id": "ex_i_gold"
+    },
+    {
+     "count": 0,
+     "id": "common_shirt"
+    },
+    {
+     "count": 1,
+     "id": "fur boots"
+    }
+   ],
+   "npc": "ex_levi_npc_06",
+   "picks": [
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "fur boots",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "resolved": [
+    {
+     "count": 1,
+     "id": "fur boots"
+    }
+   ],
+   "seed": "5301349020353139886",
+   "state": "5301349020353139886"
+  },
+  {
+   "inventory": [
+    {
+     "count": 4,
+     "id": "ex_i_each"
+    },
+    {
+     "count": 1,
+     "id": "a book"
+    }
+   ],
+   "npc": "ex_levi_npc_07",
+   "picks": [
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "fur boots",
+     "kind": "item",
+     "list": "ex_i_each",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "iron helmet",
+     "kind": "item",
+     "list": "ex_i_each",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "iron helmet",
+     "kind": "item",
+     "list": "ex_i_each",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "iron helmet",
+     "kind": "item",
+     "list": "ex_i_each",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "a book",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "resolved": [
+    {
+     "count": 1,
+     "id": "fur boots"
+    },
+    {
+     "count": 3,
+     "id": "iron helmet"
+    },
+    {
+     "count": 1,
+     "id": "a book"
+    }
+   ],
+   "seed": "5301350119864768097",
+   "state": "4273348305902597897"
+  },
+  {
+   "inventory": [
+    {
+     "count": -4,
+     "id": "ex_i_gold_once"
+    },
+    {
+     "count": 6,
+     "id": "common_ring_04"
+    },
+    {
+     "count": -2,
+     "id": "common_ring_04"
+    }
+   ],
+   "npc": "ex_levi_npc_08",
+   "picks": [
+    {
+     "count": -4,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold_once",
+     "why": ""
+    },
+    {
+     "count": 6,
+     "depth": 0,
+     "id": "common_ring_04",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    },
+    {
+     "count": -2,
+     "depth": 0,
+     "id": "common_ring_04",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "resolved": [
+    {
+     "count": -4,
+     "id": "Gold_001"
+    },
+    {
+     "count": 4,
+     "id": "common_ring_04"
+    }
+   ],
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974"
+  },
+  {
+   "inventory": [
+    {
+     "count": -3,
+     "id": "ex_i_gold"
+    },
+    {
+     "count": -1,
+     "id": "ex_i_two"
+    },
+    {
+     "count": 2,
+     "id": "iron longsword"
+    }
+   ],
+   "npc": "ex_levi_npc_09",
+   "picks": [
+    {
+     "count": -1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": -1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": -1,
+     "depth": 0,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_gold",
+     "why": ""
+    },
+    {
+     "count": -1,
+     "depth": 0,
+     "id": "fur boots",
+     "kind": "item",
+     "list": "ex_i_two",
+     "why": ""
+    },
+    {
+     "count": 2,
+     "depth": 0,
+     "id": "iron longsword",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "resolved": [
+    {
+     "count": -3,
+     "id": "Gold_001"
+    },
+    {
+     "count": -1,
+     "id": "fur boots"
+    },
+    {
+     "count": 2,
+     "id": "iron longsword"
+    }
+   ],
+   "seed": "5301343522794998831",
+   "state": "4273341708832828631"
+  },
+  {
+   "inventory": [
+    {
+     "count": 5,
+     "id": "ex_i_nested_each"
+    }
+   ],
+   "npc": "ex_levi_npc_10",
+   "picks": [
+    {
+     "count": 5,
+     "depth": 1,
+     "id": "Gold_001",
+     "kind": "item",
+     "list": "ex_i_nested_each",
+     "why": ""
+    }
+   ],
+   "resolved": [
+    {
+     "count": 5,
+     "id": "Gold_001"
+    }
+   ],
+   "seed": "5302342978864853405",
+   "state": "14011714108738544113"
+  }
+ ],
+ "items": [
+  {
+   "id": "iron helmet",
+   "record": "ARMO"
+  },
+  {
+   "id": "fur boots",
+   "record": "CLOT"
+  },
+  {
+   "id": "chitin greaves",
+   "record": "ARMO"
+  },
+  {
+   "id": "common_shirt",
+   "record": "CLOT"
+  },
+  {
+   "id": "common_ring_04",
+   "record": "CLOT"
+  },
+  {
+   "id": "iron longsword",
+   "record": "WEAP"
+  },
+  {
+   "id": "Gold_001",
+   "record": "MISC"
+  },
+  {
+   "id": "welding soap",
+   "record": "MISC"
+  },
+  {
+   "id": "a book",
+   "record": "BOOK"
+  }
+ ],
+ "lists": [
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "iron helmet",
+     "level": 1
+    },
+    {
+     "id": "fur boots",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d450900000065785f695f74776f004441544104000000000000004e4e414d0100000000494e44580400000002000000494e414d0c00000069726f6e2068656c6d657400494e5456020000000100494e414d0a00000066757220626f6f747300494e5456020000000100",
+   "id": "ex_i_two"
+  },
+  {
+   "chance_none": 100,
+   "entries": [
+    {
+     "id": "iron helmet",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d450a00000065785f695f6e6f6e65004441544104000000000000004e4e414d0100000064494e44580400000001000000494e414d0c00000069726f6e2068656c6d657400494e5456020000000100",
+   "id": "ex_i_none"
+  },
+  {
+   "chance_none": 25,
+   "entries": [
+    {
+     "id": "fur boots",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d450d00000065785f695f71756172746572004441544104000000000000004e4e414d0100000019494e44580400000001000000494e414d0a00000066757220626f6f747300494e5456020000000100",
+   "id": "ex_i_quarter"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "chitin greaves",
+     "level": 5
+    },
+    {
+     "id": "common_ring_04",
+     "level": 7
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d450a00000065785f695f68696768004441544104000000000000004e4e414d0100000000494e44580400000002000000494e414d0f00000063686974696e206772656176657300494e5456020000000500494e414d0f000000636f6d6d6f6e5f72696e675f303400494e5456020000000700",
+   "id": "ex_i_high"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "iron helmet",
+     "level": 1
+    },
+    {
+     "id": "fur boots",
+     "level": 1
+    },
+    {
+     "id": "chitin greaves",
+     "level": 5
+    }
+   ],
+   "flags": 2,
+   "flags_named": {
+    "all_levels": true,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d450900000065785f695f616c6c004441544104000000020000004e4e414d0100000000494e44580400000003000000494e414d0c00000069726f6e2068656c6d657400494e5456020000000100494e414d0a00000066757220626f6f747300494e5456020000000100494e414d0f00000063686974696e206772656176657300494e5456020000000500",
+   "id": "ex_i_all"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "iron helmet",
+     "level": 1
+    },
+    {
+     "id": "fur boots",
+     "level": 1
+    },
+    {
+     "id": "chitin greaves",
+     "level": 5
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d450900000065785f695f6c6f77004441544104000000000000004e4e414d0100000000494e44580400000003000000494e414d0c00000069726f6e2068656c6d657400494e5456020000000100494e414d0a00000066757220626f6f747300494e5456020000000100494e414d0f00000063686974696e206772656176657300494e5456020000000500",
+   "id": "ex_i_low"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "iron helmet",
+     "level": 1
+    },
+    {
+     "id": "fur boots",
+     "level": 1
+    },
+    {
+     "id": "chitin greaves",
+     "level": 5
+    }
+   ],
+   "flags": 1,
+   "flags_named": {
+    "all_levels": false,
+    "each": true,
+    "other": []
+   },
+   "hex": "4e414d450a00000065785f695f65616368004441544104000000010000004e4e414d0100000000494e44580400000003000000494e414d0c00000069726f6e2068656c6d657400494e5456020000000100494e414d0a00000066757220626f6f747300494e5456020000000100494e414d0f00000063686974696e206772656176657300494e5456020000000500",
+   "id": "ex_i_each"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "iron helmet",
+     "level": 1
+    },
+    {
+     "id": "fur boots",
+     "level": 1
+    },
+    {
+     "id": "chitin greaves",
+     "level": 5
+    }
+   ],
+   "flags": 3,
+   "flags_named": {
+    "all_levels": true,
+    "each": true,
+    "other": []
+   },
+   "hex": "4e414d450e00000065785f695f656163685f616c6c004441544104000000030000004e4e414d0100000000494e44580400000003000000494e414d0c00000069726f6e2068656c6d657400494e5456020000000100494e414d0a00000066757220626f6f747300494e5456020000000100494e414d0f00000063686974696e206772656176657300494e5456020000000500",
+   "id": "ex_i_each_all"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "welding soap",
+     "level": 0
+    },
+    {
+     "id": "chitin greaves",
+     "level": 5
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d450a00000065785f695f7a65726f004441544104000000000000004e4e414d0100000000494e44580400000002000000494e414d0d00000077656c64696e6720736f617000494e5456020000000000494e414d0f00000063686974696e206772656176657300494e5456020000000500",
+   "id": "ex_i_zero"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "ex_i_two",
+     "level": 1
+    },
+    {
+     "id": "chitin greaves",
+     "level": 5
+    }
+   ],
+   "flags": 2,
+   "flags_named": {
+    "all_levels": true,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d450c00000065785f695f6e6573746564004441544104000000020000004e4e414d0100000000494e44580400000002000000494e414d0900000065785f695f74776f00494e5456020000000100494e414d0f00000063686974696e206772656176657300494e5456020000000500",
+   "id": "ex_i_nested"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "ex_i_none",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d451100000065785f695f6e65737465645f6e6f6e65004441544104000000000000004e4e414d0100000000494e44580400000001000000494e414d0a00000065785f695f6e6f6e6500494e5456020000000100",
+   "id": "ex_i_nested_none"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "no_such_item",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d450c00000065785f695f62726f6b656e004441544104000000000000004e4e414d0100000000494e44580400000001000000494e414d0d0000006e6f5f737563685f6974656d00494e5456020000000100",
+   "id": "ex_i_broken"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "ex_i_cycle",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d450b00000065785f695f6379636c65004441544104000000000000004e4e414d0100000000494e44580400000001000000494e414d0b00000065785f695f6379636c6500494e5456020000000100",
+   "id": "ex_i_cycle"
+  },
+  {
+   "chance_none": 0,
+   "entries": [],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d450b00000065785f695f656d707479004441544104000000000000004e4e414d0100000000494e44580400000000000000",
+   "id": "ex_i_empty"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "Gold_001",
+     "level": 1
+    }
+   ],
+   "flags": 1,
+   "flags_named": {
+    "all_levels": false,
+    "each": true,
+    "other": []
+   },
+   "hex": "4e414d450a00000065785f695f676f6c64004441544104000000010000004e4e414d0100000000494e44580400000001000000494e414d09000000476f6c645f30303100494e5456020000000100",
+   "id": "ex_i_gold"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "Gold_001",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d450f00000065785f695f676f6c645f6f6e6365004441544104000000000000004e4e414d0100000000494e44580400000001000000494e414d09000000476f6c645f30303100494e5456020000000100",
+   "id": "ex_i_gold_once"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "ex_i_gold",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "flags_named": {
+    "all_levels": false,
+    "each": false,
+    "other": []
+   },
+   "hex": "4e414d451100000065785f695f6e65737465645f65616368004441544104000000000000004e4e414d0100000000494e44580400000001000000494e414d0a00000065785f695f676f6c6400494e5456020000000100",
+   "id": "ex_i_nested_each"
+  }
+ ],
+ "picks": [
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_two",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "16702066038699594793",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "16702067138211223004",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "16702068237722851215",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "16702069337234479426",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "16702061640653081949",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "16702062740164710160",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "16702063839676338371",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "16702064939187966582",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "16702057242606569105",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "16702058342118197316",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "16703057798188051890",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "16702066038699594793",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "16702067138211223004",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "16702068237722851215",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "16702069337234479426",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "16702061640653081949",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "16702062740164710160",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "16702063839676338371",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "16702064939187966582",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "16702057242606569105",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "16702058342118197316",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_none",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "16703057798188051890",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "16702067138211223004",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "16702067138211223004",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_quarter",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "16702066038699594793",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "16702067138211223004",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "16702068237722851215",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "16702069337234479426",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "16702061640653081949",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "16702062740164710160",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "16702063839676338371",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "16702064939187966582",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "16702057242606569105",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "16702058342118197316",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "16703057798188051890",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_high",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_all",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_low",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_each_all",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "welding soap",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "welding soap",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "welding soap",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "welding soap",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "welding soap",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "welding soap",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "welding soap",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "welding soap",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "welding soap",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "welding soap",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "welding soap",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_zero",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "14010722349250087016",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "14010723448761715227",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "14010724548273343438",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "14010725647784971649",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "14010717951203574172",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "14010719050715202383",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "14010720150226830594",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "14010721249738458805",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "14010713553157061328",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "14010714652668689539",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "14011714108738544113",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "14010722349250087016",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "14010723448761715227",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "14010725647784971649",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "14010717951203574172",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "iron helmet",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "14010713553157061328",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "fur boots",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "14010714652668689539",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "chitin greaves",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "2610007529926888531",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "2610008629438516742",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "2610009728950144953",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "2610010828461773164",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "2610003131880375687",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "2610004231392003898",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "2610005330903632109",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "2610006430415260320",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "2609998733833862843",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "2609999833345491054",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "2610999289415345628",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "2610007529926888531",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "2610008629438516742",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "2610009728950144953",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "2610010828461773164",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "2610003131880375687",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "2610004231392003898",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "2610005330903632109",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "2610006430415260320",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "2609998733833862843",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "2609999833345491054",
+   "why": "chance_none"
+  },
+  {
+   "depth": 1,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_nested_none",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "2610999289415345628",
+   "why": "chance_none"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": "missing_record"
+  },
+  {
+   "depth": 0,
+   "id": "no_such_item",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_broken",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": "missing_record"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "1189343963527715508",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "1189345063039343719",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "1189346162550971930",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "1189347262062600141",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "1189339565481202664",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "1189340664992830875",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "1189341764504459086",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "1189342864016087297",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "1189335167434689820",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "1189336266946318031",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 1,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "1190335723016172605",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "1189343963527715508",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "1189345063039343719",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "1189346162550971930",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "1189347262062600141",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "1189339565481202664",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "1189340664992830875",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "1189341764504459086",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "1189342864016087297",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "1189335167434689820",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "1189336266946318031",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 15,
+   "id": "ex_i_cycle",
+   "kind": "fail",
+   "level": 6,
+   "list": "ex_i_cycle",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "1190335723016172605",
+   "why": "list_cycle"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "16702066038699594793",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "16702067138211223004",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "16702068237722851215",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "16702069337234479426",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "16702061640653081949",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "16702062740164710160",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "16702063839676338371",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "16702064939187966582",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "16702057242606569105",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "16702058342118197316",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 1,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "16703057798188051890",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "16702066038699594793",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "16702067138211223004",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "16702068237722851215",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "16702069337234479426",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "16702061640653081949",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "16702062740164710160",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "16702063839676338371",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "16702064939187966582",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "16702057242606569105",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "16702058342118197316",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "",
+   "kind": "none",
+   "level": 6,
+   "list": "ex_i_empty",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "16703057798188051890",
+   "why": "no_entry_for_level"
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "9656036784313241662",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "9656037883824869873",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "9656038983336498084",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "9656040082848126295",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "9656032386266728818",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "9656033485778357029",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "9656034585289985240",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "9656035684801613451",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "9656027988220215974",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "9656029087731844185",
+   "why": ""
+  },
+  {
+   "depth": 0,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_gold_once",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "9657028543801698759",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "14010722349250087016",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "14010723448761715227",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "14010724548273343438",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "14010725647784971649",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "14010717951203574172",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "14010719050715202383",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "14010720150226830594",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "14010721249738458805",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "14010713553157061328",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "14010714652668689539",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 1,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "14011714108738544113",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_00",
+   "seed": "5301351219376396308",
+   "state": "14010722349250087016",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_01",
+   "seed": "5301352318888024519",
+   "state": "14010723448761715227",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_02",
+   "seed": "5301353418399652730",
+   "state": "14010724548273343438",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_03",
+   "seed": "5301354517911280941",
+   "state": "14010725647784971649",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_04",
+   "seed": "5301346821329883464",
+   "state": "14010717951203574172",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_05",
+   "seed": "5301347920841511675",
+   "state": "14010719050715202383",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_06",
+   "seed": "5301349020353139886",
+   "state": "14010720150226830594",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_07",
+   "seed": "5301350119864768097",
+   "state": "14010721249738458805",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_08",
+   "seed": "5301342423283370620",
+   "state": "14010713553157061328",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_09",
+   "seed": "5301343522794998831",
+   "state": "14010714652668689539",
+   "why": ""
+  },
+  {
+   "depth": 1,
+   "id": "Gold_001",
+   "kind": "item",
+   "level": 6,
+   "list": "ex_i_nested_each",
+   "npc": "ex_levi_npc_10",
+   "seed": "5302342978864853405",
+   "state": "14011714108738544113",
+   "why": ""
+  }
+ ],
+ "rng": [
+  {
+   "next": [
+    "9080663939675094784",
+    "632214990046988481",
+    "10096125143048499497",
+    "2242624024096873306"
+   ],
+   "npc": "ex_levi_npc_00",
+   "roll0to99": [
+    11,
+    90,
+    28,
+    81
+   ],
+   "roll_dice": [
+    {
+     "count": 1,
+     "value": 0
+    },
+    {
+     "count": 2,
+     "value": 0
+    },
+    {
+     "count": 3,
+     "value": 1
+    },
+    {
+     "count": 6,
+     "value": 1
+    },
+    {
+     "count": 100,
+     "value": 98
+    }
+   ],
+   "seed": "5301351219376396308"
+  },
+  {
+   "next": [
+    "4608180894040699032",
+    "8732274799176567446",
+    "3402724020160481129",
+    "1034565281726622801"
+   ],
+   "npc": "ex_levi_npc_01",
+   "roll0to99": [
+    24,
+    95,
+    23,
+    16
+   ],
+   "roll_dice": [
+    {
+     "count": 1,
+     "value": 0
+    },
+    {
+     "count": 2,
+     "value": 1
+    },
+    {
+     "count": 3,
+     "value": 1
+    },
+    {
+     "count": 6,
+     "value": 2
+    },
+    {
+     "count": 100,
+     "value": 88
+    }
+   ],
+   "seed": "5301352318888024519"
+  },
+  {
+   "next": [
+    "5330403254077973224",
+    "13689479189409293709",
+    "5446294757635647991",
+    "8291201997014272389"
+   ],
+   "npc": "ex_levi_npc_02",
+   "roll0to99": [
+    59,
+    76,
+    45,
+    16
+   ],
+   "roll_dice": [
+    {
+     "count": 1,
+     "value": 0
+    },
+    {
+     "count": 2,
+     "value": 0
+    },
+    {
+     "count": 3,
+     "value": 2
+    },
+    {
+     "count": 6,
+     "value": 2
+    },
+    {
+     "count": 100,
+     "value": 19
+    }
+   ],
+   "seed": "5301353418399652730"
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "actor": "fargoth",
+ "actor_topics": [
+  "bitter coast region",
+  "ring"
+ ],
+ "cell": "Seyda Neen, Census Office",
+ "esm": "esm/dialogue.esm",
+ "esm_session": "esm/dialogue_session.esm",
+ "greeting_text": "My silver ring is missing. Could you help me find it?",
+ "npc": {
+  "class": "Commoner",
+  "disposition": 50,
+  "faction": "",
+  "id": "fargoth",
+  "level": 2,
+  "name": "Fargoth",
+  "race": "Wood Elf"
+ },
+ "player": {
+  "class": "Battlemage",
+  "factions": [],
+  "female": false,
+  "level": 1,
+  "name": "Terun Marbrus",
+  "race": "Dark Elf"
+ },
+ "steps": [
+  {
+   "action": "start",
+   "choices": [],
+   "disposition": 50,
+   "entry": {
+    "kind": "Greeting",
+    "runs": [
+     {
+      "kind": "plain",
+      "text": "My silver ",
+      "topic": null
+     },
+     {
+      "kind": "keyword",
+      "text": "ring",
+      "topic": "ring"
+     },
+     {
+      "kind": "plain",
+      "text": " is missing. Could you help me find it?",
+      "topic": null
+     }
+    ],
+    "substituted": "My silver ring is missing. Could you help me find it?",
+    "text": "My silver ring is missing. Could you help me find it?"
+   },
+   "greeting_info": "sg1",
+   "greeting_topic": "Greeting 1",
+   "learnt": [
+    "ring"
+   ],
+   "notes": {
+    "add_topics": [
+     "bitter coast region"
+    ],
+    "choices": [],
+    "goodbye": false,
+    "not_done": []
+   },
+   "npc": "Fargoth",
+   "topics": [
+    "bitter coast region",
+    "ring"
+   ]
+  },
+  {
+   "action": "ask",
+   "choices": [],
+   "entry": {
+    "kind": "Answer",
+    "runs": [
+     {
+      "kind": "plain",
+      "text": "The factionless answer.",
+      "topic": null
+     }
+    ],
+    "substituted": "The factionless answer.",
+    "text": "The factionless answer."
+   },
+   "heading": {
+    "kind": "Topic",
+    "runs": [
+     {
+      "kind": "plain",
+      "text": "bitter coast region",
+      "topic": null
+     }
+    ],
+    "substituted": "bitter coast region",
+    "text": "bitter coast region"
+   },
+   "info": "bc2",
+   "learnt": [],
+   "notes": {
+    "add_topics": [],
+    "choices": [],
+    "goodbye": false,
+    "not_done": []
+   },
+   "title": "bitter coast region",
+   "topic": "bitter coast region",
+   "topics": [
+    "bitter coast region",
+    "ring"
+   ]
+  },
+  {
+   "action": "ask",
+   "choices": [
+    {
+     "number": 1,
+     "text": "No, sorry."
+    },
+    {
+     "number": 2,
+     "text": "Yes, here take it."
+    }
+   ],
+   "entry": {
+    "kind": "Answer",
+    "runs": [
+     {
+      "kind": "plain",
+      "text": "My ",
+      "topic": null
+     },
+     {
+      "kind": "keyword",
+      "text": "ring",
+      "topic": "ring"
+     },
+     {
+      "kind": "plain",
+      "text": " is missing. Have you come across it, Terun Marbrus?",
+      "topic": null
+     }
+    ],
+    "substituted": "My ring is missing. Have you come across it, Terun Marbrus?",
+    "text": "My ring is missing. Have you come across it, %PCName?"
+   },
+   "heading": {
+    "kind": "Topic",
+    "runs": [
+     {
+      "kind": "plain",
+      "text": "ring",
+      "topic": null
+     }
+    ],
+    "substituted": "ring",
+    "text": "ring"
+   },
+   "info": "sr3",
+   "learnt": [],
+   "notes": {
+    "add_topics": [],
+    "choices": [
+     {
+      "number": 1,
+      "text": "No, sorry."
+     },
+     {
+      "number": 2,
+      "text": "Yes, here take it."
+     }
+    ],
+    "goodbye": false,
+    "not_done": [
+     "Journal MS_FargothRing 10"
+    ]
+   },
+   "title": "ring",
+   "topic": "ring",
+   "topics": [
+    "bitter coast region",
+    "ring"
+   ]
+  },
+  {
+   "action": "choose",
+   "choices": [],
+   "entry": {
+    "kind": "Choice",
+    "runs": [
+     {
+      "kind": "plain",
+      "text": "You don't have my ",
+      "topic": null
+     },
+     {
+      "kind": "keyword",
+      "text": "ring",
+      "topic": "ring"
+     },
+     {
+      "kind": "plain",
+      "text": ", Terun Marbrus.",
+      "topic": null
+     }
+    ],
+    "substituted": "You don't have my ring, Terun Marbrus.",
+    "text": "You don't have my ring, %PCName."
+   },
+   "info": "sr2",
+   "learnt": [],
+   "notes": {
+    "add_topics": [],
+    "choices": [],
+    "goodbye": false,
+    "not_done": [
+     "moddisposition -5"
+    ]
+   },
+   "number": 2,
+   "topic": "ring",
+   "topics": [
+    "bitter coast region",
+    "ring"
+   ]
+  },
+  {
+   "action": "goodbye",
+   "choices": [],
+   "learnt": [],
+   "notes": {
+    "add_topics": [],
+    "choices": [],
+    "goodbye": false,
+    "not_done": []
+   },
+   "topics": [
+    "bitter coast region",
+    "ring"
+   ]
+  }
+ ],
+ "variables": {
+  "actionactivate": null,
+  "actionback": null,
+  "actioncrouch": null,
+  "actionforward": null,
+  "actionjournal": null,
+  "actionjump": null,
+  "actionmenumode": null,
+  "actionnextspell": null,
+  "actionnextweapon": null,
+  "actionprevspell": null,
+  "actionprevweapon": null,
+  "actionreadyitem": null,
+  "actionreadymagic": null,
+  "actionrestmenu": null,
+  "actionrun": null,
+  "actionslideleft": null,
+  "actionslideright": null,
+  "actiontogglerun": null,
+  "actionuse": null,
+  "cell": "Seyda Neen, Census Office",
+  "class": "Commoner",
+  "faction": null,
+  "name": "Fargoth",
+  "nextpcrank": null,
+  "pcclass": "Battlemage",
+  "pccrimelevel": "0",
+  "pcname": "Terun Marbrus",
+  "pcnextrank": null,
+  "pcrace": "Dark Elf",
+  "pcrank": null,
+  "race": "Wood Elf",
+  "rank": null
+ }
+}

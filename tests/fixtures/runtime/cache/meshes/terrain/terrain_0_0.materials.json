@@ -1,0 +1,11 @@
+{
+ "slots": {
+  "mw_aaaaaaaaaaaa": {
+   "alpha": "opaque",
+   "alpha_threshold": null,
+   "texture": "tx_fixture.tga",
+   "two_sided": false,
+   "vertex_colors": true
+  }
+ }
+}

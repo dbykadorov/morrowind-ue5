@@ -1,0 +1,611 @@
+#include "Game/MwWalkPawn.h"
+#include "Data/MwCoords.h"
+#include "Data/MwSoundRules.h"
+#include "World/MwSound.h"
+#include "Game/MwDoorLook.h"
+#include "Game/MwActivate.h"
+#include "Camera/CameraComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Data/MwWalkRules.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "Game/MwCellListWidget.h"
+#include "UI/MwUiSubsystem.h"
+#include "Game/MwGameMode.h"
+#include "Game/MwWalkMovement.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
+#include "InputAction.h"
+#include "InputMappingContext.h"
+#include "InputModifiers.h"
+#include "MwLog.h"
+#include "World/MwWorldSubsystem.h"
+#include "World/MwSaveGame.h"
+#include "Data/MwGrowth.h"
+#include "Game/MwGameInstance.h"
+#include "World/MwWorldState.h"
+
+namespace
+{
+	void MapWalkMove(UInputMappingContext* Mapping, UInputAction* Action, FKey Key, int32 Axis, bool bNegate)
+	{
+		FEnhancedActionKeyMapping& M = Mapping->MapKey(Action, Key);
+		if (Axis != 0)
+		{
+			UInputModifierSwizzleAxis* Swizzle = NewObject<UInputModifierSwizzleAxis>(Mapping);
+			Swizzle->Order = Axis == 1 ? EInputAxisSwizzle::YXZ : EInputAxisSwizzle::ZYX;
+			M.Modifiers.Add(Swizzle);
+		}
+		if (bNegate)
+		{
+			M.Modifiers.Add(NewObject<UInputModifierNegate>(Mapping));
+		}
+	}
+}
+
+AMwWalkPawn::AMwWalkPawn(const FObjectInitializer& ObjectInitializer)
+	// Swimming without a water volume of the engine (Game/MwWalkMovement.h).
+	: Super(ObjectInitializer.SetDefaultSubobjectClass<UMwWalkMovement>(ACharacter::CharacterMovementComponentName))
+{
+	PrimaryActorTick.bCanEverTick = true;
+	bUseControllerRotationYaw = true;
+
+	const MwWalkRules::PlayerResultsCm R = MwWalkRules::DefaultPlayerCm(MwWalkRules::Gmsts{}, MwWalkRules::PlayerInputs{});
+	CapsuleHalfHeightCm = R.CapsuleHalfHeight;
+	WalkSpeedCm = R.WalkSpeed;
+	RunSpeedCm = R.RunSpeed;
+	SwimWalkSpeedCm = R.SwimWalkSpeed;
+	SwimRunSpeedCm = R.SwimRunSpeed;
+	JumpVelocityCm = R.JumpVelocity;
+	GravityCm = R.Gravity;
+	StepUpCm = R.StepUp;
+	MaxSlopeDeg = R.MaxSlopeDeg;
+	AirControlFactorVal = R.AirControlFactor;
+
+	GetCapsuleComponent()->SetCapsuleSize(R.CapsuleRadius, R.CapsuleHalfHeight);
+	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
+	Camera->SetupAttachment(GetCapsuleComponent());
+	const double EyeOffset = R.EyeHeight - R.CapsuleHalfHeight;
+	Camera->SetRelativeLocation(FVector(0.0f, 0.0f, EyeOffset));
+	Camera->bUsePawnControlRotation = true;
+
+	UCharacterMovementComponent* MoveComp = GetCharacterMovement();
+	if (MoveComp)
+	{
+		MoveComp->MaxWalkSpeed = static_cast<float>(WalkSpeedCm);
+		MoveComp->MaxSwimSpeed = static_cast<float>(SwimWalkSpeedCm);
+		// Without input the swimmer stops in about a second instead of drifting on.
+		MoveComp->BrakingDecelerationSwimming = static_cast<float>(SwimWalkSpeedCm);
+		MoveComp->JumpZVelocity = static_cast<float>(JumpVelocityCm);
+		MoveComp->GravityScale = static_cast<float>(GravityCm / 980.0);
+		MoveComp->MaxStepHeight = static_cast<float>(StepUpCm);
+		MoveComp->SetWalkableFloorAngle(static_cast<float>(MaxSlopeDeg));
+		MoveComp->AirControl = AirControlFactorVal;
+	}
+}
+
+void AMwWalkPawn::BeginPlay()
+{
+	Super::BeginPlay();
+	if (UCharacterMovementComponent* MoveComp = GetCharacterMovement())
+	{
+		MoveComp->SetMovementMode(MOVE_None);
+	}
+}
+
+void AMwWalkPawn::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	UCharacterMovementComponent* MoveComp = GetCharacterMovement();
+	if (!MoveComp)
+	{
+		return;
+	}
+	if (MoveComp->MovementMode == MOVE_None)
+	{
+		if (UMwWorldSubsystem* Sub = GetWorld()->GetSubsystem<UMwWorldSubsystem>())
+		{
+			if (Sub->IsSolidAt(GetActorLocation()))
+			{
+				MoveComp->SetMovementMode(MOVE_Falling);
+			}
+		}
+	}
+	if (WaterLevelZ.IsSet())
+	{
+		// The swim level of OpenMW (MwWalkRules::SwimCentreZ): the water over 0.9 of the height swims the pawn.
+		const double CenterZ = GetActorLocation().Z;
+		if (MoveComp->MovementMode == MOVE_Walking || MoveComp->MovementMode == MOVE_Falling)
+		{
+			if (MwWalkRules::StartsSwimming(CenterZ, WaterLevelZ.GetValue(), CapsuleHalfHeightCm))
+			{
+				// The fall ends in the water: its speed down does not carry the pawn to the bottom.
+				MoveComp->Velocity.Z *= 0.25;
+				MoveComp->SetMovementMode(MOVE_Swimming);
+			}
+		}
+		if (MoveComp->MovementMode == MOVE_Swimming)
+		{
+			if (MwWalkRules::LeavesWater(CenterZ, WaterLevelZ.GetValue(), CapsuleHalfHeightCm))
+			{
+				MoveComp->SetMovementMode(MOVE_Falling);
+			}
+		}
+	}
+	// Fall recovery
+	if (MoveComp->MovementMode == MOVE_Walking)
+	{
+		const double CurZ = GetActorLocation().Z;
+		if (!LastStableLocation.IsZero())
+		{
+			const double LastZ = LastStableLocation.Z;
+			if (CurZ < LastZ - 20000.0)
+			{
+				SetActorLocation(LastStableLocation, false, nullptr, ETeleportType::TeleportPhysics);
+				MoveComp->SetMovementMode(MOVE_Falling);
+				UE_LOG(LogMw, Warning, TEXT("walk pawn fell through, recovered"));
+				++Recoveries;
+			}
+		}
+		LastStableLocation = GetActorLocation();
+	}
+	else
+	{
+		LastStableLocation = GetActorLocation();
+	}
+	{
+		// Steps (runtime step 12). There is no walk animation yet to time them: one step per stride of the way made.
+		constexpr double StrideCm = 64.0 * MwCoords::UnitsToCm;
+		const FVector Here = GetActorLocation();
+		const bool bSwimming = MoveComp->MovementMode == MOVE_Swimming;
+		const bool bOnGround = MoveComp->IsMovingOnGround();
+		UMwSoundSubsystem* Sounds = GetGameInstance() ? GetGameInstance()->GetSubsystem<UMwSoundSubsystem>() : nullptr;
+		// A jump of the position (a travel, a recovery) is not walked.
+		if (Sounds && bStepLocationSet && (bSwimming || bOnGround) && FVector::Dist(Here, StepLastLocation) < 500.0)
+		{
+			const double Before = StepTravelledCm;
+			StepTravelledCm += FVector::Dist(Here, StepLastLocation);
+			const bool bInWater = WaterLevelZ.IsSet() && Here.Z - CapsuleHalfHeightCm < WaterLevelZ.GetValue();
+			for (int32 Step = MwSoundRules::StepsDue(Before, StepTravelledCm, StrideCm); Step > 0; --Step)
+			{
+				Sounds->PlayStep(MwSoundRules::FootstepSound(StepCount++ % 2 == 0, false, bSwimming, bInWater, bOnGround));
+			}
+		}
+		StepLastLocation = Here;
+		bStepLocationSet = true;
+	}
+	TickGrowth(DeltaSeconds, MoveComp);
+	MoveComp->MaxSwimSpeed = static_cast<float>(bShiftHeld ? SwimRunSpeedCm : SwimWalkSpeedCm);
+	MoveComp->MaxWalkSpeed = static_cast<float>(bShiftHeld ? RunSpeedCm : WalkSpeedCm);
+	MoveComp->JumpZVelocity = static_cast<float>(JumpVelocityCm);
+
+	const AMwGameMode* Mode = GetWorld()->GetAuthGameMode<AMwGameMode>();
+	APlayerController* PC = Cast<APlayerController>(Controller);
+	FMwLookTarget Target;
+	if (Mode && Mode->IsSceneReady())
+	{
+		const FVector From = Camera->GetComponentLocation();
+		const FVector Dir = (Controller ? GetControlRotation() : GetActorRotation()).Vector();
+		Target = MwTraceActivatable(GetWorld(), From, Dir, this);
+	}
+	MwUpdateLook(DoorState, Target, Mode, PC);
+}
+
+void AMwWalkPawn::OnJumped_Implementation()
+{
+	Super::OnJumped_Implementation();
+	bJumpedSinceTick = true;
+}
+
+void AMwWalkPawn::StartScriptRun(float Seconds, int32 Jumps)
+{
+	ScriptRunSeconds = FMath::Max(0.f, Seconds);
+	ScriptRunTotal = ScriptRunSeconds;
+	ScriptJumpsLeft = FMath::Max(0, Jumps);
+	ScriptJumpsTotal = ScriptJumpsLeft;
+	bShiftHeld = ScriptRunSeconds > 0.f;
+	UMwGameInstance* Instance = Cast<UMwGameInstance>(GetGameInstance());
+	UMwWorldState* State = Instance ? Instance->GetSubsystem<UMwWorldState>() : nullptr;
+	if (State && Instance->Content.IsValid())
+	{
+		const FMwActorStats& Stats = State->PlayerStats(Instance->Content.Get());
+		ScriptFatigueStart = Stats.Fatigue.Current;
+		ScriptAthleticsStart = State->PlayerProgress().SkillProgress[8];
+		ScriptAcrobaticsStart = State->PlayerProgress().SkillProgress[20];
+		ScriptRunFrom = GetActorLocation();
+		UE_LOG(LogMw, Display, TEXT("run: start %.1f s, %d jump(s), fatigue %.1f/%.1f, run speed %.1f cm/s"),
+			Seconds, Jumps, Stats.Fatigue.Current, Stats.Fatigue.Base, RunSpeedCm);
+	}
+}
+
+void AMwWalkPawn::TickGrowth(float DeltaSeconds, UCharacterMovementComponent* MoveComp)
+{
+	UMwGameInstance* Instance = Cast<UMwGameInstance>(GetGameInstance());
+	UMwWorldState* State = Instance ? Instance->GetSubsystem<UMwWorldState>() : nullptr;
+	if (!State || !Instance->Content.IsValid() || MoveComp->MovementMode == MOVE_None)
+	{
+		bJumpedSinceTick = false;
+		return;
+	}
+	const FMwContent& Content = *Instance->Content;
+
+	// mw.run: forward and Shift held, the jumps spread over the run.
+	if (ScriptRunSeconds > 0.f)
+	{
+		AddMovementInput(FRotator(0.0, GetControlRotation().Yaw, 0.0).Vector(), 1.f);
+		const float Elapsed = ScriptRunTotal - ScriptRunSeconds;
+		if (ScriptJumpsLeft > 0 && MoveComp->IsMovingOnGround()
+			&& Elapsed >= ScriptRunTotal * (ScriptJumpsTotal - ScriptJumpsLeft + 1) / (ScriptJumpsTotal + 1))
+		{
+			Jump();
+			--ScriptJumpsLeft;
+		}
+		ScriptRunSeconds -= DeltaSeconds;
+		if (ScriptRunSeconds <= 0.f)
+		{
+			bShiftHeld = false;
+			const FMwActorStats& Stats = State->PlayerStats(&Content);
+			const FMwLevelProgress& Progress = State->PlayerProgress();
+			UE_LOG(LogMw, Display, TEXT("run: done, fatigue %.1f -> %.1f/%.1f, athletics %d progress %.3f (start %.3f), acrobatics %d progress %.3f (start %.3f), run speed %.1f cm/s, jumps %d, moved %.0f cm, mode %d, move input ignored %d, counters %.2f"),
+				ScriptFatigueStart, Stats.Fatigue.Current, Stats.Fatigue.Base,
+				Stats.Skills[8].Base, Progress.SkillProgress[8], ScriptAthleticsStart,
+				Stats.Skills[20].Base, Progress.SkillProgress[20], ScriptAcrobaticsStart,
+				RunSpeedCm, ScriptJumpsTotal - ScriptJumpsLeft, FVector::Dist2D(GetActorLocation(), ScriptRunFrom),
+				static_cast<int32>(MoveComp->MovementMode), IsMoveInputIgnored() ? 1 : 0, State->PlayerMoveCounters().SecondsRunning);
+		}
+	}
+
+	FMwActorStats& Stats = State->MutablePlayerStats(&Content);
+	const FMwEsmClass* Class = Content.Classes.Find(State->Player().Class.ToLower());
+	const double Weight = State->TotalWeight(Content);
+	if (Class)
+	{
+		FMwMoveSample Sample;
+		Sample.Dt = DeltaSeconds;
+		Sample.bMoving = MoveComp->Velocity.Size2D() > 1.0;
+		Sample.bRunning = bShiftHeld;
+		Sample.bSwimming = MoveComp->MovementMode == MOVE_Swimming;
+		Sample.bJumped = bJumpedSinceTick;
+		const FMwGrowthEvents Events = MwGrowth::TickPlayer(Content, *Class, Sample, Weight, Stats,
+			State->PlayerProgress(), State->PlayerMoveCounters());
+		UMwUiSubsystem* Ui = Instance->GetSubsystem<UMwUiSubsystem>();
+		for (const int32 Skill : Events.SkillsRaised)
+		{
+			const FString Message = MwGrowth::SkillRaisedMessage(Content, Skill, Stats.Skills[Skill].Base, false);
+			UE_LOG(LogMw, Display, TEXT("growth: %s"), *Message);
+			if (Ui)
+			{
+				Ui->ShowMessage(Message);
+			}
+		}
+		if (Events.bLevelUpReady)
+		{
+			const FString Message = MwGrowth::LevelUpReadyMessage(Content);
+			UE_LOG(LogMw, Display, TEXT("growth: %s"), *Message);
+			if (Ui)
+			{
+				Ui->ShowMessage(Message);
+			}
+		}
+	}
+	bJumpedSinceTick = false;
+
+	// The speeds of npc.cpp getSpeed and getJump from the stats of now; an overloaded player does not move.
+	const MwWalkRules::PlayerResultsCm R = MwWalkRules::DefaultPlayerCm(MwGrowth::WalkGmsts(Content),
+		MwGrowth::PlayerInputs(Content, Stats, Weight));
+	const bool bOverloaded = MwGrowth::Overloaded(Content, Stats, Weight);
+	WalkSpeedCm = bOverloaded ? 0.0 : R.WalkSpeed;
+	RunSpeedCm = bOverloaded ? 0.0 : R.RunSpeed;
+	SwimWalkSpeedCm = bOverloaded ? 0.0 : R.SwimWalkSpeed;
+	SwimRunSpeedCm = bOverloaded ? 0.0 : R.SwimRunSpeed;
+	JumpVelocityCm = bOverloaded ? 0.0 : R.JumpVelocity;
+	MoveComp->AirControl = static_cast<float>(R.AirControlFactor);
+}
+
+void AMwWalkPawn::SetupPlayerInputComponent(UInputComponent* Input)
+{
+	Super::SetupPlayerInputComponent(Input);
+	MoveAction = NewObject<UInputAction>(this);
+	MoveAction->ValueType = EInputActionValueType::Axis2D;
+	LookAction = NewObject<UInputAction>(this);
+	LookAction->ValueType = EInputActionValueType::Axis2D;
+	JumpAction = NewObject<UInputAction>(this);
+	JumpAction->ValueType = EInputActionValueType::Boolean;
+	SwimDownAction = NewObject<UInputAction>(this);
+	SwimDownAction->ValueType = EInputActionValueType::Boolean;
+	ActivateAction = NewObject<UInputAction>(this);
+	ActivateAction->ValueType = EInputActionValueType::Boolean;
+	CellListAction = NewObject<UInputAction>(this);
+	CellListAction->ValueType = EInputActionValueType::Boolean;
+	InventoryAction = NewObject<UInputAction>(this);
+	InventoryAction->ValueType = EInputActionValueType::Boolean;
+	JournalAction = NewObject<UInputAction>(this);
+	JournalAction->ValueType = EInputActionValueType::Boolean;
+	RestAction = NewObject<UInputAction>(this);
+	RestAction->ValueType = EInputActionValueType::Boolean;
+	FlyAction = NewObject<UInputAction>(this);
+	FlyAction->ValueType = EInputActionValueType::Boolean;
+	SaveAction = NewObject<UInputAction>(this);
+	SaveAction->ValueType = EInputActionValueType::Boolean;
+	LoadAction = NewObject<UInputAction>(this);
+	LoadAction->ValueType = EInputActionValueType::Boolean;
+	MenuAction = NewObject<UInputAction>(this);
+	MenuAction->ValueType = EInputActionValueType::Boolean;
+	ShiftAction = NewObject<UInputAction>(this);
+	ShiftAction->ValueType = EInputActionValueType::Boolean;
+
+	Mapping = NewObject<UInputMappingContext>(this);
+	MapWalkMove(Mapping, MoveAction, EKeys::W, 0, false);
+	MapWalkMove(Mapping, MoveAction, EKeys::S, 0, true);
+	MapWalkMove(Mapping, MoveAction, EKeys::D, 1, false);
+	MapWalkMove(Mapping, MoveAction, EKeys::A, 1, true);
+	FEnhancedActionKeyMapping& Mouse = Mapping->MapKey(LookAction, EKeys::Mouse2D);
+	UInputModifierNegate* InvertY = NewObject<UInputModifierNegate>(Mapping);
+	InvertY->bX = false;
+	InvertY->bZ = false;
+	Mouse.Modifiers.Add(InvertY);
+	// Runtime step 22, decision 1 of the spec: Space activates and E jumps, as the original does. The jump keeps
+	// everything the Space key used to do, swimming up included.
+	Mapping->MapKey(JumpAction, EKeys::E);
+	Mapping->MapKey(SwimDownAction, EKeys::C);
+	Mapping->MapKey(ActivateAction, EKeys::SpaceBar);
+	Mapping->MapKey(CellListAction, EKeys::F2);
+	Mapping->MapKey(InventoryAction, EKeys::Tab);
+	// The journal book of apps/gui/journalwindow.cpp, bound to J as in the original (runtime step 27).
+	Mapping->MapKey(JournalAction, EKeys::J);
+	// T: the rest and wait window of the original (runtime step 42, mwgui_waitdialog.cpp).
+	Mapping->MapKey(RestAction, EKeys::T);
+	Mapping->MapKey(FlyAction, EKeys::F);
+	// The quick save and the quick load of spec 6.5: F5 and F9, as in Morrowind.
+	Mapping->MapKey(SaveAction, EKeys::F5);
+	Mapping->MapKey(LoadAction, EKeys::F9);
+	// Esc opens the main menu of spec 6.4 when no window of the interface is open (UI/MwMainMenu.h).
+	Mapping->MapKey(MenuAction, EKeys::Escape);
+	Mapping->MapKey(ShiftAction, EKeys::LeftShift);
+	Mapping->MapKey(ShiftAction, EKeys::RightShift);
+
+	UEnhancedInputComponent* Enhanced = CastChecked<UEnhancedInputComponent>(Input);
+	Enhanced->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AMwWalkPawn::Move);
+	Enhanced->BindAction(LookAction, ETriggerEvent::Triggered, this, &AMwWalkPawn::Look);
+	Enhanced->BindAction(JumpAction, ETriggerEvent::Started, this, &AMwWalkPawn::JumpInput);
+	// Held keys swim up and down every frame; a jump is one press.
+	Enhanced->BindAction(JumpAction, ETriggerEvent::Triggered, this, &AMwWalkPawn::SwimUpInput);
+	Enhanced->BindAction(SwimDownAction, ETriggerEvent::Triggered, this, &AMwWalkPawn::SwimDownInput);
+	Enhanced->BindAction(ActivateAction, ETriggerEvent::Started, this, &AMwWalkPawn::Activate);
+	Enhanced->BindAction(CellListAction, ETriggerEvent::Started, this, &AMwWalkPawn::ToggleCellList);
+	Enhanced->BindAction(InventoryAction, ETriggerEvent::Started, this, &AMwWalkPawn::ToggleInventory);
+	Enhanced->BindAction(JournalAction, ETriggerEvent::Started, this, &AMwWalkPawn::ToggleJournal);
+	Enhanced->BindAction(RestAction, ETriggerEvent::Started, this, &AMwWalkPawn::OpenRest);
+	Enhanced->BindAction(FlyAction, ETriggerEvent::Started, this, &AMwWalkPawn::RequestFly);
+	Enhanced->BindAction(SaveAction, ETriggerEvent::Started, this, &AMwWalkPawn::QuickSave);
+	Enhanced->BindAction(LoadAction, ETriggerEvent::Started, this, &AMwWalkPawn::QuickLoad);
+	Enhanced->BindAction(MenuAction, ETriggerEvent::Started, this, &AMwWalkPawn::OpenMenu);
+	Enhanced->BindAction(ShiftAction, ETriggerEvent::Started, this, &AMwWalkPawn::ShiftStarted);
+	Enhanced->BindAction(ShiftAction, ETriggerEvent::Completed, this, &AMwWalkPawn::ShiftCompleted);
+}
+
+void AMwWalkPawn::Move(const FInputActionValue& Value)
+{
+	// A window of the interface holds the input: the pawn stands (UI/MwUiSubsystem).
+	if (MwUiBlocksGameInput(GetWorld()))
+	{
+		return;
+	}
+	const FVector2D V = Value.Get<FVector2D>();
+	FRotator Rot = GetControlRotation();
+	// Swimming goes where the camera looks, up and down too, as in the original; walking stays on the ground.
+	const UCharacterMovementComponent* MoveComp = GetCharacterMovement();
+	const FVector Forward = MoveComp && MoveComp->MovementMode == MOVE_Swimming ? Rot.Vector() : FRotator(0.0, Rot.Yaw, 0.0).Vector();
+	Rot.Pitch = 0;
+	const FVector Right = FRotationMatrix(Rot).GetScaledAxis(EAxis::Y);
+	AddMovementInput(Forward, V.X);
+	AddMovementInput(Right, V.Y);
+}
+
+void AMwWalkPawn::Look(const FInputActionValue& Value)
+{
+	if (MwUiBlocksGameInput(GetWorld()))
+	{
+		return;
+	}
+	const FVector2D V = Value.Get<FVector2D>();
+	AddControllerYawInput(V.X);
+	AddControllerPitchInput(V.Y);
+}
+
+void AMwWalkPawn::JumpInput()
+{
+	if (MwUiBlocksGameInput(GetWorld()))
+	{
+		return;
+	}
+	Jump();
+}
+
+void AMwWalkPawn::PawnClientRestart()
+{
+	Super::PawnClientRestart();
+	if (const APlayerController* PC = Cast<APlayerController>(GetController()))
+	{
+		if (UEnhancedInputLocalPlayerSubsystem* Input = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()))
+		{
+			Input->AddMappingContext(Mapping, 0);
+		}
+	}
+}
+
+void AMwWalkPawn::SwimUpInput()
+{
+	if (MwUiBlocksGameInput(GetWorld()))
+	{
+		return;
+	}
+	if (UCharacterMovementComponent* MoveComp = GetCharacterMovement())
+	{
+		if (MoveComp->MovementMode == MOVE_Swimming)
+		{
+			AddMovementInput(FVector::UpVector);
+		}
+	}
+}
+
+void AMwWalkPawn::SwimDownInput()
+{
+	if (MwUiBlocksGameInput(GetWorld()))
+	{
+		return;
+	}
+	if (UCharacterMovementComponent* MoveComp = GetCharacterMovement())
+	{
+		if (MoveComp->MovementMode == MOVE_Swimming)
+		{
+			AddMovementInput(FVector::DownVector);
+		}
+	}
+}
+
+void AMwWalkPawn::Activate()
+{
+	// Space activates what the pawn looks at: an item, a container, an activator, a door (Game/MwActivate.h).
+	FString Message;
+	MwActivate(GetWorld(), DoorState.Target, Message);
+	if (!Message.IsEmpty())
+	{
+		if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
+		{
+			Ui->ShowMessage(Message);
+		}
+	}
+}
+
+void AMwWalkPawn::ToggleInventory()
+{
+	// While a window is open the game gets no input, so Tab only opens the inventory; Esc closes it.
+	if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
+	{
+		Ui->ToggleInventory();
+	}
+}
+
+void AMwWalkPawn::ToggleJournal()
+{
+	if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
+	{
+		Ui->ToggleJournal();
+	}
+}
+
+void AMwWalkPawn::OpenRest()
+{
+	if (MwUiBlocksGameInput(GetWorld()))
+	{
+		return;
+	}
+	if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
+	{
+		Ui->OpenRestWindow(false);
+	}
+}
+
+void AMwWalkPawn::ToggleCellList()
+{
+	const AMwGameMode* Mode = GetWorld()->GetAuthGameMode<AMwGameMode>();
+	if (Mode && Mode->HasScene())
+	{
+		SMwCellList::Open(Cast<APlayerController>(Controller), Mode->GetScene().Index);
+	}
+}
+
+bool AMwWalkPawn::MwFellThrough(double LastStableZ, double Z)
+{
+	return Z < LastStableZ - 20000.0;
+}
+
+void AMwWalkPawn::QuickSave()
+{
+	// A window of the interface holds the input, so the key only reaches the pawn when no window is open; the
+	// check of spec 6.3 is made again when the frame ends (World/MwWorldSubsystem.cpp).
+	if (MwUiBlocksGameInput(GetWorld()))
+	{
+		return;
+	}
+	UMwWorldSubsystem* Loader = GetWorld()->GetSubsystem<UMwWorldSubsystem>();
+	if (Loader == nullptr)
+	{
+		return;
+	}
+	Loader->QueueSave(TEXT("quicksave"));
+}
+
+void AMwWalkPawn::QuickLoad()
+{
+	if (MwUiBlocksGameInput(GetWorld()))
+	{
+		return;
+	}
+	FString Message;
+	if (!MwSaveGame::LoadSlot(GetWorld(), TEXT("quicksave"), Message))
+	{
+		UE_LOG(LogMw, Warning, TEXT("F9: %s"), *Message);
+	}
+	if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
+	{
+		Ui->ShowMessage(Message);
+	}
+}
+
+void AMwWalkPawn::OpenMenu()
+{
+	// The keyboard is with a window when one is open, so this is reached only from the game itself: Esc in an open
+	 // window closes it (UI/MwUiWindow.cpp), Esc in the menu is its Return button.
+	if (MwUiBlocksGameInput(GetWorld()))
+	{
+		return;
+	}
+	/* Runtime step 40, spec 4 and Review Focus 5: Esc on the start screen does nothing. The screen is a layer, not
+	 a window, so the stack is empty and the pawn would otherwise open the menu of step 39 over a world that has no
+	 cells and no player. */
+	if (const UMwGameInstance* Instance = GetGameInstance<UMwGameInstance>(); Instance != nullptr && Instance->StartScreenOpen())
+	{
+		UE_LOG(LogMw, Display, TEXT("esc on the start screen: nothing to return to"));
+		return;
+	}
+	if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
+	{
+		Ui->OpenMainMenu();
+	}
+}
+
+void AMwWalkPawn::RequestFly()
+{
+	if (AMwGameMode* Mode = GetWorld()->GetAuthGameMode<AMwGameMode>())
+	{
+		Mode->SetFlying(true);
+	}
+}
+
+void AMwWalkPawn::ShiftStarted()
+{
+	bShiftHeld = true;
+}
+
+void AMwWalkPawn::ShiftCompleted()
+{
+	bShiftHeld = false;
+}
+
+void AMwWalkPawn::SetWaterLevelZ(TOptional<double> Z)
+{
+	WaterLevelZ = Z;
+}
+
+double AMwWalkPawn::EyeAboveCentreCm()
+{
+	const MwWalkRules::PlayerResultsCm R = MwWalkRules::DefaultPlayerCm(MwWalkRules::Gmsts{}, MwWalkRules::PlayerInputs{});
+	return R.EyeHeight - R.CapsuleHalfHeight;
+}
+
+double AMwWalkPawn::CapsuleHalfHeightCmDefault()
+{
+	return MwWalkRules::DefaultPlayerCm(MwWalkRules::Gmsts{}, MwWalkRules::PlayerInputs{}).CapsuleHalfHeight;
+}

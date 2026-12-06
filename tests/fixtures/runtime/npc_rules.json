@@ -1,0 +1,569 @@
+{
+ "bodies": [
+  {
+   "female": false,
+   "hex": "4e414d450d00000062665f6d5f686561645f3031004d4f444c1100000062665f6d5f686561645f30312e4e494600464e414d0b000000426561737420466f6c6b00425944540400000000000000",
+   "id": "bf_m_head_01",
+   "model": "bf_m_head_01.NIF",
+   "not_playable": false,
+   "part": 0,
+   "race": "Beast Folk",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450d00000062665f6d5f686169725f3031004d4f444c1100000062665f6d5f686169725f30312e4e494600464e414d0b000000426561737420466f6c6b00425944540400000001000000",
+   "id": "bf_m_hair_01",
+   "model": "bf_m_hair_01.NIF",
+   "not_playable": false,
+   "part": 1,
+   "race": "Beast Folk",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450b00000062665f6d5f6368657374004d4f444c0f00000062665f6d5f63686573742e4e494600464e414d0b000000426561737420466f6c6b00425944540400000003000000",
+   "id": "bf_m_chest",
+   "model": "bf_m_chest.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Beast Folk",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450a00000062665f6d5f66656574004d4f444c0e00000062665f6d5f666565742e4e494600464e414d0b000000426561737420466f6c6b00425944540400000009000000",
+   "id": "bf_m_feet",
+   "model": "bf_m_feet.NIF",
+   "not_playable": false,
+   "part": 9,
+   "race": "Beast Folk",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450a00000062665f6d5f7461696c004d4f444c0e00000062665f6d5f7461696c2e4e494600464e414d0b000000426561737420466f6c6b0042594454040000000e000000",
+   "id": "bf_m_tail",
+   "model": "bf_m_tail.NIF",
+   "not_playable": false,
+   "part": 14,
+   "race": "Beast Folk",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": true,
+   "hex": "4e414d450d00000062665f665f686561645f3031004d4f444c1100000062665f665f686561645f30312e4e494600464e414d0b000000426561737420466f6c6b00425944540400000000000100",
+   "id": "bf_f_head_01",
+   "model": "bf_f_head_01.NIF",
+   "not_playable": false,
+   "part": 0,
+   "race": "Beast Folk",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": true,
+   "hex": "4e414d450b00000062665f665f6368657374004d4f444c0f00000062665f665f63686573742e4e494600464e414d0b000000426561737420466f6c6b00425944540400000003000100",
+   "id": "bf_f_chest",
+   "model": "bf_f_chest.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Beast Folk",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": true,
+   "hex": "4e414d450a00000062665f665f66656574004d4f444c0e00000062665f665f666565742e4e494600464e414d0b000000426561737420466f6c6b00425944540400000009000100",
+   "id": "bf_f_feet",
+   "model": "bf_f_feet.NIF",
+   "not_playable": false,
+   "part": 9,
+   "race": "Beast Folk",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": true,
+   "hex": "4e414d450a00000062665f665f7461696c004d4f444c0e00000062665f665f7461696c2e4e494600464e414d0b000000426561737420466f6c6b0042594454040000000e000100",
+   "id": "bf_f_tail",
+   "model": "bf_f_tail.NIF",
+   "not_playable": false,
+   "part": 14,
+   "race": "Beast Folk",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450b00000073705f6d5f6368657374004d4f444c0f00000073705f6d5f63686573742e4e494600464e414d0b00000053756e2050656f706c6500425944540400000003000000",
+   "id": "sp_m_chest",
+   "model": "sp_m_chest.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Sun People",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450a00000073705f6d5f666f6f74004d4f444c0e00000073705f6d5f666f6f742e4e494600464e414d0b00000053756e2050656f706c6500425944540400000009000000",
+   "id": "sp_m_foot",
+   "model": "sp_m_foot.NIF",
+   "not_playable": false,
+   "part": 9,
+   "race": "Sun People",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": true,
+   "hex": "4e414d450b00000073705f665f6368657374004d4f444c0f00000073705f665f63686573742e4e494600464e414d0b00000053756e2050656f706c6500425944540400000003000100",
+   "id": "sp_f_chest",
+   "model": "sp_f_chest.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Sun People",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": true,
+   "hex": "4e414d450a00000073705f665f666f6f74004d4f444c0e00000073705f665f666f6f742e4e494600464e414d0b00000053756e2050656f706c6500425944540400000009000100",
+   "id": "sp_f_foot",
+   "model": "sp_f_foot.NIF",
+   "not_playable": false,
+   "part": 9,
+   "race": "Sun People",
+   "type": 0,
+   "vampire": false
+  }
+ ],
+ "cases": [
+  {
+   "anim": [
+    "meshes/xbase_anim.kf",
+    "meshes/xbase_animkna.kf"
+   ],
+   "female": false,
+   "npc": "beast_man",
+   "parts": [
+    {
+     "body": "bf_m_head_01",
+     "bone": "Head",
+     "model": "meshes/bf_m_head_01.nif",
+     "type": "Head"
+    },
+    {
+     "body": "bf_m_hair_01",
+     "bone": "Head",
+     "model": "meshes/bf_m_hair_01.nif",
+     "type": "Hair"
+    },
+    {
+     "body": "bf_m_chest",
+     "bone": "Chest",
+     "model": "meshes/bf_m_chest.nif",
+     "type": "Cuirass"
+    },
+    {
+     "body": "bf_m_feet",
+     "bone": "Right Foot",
+     "model": "meshes/bf_m_feet.nif",
+     "type": "RFoot"
+    },
+    {
+     "body": "bf_m_feet",
+     "bone": "Left Foot",
+     "model": "meshes/bf_m_feet.nif",
+     "type": "LFoot"
+    },
+    {
+     "body": "bf_m_tail",
+     "bone": "Tail",
+     "model": "meshes/bf_m_tail.nif",
+     "type": "Tail"
+    }
+   ],
+   "race": "Beast Folk",
+   "scale": {
+    "x": 1.100000023841858,
+    "y": 1.100000023841858,
+    "z": 1.0299999713897705
+   },
+   "scale_ref2": {
+    "x": 2.200000047683716,
+    "y": 2.200000047683716,
+    "z": 2.059999942779541
+   },
+   "skeleton": "meshes/base_animkna.nif"
+  },
+  {
+   "anim": [
+    "meshes/xbase_anim.kf",
+    "meshes/xbase_animkna.kf"
+   ],
+   "female": true,
+   "npc": "beast_woman",
+   "parts": [
+    {
+     "body": "bf_f_head_01",
+     "bone": "Head",
+     "model": "meshes/bf_f_head_01.nif",
+     "type": "Head"
+    },
+    {
+     "body": "bf_f_chest",
+     "bone": "Chest",
+     "model": "meshes/bf_f_chest.nif",
+     "type": "Cuirass"
+    },
+    {
+     "body": "bf_f_feet",
+     "bone": "Right Foot",
+     "model": "meshes/bf_f_feet.nif",
+     "type": "RFoot"
+    },
+    {
+     "body": "bf_f_feet",
+     "bone": "Left Foot",
+     "model": "meshes/bf_f_feet.nif",
+     "type": "LFoot"
+    },
+    {
+     "body": "bf_f_tail",
+     "bone": "Tail",
+     "model": "meshes/bf_f_tail.nif",
+     "type": "Tail"
+    }
+   ],
+   "race": "Beast Folk",
+   "scale": {
+    "x": 1.0,
+    "y": 1.0,
+    "z": 1.0
+   },
+   "scale_ref2": {
+    "x": 2.0,
+    "y": 2.0,
+    "z": 2.0
+   },
+   "skeleton": "meshes/base_animkna.nif"
+  },
+  {
+   "anim": [
+    "meshes/xbase_anim.kf",
+    "meshes/xbase_anim_female.kf"
+   ],
+   "female": true,
+   "npc": "sun_woman",
+   "parts": [
+    {
+     "body": "sp_f_chest",
+     "bone": "Chest",
+     "model": "meshes/sp_f_chest.nif",
+     "type": "Cuirass"
+    },
+    {
+     "body": "sp_f_foot",
+     "bone": "Right Foot",
+     "model": "meshes/sp_f_foot.nif",
+     "type": "RFoot"
+    },
+    {
+     "body": "sp_f_foot",
+     "bone": "Left Foot",
+     "model": "meshes/sp_f_foot.nif",
+     "type": "LFoot"
+    }
+   ],
+   "race": "Sun People",
+   "scale": {
+    "x": 0.8999999761581421,
+    "y": 0.8999999761581421,
+    "z": 1.0
+   },
+   "scale_ref2": {
+    "x": 1.7999999523162842,
+    "y": 1.7999999523162842,
+    "z": 2.0
+   },
+   "skeleton": "meshes/base_anim_female.nif"
+  },
+  {
+   "anim": [
+    "meshes/xbase_anim.kf"
+   ],
+   "female": false,
+   "npc": "sun_man",
+   "parts": [
+    {
+     "body": "sp_m_chest",
+     "bone": "Chest",
+     "model": "meshes/sp_m_chest.nif",
+     "type": "Cuirass"
+    },
+    {
+     "body": "sp_m_foot",
+     "bone": "Right Foot",
+     "model": "meshes/sp_m_foot.nif",
+     "type": "RFoot"
+    },
+    {
+     "body": "sp_m_foot",
+     "bone": "Left Foot",
+     "model": "meshes/sp_m_foot.nif",
+     "type": "LFoot"
+    }
+   ],
+   "race": "Sun People",
+   "scale": {
+    "x": 0.949999988079071,
+    "y": 0.949999988079071,
+    "z": 0.8999999761581421
+   },
+   "scale_ref2": {
+    "x": 1.899999976158142,
+    "y": 1.899999976158142,
+    "z": 1.7999999523162842
+   },
+   "skeleton": "meshes/base_anim.nif"
+  },
+  {
+   "anim": [
+    "meshes/xbase_anim.kf",
+    "meshes/x/xidol.kf"
+   ],
+   "female": false,
+   "npc": "idol",
+   "parts": [
+    {
+     "body": "sp_m_chest",
+     "bone": "Chest",
+     "model": "meshes/sp_m_chest.nif",
+     "type": "Cuirass"
+    },
+    {
+     "body": "sp_m_foot",
+     "bone": "Right Foot",
+     "model": "meshes/sp_m_foot.nif",
+     "type": "RFoot"
+    },
+    {
+     "body": "sp_m_foot",
+     "bone": "Left Foot",
+     "model": "meshes/sp_m_foot.nif",
+     "type": "LFoot"
+    }
+   ],
+   "race": "Sun People",
+   "scale": {
+    "x": 0.949999988079071,
+    "y": 0.949999988079071,
+    "z": 0.8999999761581421
+   },
+   "scale_ref2": {
+    "x": 1.899999976158142,
+    "y": 1.899999976158142,
+    "z": 1.7999999523162842
+   },
+   "skeleton": "meshes/x/idol.nif"
+  },
+  {
+   "anim": [
+    "meshes/xbase_anim.kf"
+   ],
+   "female": false,
+   "npc": "nowhere_man",
+   "parts": [],
+   "race": "Nowhere",
+   "scale": {
+    "x": 1.0,
+    "y": 1.0,
+    "z": 1.0
+   },
+   "scale_ref2": {
+    "x": 2.0,
+    "y": 2.0,
+    "z": 2.0
+   },
+   "skeleton": "meshes/base_anim.nif"
+  },
+  {
+   "anim": [
+    "meshes/xbase_anim.kf",
+    "meshes/xbase_animkna.kf",
+    "meshes/xargonian_swimkna.kf"
+   ],
+   "female": false,
+   "npc": "swim_man",
+   "parts": [
+    {
+     "body": "bf_m_head_01",
+     "bone": "Head",
+     "model": "meshes/bf_m_head_01.nif",
+     "type": "Head"
+    },
+    {
+     "body": "bf_m_hair_01",
+     "bone": "Head",
+     "model": "meshes/bf_m_hair_01.nif",
+     "type": "Hair"
+    }
+   ],
+   "race": "Argonian Folk",
+   "scale": {
+    "x": 1.0,
+    "y": 1.0,
+    "z": 1.0
+   },
+   "scale_ref2": {
+    "x": 2.0,
+    "y": 2.0,
+    "z": 2.0
+   },
+   "skeleton": "meshes/base_animkna.nif"
+  }
+ ],
+ "npcs": [
+  {
+   "class": "",
+   "female": false,
+   "hair": "bf_m_hair_01",
+   "head": "bf_m_head_01",
+   "hex": "4e414d450a00000062656173745f6d616e00524e414d0b000000426561737420466f6c6b004d4f444c11000000626173655f616e696d4b6e412e6e696600424e414d0d00000062665f6d5f686561645f3031004b4e414d0d00000062665f6d5f686169725f303100464c41470400000000000000",
+   "id": "beast_man",
+   "items": [],
+   "model": "base_animKnA.nif",
+   "name": "",
+   "race": "Beast Folk"
+  },
+  {
+   "class": "",
+   "female": true,
+   "hair": "",
+   "head": "bf_f_head_01",
+   "hex": "4e414d450c00000062656173745f776f6d616e00524e414d0b000000426561737420466f6c6b00424e414d0d00000062665f665f686561645f303100464c41470400000001000000",
+   "id": "beast_woman",
+   "items": [],
+   "model": "",
+   "name": "",
+   "race": "Beast Folk"
+  },
+  {
+   "class": "",
+   "female": true,
+   "hair": "",
+   "head": "",
+   "hex": "4e414d450a00000073756e5f776f6d616e00524e414d0b00000053756e2050656f706c6500464c41470400000001000000",
+   "id": "sun_woman",
+   "items": [],
+   "model": "",
+   "name": "",
+   "race": "Sun People"
+  },
+  {
+   "class": "",
+   "female": false,
+   "hair": "",
+   "head": "",
+   "hex": "4e414d450800000073756e5f6d616e00524e414d0b00000053756e2050656f706c6500464c41470400000000000000",
+   "id": "sun_man",
+   "items": [],
+   "model": "",
+   "name": "",
+   "race": "Sun People"
+  },
+  {
+   "class": "",
+   "female": false,
+   "hair": "",
+   "head": "",
+   "hex": "4e414d450500000069646f6c00524e414d0b00000053756e2050656f706c65004d4f444c0b000000785c49646f6c2e4e494600464c41470400000000000000",
+   "id": "idol",
+   "items": [],
+   "model": "x\\Idol.NIF",
+   "name": "",
+   "race": "Sun People"
+  },
+  {
+   "class": "",
+   "female": false,
+   "hair": "",
+   "head": "",
+   "hex": "4e414d450c0000006e6f77686572655f6d616e00524e414d080000004e6f776865726500464c41470400000000000000",
+   "id": "nowhere_man",
+   "items": [],
+   "model": "",
+   "name": "",
+   "race": "Nowhere"
+  },
+  {
+   "class": "",
+   "female": false,
+   "hair": "bf_m_hair_01",
+   "head": "bf_m_head_01",
+   "hex": "4e414d45090000007377696d5f6d616e00524e414d0e0000004172676f6e69616e20466f6c6b004d4f444c11000000626173655f616e696d4b6e412e6e696600424e414d0d00000062665f6d5f686561645f3031004b4e414d0d00000062665f6d5f686169725f303100464c41470400000000000000",
+   "id": "swim_man",
+   "items": [],
+   "model": "base_animKnA.nif",
+   "name": "",
+   "race": "Argonian Folk"
+  }
+ ],
+ "races": [
+  {
+   "beast": true,
+   "height": {
+    "female": 1.0,
+    "male": 1.0299999713897705
+   },
+   "hex": "4e414d450b000000426561737420466f6c6b00464e414d0b000000426561737420466f6c6b00524144548c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ad7833f0000803fcdcc8c3f0000803f03000000",
+   "id": "Beast Folk",
+   "name": "Beast Folk",
+   "parts": [],
+   "playable": true,
+   "weight": {
+    "female": 1.0,
+    "male": 1.100000023841858
+   }
+  },
+  {
+   "beast": false,
+   "height": {
+    "female": 1.0,
+    "male": 0.8999999761581421
+   },
+   "hex": "4e414d450b00000053756e2050656f706c6500464e414d0b00000053756e2050656f706c6500524144548c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006666663f0000803f3333733f6666663f01000000",
+   "id": "Sun People",
+   "name": "Sun People",
+   "parts": [],
+   "playable": true,
+   "weight": {
+    "female": 0.8999999761581421,
+    "male": 0.949999988079071
+   }
+  },
+  {
+   "beast": true,
+   "height": {
+    "female": 1.0,
+    "male": 1.0
+   },
+   "hex": "4e414d450e0000004172676f6e69616e20466f6c6b00464e414d0e0000004172676f6e69616e20466f6c6b00524144548c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000803f0000803f0000803f0000803f03000000",
+   "id": "Argonian Folk",
+   "name": "Argonian Folk",
+   "parts": [],
+   "playable": true,
+   "weight": {
+    "female": 1.0,
+    "male": 1.0
+   }
+  }
+ ]
+}

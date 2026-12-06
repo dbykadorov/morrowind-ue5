@@ -1,0 +1,6 @@
+{
+  "profile": "ci",
+  "description": "CI/headless conversion",
+  "cache_compression": "zstd",
+  "verbose_logging": false
+}

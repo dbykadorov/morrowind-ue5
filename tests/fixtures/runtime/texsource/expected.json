@@ -1,0 +1,77 @@
+{
+ "a.tga": {
+  "alpha": {
+   "clear": 0.0,
+   "opaque": 1.0,
+   "partial": 0.0
+  },
+  "found": true,
+  "kind": "unpacked",
+  "mip_count": 6,
+  "source": "textures/a.dds",
+  "top_mip_size": [
+   32,
+   32
+  ]
+ },
+ "b": {
+  "alpha": {
+   "clear": 0.0,
+   "opaque": 1.0,
+   "partial": 0.0
+  },
+  "found": true,
+  "kind": "bc",
+  "mip_count": 5,
+  "source": "textures/b.dds",
+  "top_mip_size": [
+   16,
+   16
+  ]
+ },
+ "d.bmp": {
+  "alpha": {
+   "clear": 0.0,
+   "opaque": 1.0,
+   "partial": 0.0
+  },
+  "found": true,
+  "kind": "rgba",
+  "mip_count": 5,
+  "source": "textures/d.bmp",
+  "top_mip_size": [
+   16,
+   16
+  ]
+ },
+ "missing.dds": {
+  "alpha": {
+   "clear": 0,
+   "opaque": 0,
+   "partial": 0
+  },
+  "found": false,
+  "kind": "error",
+  "mip_count": 0,
+  "source": "",
+  "top_mip_size": [
+   0,
+   0
+  ]
+ },
+ "textures\\c.tga": {
+  "alpha": {
+   "clear": 0.0,
+   "opaque": 1.0,
+   "partial": 0.0
+  },
+  "found": true,
+  "kind": "rgba",
+  "mip_count": 5,
+  "source": "textures/c.tga",
+  "top_mip_size": [
+   16,
+   16
+  ]
+ }
+}

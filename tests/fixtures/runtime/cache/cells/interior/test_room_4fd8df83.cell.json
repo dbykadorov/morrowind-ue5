@@ -1,0 +1,273 @@
+{
+ "cell_name": "Test Room",
+ "creatures": [],
+ "format_version": 3,
+ "grid": null,
+ "interior": {
+  "ambient": [
+   0.1,
+   0.2,
+   0.3
+  ],
+  "fog_color": [
+   0.7,
+   0.8,
+   0.9
+  ],
+  "fog_density": 1.09,
+  "name": "Test Room",
+  "sunlight": [
+   0.4,
+   0.5,
+   0.6
+  ],
+  "water_height": 48.0
+ },
+ "land": null,
+ "npcs": [],
+ "refs": [
+  {
+   "base_id": "lamp",
+   "id": "i1",
+   "light": {
+    "color": [
+     0.9,
+     0.8,
+     0.7
+    ],
+    "flags": {
+     "flicker": false,
+     "flicker_slow": false,
+     "negative": true,
+     "off_by_default": false,
+     "pulse": false,
+     "pulse_slow": true
+    },
+    "radius": 512.0
+   },
+   "model_path": "",
+   "pos": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 200.0
+   },
+   "record_type": "LIGH",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "candle_off",
+   "id": "i2",
+   "light": {
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "flags": {
+     "flicker": false,
+     "flicker_slow": false,
+     "negative": false,
+     "off_by_default": true,
+     "pulse": false,
+     "pulse_slow": false
+    },
+    "radius": 128.0
+   },
+   "model_path": "x/box.nif",
+   "pos": {
+    "x": 50.0,
+    "y": 60.0,
+    "z": 70.0
+   },
+   "record_type": "LIGH",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "door_out",
+   "door": {
+    "cell": null,
+    "pos": {
+     "x": 4096.0,
+     "y": 4096.0,
+     "z": 100.0
+    },
+    "rot": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 90.0
+    }
+   },
+   "id": "i3",
+   "model_path": "x/box.nif",
+   "pos": {
+    "x": -300.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "record_type": "DOOR",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 180.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "door_far",
+   "door": {
+    "cell": "Nowhere Cell",
+    "pos": {
+     "x": 1.0,
+     "y": 2.0,
+     "z": 3.0
+    },
+    "rot": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 45.0
+    }
+   },
+   "id": "i4",
+   "model_path": "x/box.nif",
+   "pos": {
+    "x": 300.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "record_type": "DOOR",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "chair",
+   "id": "i5",
+   "model_path": "x/box.nif",
+   "pos": {
+    "x": 0.0,
+    "y": 100.0,
+    "z": 0.0
+   },
+   "record_type": "STAT",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "door_no_collide",
+   "id": "i9",
+   "model_path": "x/grass.nif",
+   "pos": {
+    "x": 0.0,
+    "y": 200.0,
+    "z": 0.0
+   },
+   "record_type": "DOOR",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "torch",
+   "id": "i6",
+   "light": {
+    "color": [
+     1.0,
+     0.75,
+     0.5
+    ],
+    "flags": {
+     "flicker": false,
+     "flicker_slow": false,
+     "negative": false,
+     "off_by_default": false,
+     "pulse": false,
+     "pulse_slow": false
+    },
+    "radius": 128.0
+   },
+   "model_path": "",
+   "pos": {
+    "x": 0.0,
+    "y": -100.0,
+    "z": 150.0
+   },
+   "record_type": "LIGH",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "door_broken",
+   "door": {
+    "cell": "Nowhere Cell",
+    "pos": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rot": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   },
+   "id": "i7",
+   "model_path": "x/missing_door.nif",
+   "pos": {
+    "x": 0.0,
+    "y": 300.0,
+    "z": 0.0
+   },
+   "record_type": "DOOR",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  },
+  {
+   "base_id": "door_inner",
+   "id": "i8",
+   "model_path": "x/box.nif",
+   "pos": {
+    "x": 0.0,
+    "y": -300.0,
+    "z": 0.0
+   },
+   "record_type": "DOOR",
+   "rot": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "scale": 1.0
+  }
+ ],
+ "source_esms": [
+  "Fixture.esm"
+ ]
+}

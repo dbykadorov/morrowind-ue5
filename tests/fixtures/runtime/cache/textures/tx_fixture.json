@@ -1,0 +1,11 @@
+{
+ "alpha": {
+  "clear": 0.5333,
+  "opaque": 0.4667,
+  "partial": 0.0
+ },
+ "height": 5,
+ "source": "textures/tx_fixture.tga",
+ "version": 1,
+ "width": 3
+}

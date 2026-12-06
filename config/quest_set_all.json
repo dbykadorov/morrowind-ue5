@@ -1,0 +1,9541 @@
+{
+ "version": 1,
+ "esm": "Morrowind.esm",
+ "how": "every quest with simulated == ok in runtime/cache/reports/quest_routes.json, sorted by the number of seeds then by id (runtime step 28 step 29, the full version Morrowind + Tribunal + Bloodmoon)",
+ "quests": [
+  "A2_1_Supplies",
+  "A2_1_Supplies2",
+  "A2_4_MiloGone_books",
+  "B5_RedoranBook",
+  "C2_Sunder",
+  "EB_Clients",
+  "HR_FindTharen",
+  "Hospitality_Papers",
+  "MS_Armor_Crafter",
+  "MS_Museum",
+  "MS_VassirDidanat",
+  "MS_WhiteGuar",
+  "MV_ParalyzedBarbarian",
+  "MV_PoorPilgrim",
+  "MV_RichTrader",
+  "MV_ThiefTrader",
+  "TR05_People_Ravani",
+  "VA_VampMarara",
+  "rules_blades",
+  "rules_fighters",
+  "rules_hlaalu",
+  "rules_legion",
+  "rules_mages",
+  "rules_morag",
+  "rules_redoran",
+  "rules_temple",
+  "rules_thieves",
+  "A1_11_ZainsubaniGift",
+  "A1_Sleepers_Alvura",
+  "A1_Sleepers_Assi",
+  "A1_Sleepers_Daynasa",
+  "A1_Sleepers_Dralas",
+  "A1_Sleepers_Drarayne",
+  "A1_Sleepers_Dravasa",
+  "A1_Sleepers_Endris",
+  "A1_Sleepers_Eralane",
+  "A1_Sleepers_Llandras",
+  "A1_Sleepers_Nelmil",
+  "A1_Sleepers_Rararyn",
+  "A1_Sleepers_Relur",
+  "A1_Sleepers_Vireveri",
+  "A1_Sleepers_Vivyne",
+  "A2_1_Kurapli_Zallay",
+  "A2_4_MiloCaiusGone",
+  "A2_4_Milo_hola_go",
+  "A2_6_Ane_Teria",
+  "A2_6_Conoon",
+  "A2_6_Erur-Dan",
+  "A2_6_Hort-Ledd",
+  "A2_6_Idrenie",
+  "A2_6_Peakstar",
+  "B2a_Kausi",
+  "B2b_Dutadalk",
+  "B2c_Yenammu",
+  "B5_RedoranHort",
+  "B6_BeroHort",
+  "B6_HlaaluBook",
+  "BM_Airship_c",
+  "BM_Falmer",
+  "BM_MeadHall_b",
+  "BM_MeadHall_c",
+  "BM_Tymvaul",
+  "BM_WomanScorned",
+  "C0_Act_C_Expo",
+  "FG_CorprusStalker",
+  "FG_FindPudai",
+  "FG_HungerLoose",
+  "FG_RatHunt",
+  "FG_SilenceMagistrate",
+  "FG_VerethiGang",
+  "HR_AshimanuMine",
+  "HR_DagothTanis",
+  "HR_HlaanoSlanders",
+  "HR_Kagouti",
+  "HR_LostBanner",
+  "HT_AurielBow",
+  "HT_FyrMessage",
+  "HT_SloadSoap",
+  "IC0_Maran_token",
+  "IC10_buckmoth_not",
+  "IC11_shirt_not",
+  "IC13_rich_not",
+  "IC14_Delay",
+  "IC14_Flacassia",
+  "IC14_Okan",
+  "IC14_Ponius_not",
+  "IC14_Shazgob",
+  "IC14_Sinyaramen",
+  "IC17_Witch_not",
+  "IC18_Silver_not",
+  "IC19_Restless_not",
+  "IC1_marshmerrow_not",
+  "IC24_OracleQuest",
+  "IC25_JonHawker_free",
+  "IC26_AmaNin_free",
+  "IC27_Oracle_A",
+  "IC29_Crusher",
+  "IC2_Muck_not",
+  "IC3_willow_not",
+  "IC4_scrib_not",
+  "IC5_corkbulb_not",
+  "IC6_Rat_not",
+  "IC7_netch_not",
+  "IC9_Argonian_not",
+  "IC_8_Nord_alms_not",
+  "MG_Advancement",
+  "MG_KillNecro2",
+  "MS_FargothRing",
+  "MS_HatandSkirt",
+  "MS_Nuccius",
+  "MS_propylon",
+  "MT_DB_Darys",
+  "MV_Bastard",
+  "MV_Bugrol",
+  "MV_SkoomaCorpse",
+  "MV_TraderLate",
+  "MV_VictimRomance",
+  "Merc_Calvus_Quit",
+  "TG_CookbookAlchemy",
+  "TG_GrandmasterRetort",
+  "TG_SadrithMoraDefenses",
+  "TT_DiseaseCarrier",
+  "TT_HairShirt",
+  "TT_LlothisCrosier",
+  "TT_Mawia",
+  "TT_RilmsShoes",
+  "blades_elone2",
+  "blades_gildan2",
+  "blades_nine_toes2",
+  "blades_rithleen2",
+  "blades_sjorvar2",
+  "blades_surane2",
+  "blades_tyermaillin2",
+  "book_OnMorrowind",
+  "book_history",
+  "fast_eddie",
+  "rules_telvanni",
+  "town_sadrith_expert",
+  "A1_Sleepers_Neldris",
+  "A2_3_Corprus_Vistha",
+  "B1_UnifyUrshilaku",
+  "B6_DrenHortator",
+  "B7_AryonHort",
+  "B7_DrathaHort",
+  "B7_NelothHort",
+  "B7_TheranaHort",
+  "B8_Nibani_2_Vivec",
+  "BM_WolfGiver_a",
+  "CO_6a",
+  "EB_Express",
+  "FG_ElithPalSupply",
+  "HR_BillCollect",
+  "HR_MorvaynManor",
+  "HR_ShishiReport",
+  "HR_TaxCollector",
+  "HT_Archmagister",
+  "HT_DaedraSkin",
+  "HT_FleshAmulet",
+  "HT_NchuleftKey",
+  "HT_WizardSpells",
+  "IC0_Stendarr_token",
+  "IC10_Hoki",
+  "IC10_Lirielle",
+  "IC10_Tongue",
+  "IC10_aengoth",
+  "IC10_baradras",
+  "IC10_cienne",
+  "IC10_codus",
+  "IC10_dular",
+  "IC10_edwinna",
+  "IC10_erranil",
+  "IC10_estoril",
+  "IC10_galthragoth",
+  "IC10_malpenix",
+  "IC10_merthierry",
+  "IC10_persius",
+  "IC10_tauryon",
+  "IC10_yak",
+  "IC12_Bacola",
+  "IC12_Banor",
+  "IC12_Dulnea",
+  "IC13_rumor",
+  "IC13_slave",
+  "IC14_NotTell",
+  "IC14_Tell",
+  "IC15_Missing_not",
+  "IC16_Haunting_not",
+  "IC25_JonHawker",
+  "IC26_AmaNin",
+  "IC8_Bedraflod",
+  "IC8_Briring",
+  "IC8_Eiruki",
+  "IC8_Heidmir",
+  "IC8_Ingokning",
+  "IC9_slave_hiding",
+  "IL_Blueprints",
+  "IL_FalseOrdinator",
+  "IL_Necromancer",
+  "IL_TraitorWarrior",
+  "MG_Bowl",
+  "MS_Apologies",
+  "MS_JobHunt",
+  "MS_Nord_burial",
+  "MS_RaGruzgob",
+  "MV_InnocentAshlanders",
+  "TG_BadGandosa",
+  "TG_BitterBribe",
+  "TG_Diamonds",
+  "TG_LootAldruhnMG",
+  "TG_MasterHelm",
+  "TG_RedoranCookbook",
+  "TR09_Varis",
+  "TT_FelmsCleaver",
+  "TT_Hassour",
+  "TT_StAralor",
+  "TT_SupplyMonk",
+  "blades_Elone",
+  "blades_Gildan",
+  "blades_Nine_Toes",
+  "blades_Sjorvar",
+  "blades_Surane",
+  "blades_rithleen",
+  "blades_tyermaillin",
+  "romance_ahnassi_A",
+  "town_Tel_Vos_he",
+  "town_Tel_Vos_she",
+  "town_Tel_Vos_wise",
+  "A1_2_AntabolisInformant",
+  "A1_SleeperDreamer02",
+  "A2_3_CorprusSafe",
+  "B5_ArobarHort",
+  "B5_LlethriHort",
+  "B5_MorvaynHort",
+  "B5_RamoranHort",
+  "B6_OmaniHort",
+  "B6_UlesHort",
+  "B7_BaladasHort",
+  "B8_All_Hortator",
+  "B8_BackDoor1",
+  "B8_BackDoor2",
+  "B8_BackDoor3",
+  "B8_BackDoor4",
+  "B8_BackDoor5",
+  "B8_BackDoor6",
+  "BM_MeadHall_a",
+  "FG_AlofsFarm",
+  "FG_DebtOrc",
+  "FG_DeseleDebt",
+  "FG_EngaerBounty",
+  "FG_OrcBounty",
+  "HH_AshlanderEbony",
+  "HH_IndEsp1",
+  "HH_SunkenTreasure",
+  "HT_ChroniclesNchuleft",
+  "HT_CureBlight",
+  "HT_FireAndFaith",
+  "HT_Muck",
+  "HT_Shishi",
+  "IC0_Septim_token",
+  "IC14_Demand",
+  "IC14_Promise",
+  "IL_GiantNetch",
+  "IL_RescueKnight",
+  "IL_ScrapMetal",
+  "IL_Smuggler",
+  "MG_Bethamez",
+  "MG_SoulGem2",
+  "MS_HentusPants",
+  "MT_DB_AldSotha",
+  "MT_DB_Assernerairan",
+  "MV_DeadTaxman",
+  "TG_AldruhnDefenses",
+  "TG_BrotherBragor",
+  "TG_ManorKey",
+  "TG_Withershins",
+  "TR09_Granny",
+  "Town_Ald_Llethri",
+  "Town_Ald_Tiras",
+  "town_ald_ienas",
+  "A1_4_MuzgobInformant",
+  "B7_GothrenHort",
+  "B8_All_Nerevarine",
+  "FG_KillHardHeart",
+  "HH_BuriedTreasure",
+  "HH_NordSmugglers",
+  "HH_RentCollector",
+  "HR_RedasTomb",
+  "HT_BaladasAlly",
+  "HT_SilverDawn",
+  "IC0_Akatosh_token",
+  "IC12_Benunius",
+  "IL_WidowLand",
+  "MG_Dwarves",
+  "MG_JoinUs",
+  "MG_Sabotage",
+  "MG_Science",
+  "MG_StaffMagnus",
+  "MG_StolenReport",
+  "MG_WarlocksRing",
+  "TG_Hostage",
+  "TG_KillHardHeart",
+  "TG_KillIenith",
+  "TG_SS_ChurchPolice",
+  "TG_SS_Enamor",
+  "TG_SS_Generosity2",
+  "TG_SS_Yngling",
+  "TG_VintageBrandy",
+  "TR_Champion",
+  "Town_Ald_Bevene",
+  "Town_Ald_Daynes",
+  "A1_6_AddhiranirrInformant",
+  "B6_HlaaluHort",
+  "FG_Egg_Poachers",
+  "FG_Telvanni_agents",
+  "HH_EbonyDelivery",
+  "HH_EggMine",
+  "HH_IndEsp3",
+  "HH_LiteracyCampaign",
+  "HH_ReplaceDocs",
+  "HR_OldBlueFin",
+  "HT_Odirniran",
+  "HT_SlaveRebellion",
+  "IL_MaidenToken",
+  "MG_BCShrooms",
+  "MG_Mzuleft",
+  "MG_StopCompetition",
+  "MT_DB_Contact",
+  "TG_EnemyParley",
+  "Town_Ald_Bivale",
+  "town_Vivec",
+  "A1_10_MehraMilo",
+  "EB_Pest",
+  "FG_BeneranBounty",
+  "FG_DuniraiSupply",
+  "HH_TheExterminator",
+  "HH_WinSaryoni",
+  "HR_GuardGuarHerds",
+  "IC28_Urjorad",
+  "MG_Flowers",
+  "MG_Potion",
+  "MG_StealBook",
+  "A2_4_MiloPrisonSafe",
+  "B4_HeartFire",
+  "B4_Robe",
+  "B4_WarAxe",
+  "FG_KillBosses",
+  "FG_SilenceTaxgirl",
+  "HH_IndEsp4",
+  "HR_CalderaCorrupt",
+  "HR_ClearSarethi",
+  "HR_MudcrabNest",
+  "MG_Apprentice",
+  "MG_ReturnBook",
+  "Romance_Ahnassi",
+  "B4_KillWarLovers",
+  "IC27_Oracle",
+  "FG_KillCronies",
+  "FG_SuranBandits",
+  "MG_KillTelvanni",
+  "HT_SpyBaladas",
+  "MS_ClutterCollector",
+  "MS_Warlords"
+ ],
+ "rows": [
+  {
+   "id": "A2_1_Supplies",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "moonmoth legion fort, interior"
+   ],
+   "ring_quest": false,
+   "speaker": "somutis vunnis",
+   "speakers": [
+    "somutis vunnis"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_1_Supplies2",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "moonmoth legion fort, interior"
+   ],
+   "ring_quest": false,
+   "speaker": "crulius pontanian",
+   "speakers": [
+    "crulius pontanian"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_4_MiloGone_books",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "holamayan monastery"
+   ],
+   "ring_quest": false,
+   "speaker": "gilvas barelo",
+   "speakers": [
+    "gilvas barelo"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B5_RedoranBook",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "ald-ruhn, sarethi manor"
+   ],
+   "ring_quest": false,
+   "speaker": "athyn sarethi",
+   "speakers": [
+    "athyn sarethi"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "C2_Sunder",
+   "seeds": 0,
+   "steps": 3,
+   "regions": [
+    "endusal, kagrenac's study"
+   ],
+   "ring_quest": false,
+   "speaker": "dagoth endus",
+   "speakers": [
+    "dagoth endus"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "EB_Clients",
+   "seeds": 0,
+   "steps": 5,
+   "regions": [
+    "ebonheart, east empire company hall"
+   ],
+   "ring_quest": false,
+   "speaker": "bolrin",
+   "speakers": [
+    "bolrin"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_FindTharen",
+   "seeds": 0,
+   "steps": 6,
+   "regions": [
+    "ald-ruhn, temple",
+    "koal cave entrance"
+   ],
+   "ring_quest": false,
+   "speaker": "fedris tharen",
+   "speakers": [
+    "fedris tharen",
+    "lloros sarano"
+   ],
+   "gotos": 3,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "Hospitality_Papers",
+   "seeds": 0,
+   "steps": 6,
+   "regions": [
+    "sadrith mora, gateway inn"
+   ],
+   "ring_quest": false,
+   "speaker": "angaredhel",
+   "speakers": [
+    "angaredhel"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_Armor_Crafter",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "mournhold, craftsmen's hall"
+   ],
+   "ring_quest": false,
+   "speaker": "bols indalen",
+   "speakers": [
+    "bols indalen"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_Museum",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "mournhold, museum of artifacts"
+   ],
+   "ring_quest": false,
+   "speaker": "torasa aram",
+   "speakers": [
+    "torasa aram"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_VassirDidanat",
+   "seeds": 0,
+   "steps": 3,
+   "regions": [
+    "ules manor"
+   ],
+   "ring_quest": false,
+   "speaker": "nevena ules",
+   "speakers": [
+    "nevena ules"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_WhiteGuar",
+   "seeds": 0,
+   "steps": 5,
+   "regions": [
+    "ahemmusa camp"
+   ],
+   "ring_quest": false,
+   "speaker": "urshamusa rapli",
+   "speakers": [
+    "urshamusa rapli"
+   ],
+   "gotos": 2,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MV_ParalyzedBarbarian",
+   "seeds": 0,
+   "steps": 7,
+   "regions": [
+    "-5,6"
+   ],
+   "ring_quest": false,
+   "speaker": "hisin deep-raed",
+   "speakers": [
+    "hisin deep-raed"
+   ],
+   "gotos": 3,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MV_PoorPilgrim",
+   "seeds": 0,
+   "steps": 3,
+   "regions": [
+    "-5,12"
+   ],
+   "ring_quest": false,
+   "speaker": "fonus rathryon",
+   "speakers": [
+    "fonus rathryon"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MV_RichTrader",
+   "seeds": 0,
+   "steps": 5,
+   "regions": [
+    "3,-7"
+   ],
+   "ring_quest": false,
+   "speaker": "teris raledran",
+   "speakers": [
+    "teris raledran"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MV_ThiefTrader",
+   "seeds": 0,
+   "steps": 7,
+   "regions": [
+    "-7,9"
+   ],
+   "ring_quest": false,
+   "speaker": "lucan ostorius",
+   "speakers": [
+    "lucan ostorius"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TR05_People_Ravani",
+   "seeds": 0,
+   "steps": 3,
+   "regions": [
+    "mournhold, llethan manor"
+   ],
+   "ring_quest": false,
+   "speaker": "ravani llethan",
+   "speakers": [
+    "ravani llethan"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "VA_VampMarara",
+   "seeds": 0,
+   "steps": 5,
+   "regions": [
+    "drethan ancestral tomb"
+   ],
+   "ring_quest": false,
+   "speaker": "marara",
+   "speakers": [
+    "marara"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "rules_blades",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "seyda neen, arrille's tradehouse"
+   ],
+   "ring_quest": false,
+   "speaker": "elone",
+   "speakers": [
+    "elone"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "rules_fighters",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "ald-ruhn, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "baradras",
+   "speakers": [
+    "baradras"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "rules_hlaalu",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "vivec, st. olms haunted manor"
+   ],
+   "ring_quest": false,
+   "speaker": "arvela falas",
+   "speakers": [
+    "arvela falas"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "rules_legion",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "buckmoth legion fort, interior"
+   ],
+   "ring_quest": false,
+   "speaker": "aldaril",
+   "speakers": [
+    "aldaril"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "rules_mages",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "ald-ruhn, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "edwinna elbert",
+   "speakers": [
+    "edwinna elbert"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "rules_morag",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "sadrith mora, morag tong guild"
+   ],
+   "ring_quest": false,
+   "speaker": "alven salas",
+   "speakers": [
+    "alven salas"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "rules_redoran",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "maar gan, outpost"
+   ],
+   "ring_quest": false,
+   "speaker": "alds baro",
+   "speakers": [
+    "alds baro"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "rules_temple",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "vivec, high fane"
+   ],
+   "ring_quest": false,
+   "speaker": "endryn llethan",
+   "speakers": [
+    "endryn llethan"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "rules_thieves",
+   "seeds": 0,
+   "steps": 2,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "aengoth",
+   "speakers": [
+    "aengoth"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_11_ZainsubaniGift",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "ald-ruhn, ald skar inn"
+   ],
+   "ring_quest": false,
+   "speaker": "boderi farano",
+   "speakers": [
+    "boderi farano"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Alvura",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "vivec, arena waistworks"
+   ],
+   "ring_quest": false,
+   "speaker": "alvura othrenim",
+   "speakers": [
+    "alvura othrenim"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Assi",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "maar gan"
+   ],
+   "ring_quest": false,
+   "speaker": "assi serimilk",
+   "speakers": [
+    "assi serimilk"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Daynasa",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "4,-7"
+   ],
+   "ring_quest": false,
+   "speaker": "daynasa telandas",
+   "speakers": [
+    "daynasa telandas"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Dralas",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "pelagiad"
+   ],
+   "ring_quest": false,
+   "speaker": "dralas gilu",
+   "speakers": [
+    "dralas gilu"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Drarayne",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "tel aruhn, plot and plaster"
+   ],
+   "ring_quest": false,
+   "speaker": "drarayne girith",
+   "speakers": [
+    "drarayne girith"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Dravasa",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "ald-ruhn, dravasa andrethi's house"
+   ],
+   "ring_quest": false,
+   "speaker": "dravasa andrethi",
+   "speakers": [
+    "dravasa andrethi"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Endris",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "khuul, endris dilmyn's shack"
+   ],
+   "ring_quest": false,
+   "speaker": "endris dilmyn",
+   "speakers": [
+    "endris dilmyn"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Eralane",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "vivec, st. olms canal north-one"
+   ],
+   "ring_quest": false,
+   "speaker": "eralane hledas",
+   "speakers": [
+    "eralane hledas"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Llandras",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora"
+   ],
+   "ring_quest": false,
+   "speaker": "llandras belaal",
+   "speakers": [
+    "llandras belaal"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Nelmil",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "vivec, redoran waistworks"
+   ],
+   "ring_quest": false,
+   "speaker": "nelmil hler",
+   "speakers": [
+    "nelmil hler"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Rararyn",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora"
+   ],
+   "ring_quest": false,
+   "speaker": "rararyn radarys",
+   "speakers": [
+    "rararyn radarys"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Relur",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "vivec, hlaalu canalworks"
+   ],
+   "ring_quest": false,
+   "speaker": "relur faryon",
+   "speakers": [
+    "relur faryon"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Vireveri",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "ald velothi"
+   ],
+   "ring_quest": false,
+   "speaker": "vireveri darethran",
+   "speakers": [
+    "vireveri darethran"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Vivyne",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "vivec, st. delyn waistworks"
+   ],
+   "ring_quest": false,
+   "speaker": "vivyne andrano",
+   "speakers": [
+    "vivyne andrano"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_1_Kurapli_Zallay",
+   "seeds": 1,
+   "steps": 7,
+   "regions": [
+    "urshilaku camp, kurapli's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "kurapli",
+   "speakers": [
+    "kurapli"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_4_MiloCaiusGone",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora, caius cosades' house"
+   ],
+   "ring_quest": false,
+   "speaker": "caius cosades",
+   "speakers": [
+    "caius cosades"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_4_Milo_hola_go",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart"
+   ],
+   "ring_quest": false,
+   "speaker": "blatta hateria",
+   "speakers": [
+    "blatta hateria"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_6_Ane_Teria",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "cavern of the incarnate"
+   ],
+   "ring_quest": false,
+   "speaker": "ghost_npc_ane teria",
+   "speakers": [
+    "ghost_npc_ane teria"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_6_Conoon",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "cavern of the incarnate"
+   ],
+   "ring_quest": false,
+   "speaker": "ghost_npc_conoon chodal",
+   "speakers": [
+    "ghost_npc_conoon chodal"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_6_Erur-Dan",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "cavern of the incarnate"
+   ],
+   "ring_quest": false,
+   "speaker": "ghost_npc_erur-dan",
+   "speakers": [
+    "ghost_npc_erur-dan"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_6_Hort-Ledd",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "cavern of the incarnate"
+   ],
+   "ring_quest": false,
+   "speaker": "ghost_npc_hort_ledd",
+   "speakers": [
+    "ghost_npc_hort_ledd"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_6_Idrenie",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "cavern of the incarnate"
+   ],
+   "ring_quest": false,
+   "speaker": "ghost_npc_idrenie nerot",
+   "speakers": [
+    "ghost_npc_idrenie nerot"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_6_Peakstar",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "cavern of the incarnate"
+   ],
+   "ring_quest": false,
+   "speaker": "ghost_npc_peakstar",
+   "speakers": [
+    "ghost_npc_peakstar"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B2a_Kausi",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "ahemmusa camp, kausi's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "kausi",
+   "speakers": [
+    "kausi"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B2b_Dutadalk",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "ahemmusa camp, dutadalk's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "dutadalk",
+   "speakers": [
+    "dutadalk"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B2c_Yenammu",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "ahemmusa camp, dutadalk's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "yenammu",
+   "speakers": [
+    "yenammu"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B5_RedoranHort",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, sarethi manor"
+   ],
+   "ring_quest": false,
+   "speaker": "athyn sarethi",
+   "speakers": [
+    "athyn sarethi"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B6_BeroHort",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "vivec, st. olms haunted manor"
+   ],
+   "ring_quest": false,
+   "speaker": "dram bero",
+   "speakers": [
+    "dram bero"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B6_HlaaluBook",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "balmora, hlaalu council manor"
+   ],
+   "ring_quest": false,
+   "speaker": "nileno dorvayn",
+   "speakers": [
+    "nileno dorvayn"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "BM_Airship_c",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "ald-ruhn"
+   ],
+   "ring_quest": false,
+   "speaker": "louis beauchamp",
+   "speakers": [
+    "louis beauchamp"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "BM_Falmer",
+   "seeds": 1,
+   "steps": 16,
+   "regions": [
+    "raven rock, bar"
+   ],
+   "ring_quest": false,
+   "speaker": "athellor",
+   "speakers": [
+    "athellor"
+   ],
+   "gotos": 6,
+   "asks": 6,
+   "chooses": 3,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "BM_MeadHall_b",
+   "seeds": 1,
+   "steps": 7,
+   "regions": [
+    "solstheim, thirsk"
+   ],
+   "ring_quest": false,
+   "speaker": "svenja snow-song",
+   "speakers": [
+    "svenja snow-song"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "local"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "BM_MeadHall_c",
+   "seeds": 1,
+   "steps": 7,
+   "regions": [
+    "solstheim, thirsk"
+   ],
+   "ring_quest": false,
+   "speaker": "svenja snow-song",
+   "speakers": [
+    "svenja snow-song"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "local"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "BM_Tymvaul",
+   "seeds": 1,
+   "steps": 17,
+   "regions": [
+    "skaal village, lassnr's house",
+    "solstheim, rimhull"
+   ],
+   "ring_quest": false,
+   "speaker": "lassnr",
+   "speakers": [
+    "lassnr",
+    "tymvaul"
+   ],
+   "gotos": 6,
+   "asks": 6,
+   "chooses": 4,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "BM_WomanScorned",
+   "seeds": 1,
+   "steps": 12,
+   "regions": [
+    "solstheim, kjolver's dwelling"
+   ],
+   "ring_quest": false,
+   "speaker": "kjolver",
+   "speakers": [
+    "kjolver"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 3,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "C0_Act_C_Expo",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "ghostgate, tower of dusk"
+   ],
+   "ring_quest": false,
+   "speaker": "buoyant armiger_wander",
+   "speakers": [
+    "buoyant armiger_wander"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_CorprusStalker",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "tel mora, berwen: trader"
+   ],
+   "ring_quest": false,
+   "speaker": "berwen",
+   "speakers": [
+    "berwen"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_FindPudai",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "sadrith mora, wolverine hall: fighter's guild"
+   ],
+   "ring_quest": false,
+   "speaker": "hrundi",
+   "speakers": [
+    "hrundi"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_HungerLoose",
+   "seeds": 1,
+   "steps": 5,
+   "regions": [
+    "balmora, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "eydis fire-eye",
+   "speakers": [
+    "eydis fire-eye"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_RatHunt",
+   "seeds": 1,
+   "steps": 9,
+   "regions": [
+    "balmora, drarayne thelas' house",
+    "balmora, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "drarayne thelas",
+   "speakers": [
+    "drarayne thelas",
+    "eydis fire-eye"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_SilenceMagistrate",
+   "seeds": 1,
+   "steps": 5,
+   "regions": [
+    "vivec, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "lorbumol gro-aglakh",
+   "speakers": [
+    "lorbumol gro-aglakh"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_VerethiGang",
+   "seeds": 1,
+   "steps": 5,
+   "regions": [
+    "balmora, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "eydis fire-eye",
+   "speakers": [
+    "eydis fire-eye"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_AshimanuMine",
+   "seeds": 1,
+   "steps": 5,
+   "regions": [
+    "ald velothi, outpost"
+   ],
+   "ring_quest": false,
+   "speaker": "theldyn virith",
+   "speakers": [
+    "theldyn virith"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_DagothTanis",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "vivec, redoran treasury"
+   ],
+   "ring_quest": false,
+   "speaker": "faral retheran",
+   "speakers": [
+    "faral retheran"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_HlaanoSlanders",
+   "seeds": 1,
+   "steps": 7,
+   "regions": [
+    "balmora, eight plates",
+    "vivec, redoran treasury"
+   ],
+   "ring_quest": false,
+   "speaker": "faral retheran",
+   "speakers": [
+    "faral retheran",
+    "meril hlaano"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_Kagouti",
+   "seeds": 1,
+   "steps": 5,
+   "regions": [
+    "ald velothi, outpost"
+   ],
+   "ring_quest": false,
+   "speaker": "theldyn virith",
+   "speakers": [
+    "theldyn virith"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_LostBanner",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "ald-ruhn, temple"
+   ],
+   "ring_quest": false,
+   "speaker": "lloros sarano",
+   "speakers": [
+    "lloros sarano"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_AurielBow",
+   "seeds": 1,
+   "steps": 7,
+   "regions": [
+    "tel branora, upper tower: therana's chamber"
+   ],
+   "ring_quest": false,
+   "speaker": "therana",
+   "speakers": [
+    "therana"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_FyrMessage",
+   "seeds": 1,
+   "steps": 10,
+   "regions": [
+    "sadrith mora, telvanni council house",
+    "tower of tel fyr, hall of fyr"
+   ],
+   "ring_quest": false,
+   "speaker": "divayth fyr",
+   "speakers": [
+    "divayth fyr",
+    "galos mathendis"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 3,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_SloadSoap",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "sadrith mora, telvanni council house"
+   ],
+   "ring_quest": false,
+   "speaker": "arara uvulas",
+   "speakers": [
+    "arara uvulas"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC0_Maran_token",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "iulus truptor",
+   "speakers": [
+    "iulus truptor"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_buckmoth_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "iulus truptor",
+   "speakers": [
+    "iulus truptor"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC11_shirt_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "iulus truptor",
+   "speakers": [
+    "iulus truptor"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC13_rich_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "iulus truptor",
+   "speakers": [
+    "iulus truptor"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC14_Delay",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "sadrith mora, volmyni dral's house"
+   ],
+   "ring_quest": false,
+   "speaker": "mossanon",
+   "speakers": [
+    "mossanon"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC14_Flacassia",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "vivec, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "flacassia fauseius",
+   "speakers": [
+    "flacassia fauseius"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC14_Okan",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "ebonheart, east empire company hall"
+   ],
+   "ring_quest": false,
+   "speaker": "okan_shei",
+   "speakers": [
+    "okan_shei"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC14_Ponius_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "iulus truptor",
+   "speakers": [
+    "iulus truptor"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC14_Shazgob",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "ebonheart, east empire company hall"
+   ],
+   "ring_quest": false,
+   "speaker": "shazgob gra-luzgan",
+   "speakers": [
+    "shazgob gra-luzgan"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC14_Sinyaramen",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "sadrith mora, gateway inn"
+   ],
+   "ring_quest": false,
+   "speaker": "sinyaramen",
+   "speakers": [
+    "sinyaramen"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC17_Witch_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "kaye",
+   "speakers": [
+    "kaye"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC18_Silver_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "kaye",
+   "speakers": [
+    "kaye"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC19_Restless_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "kaye",
+   "speakers": [
+    "kaye"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC1_marshmerrow_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "synnolian tunifus",
+   "speakers": [
+    "synnolian tunifus"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC24_OracleQuest",
+   "seeds": 1,
+   "steps": 5,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "lalatia varian",
+   "speakers": [
+    "lalatia varian"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC25_JonHawker_free",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "nammu"
+   ],
+   "ring_quest": false,
+   "speaker": "jon hawker",
+   "speakers": [
+    "jon hawker"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC26_AmaNin_free",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "berandas, underground"
+   ],
+   "ring_quest": false,
+   "speaker": "ama nin_disguisemara",
+   "speakers": [
+    "ama nin_disguisemara"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC27_Oracle_A",
+   "seeds": 1,
+   "steps": 5,
+   "regions": [
+    "rotheran, arena"
+   ],
+   "ring_quest": false,
+   "speaker": "adusamsi assurnarairan",
+   "speakers": [
+    "adusamsi assurnarairan"
+   ],
+   "gotos": 2,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 2,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC29_Crusher",
+   "seeds": 1,
+   "steps": 12,
+   "regions": [
+    "-6,10",
+    "ebonheart, grand council chambers",
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "adairan lalansour",
+   "speakers": [
+    "adairan lalansour",
+    "lalatia varian",
+    "llaalam dredil"
+   ],
+   "gotos": 4,
+   "asks": 3,
+   "chooses": 3,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC2_Muck_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "synnolian tunifus",
+   "speakers": [
+    "synnolian tunifus"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC3_willow_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "synnolian tunifus",
+   "speakers": [
+    "synnolian tunifus"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC4_scrib_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "synnolian tunifus",
+   "speakers": [
+    "synnolian tunifus"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC5_corkbulb_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "synnolian tunifus",
+   "speakers": [
+    "synnolian tunifus"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC6_Rat_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "synnolian tunifus",
+   "speakers": [
+    "synnolian tunifus"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC7_netch_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "synnolian tunifus",
+   "speakers": [
+    "synnolian tunifus"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC9_Argonian_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "iulus truptor",
+   "speakers": [
+    "iulus truptor"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC_8_Nord_alms_not",
+   "seeds": 1,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "iulus truptor",
+   "speakers": [
+    "iulus truptor"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_Advancement",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "ald-ruhn, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "edwinna elbert",
+   "speakers": [
+    "edwinna elbert"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_KillNecro2",
+   "seeds": 1,
+   "steps": 8,
+   "regions": [
+    "balmora, guild of mages",
+    "maar gan, tashpi ashibael's hut"
+   ],
+   "ring_quest": false,
+   "speaker": "ranis athrys",
+   "speakers": [
+    "ranis athrys",
+    "tashpi ashibael"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_FargothRing",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "seyda neen"
+   ],
+   "ring_quest": true,
+   "speaker": "fargoth",
+   "speakers": [
+    "fargoth"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_HatandSkirt",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "palansour"
+   ],
+   "ring_quest": false,
+   "speaker": "ingwold",
+   "speakers": [
+    "ingwold"
+   ],
+   "gotos": 2,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_Nuccius",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "seyda neen"
+   ],
+   "ring_quest": false,
+   "speaker": "darvame hleran",
+   "speakers": [
+    "darvame hleran",
+    "vodunius nuccius"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_propylon",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "vivec, simine fralinie: bookseller"
+   ],
+   "ring_quest": false,
+   "speaker": "arantamo",
+   "speakers": [
+    "arantamo"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MT_DB_Darys",
+   "seeds": 1,
+   "steps": 8,
+   "regions": [
+    "ald-ruhn, guild of mages",
+    "vivec, arena hidden area"
+   ],
+   "ring_quest": false,
+   "speaker": "eno hlaalu",
+   "speakers": [
+    "eno hlaalu",
+    "movis darys"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MV_Bastard",
+   "seeds": 1,
+   "steps": 8,
+   "regions": [
+    "-6,-4",
+    "moonmoth legion fort, interior"
+   ],
+   "ring_quest": false,
+   "speaker": "fjol",
+   "speakers": [
+    "fjol",
+    "larrius varro"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MV_Bugrol",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "-4,3"
+   ],
+   "ring_quest": false,
+   "speaker": "bugrol gro-bagul",
+   "speakers": [
+    "bugrol gro-bagul"
+   ],
+   "gotos": 2,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MV_SkoomaCorpse",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "balmora, tsiya's house"
+   ],
+   "ring_quest": false,
+   "speaker": "tsiya",
+   "speakers": [
+    "tsiya"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MV_TraderLate",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "-6,5"
+   ],
+   "ring_quest": false,
+   "speaker": "rasha",
+   "speakers": [
+    "rasha"
+   ],
+   "gotos": 2,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MV_VictimRomance",
+   "seeds": 1,
+   "steps": 10,
+   "regions": [
+    "-2,-6"
+   ],
+   "ring_quest": false,
+   "speaker": "maurrie aurmine",
+   "speakers": [
+    "maurrie aurmine"
+   ],
+   "gotos": 4,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "Merc_Calvus_Quit",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "mournhold, royal palace: courtyard"
+   ],
+   "ring_quest": false,
+   "speaker": "calvus horatius",
+   "speakers": [
+    "calvus horatius"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "local"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_CookbookAlchemy",
+   "seeds": 1,
+   "steps": 8,
+   "regions": [
+    "sadrith mora, dirty muriel's cornerclub",
+    "sadrith mora, wolverine hall: mage's guild"
+   ],
+   "ring_quest": false,
+   "speaker": "big helende",
+   "speakers": [
+    "big helende",
+    "tusamircil"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_GrandmasterRetort",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "sadrith mora, dirty muriel's cornerclub"
+   ],
+   "ring_quest": false,
+   "speaker": "big helende",
+   "speakers": [
+    "big helende"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_SadrithMoraDefenses",
+   "seeds": 1,
+   "steps": 10,
+   "regions": [
+    "sadrith mora, dirty muriel's cornerclub",
+    "sadrith mora, wolverine hall: mage's guild"
+   ],
+   "ring_quest": false,
+   "speaker": "arielle phiencel",
+   "speakers": [
+    "arielle phiencel",
+    "big helende"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TT_DiseaseCarrier",
+   "seeds": 1,
+   "steps": 11,
+   "regions": [
+    "vivec, arena pit",
+    "vivec, high fane"
+   ],
+   "ring_quest": false,
+   "speaker": "endryn llethan",
+   "speakers": [
+    "endryn llethan",
+    "tanusea veloth"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TT_HairShirt",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "ghostgate, temple"
+   ],
+   "ring_quest": false,
+   "speaker": "uvoo llaren",
+   "speakers": [
+    "uvoo llaren"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TT_LlothisCrosier",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "ghostgate, temple"
+   ],
+   "ring_quest": false,
+   "speaker": "uvoo llaren",
+   "speakers": [
+    "uvoo llaren"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TT_Mawia",
+   "seeds": 1,
+   "steps": 5,
+   "regions": [
+    "molag mar, temple"
+   ],
+   "ring_quest": false,
+   "speaker": "tharer rotheloth",
+   "speakers": [
+    "tharer rotheloth"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TT_RilmsShoes",
+   "seeds": 1,
+   "steps": 6,
+   "regions": [
+    "vivec, high fane"
+   ],
+   "ring_quest": false,
+   "speaker": "endryn llethan",
+   "speakers": [
+    "endryn llethan"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_elone2",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora, caius cosades' house"
+   ],
+   "ring_quest": false,
+   "speaker": "caius cosades",
+   "speakers": [
+    "caius cosades"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_gildan2",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora, caius cosades' house"
+   ],
+   "ring_quest": false,
+   "speaker": "caius cosades",
+   "speakers": [
+    "caius cosades"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_nine_toes2",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora, caius cosades' house"
+   ],
+   "ring_quest": false,
+   "speaker": "caius cosades",
+   "speakers": [
+    "caius cosades"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_rithleen2",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora, caius cosades' house"
+   ],
+   "ring_quest": false,
+   "speaker": "caius cosades",
+   "speakers": [
+    "caius cosades"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_sjorvar2",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora, caius cosades' house"
+   ],
+   "ring_quest": false,
+   "speaker": "caius cosades",
+   "speakers": [
+    "caius cosades"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_surane2",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora, caius cosades' house"
+   ],
+   "ring_quest": false,
+   "speaker": "caius cosades",
+   "speakers": [
+    "caius cosades"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_tyermaillin2",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora, caius cosades' house"
+   ],
+   "ring_quest": false,
+   "speaker": "caius cosades",
+   "speakers": [
+    "caius cosades"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "book_OnMorrowind",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "hasphat antabolis",
+   "speakers": [
+    "hasphat antabolis"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "book_history",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora, caius cosades' house"
+   ],
+   "ring_quest": false,
+   "speaker": "caius cosades",
+   "speakers": [
+    "caius cosades"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "fast_eddie",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "balmora, caius cosades' house"
+   ],
+   "ring_quest": false,
+   "speaker": "caius cosades",
+   "speakers": [
+    "caius cosades"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "rules_telvanni",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "tel branora, upper tower: therana's chamber"
+   ],
+   "ring_quest": false,
+   "speaker": "therana",
+   "speakers": [
+    "therana"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "notid"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "town_sadrith_expert",
+   "seeds": 1,
+   "steps": 3,
+   "regions": [
+    "sadrith mora, wolverine hall: mage's guild"
+   ],
+   "ring_quest": false,
+   "speaker": "dabienne mornardl",
+   "speakers": [
+    "dabienne mornardl"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_Sleepers_Neldris",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "suran"
+   ],
+   "ring_quest": false,
+   "speaker": "neldris llervu",
+   "speakers": [
+    "neldris llervu"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_3_Corprus_Vistha",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "corprusarium"
+   ],
+   "ring_quest": false,
+   "speaker": "vistha_kai",
+   "speakers": [
+    "vistha_kai"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "journal",
+    "talked_to_pc"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B1_UnifyUrshilaku",
+   "seeds": 2,
+   "steps": 17,
+   "regions": [
+    "urshilaku camp, ashkhan's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "sul-matuul",
+   "speakers": [
+    "sul-matuul"
+   ],
+   "gotos": 7,
+   "asks": 7,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B6_DrenHortator",
+   "seeds": 2,
+   "steps": 5,
+   "regions": [
+    "dren plantation, dren's villa"
+   ],
+   "ring_quest": false,
+   "speaker": "orvas dren druglord",
+   "speakers": [
+    "orvas dren druglord"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B7_AryonHort",
+   "seeds": 2,
+   "steps": 8,
+   "regions": [
+    "tel vos, aryon's chambers"
+   ],
+   "ring_quest": false,
+   "speaker": "aryon",
+   "speakers": [
+    "aryon"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal",
+    "same_gender"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B7_DrathaHort",
+   "seeds": 2,
+   "steps": 9,
+   "regions": [
+    "sadrith mora, telvanni council house",
+    "tel mora, upper tower"
+   ],
+   "ring_quest": false,
+   "speaker": "dratha",
+   "speakers": [
+    "dratha",
+    "raven omayn"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 3,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B7_NelothHort",
+   "seeds": 2,
+   "steps": 9,
+   "regions": [
+    "sadrith mora, tel naga upper tower",
+    "sadrith mora, telvanni council house"
+   ],
+   "ring_quest": false,
+   "speaker": "arara uvulas",
+   "speakers": [
+    "arara uvulas",
+    "neloth"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B7_TheranaHort",
+   "seeds": 2,
+   "steps": 11,
+   "regions": [
+    "sadrith mora, telvanni council house",
+    "tel branora, upper tower: therana's chamber"
+   ],
+   "ring_quest": false,
+   "speaker": "felisa ulessen",
+   "speakers": [
+    "felisa ulessen",
+    "therana"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 3,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B8_Nibani_2_Vivec",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "urshilaku camp, wise woman's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "nibani maesa",
+   "speakers": [
+    "nibani maesa"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "BM_WolfGiver_a",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "solstheim, gloomy cave"
+   ],
+   "ring_quest": false,
+   "speaker": "glenmoril_witch_cave_3",
+   "speakers": [
+    "glenmoril_witch_cave_3"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "item",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "CO_6a",
+   "seeds": 2,
+   "steps": 10,
+   "regions": [
+    "fort frostmoth, imperial cult shrine",
+    "raven rock, mine"
+   ],
+   "ring_quest": false,
+   "speaker": "carnius magius",
+   "speakers": [
+    "carnius magius",
+    "uryn maren"
+   ],
+   "gotos": 4,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "global",
+    "local"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "EB_Express",
+   "seeds": 2,
+   "steps": 9,
+   "regions": [
+    "ebonheart, east empire company hall",
+    "ebonheart, grand council chambers"
+   ],
+   "ring_quest": false,
+   "speaker": "j'zhirr",
+   "speakers": [
+    "j'zhirr",
+    "llaalam dredil"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_ElithPalSupply",
+   "seeds": 2,
+   "steps": 9,
+   "regions": [
+    "ald-ruhn, guild of fighters",
+    "elith-pal mine"
+   ],
+   "ring_quest": false,
+   "speaker": "dangor",
+   "speakers": [
+    "dangor",
+    "persius mercius"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_BillCollect",
+   "seeds": 2,
+   "steps": 18,
+   "regions": [
+    "ald-ruhn, tuveso beleth: smith",
+    "molag mar, armigers stronghold"
+   ],
+   "ring_quest": false,
+   "speaker": "giras indaram",
+   "speakers": [
+    "giras indaram",
+    "tidros indaram",
+    "tuveso beleth"
+   ],
+   "gotos": 6,
+   "asks": 6,
+   "chooses": 4,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_MorvaynManor",
+   "seeds": 2,
+   "steps": 9,
+   "regions": [
+    "ald-ruhn, morvayn quarters",
+    "ald-ruhn, temple"
+   ],
+   "ring_quest": false,
+   "speaker": "brara morvayn",
+   "speakers": [
+    "brara morvayn",
+    "lloros sarano"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_ShishiReport",
+   "seeds": 2,
+   "steps": 9,
+   "regions": [
+    "ald velothi, outpost",
+    "shishi"
+   ],
+   "ring_quest": false,
+   "speaker": "brerama selas",
+   "speakers": [
+    "brerama selas",
+    "theldyn virith"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_TaxCollector",
+   "seeds": 2,
+   "steps": 9,
+   "regions": [
+    "ald-ruhn, ramoran private quarters",
+    "gnisis, abelmawia hut"
+   ],
+   "ring_quest": false,
+   "speaker": "hetman abelmawia",
+   "speakers": [
+    "hetman abelmawia",
+    "hlaren ramoran"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_Archmagister",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "tel vos, aryon's chambers"
+   ],
+   "ring_quest": false,
+   "speaker": "aryon",
+   "speakers": [
+    "aryon"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_DaedraSkin",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "sadrith mora, telvanni council house",
+    "tel vos, aryon's chambers"
+   ],
+   "ring_quest": false,
+   "speaker": "aryon",
+   "speakers": [
+    "aryon",
+    "galos mathendis"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_FleshAmulet",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "tel mora, upper tower"
+   ],
+   "ring_quest": false,
+   "speaker": "dratha",
+   "speakers": [
+    "dratha"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_NchuleftKey",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "sadrith mora, telvanni council house"
+   ],
+   "ring_quest": false,
+   "speaker": "mallam ryon",
+   "speakers": [
+    "mallam ryon"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_WizardSpells",
+   "seeds": 2,
+   "steps": 6,
+   "regions": [
+    "tel vos, aryon's chambers"
+   ],
+   "ring_quest": false,
+   "speaker": "aryon",
+   "speakers": [
+    "aryon"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal",
+    "local"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC0_Stendarr_token",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "iulus truptor",
+   "speakers": [
+    "iulus truptor"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_Hoki",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, morag tong guildhall"
+   ],
+   "ring_quest": false,
+   "speaker": "hoki",
+   "speakers": [
+    "hoki"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_Lirielle",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "lirielle stoine",
+   "speakers": [
+    "lirielle stoine"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_Tongue",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "tongue_toad",
+   "speakers": [
+    "tongue_toad"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_aengoth",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "aengoth",
+   "speakers": [
+    "aengoth"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_baradras",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "baradras",
+   "speakers": [
+    "baradras"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_cienne",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, codus callonus: bookseller"
+   ],
+   "ring_quest": false,
+   "speaker": "codus callonus",
+   "speakers": [
+    "codus callonus"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_codus",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, codus callonus: bookseller"
+   ],
+   "ring_quest": false,
+   "speaker": "codus callonus",
+   "speakers": [
+    "codus callonus"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_dular",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "dular gro-buzga",
+   "speakers": [
+    "dular gro-buzga"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_edwinna",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "edwinna elbert",
+   "speakers": [
+    "edwinna elbert"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_erranil",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "erranil",
+   "speakers": [
+    "erranil"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_estoril",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "estoril",
+   "speakers": [
+    "estoril"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_galthragoth",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, galthragoth's house"
+   ],
+   "ring_quest": false,
+   "speaker": "galthragoth",
+   "speakers": [
+    "galthragoth"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_malpenix",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, malpenix blonia: trader"
+   ],
+   "ring_quest": false,
+   "speaker": "malpenix blonia",
+   "speakers": [
+    "malpenix blonia"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_merthierry",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, ald skar inn"
+   ],
+   "ring_quest": false,
+   "speaker": "merthierry laelippe",
+   "speakers": [
+    "merthierry laelippe"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_persius",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "persius mercius",
+   "speakers": [
+    "persius mercius"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_tauryon",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn"
+   ],
+   "ring_quest": false,
+   "speaker": "tauryon",
+   "speakers": [
+    "tauryon"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC10_yak",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "yak gro-skandar",
+   "speakers": [
+    "yak gro-skandar"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC12_Bacola",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "balmora, south wall cornerclub"
+   ],
+   "ring_quest": false,
+   "speaker": "bacola closcius",
+   "speakers": [
+    "bacola closcius"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC12_Banor",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "balmora, council club"
+   ],
+   "ring_quest": false,
+   "speaker": "banor seran",
+   "speakers": [
+    "banor seran"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC12_Dulnea",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "balmora, eight plates"
+   ],
+   "ring_quest": false,
+   "speaker": "dulnea ralaal",
+   "speakers": [
+    "dulnea ralaal"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC13_rumor",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "caldera, governor's hall"
+   ],
+   "ring_quest": false,
+   "speaker": "olumba gro-boglar",
+   "speakers": [
+    "olumba gro-boglar"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC13_slave",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "caldera mine"
+   ],
+   "ring_quest": false,
+   "speaker": "inorra",
+   "speakers": [
+    "inorra"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal",
+    "local"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC14_NotTell",
+   "seeds": 2,
+   "steps": 5,
+   "regions": [
+    "ebonheart, east empire company hall"
+   ],
+   "ring_quest": false,
+   "speaker": "canctunian ponius",
+   "speakers": [
+    "canctunian ponius"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC14_Tell",
+   "seeds": 2,
+   "steps": 5,
+   "regions": [
+    "ebonheart, east empire company hall"
+   ],
+   "ring_quest": false,
+   "speaker": "canctunian ponius",
+   "speakers": [
+    "canctunian ponius"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC15_Missing_not",
+   "seeds": 2,
+   "steps": 5,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "kaye",
+   "speakers": [
+    "kaye"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC16_Haunting_not",
+   "seeds": 2,
+   "steps": 5,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "kaye",
+   "speakers": [
+    "kaye"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC25_JonHawker",
+   "seeds": 2,
+   "steps": 11,
+   "regions": [
+    "-6,10",
+    "ebonheart, grand council chambers",
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "adairan lalansour",
+   "speakers": [
+    "adairan lalansour",
+    "lalatia varian",
+    "llaalam dredil"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC26_AmaNin",
+   "seeds": 2,
+   "steps": 10,
+   "regions": [
+    "-6,10",
+    "ebonheart, grand council chambers",
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "adairan lalansour",
+   "speakers": [
+    "adairan lalansour",
+    "lalatia varian",
+    "llaalam dredil"
+   ],
+   "gotos": 4,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 2,
+   "activates": 0,
+   "seed_kinds": [
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC8_Bedraflod",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ebonheart, skyrim mission"
+   ],
+   "ring_quest": false,
+   "speaker": "bedraflod",
+   "speakers": [
+    "bedraflod"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC8_Briring",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ebonheart, skyrim mission"
+   ],
+   "ring_quest": false,
+   "speaker": "briring",
+   "speakers": [
+    "briring"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC8_Eiruki",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ebonheart, skyrim mission"
+   ],
+   "ring_quest": false,
+   "speaker": "eiruki hearth-healer",
+   "speakers": [
+    "eiruki hearth-healer"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC8_Heidmir",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ebonheart, skyrim mission"
+   ],
+   "ring_quest": false,
+   "speaker": "heidmir",
+   "speakers": [
+    "heidmir"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC8_Ingokning",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ebonheart, skyrim mission"
+   ],
+   "ring_quest": false,
+   "speaker": "ingokning",
+   "speakers": [
+    "ingokning"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC9_slave_hiding",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ebonheart, argonian mission"
+   ],
+   "ring_quest": false,
+   "speaker": "on_wan",
+   "speakers": [
+    "on_wan"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IL_Blueprints",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "gnisis, madach tradehouse"
+   ],
+   "ring_quest": false,
+   "speaker": "general darius",
+   "speakers": [
+    "general darius"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IL_FalseOrdinator",
+   "seeds": 2,
+   "steps": 6,
+   "regions": [
+    "ebonheart, hawkmoth legion garrison"
+   ],
+   "ring_quest": false,
+   "speaker": "frald the white",
+   "speakers": [
+    "frald the white"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IL_Necromancer",
+   "seeds": 2,
+   "steps": 6,
+   "regions": [
+    "moonmoth legion fort, interior"
+   ],
+   "ring_quest": false,
+   "speaker": "radd hard-heart",
+   "speakers": [
+    "radd hard-heart"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IL_TraitorWarrior",
+   "seeds": 2,
+   "steps": 6,
+   "regions": [
+    "ebonheart, hawkmoth legion garrison"
+   ],
+   "ring_quest": false,
+   "speaker": "frald the white",
+   "speakers": [
+    "frald the white"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_Bowl",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "balmora, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "ajira",
+   "speakers": [
+    "ajira"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_Apologies",
+   "seeds": 2,
+   "steps": 9,
+   "regions": [
+    "vivec, guild of mages",
+    "vivec, office of the watch"
+   ],
+   "ring_quest": false,
+   "speaker": "tarer braryn",
+   "speakers": [
+    "tarer braryn",
+    "trebonius artorius"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_JobHunt",
+   "seeds": 2,
+   "steps": 12,
+   "regions": [
+    "mournhold, craftsmen's hall",
+    "mournhold, the winged guar"
+   ],
+   "ring_quest": false,
+   "speaker": "bols indalen",
+   "speakers": [
+    "bols indalen",
+    "ilnori_faustus",
+    "therdon",
+    "therdon2"
+   ],
+   "gotos": 4,
+   "asks": 3,
+   "chooses": 2,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_Nord_burial",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "vivec, the lizard's head"
+   ],
+   "ring_quest": false,
+   "speaker": "ennbjof",
+   "speakers": [
+    "ennbjof"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 3,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_RaGruzgob",
+   "seeds": 2,
+   "steps": 8,
+   "regions": [
+    "ald daedroth, antechamber"
+   ],
+   "ring_quest": false,
+   "speaker": "ra'gruzgob",
+   "speakers": [
+    "ra'gruzgob"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MV_InnocentAshlanders",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "11,2"
+   ],
+   "ring_quest": false,
+   "speaker": "marsus tullius",
+   "speakers": [
+    "marsus tullius"
+   ],
+   "gotos": 2,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_BadGandosa",
+   "seeds": 2,
+   "steps": 8,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "aengoth",
+   "speakers": [
+    "aengoth"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_BitterBribe",
+   "seeds": 2,
+   "steps": 9,
+   "regions": [
+    "balmora, guild of fighters",
+    "vivec, simine fralinie: bookseller"
+   ],
+   "ring_quest": false,
+   "speaker": "eydis fire-eye",
+   "speakers": [
+    "eydis fire-eye",
+    "stacey"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_Diamonds",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "balmora, south wall cornerclub"
+   ],
+   "ring_quest": false,
+   "speaker": "habasi",
+   "speakers": [
+    "habasi"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_LootAldruhnMG",
+   "seeds": 2,
+   "steps": 8,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "aengoth",
+   "speakers": [
+    "aengoth"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_MasterHelm",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "aengoth",
+   "speakers": [
+    "aengoth"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_RedoranCookbook",
+   "seeds": 2,
+   "steps": 11,
+   "regions": [
+    "ald-ruhn, llethri manor entrance",
+    "sadrith mora, dirty muriel's cornerclub",
+    "sadrith mora, fara's hole in the wall"
+   ],
+   "ring_quest": false,
+   "speaker": "big helende",
+   "speakers": [
+    "big helende",
+    "dinara othrelas",
+    "fara"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TR09_Varis",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "mournhold temple: reception area"
+   ],
+   "ring_quest": false,
+   "speaker": "granny varis",
+   "speakers": [
+    "granny varis"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TT_FelmsCleaver",
+   "seeds": 2,
+   "steps": 7,
+   "regions": [
+    "ghostgate, temple"
+   ],
+   "ring_quest": false,
+   "speaker": "uvoo llaren",
+   "speakers": [
+    "uvoo llaren"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TT_Hassour",
+   "seeds": 2,
+   "steps": 6,
+   "regions": [
+    "ald-ruhn, temple"
+   ],
+   "ring_quest": false,
+   "speaker": "tuls valen",
+   "speakers": [
+    "tuls valen"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TT_StAralor",
+   "seeds": 2,
+   "steps": 6,
+   "regions": [
+    "vivec, high fane"
+   ],
+   "ring_quest": false,
+   "speaker": "endryn llethan",
+   "speakers": [
+    "endryn llethan"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TT_SupplyMonk",
+   "seeds": 2,
+   "steps": 9,
+   "regions": [
+    "4,18",
+    "ghostgate, temple"
+   ],
+   "ring_quest": false,
+   "speaker": "sendus sathis",
+   "speakers": [
+    "sendus sathis",
+    "uvoo llaren"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_Elone",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "seyda neen, arrille's tradehouse"
+   ],
+   "ring_quest": false,
+   "speaker": "elone",
+   "speakers": [
+    "elone"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "level"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_Gildan",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "ald-ruhn, gildan's house"
+   ],
+   "ring_quest": false,
+   "speaker": "gildan",
+   "speakers": [
+    "gildan"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "level"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_Nine_Toes",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "balmora, nine toes' house"
+   ],
+   "ring_quest": false,
+   "speaker": "nine_toes",
+   "speakers": [
+    "nine_toes"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "level"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_Sjorvar",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "-5,4"
+   ],
+   "ring_quest": false,
+   "speaker": "sjorvar horse-mouth",
+   "speakers": [
+    "sjorvar horse-mouth"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "level"
+   ],
+   "repeats_ref": false,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_Surane",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "caldera, surane leoriane's house"
+   ],
+   "ring_quest": false,
+   "speaker": "surane leoriane",
+   "speakers": [
+    "surane leoriane"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "level"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_rithleen",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "balmora, rithleen's house"
+   ],
+   "ring_quest": false,
+   "speaker": "rithleen",
+   "speakers": [
+    "rithleen"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "level"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "blades_tyermaillin",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "balmora, tyermaillin's house"
+   ],
+   "ring_quest": false,
+   "speaker": "tyermaillin",
+   "speakers": [
+    "tyermaillin"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "level"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "romance_ahnassi_A",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "vivec, arena fighters quarters"
+   ],
+   "ring_quest": false,
+   "speaker": "senyndie",
+   "speakers": [
+    "senyndie"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "town_Tel_Vos_he",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "zainab camp, ababael timsar-dadisun's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "ababael timsar-dadisun",
+   "speakers": [
+    "ababael timsar-dadisun"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "town_Tel_Vos_she",
+   "seeds": 2,
+   "steps": 4,
+   "regions": [
+    "zainab camp, tussi's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "tussi",
+   "speakers": [
+    "tussi"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "town_Tel_Vos_wise",
+   "seeds": 2,
+   "steps": 5,
+   "regions": [
+    "zainab camp, wise woman's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "sonummu zabamat",
+   "speakers": [
+    "sonummu zabamat"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_2_AntabolisInformant",
+   "seeds": 3,
+   "steps": 14,
+   "regions": [
+    "balmora, caius cosades' house",
+    "balmora, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "caius cosades",
+   "speakers": [
+    "caius cosades",
+    "hasphat antabolis"
+   ],
+   "gotos": 5,
+   "asks": 5,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_SleeperDreamer02",
+   "seeds": 3,
+   "steps": 7,
+   "regions": [
+    "ald-ruhn"
+   ],
+   "ring_quest": false,
+   "speaker": "gindrala hleran",
+   "speakers": [
+    "gindrala hleran"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_3_CorprusSafe",
+   "seeds": 3,
+   "steps": 7,
+   "regions": [
+    "corprusarium bowels"
+   ],
+   "ring_quest": false,
+   "speaker": "uupse fyr",
+   "speakers": [
+    "uupse fyr"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B5_ArobarHort",
+   "seeds": 3,
+   "steps": 11,
+   "regions": [
+    "ald-ruhn, arobar manor bedrooms"
+   ],
+   "ring_quest": false,
+   "speaker": "miner arobar",
+   "speakers": [
+    "miner arobar"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 4,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B5_LlethriHort",
+   "seeds": 3,
+   "steps": 9,
+   "regions": [
+    "ald-ruhn, llethri private quarters"
+   ],
+   "ring_quest": false,
+   "speaker": "garisa llethri",
+   "speakers": [
+    "garisa llethri"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B5_MorvaynHort",
+   "seeds": 3,
+   "steps": 9,
+   "regions": [
+    "ald-ruhn, morvayn quarters"
+   ],
+   "ring_quest": false,
+   "speaker": "brara morvayn",
+   "speakers": [
+    "brara morvayn"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B5_RamoranHort",
+   "seeds": 3,
+   "steps": 9,
+   "regions": [
+    "ald-ruhn, ramoran private quarters"
+   ],
+   "ring_quest": false,
+   "speaker": "hlaren ramoran",
+   "speakers": [
+    "hlaren ramoran"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B6_OmaniHort",
+   "seeds": 3,
+   "steps": 8,
+   "regions": [
+    "omani manor"
+   ],
+   "ring_quest": false,
+   "speaker": "velanda omani",
+   "speakers": [
+    "velanda omani"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B6_UlesHort",
+   "seeds": 3,
+   "steps": 8,
+   "regions": [
+    "ules manor"
+   ],
+   "ring_quest": false,
+   "speaker": "nevena ules",
+   "speakers": [
+    "nevena ules"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B7_BaladasHort",
+   "seeds": 3,
+   "steps": 9,
+   "regions": [
+    "gnisis, arvs-drelen",
+    "sadrith mora, telvanni council house"
+   ],
+   "ring_quest": false,
+   "speaker": "baladas demnevanni",
+   "speakers": [
+    "baladas demnevanni",
+    "enar releth"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B8_All_Hortator",
+   "seeds": 3,
+   "steps": 5,
+   "regions": [
+    "urshilaku camp, wise woman's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "nibani maesa",
+   "speakers": [
+    "nibani maesa"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B8_BackDoor1",
+   "seeds": 3,
+   "steps": 5,
+   "regions": [
+    "ald-ruhn, sarethi manor"
+   ],
+   "ring_quest": false,
+   "speaker": "athyn sarethi",
+   "speakers": [
+    "athyn sarethi"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "journal",
+    "level",
+    "pc_reputation"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B8_BackDoor2",
+   "seeds": 3,
+   "steps": 5,
+   "regions": [
+    "vivec, curio manor"
+   ],
+   "ring_quest": false,
+   "speaker": "crassius curio",
+   "speakers": [
+    "crassius curio"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "journal",
+    "level",
+    "pc_reputation"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B8_BackDoor3",
+   "seeds": 3,
+   "steps": 5,
+   "regions": [
+    "tower of tel fyr, hall of fyr"
+   ],
+   "ring_quest": false,
+   "speaker": "divayth fyr",
+   "speakers": [
+    "divayth fyr"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "journal",
+    "level",
+    "pc_reputation"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B8_BackDoor4",
+   "seeds": 3,
+   "steps": 5,
+   "regions": [
+    "vivec, library of vivec"
+   ],
+   "ring_quest": false,
+   "speaker": "mehra milo",
+   "speakers": [
+    "mehra milo"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "journal",
+    "level",
+    "pc_reputation"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B8_BackDoor5",
+   "seeds": 3,
+   "steps": 5,
+   "regions": [
+    "holamayan monastery"
+   ],
+   "ring_quest": false,
+   "speaker": "gilvas barelo",
+   "speakers": [
+    "gilvas barelo"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "journal",
+    "level",
+    "pc_reputation"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B8_BackDoor6",
+   "seeds": 3,
+   "steps": 5,
+   "regions": [
+    "urshilaku camp, wise woman's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "nibani maesa",
+   "speakers": [
+    "nibani maesa"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "journal",
+    "level",
+    "pc_reputation"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "BM_MeadHall_a",
+   "seeds": 3,
+   "steps": 5,
+   "regions": [
+    "solstheim, thirsk"
+   ],
+   "ring_quest": false,
+   "speaker": "bereditte jastal",
+   "speakers": [
+    "bereditte jastal"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "journal",
+    "same_gender"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_AlofsFarm",
+   "seeds": 3,
+   "steps": 13,
+   "regions": [
+    "alof's farmhouse",
+    "balmora, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "alof the easterner",
+   "speakers": [
+    "alof the easterner",
+    "eydis fire-eye"
+   ],
+   "gotos": 5,
+   "asks": 5,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_DebtOrc",
+   "seeds": 3,
+   "steps": 10,
+   "regions": [
+    "vivec, guild of fighters",
+    "vivec, hlaalu plaza"
+   ],
+   "ring_quest": false,
+   "speaker": "lorbumol gro-aglakh",
+   "speakers": [
+    "lorbumol gro-aglakh",
+    "nar gro-shagramph"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_DeseleDebt",
+   "seeds": 3,
+   "steps": 12,
+   "regions": [
+    "ald-ruhn, guild of fighters",
+    "balmora, guild of fighters",
+    "suran, desele's house of earthly delights"
+   ],
+   "ring_quest": false,
+   "speaker": "eydis fire-eye",
+   "speakers": [
+    "eydis fire-eye",
+    "helviane desele",
+    "persius mercius"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_EngaerBounty",
+   "seeds": 3,
+   "steps": 7,
+   "regions": [
+    "sadrith mora, wolverine hall: fighter's guild"
+   ],
+   "ring_quest": false,
+   "speaker": "hrundi",
+   "speakers": [
+    "hrundi"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_OrcBounty",
+   "seeds": 3,
+   "steps": 7,
+   "regions": [
+    "balmora, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "eydis fire-eye",
+   "speakers": [
+    "eydis fire-eye"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_AshlanderEbony",
+   "seeds": 3,
+   "steps": 13,
+   "regions": [
+    "vivec, hlaalu edryno arethi's house",
+    "zainab camp, ababael timsar-dadisun's yurt",
+    "zainab camp, ashibaal's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "ababael timsar-dadisun",
+   "speakers": [
+    "ababael timsar-dadisun",
+    "ashibaal",
+    "edryno arethi"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_IndEsp1",
+   "seeds": 3,
+   "steps": 8,
+   "regions": [
+    "balmora, hlaalu council manor"
+   ],
+   "ring_quest": false,
+   "speaker": "nileno dorvayn",
+   "speakers": [
+    "nileno dorvayn"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_SunkenTreasure",
+   "seeds": 3,
+   "steps": 8,
+   "regions": [
+    "vivec, hlaalu edryno arethi's house"
+   ],
+   "ring_quest": false,
+   "speaker": "edryno arethi",
+   "speakers": [
+    "edryno arethi"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_ChroniclesNchuleft",
+   "seeds": 3,
+   "steps": 6,
+   "regions": [
+    "gnisis, arvs-drelen"
+   ],
+   "ring_quest": false,
+   "speaker": "baladas demnevanni",
+   "speakers": [
+    "baladas demnevanni"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_CureBlight",
+   "seeds": 3,
+   "steps": 12,
+   "regions": [
+    "sadrith mora, pierlette rostorard: apothecary",
+    "sadrith mora, telvanni council house",
+    "tel vos, services tower"
+   ],
+   "ring_quest": false,
+   "speaker": "andil",
+   "speakers": [
+    "andil",
+    "galos mathendis",
+    "pierlette rostorard"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_FireAndFaith",
+   "seeds": 3,
+   "steps": 10,
+   "regions": [
+    "gnisis, arvs-drelen",
+    "solstheim, thirsk",
+    "vivec, canon offices"
+   ],
+   "ring_quest": false,
+   "speaker": "adrusu rothrano",
+   "speakers": [
+    "adrusu rothrano",
+    "baladas demnevanni",
+    "bereditte jastal"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_Muck",
+   "seeds": 3,
+   "steps": 8,
+   "regions": [
+    "sadrith mora, telvanni council house"
+   ],
+   "ring_quest": false,
+   "speaker": "raven omayn",
+   "speakers": [
+    "raven omayn"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_Shishi",
+   "seeds": 3,
+   "steps": 9,
+   "regions": [
+    "shishi",
+    "tel vos, aryon's chambers"
+   ],
+   "ring_quest": false,
+   "speaker": "aryon",
+   "speakers": [
+    "aryon",
+    "faves andas"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC0_Septim_token",
+   "seeds": 3,
+   "steps": 5,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "synnolian tunifus",
+   "speakers": [
+    "synnolian tunifus"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC14_Demand",
+   "seeds": 3,
+   "steps": 9,
+   "regions": [
+    "sadrith mora, volmyni dral's house"
+   ],
+   "ring_quest": false,
+   "speaker": "mossanon",
+   "speakers": [
+    "mossanon"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC14_Promise",
+   "seeds": 3,
+   "steps": 9,
+   "regions": [
+    "sadrith mora, volmyni dral's house"
+   ],
+   "ring_quest": false,
+   "speaker": "mossanon",
+   "speakers": [
+    "mossanon"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IL_GiantNetch",
+   "seeds": 3,
+   "steps": 7,
+   "regions": [
+    "moonmoth legion fort, interior"
+   ],
+   "ring_quest": false,
+   "speaker": "radd hard-heart",
+   "speakers": [
+    "radd hard-heart"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IL_RescueKnight",
+   "seeds": 3,
+   "steps": 9,
+   "regions": [
+    "ashurnibibi, shrine",
+    "buckmoth legion fort, interior"
+   ],
+   "ring_quest": false,
+   "speaker": "imsin the dreamer",
+   "speakers": [
+    "imsin the dreamer",
+    "joncis dalomax"
+   ],
+   "gotos": 3,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IL_ScrapMetal",
+   "seeds": 3,
+   "steps": 8,
+   "regions": [
+    "moonmoth legion fort, interior"
+   ],
+   "ring_quest": false,
+   "speaker": "radd hard-heart",
+   "speakers": [
+    "radd hard-heart"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IL_Smuggler",
+   "seeds": 3,
+   "steps": 8,
+   "regions": [
+    "buckmoth legion fort, interior"
+   ],
+   "ring_quest": false,
+   "speaker": "imsin the dreamer",
+   "speakers": [
+    "imsin the dreamer"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_Bethamez",
+   "seeds": 3,
+   "steps": 8,
+   "regions": [
+    "ald-ruhn, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "edwinna elbert",
+   "speakers": [
+    "edwinna elbert"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_SoulGem2",
+   "seeds": 3,
+   "steps": 8,
+   "regions": [
+    "sadrith mora, wolverine hall: mage's guild"
+   ],
+   "ring_quest": false,
+   "speaker": "skinkintreesshade",
+   "speakers": [
+    "skinkintreesshade"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "journal",
+    "local"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_HentusPants",
+   "seeds": 3,
+   "steps": 10,
+   "regions": [
+    "gnisis"
+   ],
+   "ring_quest": false,
+   "speaker": "hainab lasamsi",
+   "speakers": [
+    "hainab lasamsi",
+    "hentus yansurnummu"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MT_DB_AldSotha",
+   "seeds": 3,
+   "steps": 7,
+   "regions": [
+    "vivec, arena hidden area"
+   ],
+   "ring_quest": false,
+   "speaker": "eno hlaalu",
+   "speakers": [
+    "eno hlaalu"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MT_DB_Assernerairan",
+   "seeds": 3,
+   "steps": 7,
+   "regions": [
+    "vivec, arena hidden area"
+   ],
+   "ring_quest": false,
+   "speaker": "eno hlaalu",
+   "speakers": [
+    "eno hlaalu"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MV_DeadTaxman",
+   "seeds": 3,
+   "steps": 13,
+   "regions": [
+    "seyda neen, census and excise office",
+    "seyda neen, foryn gilnith's shack",
+    "seyda neen, lighthouse"
+   ],
+   "ring_quest": false,
+   "speaker": "chargen class",
+   "speakers": [
+    "chargen class",
+    "foryn gilnith",
+    "thavere vedrano"
+   ],
+   "gotos": 5,
+   "asks": 5,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_AldruhnDefenses",
+   "seeds": 3,
+   "steps": 8,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "aengoth",
+   "speakers": [
+    "aengoth"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_BrotherBragor",
+   "seeds": 3,
+   "steps": 14,
+   "regions": [
+    "balmora, south wall cornerclub",
+    "pelagiad, fort pelagiad",
+    "pelagiad, south wall"
+   ],
+   "ring_quest": false,
+   "speaker": "habasi",
+   "speakers": [
+    "habasi",
+    "new_shoes bragor",
+    "shadbak gra-burbug"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 3,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_ManorKey",
+   "seeds": 3,
+   "steps": 10,
+   "regions": [
+    "balmora, council club",
+    "balmora, south wall cornerclub"
+   ],
+   "ring_quest": false,
+   "speaker": "habasi",
+   "speakers": [
+    "habasi",
+    "sovor trandel"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_Withershins",
+   "seeds": 3,
+   "steps": 8,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "aengoth",
+   "speakers": [
+    "aengoth"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TR09_Granny",
+   "seeds": 3,
+   "steps": 7,
+   "regions": [
+    "mournhold temple: reception area"
+   ],
+   "ring_quest": false,
+   "speaker": "granny varis",
+   "speakers": [
+    "granny varis"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "Town_Ald_Llethri",
+   "seeds": 3,
+   "steps": 7,
+   "regions": [
+    "ald-ruhn, llether vari: enchanter"
+   ],
+   "ring_quest": false,
+   "speaker": "llether vari",
+   "speakers": [
+    "llether vari"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "Town_Ald_Tiras",
+   "seeds": 3,
+   "steps": 7,
+   "regions": [
+    "ald-ruhn, tiras sadus: general merchandise"
+   ],
+   "ring_quest": false,
+   "speaker": "tiras sadus",
+   "speakers": [
+    "tiras sadus"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "town_ald_ienas",
+   "seeds": 3,
+   "steps": 5,
+   "regions": [
+    "ald-ruhn, the rat in the pot"
+   ],
+   "ring_quest": false,
+   "speaker": "aengoth",
+   "speakers": [
+    "aengoth"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "global",
+    "local"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_4_MuzgobInformant",
+   "seeds": 4,
+   "steps": 16,
+   "regions": [
+    "balmora, caius cosades' house",
+    "balmora, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "caius cosades",
+   "speakers": [
+    "caius cosades",
+    "sharn gra-muzgob"
+   ],
+   "gotos": 6,
+   "asks": 6,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item",
+    "journal",
+    "level"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B7_GothrenHort",
+   "seeds": 4,
+   "steps": 14,
+   "regions": [
+    "sadrith mora, telvanni council house",
+    "tel aruhn, upper tower"
+   ],
+   "ring_quest": false,
+   "speaker": "gothren",
+   "speakers": [
+    "gothren",
+    "mallam ryon"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B8_All_Nerevarine",
+   "seeds": 4,
+   "steps": 6,
+   "regions": [
+    "urshilaku camp, wise woman's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "nibani maesa",
+   "speakers": [
+    "nibani maesa"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_KillHardHeart",
+   "seeds": 4,
+   "steps": 8,
+   "regions": [
+    "ald-ruhn, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "persius mercius",
+   "speakers": [
+    "persius mercius"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_BuriedTreasure",
+   "seeds": 4,
+   "steps": 11,
+   "regions": [
+    "hla oad, murudius flaeus's house",
+    "vivec, hlaalu edryno arethi's house"
+   ],
+   "ring_quest": false,
+   "speaker": "edryno arethi",
+   "speakers": [
+    "edryno arethi",
+    "murudius flaeus"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_NordSmugglers",
+   "seeds": 4,
+   "steps": 10,
+   "regions": [
+    "-7,-6",
+    "vivec, curio manor"
+   ],
+   "ring_quest": false,
+   "speaker": "crassius curio",
+   "speakers": [
+    "crassius curio",
+    "velfred"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_RentCollector",
+   "seeds": 4,
+   "steps": 17,
+   "regions": [
+    "1,-7",
+    "3,-6",
+    "arvel plantation",
+    "caldera, governor's hall",
+    "vivec, curio manor"
+   ],
+   "ring_quest": false,
+   "speaker": "crassius curio",
+   "speakers": [
+    "crassius curio",
+    "llovyn andus",
+    "manat varnan-adda",
+    "odral helvi",
+    "rovone arvel"
+   ],
+   "gotos": 6,
+   "asks": 6,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_RedasTomb",
+   "seeds": 4,
+   "steps": 9,
+   "regions": [
+    "vivec, redoran treasury"
+   ],
+   "ring_quest": false,
+   "speaker": "faral retheran",
+   "speakers": [
+    "faral retheran"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_BaladasAlly",
+   "seeds": 4,
+   "steps": 12,
+   "regions": [
+    "gnisis, arvs-drelen",
+    "tel vos, aryon's chambers"
+   ],
+   "ring_quest": false,
+   "speaker": "aryon",
+   "speakers": [
+    "aryon",
+    "baladas demnevanni"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_SilverDawn",
+   "seeds": 4,
+   "steps": 12,
+   "regions": [
+    "sadrith mora, telvanni council house",
+    "sadrith mora, wolverine hall: mage's guild"
+   ],
+   "ring_quest": false,
+   "speaker": "arara uvulas",
+   "speakers": [
+    "arara uvulas",
+    "arielle phiencel"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC0_Akatosh_token",
+   "seeds": 4,
+   "steps": 6,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "lalatia varian",
+   "speakers": [
+    "lalatia varian"
+   ],
+   "gotos": 1,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC12_Benunius",
+   "seeds": 4,
+   "steps": 8,
+   "regions": [
+    "balmora, lucky lockup"
+   ],
+   "ring_quest": false,
+   "speaker": "benunius agrudilius",
+   "speakers": [
+    "benunius agrudilius"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IL_WidowLand",
+   "seeds": 4,
+   "steps": 15,
+   "regions": [
+    "gnisis, madach tradehouse",
+    "gnisis, underground stream",
+    "gnisis, vabdas hut"
+   ],
+   "ring_quest": false,
+   "speaker": "ancestor_ghost_vabdas",
+   "speakers": [
+    "ancestor_ghost_vabdas",
+    "general darius",
+    "widow vabdas"
+   ],
+   "gotos": 5,
+   "asks": 5,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_Dwarves",
+   "seeds": 4,
+   "steps": 10,
+   "regions": [
+    "corprusarium bowels",
+    "vivec, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "trebonius artorius",
+   "speakers": [
+    "trebonius artorius",
+    "yagrum bagarn"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_JoinUs",
+   "seeds": 4,
+   "steps": 10,
+   "regions": [
+    "balmora, guild of mages",
+    "sulipund"
+   ],
+   "ring_quest": false,
+   "speaker": "llarar bereloth",
+   "speakers": [
+    "llarar bereloth",
+    "ranis athrys"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_Sabotage",
+   "seeds": 4,
+   "steps": 8,
+   "regions": [
+    "balmora, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "ajira",
+   "speakers": [
+    "ajira"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "journal",
+    "local"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_Science",
+   "seeds": 4,
+   "steps": 10,
+   "regions": [
+    "ald-ruhn, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "edwinna elbert",
+   "speakers": [
+    "edwinna elbert"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_StaffMagnus",
+   "seeds": 4,
+   "steps": 8,
+   "regions": [
+    "balmora, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "ajira",
+   "speakers": [
+    "ajira"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_StolenReport",
+   "seeds": 4,
+   "steps": 9,
+   "regions": [
+    "balmora, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "ajira",
+   "speakers": [
+    "ajira"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_WarlocksRing",
+   "seeds": 4,
+   "steps": 8,
+   "regions": [
+    "balmora, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "ajira",
+   "speakers": [
+    "ajira"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_Hostage",
+   "seeds": 4,
+   "steps": 12,
+   "regions": [
+    "sadrith mora, fara's hole in the wall",
+    "sadrith mora, wolverine hall: fighter's guild",
+    "vivec, simine fralinie: bookseller"
+   ],
+   "ring_quest": false,
+   "speaker": "falena hlaren",
+   "speakers": [
+    "falena hlaren",
+    "hrundi",
+    "stacey"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_KillHardHeart",
+   "seeds": 4,
+   "steps": 8,
+   "regions": [
+    "vivec, simine fralinie: bookseller"
+   ],
+   "ring_quest": false,
+   "speaker": "stacey",
+   "speakers": [
+    "stacey"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_KillIenith",
+   "seeds": 4,
+   "steps": 8,
+   "regions": [
+    "vivec, simine fralinie: bookseller"
+   ],
+   "ring_quest": false,
+   "speaker": "stacey",
+   "speakers": [
+    "stacey"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_SS_ChurchPolice",
+   "seeds": 4,
+   "steps": 12,
+   "regions": [
+    "vivec, simine fralinie: bookseller",
+    "vivec, temple"
+   ],
+   "ring_quest": false,
+   "speaker": "danso indules",
+   "speakers": [
+    "danso indules",
+    "stacey"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_SS_Enamor",
+   "seeds": 4,
+   "steps": 8,
+   "regions": [
+    "vivec, simine fralinie: bookseller"
+   ],
+   "ring_quest": false,
+   "speaker": "stacey",
+   "speakers": [
+    "stacey"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "journal",
+    "local"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_SS_Generosity2",
+   "seeds": 4,
+   "steps": 12,
+   "regions": [
+    "seyda neen",
+    "vivec, simine fralinie: bookseller"
+   ],
+   "ring_quest": false,
+   "speaker": "indrele rathryon",
+   "speakers": [
+    "indrele rathryon",
+    "stacey"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_SS_Yngling",
+   "seeds": 4,
+   "steps": 9,
+   "regions": [
+    "vivec, simine fralinie: bookseller"
+   ],
+   "ring_quest": false,
+   "speaker": "stacey",
+   "speakers": [
+    "stacey"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_VintageBrandy",
+   "seeds": 4,
+   "steps": 11,
+   "regions": [
+    "balmora, south wall cornerclub"
+   ],
+   "ring_quest": false,
+   "speaker": "habasi",
+   "speakers": [
+    "habasi"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TR_Champion",
+   "seeds": 4,
+   "steps": 23,
+   "regions": [
+    "mournhold, royal palace throne room",
+    "mournhold, royal palace: barenziah's chambers",
+    "mournhold, the winged guar"
+   ],
+   "ring_quest": false,
+   "speaker": "barenziah",
+   "speakers": [
+    "barenziah",
+    "king hlaalu helseth",
+    "ra'tesh"
+   ],
+   "gotos": 9,
+   "asks": 9,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "global",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "Town_Ald_Bevene",
+   "seeds": 4,
+   "steps": 8,
+   "regions": [
+    "ald-ruhn, bevene releth: clothier"
+   ],
+   "ring_quest": false,
+   "speaker": "bevene releth",
+   "speakers": [
+    "bevene releth"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "Town_Ald_Daynes",
+   "seeds": 4,
+   "steps": 8,
+   "regions": [
+    "ald-ruhn, daynes redothril: pawnbroker"
+   ],
+   "ring_quest": false,
+   "speaker": "daynes redothril",
+   "speakers": [
+    "daynes redothril"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_6_AddhiranirrInformant",
+   "seeds": 5,
+   "steps": 18,
+   "regions": [
+    "vivec, st. olms underworks",
+    "vivec, st. olms waistworks"
+   ],
+   "ring_quest": false,
+   "speaker": "adaves therayn",
+   "speakers": [
+    "adaves therayn",
+    "addhiranirr",
+    "aldyne arenim",
+    "duvianus platorius"
+   ],
+   "gotos": 6,
+   "asks": 5,
+   "chooses": 1,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B6_HlaaluHort",
+   "seeds": 5,
+   "steps": 7,
+   "regions": [
+    "vivec, curio manor"
+   ],
+   "ring_quest": false,
+   "speaker": "crassius curio",
+   "speakers": [
+    "crassius curio"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "journal"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_Egg_Poachers",
+   "seeds": 5,
+   "steps": 11,
+   "regions": [
+    "balmora, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "eydis fire-eye",
+   "speakers": [
+    "eydis fire-eye"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_Telvanni_agents",
+   "seeds": 5,
+   "steps": 9,
+   "regions": [
+    "balmora, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "eydis fire-eye",
+   "speakers": [
+    "eydis fire-eye"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_EbonyDelivery",
+   "seeds": 5,
+   "steps": 19,
+   "regions": [
+    "ald-ruhn, drinar varyon's house",
+    "buckmoth legion fort, interior",
+    "caldera, governor's hall",
+    "vivec, curio manor"
+   ],
+   "ring_quest": false,
+   "speaker": "crassius curio",
+   "speakers": [
+    "crassius curio",
+    "drinar varyon",
+    "odral helvi",
+    "segunivus mantedius"
+   ],
+   "gotos": 5,
+   "asks": 5,
+   "chooses": 4,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_EggMine",
+   "seeds": 5,
+   "steps": 9,
+   "regions": [
+    "balmora, hlaalu council manor"
+   ],
+   "ring_quest": false,
+   "speaker": "nileno dorvayn",
+   "speakers": [
+    "nileno dorvayn"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_IndEsp3",
+   "seeds": 5,
+   "steps": 12,
+   "regions": [
+    "ald-ruhn, bivale teneran: clothier",
+    "balmora, hlaalu council manor"
+   ],
+   "ring_quest": false,
+   "speaker": "bivale teneran",
+   "speakers": [
+    "bivale teneran",
+    "nileno dorvayn"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_LiteracyCampaign",
+   "seeds": 5,
+   "steps": 12,
+   "regions": [
+    "ald-ruhn, guild of mages",
+    "vivec, st. delyn canal south-one"
+   ],
+   "ring_quest": false,
+   "speaker": "ilmeni dren",
+   "speakers": [
+    "ilmeni dren",
+    "vala catraso"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_ReplaceDocs",
+   "seeds": 5,
+   "steps": 16,
+   "regions": [
+    "arvel plantation",
+    "caldera, governor's hall",
+    "vivec, curio manor"
+   ],
+   "ring_quest": false,
+   "speaker": "crassius curio",
+   "speakers": [
+    "crassius curio",
+    "odral helvi",
+    "rovone arvel"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 3,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_OldBlueFin",
+   "seeds": 5,
+   "steps": 9,
+   "regions": [
+    "ald velothi, outpost"
+   ],
+   "ring_quest": false,
+   "speaker": "theldyn virith",
+   "speakers": [
+    "theldyn virith"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_Odirniran",
+   "seeds": 5,
+   "steps": 13,
+   "regions": [
+    "odirniran, tower",
+    "tel vos, aryon's chambers"
+   ],
+   "ring_quest": false,
+   "speaker": "aryon",
+   "speakers": [
+    "aryon",
+    "milyn faram"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_SlaveRebellion",
+   "seeds": 5,
+   "steps": 17,
+   "regions": [
+    "abebaal egg mine",
+    "sadrith mora, telvanni council house"
+   ],
+   "ring_quest": false,
+   "speaker": "eleedal_lei",
+   "speakers": [
+    "eleedal_lei",
+    "felisa ulessen"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 4,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IL_MaidenToken",
+   "seeds": 5,
+   "steps": 12,
+   "regions": [
+    "assumanu",
+    "buckmoth legion fort, interior"
+   ],
+   "ring_quest": false,
+   "speaker": "imsin the dreamer",
+   "speakers": [
+    "imsin the dreamer",
+    "varona nelas"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_BCShrooms",
+   "seeds": 5,
+   "steps": 10,
+   "regions": [
+    "balmora, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "ajira",
+   "speakers": [
+    "ajira"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_Mzuleft",
+   "seeds": 5,
+   "steps": 10,
+   "regions": [
+    "ald-ruhn, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "edwinna elbert",
+   "speakers": [
+    "edwinna elbert"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_StopCompetition",
+   "seeds": 5,
+   "steps": 13,
+   "regions": [
+    "balmora, guild of mages",
+    "balmora, south wall cornerclub"
+   ],
+   "ring_quest": false,
+   "speaker": "onlyhestandsthere",
+   "speakers": [
+    "onlyhestandsthere",
+    "ranis athrys"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MT_DB_Contact",
+   "seeds": 5,
+   "steps": 16,
+   "regions": [
+    "vivec, arena hidden area",
+    "vivec, foreign quarter plaza",
+    "vivec, miun-gei: enchanter"
+   ],
+   "ring_quest": false,
+   "speaker": "eno hlaalu",
+   "speakers": [
+    "eno hlaalu",
+    "miun_gei",
+    "tsrazami"
+   ],
+   "gotos": 5,
+   "asks": 5,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "TG_EnemyParley",
+   "seeds": 5,
+   "steps": 18,
+   "regions": [
+    "ald-ruhn, guild of fighters",
+    "vivec, simine fralinie: bookseller"
+   ],
+   "ring_quest": false,
+   "speaker": "persius mercius",
+   "speakers": [
+    "persius mercius",
+    "stacey"
+   ],
+   "gotos": 5,
+   "asks": 5,
+   "chooses": 3,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "Town_Ald_Bivale",
+   "seeds": 5,
+   "steps": 9,
+   "regions": [
+    "ald-ruhn, bivale teneran: clothier"
+   ],
+   "ring_quest": false,
+   "speaker": "bivale teneran",
+   "speakers": [
+    "bivale teneran"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "town_Vivec",
+   "seeds": 5,
+   "steps": 23,
+   "regions": [
+    "vivec, black shalk cornerclub",
+    "vivec, office of the watch",
+    "vivec, st. delyn plaza",
+    "vivec, temple"
+   ],
+   "ring_quest": false,
+   "speaker": "cassius olcinius",
+   "speakers": [
+    "cassius olcinius",
+    "danso indules",
+    "elam andas",
+    "ethys savil"
+   ],
+   "gotos": 7,
+   "asks": 7,
+   "chooses": 4,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A1_10_MehraMilo",
+   "seeds": 6,
+   "steps": 16,
+   "regions": [
+    "vivec, library of vivec"
+   ],
+   "ring_quest": false,
+   "speaker": "mehra milo",
+   "speakers": [
+    "mehra milo"
+   ],
+   "gotos": 5,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 2,
+   "activates": 0,
+   "seed_kinds": [
+    "journal",
+    "local"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "EB_Pest",
+   "seeds": 6,
+   "steps": 15,
+   "regions": [
+    "vivec, telvanni",
+    "vivec, telvanni enchanter"
+   ],
+   "ring_quest": false,
+   "speaker": "aron andaren",
+   "speakers": [
+    "aron andaren",
+    "audenian valius"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_BeneranBounty",
+   "seeds": 6,
+   "steps": 12,
+   "regions": [
+    "ald-ruhn, guild of fighters",
+    "maar gan, andus tradehouse"
+   ],
+   "ring_quest": false,
+   "speaker": "bugdurash gra-gashel",
+   "speakers": [
+    "bugdurash gra-gashel",
+    "persius mercius"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_DuniraiSupply",
+   "seeds": 6,
+   "steps": 13,
+   "regions": [
+    "dunirai caverns",
+    "sadrith mora, wolverine hall: fighter's guild"
+   ],
+   "ring_quest": false,
+   "speaker": "hrundi",
+   "speakers": [
+    "hrundi",
+    "nelacar"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_TheExterminator",
+   "seeds": 6,
+   "steps": 10,
+   "regions": [
+    "vivec, hlaalu edryno arethi's house"
+   ],
+   "ring_quest": false,
+   "speaker": "edryno arethi",
+   "speakers": [
+    "edryno arethi"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "journal",
+    "local"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_WinSaryoni",
+   "seeds": 6,
+   "steps": 15,
+   "regions": [
+    "ebonheart, grand council chambers",
+    "vivec, high fane"
+   ],
+   "ring_quest": false,
+   "speaker": "tholer saryoni",
+   "speakers": [
+    "tholer saryoni",
+    "vedam dren"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_GuardGuarHerds",
+   "seeds": 6,
+   "steps": 15,
+   "regions": [
+    "-7,6",
+    "ald-ruhn, redoran council entrance"
+   ],
+   "ring_quest": false,
+   "speaker": "drulene falen",
+   "speakers": [
+    "drulene falen",
+    "neminda"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC28_Urjorad",
+   "seeds": 6,
+   "steps": 10,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "lalatia varian",
+   "speakers": [
+    "lalatia varian"
+   ],
+   "gotos": 2,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 2,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_Flowers",
+   "seeds": 6,
+   "steps": 11,
+   "regions": [
+    "balmora, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "ajira",
+   "speakers": [
+    "ajira"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_Potion",
+   "seeds": 6,
+   "steps": 13,
+   "regions": [
+    "ald-ruhn, guild of mages",
+    "sadrith mora, wolverine hall: mage's guild"
+   ],
+   "ring_quest": false,
+   "speaker": "edwinna elbert",
+   "speakers": [
+    "edwinna elbert",
+    "skinkintreesshade"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_StealBook",
+   "seeds": 6,
+   "steps": 12,
+   "regions": [
+    "ald-ruhn, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "edwinna elbert",
+   "speakers": [
+    "edwinna elbert"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "A2_4_MiloPrisonSafe",
+   "seeds": 7,
+   "steps": 9,
+   "regions": [
+    "ministry of truth, hall of processing"
+   ],
+   "ring_quest": false,
+   "speaker": "grand inquisitor",
+   "speakers": [
+    "grand inquisitor"
+   ],
+   "gotos": 1,
+   "asks": 1,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "notrace"
+   ],
+   "repeats_ref": false,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B4_HeartFire",
+   "seeds": 7,
+   "steps": 13,
+   "regions": [
+    "erabenimsun camp, han-ammu's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "han-ammu",
+   "speakers": [
+    "han-ammu"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B4_Robe",
+   "seeds": 7,
+   "steps": 13,
+   "regions": [
+    "erabenimsun camp, han-ammu's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "han-ammu",
+   "speakers": [
+    "han-ammu"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B4_WarAxe",
+   "seeds": 7,
+   "steps": 13,
+   "regions": [
+    "erabenimsun camp, han-ammu's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "han-ammu",
+   "speakers": [
+    "han-ammu"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_KillBosses",
+   "seeds": 7,
+   "steps": 11,
+   "regions": [
+    "vivec, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "sjoring hard-heart",
+   "speakers": [
+    "sjoring hard-heart"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_SilenceTaxgirl",
+   "seeds": 7,
+   "steps": 13,
+   "regions": [
+    "ald-ruhn, guild of fighters",
+    "vivec, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "lorbumol gro-aglakh",
+   "speakers": [
+    "lorbumol gro-aglakh",
+    "persius mercius"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HH_IndEsp4",
+   "seeds": 7,
+   "steps": 15,
+   "regions": [
+    "balmora, hlaalu council manor",
+    "ebonheart, east empire company hall"
+   ],
+   "ring_quest": false,
+   "speaker": "canctunian ponius",
+   "speakers": [
+    "canctunian ponius",
+    "nileno dorvayn"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_CalderaCorrupt",
+   "seeds": 7,
+   "steps": 16,
+   "regions": [
+    "ald-ruhn, llethri private quarters",
+    "caldera, governor's hall",
+    "caldera, slave shack two"
+   ],
+   "ring_quest": false,
+   "speaker": "cunius pelelius",
+   "speakers": [
+    "cunius pelelius",
+    "dahleena",
+    "garisa llethri"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_ClearSarethi",
+   "seeds": 7,
+   "steps": 22,
+   "regions": [
+    "ald-ruhn, sarethi manor",
+    "ald-ruhn, temple",
+    "ald-ruhn, venim manor right wing"
+   ],
+   "ring_quest": false,
+   "speaker": "athyn sarethi",
+   "speakers": [
+    "athyn sarethi",
+    "lloros sarano",
+    "varvur sarethi"
+   ],
+   "gotos": 7,
+   "asks": 6,
+   "chooses": 1,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HR_MudcrabNest",
+   "seeds": 7,
+   "steps": 16,
+   "regions": [
+    "-7,6",
+    "ald-ruhn, redoran council entrance"
+   ],
+   "ring_quest": false,
+   "speaker": "drulene falen",
+   "speakers": [
+    "drulene falen",
+    "neminda"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": true,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_Apprentice",
+   "seeds": 7,
+   "steps": 16,
+   "regions": [
+    "ald-ruhn, guild of mages",
+    "maar gan, huleen's hut"
+   ],
+   "ring_quest": false,
+   "speaker": "edwinna elbert",
+   "speakers": [
+    "edwinna elbert",
+    "listien bierles"
+   ],
+   "gotos": 4,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 1,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_ReturnBook",
+   "seeds": 7,
+   "steps": 14,
+   "regions": [
+    "ald-ruhn, guild of mages",
+    "vivec, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "edwinna elbert",
+   "speakers": [
+    "edwinna elbert",
+    "sirilonwe"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "Romance_Ahnassi",
+   "seeds": 7,
+   "steps": 48,
+   "regions": [
+    "gnaar mok, nadene rotheran's shack",
+    "pelagiad, halfway tavern",
+    "vivec, st. olms canalworks"
+   ],
+   "ring_quest": false,
+   "speaker": "ahnassi",
+   "speakers": [
+    "ahnassi",
+    "daren adryn",
+    "j'dhannar"
+   ],
+   "gotos": 16,
+   "asks": 16,
+   "chooses": 9,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "B4_KillWarLovers",
+   "seeds": 8,
+   "steps": 18,
+   "regions": [
+    "erabenimsun camp, han-ammu's yurt",
+    "erabenimsun camp, wise woman's yurt"
+   ],
+   "ring_quest": false,
+   "speaker": "han-ammu",
+   "speakers": [
+    "han-ammu",
+    "manirai"
+   ],
+   "gotos": 4,
+   "asks": 4,
+   "chooses": 2,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "item",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "IC27_Oracle",
+   "seeds": 8,
+   "steps": 12,
+   "regions": [
+    "ebonheart, imperial chapels"
+   ],
+   "ring_quest": false,
+   "speaker": "lalatia varian",
+   "speakers": [
+    "lalatia varian"
+   ],
+   "gotos": 2,
+   "asks": 0,
+   "chooses": 0,
+   "talks": 2,
+   "activates": 0,
+   "seed_kinds": [
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_KillCronies",
+   "seeds": 9,
+   "steps": 15,
+   "regions": [
+    "ald-ruhn, guild of fighters"
+   ],
+   "ring_quest": false,
+   "speaker": "persius mercius",
+   "speakers": [
+    "persius mercius"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "FG_SuranBandits",
+   "seeds": 9,
+   "steps": 15,
+   "regions": [
+    "ald-ruhn, guild of fighters",
+    "suran, oran manor"
+   ],
+   "ring_quest": false,
+   "speaker": "avon oran",
+   "speakers": [
+    "avon oran",
+    "persius mercius"
+   ],
+   "gotos": 3,
+   "asks": 3,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MG_KillTelvanni",
+   "seeds": 9,
+   "steps": 13,
+   "regions": [
+    "vivec, guild of mages"
+   ],
+   "ring_quest": false,
+   "speaker": "trebonius artorius",
+   "speakers": [
+    "trebonius artorius"
+   ],
+   "gotos": 2,
+   "asks": 2,
+   "chooses": 0,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "faction_rank",
+    "journal"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "HT_SpyBaladas",
+   "seeds": 11,
+   "steps": 28,
+   "regions": [
+    "gnisis, arvs-drelen",
+    "sadrith mora, telvanni council house"
+   ],
+   "ring_quest": false,
+   "speaker": "baladas demnevanni",
+   "speakers": [
+    "baladas demnevanni",
+    "mallam ryon"
+   ],
+   "gotos": 8,
+   "asks": 8,
+   "chooses": 1,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "disposition",
+    "faction_rank"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_ClutterCollector",
+   "seeds": 12,
+   "steps": 30,
+   "regions": [
+    "mournhold, craftsmen's hall"
+   ],
+   "ring_quest": false,
+   "speaker": "detritus caria",
+   "speakers": [
+    "detritus caria"
+   ],
+   "gotos": 6,
+   "asks": 6,
+   "chooses": 6,
+   "talks": 0,
+   "activates": 0,
+   "seed_kinds": [
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  },
+  {
+   "id": "MS_Warlords",
+   "seeds": 15,
+   "steps": 42,
+   "regions": [
+    "mournhold, vacant manor"
+   ],
+   "ring_quest": false,
+   "speaker": "dovor oren",
+   "speakers": [
+    "dovor oren",
+    "felvan ienith",
+    "olvyne dobar"
+   ],
+   "gotos": 11,
+   "asks": 9,
+   "chooses": 5,
+   "talks": 2,
+   "activates": 0,
+   "seed_kinds": [
+    "death",
+    "disposition",
+    "item"
+   ],
+   "repeats_ref": true,
+   "exterior": false,
+   "max_ref_count": 1
+  }
+ ]
+}

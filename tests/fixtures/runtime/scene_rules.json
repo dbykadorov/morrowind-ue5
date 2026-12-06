@@ -1,0 +1,200 @@
+{
+ "cases": [
+  {
+   "collision": true,
+   "glb": "x/ex_de_ship.glb",
+   "key": "x/ex_de_ship.nif",
+   "model_path": "x/Ex_De_Ship.NIF",
+   "no_collision_models": [],
+   "reason": null,
+   "record_type": "STAT",
+   "skip_models": []
+  },
+  {
+   "collision": true,
+   "glb": "x/ex_ship_plank.glb",
+   "key": "x/ex_ship_plank.nif",
+   "model_path": "x\\ex_ship_plank.nif",
+   "no_collision_models": [],
+   "reason": null,
+   "record_type": "STAT",
+   "skip_models": []
+  },
+  {
+   "collision": false,
+   "glb": "b/b_n_dark elf_m_head_01.glb",
+   "key": "b/b_n_dark elf_m_head_01.nif",
+   "model_path": "b/b_n_dark elf_m_head_01.nif",
+   "no_collision_models": [],
+   "reason": "actor",
+   "record_type": "NPC_",
+   "skip_models": []
+  },
+  {
+   "collision": false,
+   "glb": "r/siltstrider.glb",
+   "key": "r/siltstrider.nif",
+   "model_path": "r/siltstrider.nif",
+   "no_collision_models": [],
+   "reason": "actor",
+   "record_type": "CREA",
+   "skip_models": []
+  },
+  {
+   "collision": false,
+   "glb": "",
+   "key": "",
+   "model_path": "",
+   "no_collision_models": [],
+   "reason": "actor",
+   "record_type": "LEVC",
+   "skip_models": []
+  },
+  {
+   "collision": false,
+   "glb": "x/a.glb",
+   "key": "x/a.nif",
+   "model_path": "x/a.nif",
+   "no_collision_models": [],
+   "reason": "unknown_object",
+   "record_type": "",
+   "skip_models": []
+  },
+  {
+   "collision": false,
+   "glb": "",
+   "key": "",
+   "model_path": "",
+   "no_collision_models": [],
+   "reason": "no_model",
+   "record_type": "STAT",
+   "skip_models": []
+  },
+  {
+   "collision": true,
+   "glb": "marker_arrow.glb",
+   "key": "marker_arrow.nif",
+   "model_path": "Marker_Arrow.nif",
+   "no_collision_models": [],
+   "reason": "marker",
+   "record_type": "STAT",
+   "skip_models": []
+  },
+  {
+   "collision": true,
+   "glb": "editormarker_box.glb",
+   "key": "editormarker_box.nif",
+   "model_path": "editormarker_box.nif",
+   "no_collision_models": [],
+   "reason": "marker",
+   "record_type": "DOOR",
+   "skip_models": []
+  },
+  {
+   "collision": false,
+   "glb": "l/light_com_lantern_02.glb",
+   "key": "l/light_com_lantern_02.nif",
+   "model_path": "l/light_com_lantern_02.nif",
+   "no_collision_models": [],
+   "reason": null,
+   "record_type": "LIGH",
+   "skip_models": []
+  },
+  {
+   "collision": true,
+   "glb": "x/chimney_smoke02.glb",
+   "key": "x/chimney_smoke02.nif",
+   "model_path": "x/chimney_smoke02.nif",
+   "no_collision_models": [],
+   "reason": null,
+   "record_type": "ACTI",
+   "skip_models": [
+    "chimney_smoke02.nif"
+   ]
+  },
+  {
+   "collision": true,
+   "glb": "chimney_smoke02.glb",
+   "key": "chimney_smoke02.nif",
+   "model_path": "chimney_smoke02.nif",
+   "no_collision_models": [],
+   "reason": "skip_list",
+   "record_type": "ACTI",
+   "skip_models": [
+    "chimney_smoke02.nif"
+   ]
+  },
+  {
+   "collision": true,
+   "glb": "f/flora_bc_tree_02.glb",
+   "key": "f/flora_bc_tree_02.nif",
+   "model_path": " f/Flora_BC_Tree_02.nif ",
+   "no_collision_models": [],
+   "reason": null,
+   "record_type": "STAT",
+   "skip_models": []
+  },
+  {
+   "collision": true,
+   "glb": "x/no_extension.glb",
+   "key": "x/no_extension",
+   "model_path": "x/no_extension",
+   "no_collision_models": [],
+   "reason": null,
+   "record_type": "STAT",
+   "skip_models": []
+  },
+  {
+   "collision": false,
+   "glb": "",
+   "key": "",
+   "model_path": "",
+   "no_collision_models": [],
+   "reason": null,
+   "record_type": "LIGH",
+   "skip_models": []
+  },
+  {
+   "collision": false,
+   "glb": "",
+   "key": "",
+   "model_path": "",
+   "no_collision_models": [],
+   "reason": "no_model",
+   "record_type": "DOOR",
+   "skip_models": []
+  },
+  {
+   "collision": true,
+   "glb": "o/contain_barrel_01.glb",
+   "key": "o/contain_barrel_01.nif",
+   "model_path": "o/contain_barrel_01.nif",
+   "no_collision_models": [],
+   "reason": null,
+   "record_type": "CONT",
+   "skip_models": []
+  },
+  {
+   "collision": false,
+   "glb": "m/misc_com_bottle_01.glb",
+   "key": "m/misc_com_bottle_01.nif",
+   "model_path": "m/misc_com_bottle_01.nif",
+   "no_collision_models": [],
+   "reason": null,
+   "record_type": "MISC",
+   "skip_models": []
+  },
+  {
+   "collision": false,
+   "glb": "f/flora_grass_01.glb",
+   "key": "f/flora_grass_01.nif",
+   "model_path": "f/Flora_Grass_01.NIF",
+   "no_collision_models": [
+    "f/flora_grass_01.nif"
+   ],
+   "reason": null,
+   "record_type": "STAT",
+   "skip_models": []
+  }
+ ]
+}

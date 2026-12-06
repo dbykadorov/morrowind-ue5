@@ -1,0 +1,3 @@
+# Runtime dependencies of tools/
+# Pillow decodes game textures (DDS, TGA, BMP) and writes PNG for Unreal
+Pillow>=11.0

@@ -1,0 +1,3573 @@
+{
+ "armor": [
+  {
+   "armor": 10,
+   "enchant": "",
+   "health": 300,
+   "hex": "4e414d450f00000063686974696e5f63756972617373004d4f444c1300000063686974696e5f637569726173732e4e494600464e414d0f00000063686974696e5f6375697261737300414f445418000000010000000000c0402d0000002c010000640000000a000000495445581300000063686974696e5f637569726173732e74676100494e44580100000003424e414d10000000615f6d5f63686974696e5f6368657374",
+   "icon": "chitin_cuirass.tga",
+   "id": "chitin_cuirass",
+   "kind": "armor",
+   "model": "chitin_cuirass.NIF",
+   "name": "chitin_cuirass",
+   "parts": [
+    {
+     "female": "",
+     "male": "a_m_chitin_chest",
+     "part": 3
+    }
+   ],
+   "record": "ARMO",
+   "script": "",
+   "type": 1,
+   "type_name": "Cuirass",
+   "value": 45,
+   "weight": 6.0
+  },
+  {
+   "armor": 5,
+   "enchant": "",
+   "health": 300,
+   "hex": "4e414d450d00000069726f6e5f63756972617373004d4f444c1100000069726f6e5f637569726173732e4e494600464e414d0d00000069726f6e5f6375697261737300414f445418000000010000000000c040140000002c0100006400000005000000495445581100000069726f6e5f637569726173732e74676100494e44580100000003424e414d10000000615f6d5f63686974696e5f6368657374",
+   "icon": "iron_cuirass.tga",
+   "id": "iron_cuirass",
+   "kind": "armor",
+   "model": "iron_cuirass.NIF",
+   "name": "iron_cuirass",
+   "parts": [
+    {
+     "female": "",
+     "male": "a_m_chitin_chest",
+     "part": 3
+    }
+   ],
+   "record": "ARMO",
+   "script": "",
+   "type": 1,
+   "type_name": "Cuirass",
+   "value": 20,
+   "weight": 6.0
+  },
+  {
+   "armor": 25,
+   "enchant": "fire_en",
+   "health": 300,
+   "hex": "4e414d450e00000065626f6e795f63756972617373004d4f444c1200000065626f6e795f637569726173732e4e494600464e414d0e00000065626f6e795f6375697261737300414f445418000000010000000000c040c80000002c0100006400000019000000495445581200000065626f6e795f637569726173732e74676100454e414d08000000666972655f656e00494e44580100000003424e414d10000000615f6d5f63686974696e5f6368657374",
+   "icon": "ebony_cuirass.tga",
+   "id": "ebony_cuirass",
+   "kind": "armor",
+   "model": "ebony_cuirass.NIF",
+   "name": "ebony_cuirass",
+   "parts": [
+    {
+     "female": "",
+     "male": "a_m_chitin_chest",
+     "part": 3
+    }
+   ],
+   "record": "ARMO",
+   "script": "",
+   "type": 1,
+   "type_name": "Cuirass",
+   "value": 200,
+   "weight": 6.0
+  },
+  {
+   "armor": 0,
+   "enchant": "",
+   "health": 300,
+   "hex": "4e414d450d0000007a65726f5f63756972617373004d4f444c110000007a65726f5f637569726173732e4e494600464e414d0d0000007a65726f5f6375697261737300414f445418000000010000000000c040010000002c010000640000000000000049544558110000007a65726f5f637569726173732e74676100494e44580100000003424e414d10000000615f6d5f63686974696e5f6368657374",
+   "icon": "zero_cuirass.tga",
+   "id": "zero_cuirass",
+   "kind": "armor",
+   "model": "zero_cuirass.NIF",
+   "name": "zero_cuirass",
+   "parts": [
+    {
+     "female": "",
+     "male": "a_m_chitin_chest",
+     "part": 3
+    }
+   ],
+   "record": "ARMO",
+   "script": "",
+   "type": 1,
+   "type_name": "Cuirass",
+   "value": 1,
+   "weight": 6.0
+  },
+  {
+   "armor": 8,
+   "enchant": "",
+   "health": 300,
+   "hex": "4e414d450f00000063686974696e5f67726561766573004d4f444c1300000063686974696e5f677265617665732e4e494600464e414d0f00000063686974696e5f6772656176657300414f445418000000040000000000c0401e0000002c0100006400000008000000495445581300000063686974696e5f677265617665732e74676100494e44580100000004424e414d12000000615f6d5f63686974696e5f67726561766573494e44580100000015424e414d0d000000615f6d5f63686974696e5f756c494e44580100000016424e414d0d000000615f6d5f63686974696e5f756c",
+   "icon": "chitin_greaves.tga",
+   "id": "chitin_greaves",
+   "kind": "armor",
+   "model": "chitin_greaves.NIF",
+   "name": "chitin_greaves",
+   "parts": [
+    {
+     "female": "",
+     "male": "a_m_chitin_greaves",
+     "part": 4
+    },
+    {
+     "female": "",
+     "male": "a_m_chitin_ul",
+     "part": 21
+    },
+    {
+     "female": "",
+     "male": "a_m_chitin_ul",
+     "part": 22
+    }
+   ],
+   "record": "ARMO",
+   "script": "",
+   "type": 4,
+   "type_name": "Greaves",
+   "value": 30,
+   "weight": 6.0
+  },
+  {
+   "armor": 6,
+   "enchant": "",
+   "health": 300,
+   "hex": "4e414d450d00000063686974696e5f626f6f7473004d4f444c1100000063686974696e5f626f6f74732e4e494600464e414d0d00000063686974696e5f626f6f747300414f445418000000050000000000c040190000002c0100006400000006000000495445581100000063686974696e5f626f6f74732e74676100494e4458010000000f424e414d0d000000615f6d5f63686974696e5f666f494e44580100000010424e414d0d000000615f6d5f63686974696e5f666f494e44580100000013424e414d0d000000615f6d5f63686974696e5f6b6e494e44580100000014424e414d0d000000615f6d5f63686974696e5f6b6e494e44580100000011494e44580100000012",
+   "icon": "chitin_boots.tga",
+   "id": "chitin_boots",
+   "kind": "armor",
+   "model": "chitin_boots.NIF",
+   "name": "chitin_boots",
+   "parts": [
+    {
+     "female": "",
+     "male": "a_m_chitin_fo",
+     "part": 15
+    },
+    {
+     "female": "",
+     "male": "a_m_chitin_fo",
+     "part": 16
+    },
+    {
+     "female": "",
+     "male": "a_m_chitin_kn",
+     "part": 19
+    },
+    {
+     "female": "",
+     "male": "a_m_chitin_kn",
+     "part": 20
+    },
+    {
+     "female": "",
+     "male": "",
+     "part": 17
+    },
+    {
+     "female": "",
+     "male": "",
+     "part": 18
+    }
+   ],
+   "record": "ARMO",
+   "script": "",
+   "type": 5,
+   "type_name": "Boots",
+   "value": 25,
+   "weight": 6.0
+  },
+  {
+   "armor": 7,
+   "enchant": "",
+   "health": 300,
+   "hex": "4e414d450e00000063686974696e5f68656c6d6574004d4f444c1200000063686974696e5f68656c6d65742e4e494600464e414d0e00000063686974696e5f68656c6d657400414f445418000000000000000000c040140000002c0100006400000007000000495445581200000063686974696e5f68656c6d65742e74676100494e44580100000000424e414d1200000064655f6d5f63686974696e5f68656c6d6574",
+   "icon": "chitin_helmet.tga",
+   "id": "chitin_helmet",
+   "kind": "armor",
+   "model": "chitin_helmet.NIF",
+   "name": "chitin_helmet",
+   "parts": [
+    {
+     "female": "",
+     "male": "de_m_chitin_helmet",
+     "part": 0
+    }
+   ],
+   "record": "ARMO",
+   "script": "",
+   "type": 0,
+   "type_name": "Helmet",
+   "value": 20,
+   "weight": 6.0
+  },
+  {
+   "armor": 5,
+   "enchant": "",
+   "health": 300,
+   "hex": "4e414d451500000063686974696e5f6761756e746c65745f6c656674004d4f444c1900000063686974696e5f6761756e746c65745f6c6566742e4e494600464e414d1500000063686974696e5f6761756e746c65745f6c65667400414f445418000000060000000000c0400f0000002c0100006400000005000000495445581900000063686974696e5f6761756e746c65745f6c6566742e74676100494e44580100000009424e414d13000000615f6d5f63686974696e5f6761756e746c6574494e4458010000000c",
+   "icon": "chitin_gauntlet_left.tga",
+   "id": "chitin_gauntlet_left",
+   "kind": "armor",
+   "model": "chitin_gauntlet_left.NIF",
+   "name": "chitin_gauntlet_left",
+   "parts": [
+    {
+     "female": "",
+     "male": "a_m_chitin_gauntlet",
+     "part": 9
+    },
+    {
+     "female": "",
+     "male": "",
+     "part": 12
+    }
+   ],
+   "record": "ARMO",
+   "script": "",
+   "type": 6,
+   "type_name": "LGauntlet",
+   "value": 15,
+   "weight": 6.0
+  },
+  {
+   "armor": 3,
+   "enchant": "",
+   "health": 300,
+   "hex": "4e414d451300000063686974696e5f6272616365725f6c656674004d4f444c1700000063686974696e5f6272616365725f6c6566742e4e494600464e414d1300000063686974696e5f6272616365725f6c65667400414f445418000000090000000000c040080000002c0100006400000003000000495445581700000063686974696e5f6272616365725f6c6566742e74676100494e44580100000009424e414d11000000615f6d5f63686974696e5f627261636572",
+   "icon": "chitin_bracer_left.tga",
+   "id": "chitin_bracer_left",
+   "kind": "armor",
+   "model": "chitin_bracer_left.NIF",
+   "name": "chitin_bracer_left",
+   "parts": [
+    {
+     "female": "",
+     "male": "a_m_chitin_bracer",
+     "part": 9
+    }
+   ],
+   "record": "ARMO",
+   "script": "",
+   "type": 9,
+   "type_name": "LBracer",
+   "value": 8,
+   "weight": 6.0
+  },
+  {
+   "armor": 9,
+   "enchant": "",
+   "health": 350,
+   "hex": "4e414d450e00000063686974696e5f736869656c64004d4f444c1200000063686974696e5f736869656c642e4e494600464e414d0e00000063686974696e5f736869656c6400414f445418000000080000000000c040120000005e0100006400000009000000495445581200000063686974696e5f736869656c642e74676100494e4458010000000a424e414d0d000000736869656c645f63686974696e",
+   "icon": "chitin_shield.tga",
+   "id": "chitin_shield",
+   "kind": "armor",
+   "model": "chitin_shield.NIF",
+   "name": "chitin_shield",
+   "parts": [
+    {
+     "female": "",
+     "male": "shield_chitin",
+     "part": 10
+    }
+   ],
+   "record": "ARMO",
+   "script": "",
+   "type": 8,
+   "type_name": "Shield",
+   "value": 18,
+   "weight": 6.0
+  }
+ ],
+ "bodies": [
+  {
+   "female": false,
+   "hex": "4e414d450a00000064655f6d5f68656164004d4f444c0e00000064655f6d5f686561642e4e494600464e414d090000004461726b20456c6600425944540400000000000000",
+   "id": "de_m_head",
+   "model": "de_m_head.NIF",
+   "not_playable": false,
+   "part": 0,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450a00000064655f6d5f68616972004d4f444c0e00000064655f6d5f686169722e4e494600464e414d090000004461726b20456c6600425944540400000001000000",
+   "id": "de_m_hair",
+   "model": "de_m_hair.NIF",
+   "not_playable": false,
+   "part": 1,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d451300000064655f6d5f63686974696e5f68656c6d6574004d4f444c1700000064655f6d5f63686974696e5f68656c6d65742e4e494600464e414d090000004461726b20456c6600425944540400000000000002",
+   "id": "de_m_chitin_helmet",
+   "model": "de_m_chitin_helmet.NIF",
+   "not_playable": false,
+   "part": 0,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450800000064655f6d5f6e65004d4f444c0c00000064655f6d5f6e652e4e494600464e414d090000004461726b20456c6600425944540400000002000000",
+   "id": "de_m_ne",
+   "model": "de_m_ne.NIF",
+   "not_playable": false,
+   "part": 2,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450800000064655f6d5f6375004d4f444c0c00000064655f6d5f63752e4e494600464e414d090000004461726b20456c6600425944540400000003000000",
+   "id": "de_m_cu",
+   "model": "de_m_cu.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": true,
+   "hex": "4e414d450800000064655f665f6375004d4f444c0c00000064655f665f63752e4e494600464e414d090000004461726b20456c6600425944540400000003000100",
+   "id": "de_f_cu",
+   "model": "de_f_cu.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450800000064655f6d5f6772004d4f444c0c00000064655f6d5f67722e4e494600464e414d090000004461726b20456c6600425944540400000004000000",
+   "id": "de_m_gr",
+   "model": "de_m_gr.NIF",
+   "not_playable": false,
+   "part": 4,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": true,
+   "hex": "4e414d450800000064655f665f6772004d4f444c0c00000064655f665f67722e4e494600464e414d090000004461726b20456c6600425944540400000004000100",
+   "id": "de_f_gr",
+   "model": "de_f_gr.NIF",
+   "not_playable": false,
+   "part": 4,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450800000064655f6d5f6861004d4f444c0c00000064655f6d5f68612e4e494600464e414d090000004461726b20456c6600425944540400000005000000",
+   "id": "de_m_ha",
+   "model": "de_m_ha.NIF",
+   "not_playable": false,
+   "part": 5,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450800000064655f6d5f7772004d4f444c0c00000064655f6d5f77722e4e494600464e414d090000004461726b20456c6600425944540400000006000000",
+   "id": "de_m_wr",
+   "model": "de_m_wr.NIF",
+   "not_playable": false,
+   "part": 6,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450800000064655f6d5f6661004d4f444c0c00000064655f6d5f66612e4e494600464e414d090000004461726b20456c6600425944540400000007000000",
+   "id": "de_m_fa",
+   "model": "de_m_fa.NIF",
+   "not_playable": false,
+   "part": 7,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450800000064655f6d5f7561004d4f444c0c00000064655f6d5f75612e4e494600464e414d090000004461726b20456c6600425944540400000008000000",
+   "id": "de_m_ua",
+   "model": "de_m_ua.NIF",
+   "not_playable": false,
+   "part": 8,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450800000064655f6d5f666f004d4f444c0c00000064655f6d5f666f2e4e494600464e414d090000004461726b20456c6600425944540400000009000000",
+   "id": "de_m_fo",
+   "model": "de_m_fo.NIF",
+   "not_playable": false,
+   "part": 9,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450800000064655f6d5f616e004d4f444c0c00000064655f6d5f616e2e4e494600464e414d090000004461726b20456c660042594454040000000a000000",
+   "id": "de_m_an",
+   "model": "de_m_an.NIF",
+   "not_playable": false,
+   "part": 10,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450800000064655f6d5f6b6e004d4f444c0c00000064655f6d5f6b6e2e4e494600464e414d090000004461726b20456c660042594454040000000b000000",
+   "id": "de_m_kn",
+   "model": "de_m_kn.NIF",
+   "not_playable": false,
+   "part": 11,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450800000064655f6d5f756c004d4f444c0c00000064655f6d5f756c2e4e494600464e414d090000004461726b20456c660042594454040000000c000000",
+   "id": "de_m_ul",
+   "model": "de_m_ul.NIF",
+   "not_playable": false,
+   "part": 12,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4511000000615f6d5f63686974696e5f6368657374004d4f444c15000000615f6d5f63686974696e5f63686573742e4e494600464e414d090000004461726b20456c6600425944540400000003000002",
+   "id": "a_m_chitin_chest",
+   "model": "a_m_chitin_chest.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4513000000615f6d5f63686974696e5f67726561766573004d4f444c17000000615f6d5f63686974696e5f677265617665732e4e494600464e414d090000004461726b20456c6600425944540400000004000002",
+   "id": "a_m_chitin_greaves",
+   "model": "a_m_chitin_greaves.NIF",
+   "not_playable": false,
+   "part": 4,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450e000000615f6d5f63686974696e5f756c004d4f444c12000000615f6d5f63686974696e5f756c2e4e494600464e414d090000004461726b20456c660042594454040000000c000002",
+   "id": "a_m_chitin_ul",
+   "model": "a_m_chitin_ul.NIF",
+   "not_playable": false,
+   "part": 12,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450e000000615f6d5f63686974696e5f6b6e004d4f444c12000000615f6d5f63686974696e5f6b6e2e4e494600464e414d090000004461726b20456c660042594454040000000b000002",
+   "id": "a_m_chitin_kn",
+   "model": "a_m_chitin_kn.NIF",
+   "not_playable": false,
+   "part": 11,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450e000000615f6d5f63686974696e5f666f004d4f444c12000000615f6d5f63686974696e5f666f2e4e494600464e414d090000004461726b20456c6600425944540400000009000002",
+   "id": "a_m_chitin_fo",
+   "model": "a_m_chitin_fo.NIF",
+   "not_playable": false,
+   "part": 9,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4514000000615f6d5f63686974696e5f6761756e746c6574004d4f444c18000000615f6d5f63686974696e5f6761756e746c65742e4e494600464e414d090000004461726b20456c6600425944540400000006000002",
+   "id": "a_m_chitin_gauntlet",
+   "model": "a_m_chitin_gauntlet.NIF",
+   "not_playable": false,
+   "part": 6,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4512000000615f6d5f63686974696e5f627261636572004d4f444c16000000615f6d5f63686974696e5f6272616365722e4e494600464e414d090000004461726b20456c6600425944540400000006000002",
+   "id": "a_m_chitin_bracer",
+   "model": "a_m_chitin_bracer.NIF",
+   "not_playable": false,
+   "part": 6,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450e000000736869656c645f63686974696e004d4f444c12000000736869656c645f63686974696e2e4e494600464e414d090000004461726b20456c6600425944540400000006000002",
+   "id": "shield_chitin",
+   "model": "shield_chitin.NIF",
+   "not_playable": false,
+   "part": 6,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450c000000635f6d5f73686972745f63004d4f444c10000000635f6d5f73686972745f632e4e494600464e414d090000004461726b20456c6600425944540400000003000002",
+   "id": "c_m_shirt_c",
+   "model": "c_m_shirt_c.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": true,
+   "hex": "4e414d450c000000635f665f73686972745f63004d4f444c10000000635f665f73686972745f632e4e494600464e414d090000004461726b20456c6600425944540400000003000102",
+   "id": "c_f_shirt_c",
+   "model": "c_f_shirt_c.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450d000000635f6d5f73686972745f7561004d4f444c11000000635f6d5f73686972745f75612e4e494600464e414d090000004461726b20456c6600425944540400000008000002",
+   "id": "c_m_shirt_ua",
+   "model": "c_m_shirt_ua.NIF",
+   "not_playable": false,
+   "part": 8,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450d000000635f6d5f73686972745f6661004d4f444c11000000635f6d5f73686972745f66612e4e494600464e414d090000004461726b20456c6600425944540400000007000002",
+   "id": "c_m_shirt_fa",
+   "model": "c_m_shirt_fa.NIF",
+   "not_playable": false,
+   "part": 7,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450d000000635f6d5f73686972745f7772004d4f444c11000000635f6d5f73686972745f77722e4e494600464e414d090000004461726b20456c6600425944540400000006000002",
+   "id": "c_m_shirt_wr",
+   "model": "c_m_shirt_wr.NIF",
+   "not_playable": false,
+   "part": 6,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450c000000635f6d5f63686561705f63004d4f444c10000000635f6d5f63686561705f632e4e494600464e414d090000004461726b20456c6600425944540400000003000002",
+   "id": "c_m_cheap_c",
+   "model": "c_m_cheap_c.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4509000000635f6d5f726f6265004d4f444c0d000000635f6d5f726f62652e4e494600464e414d090000004461726b20456c6600425944540400000003000002",
+   "id": "c_m_robe",
+   "model": "c_m_robe.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450a000000635f6d5f736b697274004d4f444c0e000000635f6d5f736b6972742e4e494600464e414d090000004461726b20456c6600425944540400000005000002",
+   "id": "c_m_skirt",
+   "model": "c_m_skirt.NIF",
+   "not_playable": false,
+   "part": 5,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450d000000635f6d5f70616e74735f6772004d4f444c11000000635f6d5f70616e74735f67722e4e494600464e414d090000004461726b20456c6600425944540400000004000002",
+   "id": "c_m_pants_gr",
+   "model": "c_m_pants_gr.NIF",
+   "not_playable": false,
+   "part": 4,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450d000000635f6d5f70616e74735f616e004d4f444c11000000635f6d5f70616e74735f616e2e4e494600464e414d090000004461726b20456c660042594454040000000a000002",
+   "id": "c_m_pants_an",
+   "model": "c_m_pants_an.NIF",
+   "not_playable": false,
+   "part": 10,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450d000000635f6d5f70616e74735f6b6e004d4f444c11000000635f6d5f70616e74735f6b6e2e4e494600464e414d090000004461726b20456c660042594454040000000b000002",
+   "id": "c_m_pants_kn",
+   "model": "c_m_pants_kn.NIF",
+   "not_playable": false,
+   "part": 11,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450d000000635f6d5f70616e74735f756c004d4f444c11000000635f6d5f70616e74735f756c2e4e494600464e414d090000004461726b20456c660042594454040000000c000002",
+   "id": "c_m_pants_ul",
+   "model": "c_m_pants_ul.NIF",
+   "not_playable": false,
+   "part": 12,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450d000000635f6d5f73686f65735f666f004d4f444c11000000635f6d5f73686f65735f666f2e4e494600464e414d090000004461726b20456c6600425944540400000009000002",
+   "id": "c_m_shoes_fo",
+   "model": "c_m_shoes_fo.NIF",
+   "not_playable": false,
+   "part": 9,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4510000000635f6d5f6761756e746c65745f7772004d4f444c14000000635f6d5f6761756e746c65745f77722e4e494600464e414d090000004461726b20456c6600425944540400000006000002",
+   "id": "c_m_gauntlet_wr",
+   "model": "c_m_gauntlet_wr.NIF",
+   "not_playable": false,
+   "part": 6,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  }
+ ],
+ "cases": [
+  {
+   "female": false,
+   "inventory": [],
+   "missing": [],
+   "npc": "bare_elf",
+   "parts": [
+    {
+     "body": "de_m_head",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_head.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "head",
+     "type": "Head"
+    },
+    {
+     "body": "de_m_hair",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_hair.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "hair",
+     "type": "Hair"
+    },
+    {
+     "body": "de_m_ne",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ne.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Neck"
+    },
+    {
+     "body": "de_m_cu",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_cu.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Cuirass"
+    },
+    {
+     "body": "de_m_gr",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_gr.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Groin"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RHand"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LHand"
+    },
+    {
+     "body": "de_m_wr",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_wr.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RWrist"
+    },
+    {
+     "body": "de_m_wr",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_wr.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LWrist"
+    },
+    {
+     "body": "de_m_fa",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fa.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RForearm"
+    },
+    {
+     "body": "de_m_fa",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fa.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LForearm"
+    },
+    {
+     "body": "de_m_ua",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ua.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RUpperarm"
+    },
+    {
+     "body": "de_m_ua",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ua.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LUpperarm"
+    },
+    {
+     "body": "de_m_fo",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fo.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RFoot"
+    },
+    {
+     "body": "de_m_fo",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fo.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LFoot"
+    },
+    {
+     "body": "de_m_an",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_an.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RAnkle"
+    },
+    {
+     "body": "de_m_an",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_an.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LAnkle"
+    },
+    {
+     "body": "de_m_kn",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_kn.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RKnee"
+    },
+    {
+     "body": "de_m_kn",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_kn.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LKnee"
+    },
+    {
+     "body": "de_m_ul",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ul.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RLeg"
+    },
+    {
+     "body": "de_m_ul",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ul.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LLeg"
+    }
+   ],
+   "race": "Dark Elf",
+   "warnings": [],
+   "worn": []
+  },
+  {
+   "female": false,
+   "inventory": [
+    {
+     "count": 1,
+     "id": "test_shirt_cheap"
+    },
+    {
+     "count": 1,
+     "id": "test_shirt"
+    }
+   ],
+   "missing": [],
+   "npc": "shirt_elf",
+   "parts": [
+    {
+     "body": "de_m_head",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_head.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "head",
+     "type": "Head"
+    },
+    {
+     "body": "de_m_hair",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_hair.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "hair",
+     "type": "Hair"
+    },
+    {
+     "body": "de_m_ne",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ne.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Neck"
+    },
+    {
+     "body": "c_m_shirt_c",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_c.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "Cuirass"
+    },
+    {
+     "body": "de_m_gr",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_gr.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Groin"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RHand"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LHand"
+    },
+    {
+     "body": "c_m_shirt_wr",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_wr.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RWrist"
+    },
+    {
+     "body": "c_m_shirt_wr",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_wr.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LWrist"
+    },
+    {
+     "body": "c_m_shirt_fa",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_fa.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RForearm"
+    },
+    {
+     "body": "c_m_shirt_fa",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_fa.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LForearm"
+    },
+    {
+     "body": "c_m_shirt_ua",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_ua.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RUpperarm"
+    },
+    {
+     "body": "c_m_shirt_ua",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_ua.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LUpperarm"
+    },
+    {
+     "body": "de_m_fo",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fo.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RFoot"
+    },
+    {
+     "body": "de_m_fo",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fo.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LFoot"
+    },
+    {
+     "body": "de_m_an",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_an.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RAnkle"
+    },
+    {
+     "body": "de_m_an",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_an.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LAnkle"
+    },
+    {
+     "body": "de_m_kn",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_kn.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RKnee"
+    },
+    {
+     "body": "de_m_kn",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_kn.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LKnee"
+    },
+    {
+     "body": "de_m_ul",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ul.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RLeg"
+    },
+    {
+     "body": "de_m_ul",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ul.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LLeg"
+    }
+   ],
+   "race": "Dark Elf",
+   "warnings": [],
+   "worn": [
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_shirt",
+     "kind": "clothing",
+     "slot": "Shirt",
+     "type": "Shirt",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "female": false,
+   "inventory": [
+    {
+     "count": 1,
+     "id": "test_robe"
+    },
+    {
+     "count": 1,
+     "id": "test_shirt"
+    }
+   ],
+   "missing": [],
+   "npc": "robe_elf",
+   "parts": [
+    {
+     "body": "de_m_head",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_head.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "head",
+     "type": "Head"
+    },
+    {
+     "body": "de_m_hair",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_hair.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "hair",
+     "type": "Hair"
+    },
+    {
+     "body": "de_m_ne",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ne.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Neck"
+    },
+    {
+     "body": "c_m_robe",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "test_robe",
+     "model": "meshes/c_m_robe.nif",
+     "priority": 24,
+     "reserved": false,
+     "source": "item",
+     "type": "Cuirass"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "",
+     "model": "",
+     "priority": 24,
+     "reserved": true,
+     "source": "reserve test_robe",
+     "type": "Groin"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "",
+     "model": "",
+     "priority": 24,
+     "reserved": true,
+     "source": "reserve test_robe",
+     "type": "Skirt"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RHand"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LHand"
+    },
+    {
+     "body": "c_m_shirt_wr",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_wr.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RWrist"
+    },
+    {
+     "body": "c_m_shirt_wr",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_wr.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LWrist"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "",
+     "model": "",
+     "priority": 24,
+     "reserved": true,
+     "source": "reserve test_robe",
+     "type": "RForearm"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "",
+     "model": "",
+     "priority": 24,
+     "reserved": true,
+     "source": "reserve test_robe",
+     "type": "LForearm"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "",
+     "model": "",
+     "priority": 24,
+     "reserved": true,
+     "source": "reserve test_robe",
+     "type": "RUpperarm"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "",
+     "model": "",
+     "priority": 24,
+     "reserved": true,
+     "source": "reserve test_robe",
+     "type": "LUpperarm"
+    },
+    {
+     "body": "de_m_fo",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fo.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RFoot"
+    },
+    {
+     "body": "de_m_fo",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fo.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LFoot"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "test_robe",
+     "model": "",
+     "priority": 24,
+     "reserved": true,
+     "source": "test_robe",
+     "type": "RAnkle"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "test_robe",
+     "model": "",
+     "priority": 24,
+     "reserved": true,
+     "source": "test_robe",
+     "type": "LAnkle"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "",
+     "model": "",
+     "priority": 24,
+     "reserved": true,
+     "source": "reserve test_robe",
+     "type": "RKnee"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "",
+     "model": "",
+     "priority": 24,
+     "reserved": true,
+     "source": "reserve test_robe",
+     "type": "LKnee"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "",
+     "model": "",
+     "priority": 24,
+     "reserved": true,
+     "source": "reserve test_robe",
+     "type": "RLeg"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Robe",
+     "item": "",
+     "model": "",
+     "priority": 24,
+     "reserved": true,
+     "source": "reserve test_robe",
+     "type": "LLeg"
+    }
+   ],
+   "race": "Dark Elf",
+   "warnings": [],
+   "worn": [
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_robe",
+     "kind": "clothing",
+     "slot": "Robe",
+     "type": "Robe",
+     "value": 20
+    },
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_shirt",
+     "kind": "clothing",
+     "slot": "Shirt",
+     "type": "Shirt",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "female": false,
+   "inventory": [
+    {
+     "count": 1,
+     "id": "test_shirt"
+    },
+    {
+     "count": 1,
+     "id": "iron_cuirass"
+    },
+    {
+     "count": 1,
+     "id": "chitin_cuirass"
+    },
+    {
+     "count": 1,
+     "id": "chitin_greaves"
+    },
+    {
+     "count": 1,
+     "id": "chitin_boots"
+    },
+    {
+     "count": 1,
+     "id": "chitin_helmet"
+    },
+    {
+     "count": 1,
+     "id": "chitin_bracer_left"
+    },
+    {
+     "count": 1,
+     "id": "chitin_gauntlet_left"
+    },
+    {
+     "count": 1,
+     "id": "chitin_shield"
+    },
+    {
+     "count": 1,
+     "id": "zero_cuirass"
+    },
+    {
+     "count": 2,
+     "id": "test_ring_a"
+    }
+   ],
+   "missing": [],
+   "npc": "armour_elf",
+   "parts": [
+    {
+     "body": "de_m_chitin_helmet",
+     "enchanted": false,
+     "group": "Helmet",
+     "item": "chitin_helmet",
+     "model": "meshes/de_m_chitin_helmet.nif",
+     "priority": 3,
+     "reserved": false,
+     "source": "item",
+     "type": "Head"
+    },
+    {
+     "body": "de_m_ne",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ne.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Neck"
+    },
+    {
+     "body": "a_m_chitin_chest",
+     "enchanted": false,
+     "group": "Cuirass",
+     "item": "chitin_cuirass",
+     "model": "meshes/a_m_chitin_chest.nif",
+     "priority": 3,
+     "reserved": false,
+     "source": "item",
+     "type": "Cuirass"
+    },
+    {
+     "body": "a_m_chitin_greaves",
+     "enchanted": false,
+     "group": "Greaves",
+     "item": "chitin_greaves",
+     "model": "meshes/a_m_chitin_greaves.nif",
+     "priority": 3,
+     "reserved": false,
+     "source": "item",
+     "type": "Groin"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RHand"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LHand"
+    },
+    {
+     "body": "c_m_shirt_wr",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_wr.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RWrist"
+    },
+    {
+     "body": "a_m_chitin_gauntlet",
+     "enchanted": false,
+     "group": "LeftGauntlet",
+     "item": "chitin_gauntlet_left",
+     "model": "meshes/a_m_chitin_gauntlet.nif",
+     "priority": 3,
+     "reserved": false,
+     "source": "item",
+     "type": "LWrist"
+    },
+    {
+     "body": "shield_chitin",
+     "enchanted": false,
+     "group": "CarriedLeft",
+     "item": "chitin_shield",
+     "model": "meshes/shield_chitin.nif",
+     "priority": 3,
+     "reserved": false,
+     "source": "item",
+     "type": "Shield"
+    },
+    {
+     "body": "c_m_shirt_fa",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_fa.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RForearm"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "LeftGauntlet",
+     "item": "chitin_gauntlet_left",
+     "model": "",
+     "priority": 3,
+     "reserved": true,
+     "source": "chitin_gauntlet_left",
+     "type": "LForearm"
+    },
+    {
+     "body": "c_m_shirt_ua",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_ua.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RUpperarm"
+    },
+    {
+     "body": "c_m_shirt_ua",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_ua.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LUpperarm"
+    },
+    {
+     "body": "a_m_chitin_fo",
+     "enchanted": false,
+     "group": "Boots",
+     "item": "chitin_boots",
+     "model": "meshes/a_m_chitin_fo.nif",
+     "priority": 3,
+     "reserved": false,
+     "source": "item",
+     "type": "RFoot"
+    },
+    {
+     "body": "a_m_chitin_fo",
+     "enchanted": false,
+     "group": "Boots",
+     "item": "chitin_boots",
+     "model": "meshes/a_m_chitin_fo.nif",
+     "priority": 3,
+     "reserved": false,
+     "source": "item",
+     "type": "LFoot"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Boots",
+     "item": "chitin_boots",
+     "model": "",
+     "priority": 3,
+     "reserved": true,
+     "source": "chitin_boots",
+     "type": "RAnkle"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Boots",
+     "item": "chitin_boots",
+     "model": "",
+     "priority": 3,
+     "reserved": true,
+     "source": "chitin_boots",
+     "type": "LAnkle"
+    },
+    {
+     "body": "a_m_chitin_kn",
+     "enchanted": false,
+     "group": "Boots",
+     "item": "chitin_boots",
+     "model": "meshes/a_m_chitin_kn.nif",
+     "priority": 3,
+     "reserved": false,
+     "source": "item",
+     "type": "RKnee"
+    },
+    {
+     "body": "a_m_chitin_kn",
+     "enchanted": false,
+     "group": "Boots",
+     "item": "chitin_boots",
+     "model": "meshes/a_m_chitin_kn.nif",
+     "priority": 3,
+     "reserved": false,
+     "source": "item",
+     "type": "LKnee"
+    },
+    {
+     "body": "a_m_chitin_ul",
+     "enchanted": false,
+     "group": "Greaves",
+     "item": "chitin_greaves",
+     "model": "meshes/a_m_chitin_ul.nif",
+     "priority": 3,
+     "reserved": false,
+     "source": "item",
+     "type": "RLeg"
+    },
+    {
+     "body": "a_m_chitin_ul",
+     "enchanted": false,
+     "group": "Greaves",
+     "item": "chitin_greaves",
+     "model": "meshes/a_m_chitin_ul.nif",
+     "priority": 3,
+     "reserved": false,
+     "source": "item",
+     "type": "LLeg"
+    }
+   ],
+   "race": "Dark Elf",
+   "warnings": [],
+   "worn": [
+    {
+     "armor": 6,
+     "enchanted": false,
+     "id": "chitin_boots",
+     "kind": "armor",
+     "slot": "Boots",
+     "type": "Boots",
+     "value": 25
+    },
+    {
+     "armor": 9,
+     "enchanted": false,
+     "id": "chitin_shield",
+     "kind": "armor",
+     "slot": "CarriedLeft",
+     "type": "Shield",
+     "value": 18
+    },
+    {
+     "armor": 10,
+     "enchanted": false,
+     "id": "chitin_cuirass",
+     "kind": "armor",
+     "slot": "Cuirass",
+     "type": "Cuirass",
+     "value": 45
+    },
+    {
+     "armor": 8,
+     "enchanted": false,
+     "id": "chitin_greaves",
+     "kind": "armor",
+     "slot": "Greaves",
+     "type": "Greaves",
+     "value": 30
+    },
+    {
+     "armor": 7,
+     "enchanted": false,
+     "id": "chitin_helmet",
+     "kind": "armor",
+     "slot": "Helmet",
+     "type": "Helmet",
+     "value": 20
+    },
+    {
+     "armor": 5,
+     "enchanted": false,
+     "id": "chitin_gauntlet_left",
+     "kind": "armor",
+     "slot": "LeftGauntlet",
+     "type": "LGauntlet",
+     "value": 15
+    },
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_ring_a",
+     "kind": "clothing",
+     "slot": "LeftRing",
+     "type": "Ring",
+     "value": 100
+    },
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_shirt",
+     "kind": "clothing",
+     "slot": "Shirt",
+     "type": "Shirt",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "female": false,
+   "inventory": [
+    {
+     "count": 1,
+     "id": "test_ring_a"
+    },
+    {
+     "count": 1,
+     "id": "test_ring_b"
+    },
+    {
+     "count": 1,
+     "id": "test_ring_c"
+    },
+    {
+     "count": 1,
+     "id": "test_amulet"
+    }
+   ],
+   "missing": [],
+   "npc": "rings_elf",
+   "parts": [
+    {
+     "body": "de_m_head",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_head.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "head",
+     "type": "Head"
+    },
+    {
+     "body": "de_m_hair",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_hair.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "hair",
+     "type": "Hair"
+    },
+    {
+     "body": "de_m_ne",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ne.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Neck"
+    },
+    {
+     "body": "de_m_cu",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_cu.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Cuirass"
+    },
+    {
+     "body": "de_m_gr",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_gr.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Groin"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RHand"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LHand"
+    },
+    {
+     "body": "de_m_wr",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_wr.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RWrist"
+    },
+    {
+     "body": "de_m_wr",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_wr.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LWrist"
+    },
+    {
+     "body": "de_m_fa",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fa.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RForearm"
+    },
+    {
+     "body": "de_m_fa",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fa.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LForearm"
+    },
+    {
+     "body": "de_m_ua",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ua.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RUpperarm"
+    },
+    {
+     "body": "de_m_ua",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ua.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LUpperarm"
+    },
+    {
+     "body": "de_m_fo",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fo.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RFoot"
+    },
+    {
+     "body": "de_m_fo",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fo.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LFoot"
+    },
+    {
+     "body": "de_m_an",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_an.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RAnkle"
+    },
+    {
+     "body": "de_m_an",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_an.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LAnkle"
+    },
+    {
+     "body": "de_m_kn",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_kn.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RKnee"
+    },
+    {
+     "body": "de_m_kn",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_kn.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LKnee"
+    },
+    {
+     "body": "de_m_ul",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ul.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RLeg"
+    },
+    {
+     "body": "de_m_ul",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ul.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LLeg"
+    }
+   ],
+   "race": "Dark Elf",
+   "warnings": [],
+   "worn": [
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_amulet",
+     "kind": "clothing",
+     "slot": "Amulet",
+     "type": "Amulet",
+     "value": 30
+    },
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_ring_a",
+     "kind": "clothing",
+     "slot": "LeftRing",
+     "type": "Ring",
+     "value": 100
+    },
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_ring_c",
+     "kind": "clothing",
+     "slot": "RightRing",
+     "type": "Ring",
+     "value": 200
+    }
+   ]
+  },
+  {
+   "female": true,
+   "inventory": [
+    {
+     "count": 1,
+     "id": "test_shirt"
+    },
+    {
+     "count": 1,
+     "id": "test_pants"
+    }
+   ],
+   "missing": [],
+   "npc": "woman_elf",
+   "parts": [
+    {
+     "body": "de_m_head",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_head.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "head",
+     "type": "Head"
+    },
+    {
+     "body": "de_m_hair",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_hair.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "hair",
+     "type": "Hair"
+    },
+    {
+     "body": "de_m_ne",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ne.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Neck"
+    },
+    {
+     "body": "c_f_shirt_c",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_f_shirt_c.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "Cuirass"
+    },
+    {
+     "body": "c_m_pants_gr",
+     "enchanted": false,
+     "group": "Pants",
+     "item": "test_pants",
+     "model": "meshes/c_m_pants_gr.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "Groin"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RHand"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LHand"
+    },
+    {
+     "body": "c_m_shirt_wr",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_wr.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RWrist"
+    },
+    {
+     "body": "c_m_shirt_wr",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_wr.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LWrist"
+    },
+    {
+     "body": "c_m_shirt_fa",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_fa.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RForearm"
+    },
+    {
+     "body": "c_m_shirt_fa",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_fa.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LForearm"
+    },
+    {
+     "body": "c_m_shirt_ua",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_ua.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RUpperarm"
+    },
+    {
+     "body": "c_m_shirt_ua",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_shirt",
+     "model": "meshes/c_m_shirt_ua.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LUpperarm"
+    },
+    {
+     "body": "de_m_fo",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fo.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RFoot"
+    },
+    {
+     "body": "de_m_fo",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fo.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LFoot"
+    },
+    {
+     "body": "c_m_pants_an",
+     "enchanted": false,
+     "group": "Pants",
+     "item": "test_pants",
+     "model": "meshes/c_m_pants_an.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RAnkle"
+    },
+    {
+     "body": "c_m_pants_an",
+     "enchanted": false,
+     "group": "Pants",
+     "item": "test_pants",
+     "model": "meshes/c_m_pants_an.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LAnkle"
+    },
+    {
+     "body": "c_m_pants_kn",
+     "enchanted": false,
+     "group": "Pants",
+     "item": "test_pants",
+     "model": "meshes/c_m_pants_kn.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RKnee"
+    },
+    {
+     "body": "c_m_pants_kn",
+     "enchanted": false,
+     "group": "Pants",
+     "item": "test_pants",
+     "model": "meshes/c_m_pants_kn.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LKnee"
+    },
+    {
+     "body": "c_m_pants_ul",
+     "enchanted": false,
+     "group": "Pants",
+     "item": "test_pants",
+     "model": "meshes/c_m_pants_ul.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RLeg"
+    },
+    {
+     "body": "c_m_pants_ul",
+     "enchanted": false,
+     "group": "Pants",
+     "item": "test_pants",
+     "model": "meshes/c_m_pants_ul.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LLeg"
+    }
+   ],
+   "race": "Dark Elf",
+   "warnings": [],
+   "worn": [
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_pants",
+     "kind": "clothing",
+     "slot": "Pants",
+     "type": "Pants",
+     "value": 6
+    },
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_shirt",
+     "kind": "clothing",
+     "slot": "Shirt",
+     "type": "Shirt",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "female": false,
+   "inventory": [
+    {
+     "count": 1,
+     "id": "test_broken_shirt"
+    }
+   ],
+   "missing": [
+    {
+     "body": "c_m_missing",
+     "item": "test_broken_shirt",
+     "part": "Cuirass"
+    }
+   ],
+   "npc": "broken_elf",
+   "parts": [
+    {
+     "body": "de_m_head",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_head.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "head",
+     "type": "Head"
+    },
+    {
+     "body": "de_m_hair",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_hair.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "hair",
+     "type": "Hair"
+    },
+    {
+     "body": "de_m_ne",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ne.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Neck"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Shirt",
+     "item": "test_broken_shirt",
+     "model": "",
+     "priority": 2,
+     "reserved": true,
+     "source": "test_broken_shirt",
+     "type": "Cuirass"
+    },
+    {
+     "body": "de_m_gr",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_gr.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Groin"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RHand"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LHand"
+    },
+    {
+     "body": "de_m_wr",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_wr.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RWrist"
+    },
+    {
+     "body": "de_m_wr",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_wr.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LWrist"
+    },
+    {
+     "body": "de_m_fa",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fa.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RForearm"
+    },
+    {
+     "body": "de_m_fa",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fa.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LForearm"
+    },
+    {
+     "body": "de_m_ua",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ua.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RUpperarm"
+    },
+    {
+     "body": "de_m_ua",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ua.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LUpperarm"
+    },
+    {
+     "body": "de_m_fo",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fo.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RFoot"
+    },
+    {
+     "body": "de_m_fo",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fo.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LFoot"
+    },
+    {
+     "body": "de_m_an",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_an.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RAnkle"
+    },
+    {
+     "body": "de_m_an",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_an.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LAnkle"
+    },
+    {
+     "body": "de_m_kn",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_kn.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RKnee"
+    },
+    {
+     "body": "de_m_kn",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_kn.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LKnee"
+    },
+    {
+     "body": "de_m_ul",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ul.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RLeg"
+    },
+    {
+     "body": "de_m_ul",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ul.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LLeg"
+    }
+   ],
+   "race": "Dark Elf",
+   "warnings": [
+    "no body part c_m_missing for test_broken_shirt"
+   ],
+   "worn": [
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_broken_shirt",
+     "kind": "clothing",
+     "slot": "Shirt",
+     "type": "Shirt",
+     "value": 90
+    }
+   ]
+  },
+  {
+   "female": false,
+   "inventory": [
+    {
+     "count": 1,
+     "id": "test_skirt"
+    },
+    {
+     "count": 1,
+     "id": "test_pants"
+    },
+    {
+     "count": 1,
+     "id": "test_shoes"
+    }
+   ],
+   "missing": [],
+   "npc": "skirt_elf",
+   "parts": [
+    {
+     "body": "de_m_head",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_head.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "head",
+     "type": "Head"
+    },
+    {
+     "body": "de_m_hair",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_hair.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "hair",
+     "type": "Hair"
+    },
+    {
+     "body": "de_m_ne",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ne.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Neck"
+    },
+    {
+     "body": "de_m_cu",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_cu.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "Cuirass"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Skirt",
+     "item": "",
+     "model": "",
+     "priority": 8,
+     "reserved": true,
+     "source": "reserve test_skirt",
+     "type": "Groin"
+    },
+    {
+     "body": "c_m_skirt",
+     "enchanted": false,
+     "group": "Skirt",
+     "item": "test_skirt",
+     "model": "meshes/c_m_skirt.nif",
+     "priority": 8,
+     "reserved": false,
+     "source": "item",
+     "type": "Skirt"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RHand"
+    },
+    {
+     "body": "de_m_ha",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ha.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LHand"
+    },
+    {
+     "body": "de_m_wr",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_wr.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RWrist"
+    },
+    {
+     "body": "de_m_wr",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_wr.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LWrist"
+    },
+    {
+     "body": "de_m_fa",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fa.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RForearm"
+    },
+    {
+     "body": "de_m_fa",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_fa.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LForearm"
+    },
+    {
+     "body": "de_m_ua",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ua.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "RUpperarm"
+    },
+    {
+     "body": "de_m_ua",
+     "enchanted": false,
+     "group": -1,
+     "item": "",
+     "model": "meshes/de_m_ua.nif",
+     "priority": 1,
+     "reserved": false,
+     "source": "skin",
+     "type": "LUpperarm"
+    },
+    {
+     "body": "c_m_shoes_fo",
+     "enchanted": false,
+     "group": "Boots",
+     "item": "test_shoes",
+     "model": "meshes/c_m_shoes_fo.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RFoot"
+    },
+    {
+     "body": "c_m_shoes_fo",
+     "enchanted": false,
+     "group": "Boots",
+     "item": "test_shoes",
+     "model": "meshes/c_m_shoes_fo.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LFoot"
+    },
+    {
+     "body": "c_m_pants_an",
+     "enchanted": false,
+     "group": "Pants",
+     "item": "test_pants",
+     "model": "meshes/c_m_pants_an.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RAnkle"
+    },
+    {
+     "body": "c_m_pants_an",
+     "enchanted": false,
+     "group": "Pants",
+     "item": "test_pants",
+     "model": "meshes/c_m_pants_an.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LAnkle"
+    },
+    {
+     "body": "c_m_pants_kn",
+     "enchanted": false,
+     "group": "Pants",
+     "item": "test_pants",
+     "model": "meshes/c_m_pants_kn.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "RKnee"
+    },
+    {
+     "body": "c_m_pants_kn",
+     "enchanted": false,
+     "group": "Pants",
+     "item": "test_pants",
+     "model": "meshes/c_m_pants_kn.nif",
+     "priority": 2,
+     "reserved": false,
+     "source": "item",
+     "type": "LKnee"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Skirt",
+     "item": "",
+     "model": "",
+     "priority": 8,
+     "reserved": true,
+     "source": "reserve test_skirt",
+     "type": "RLeg"
+    },
+    {
+     "body": "",
+     "enchanted": false,
+     "group": "Skirt",
+     "item": "",
+     "model": "",
+     "priority": 8,
+     "reserved": true,
+     "source": "reserve test_skirt",
+     "type": "LLeg"
+    }
+   ],
+   "race": "Dark Elf",
+   "warnings": [],
+   "worn": [
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_shoes",
+     "kind": "clothing",
+     "slot": "Boots",
+     "type": "Shoes",
+     "value": 7
+    },
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_pants",
+     "kind": "clothing",
+     "slot": "Pants",
+     "type": "Pants",
+     "value": 6
+    },
+    {
+     "armor": null,
+     "enchanted": false,
+     "id": "test_skirt",
+     "kind": "clothing",
+     "slot": "Skirt",
+     "type": "Skirt",
+     "value": 5
+    }
+   ]
+  }
+ ],
+ "clothing": [
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d450b000000746573745f7368697274004d4f444c0f000000746573745f73686972742e4e494600464e414d0b000000746573745f736869727400435444540c00000002000000000000400a006400495445580f000000746573745f73686972742e74676100494e44580100000003424e414d0b000000635f6d5f73686972745f63434e414d0b000000635f665f73686972745f63494e4458010000000d424e414d0c000000635f6d5f73686972745f7561494e4458010000000e424e414d0c000000635f6d5f73686972745f7561494e4458010000000b424e414d0c000000635f6d5f73686972745f6661494e4458010000000c424e414d0c000000635f6d5f73686972745f6661494e44580100000008424e414d0c000000635f6d5f73686972745f7772494e44580100000009424e414d0c000000635f6d5f73686972745f7772",
+   "icon": "test_shirt.tga",
+   "id": "test_shirt",
+   "kind": "clothing",
+   "model": "test_shirt.NIF",
+   "name": "test_shirt",
+   "parts": [
+    {
+     "female": "c_f_shirt_c",
+     "male": "c_m_shirt_c",
+     "part": 3
+    },
+    {
+     "female": "",
+     "male": "c_m_shirt_ua",
+     "part": 13
+    },
+    {
+     "female": "",
+     "male": "c_m_shirt_ua",
+     "part": 14
+    },
+    {
+     "female": "",
+     "male": "c_m_shirt_fa",
+     "part": 11
+    },
+    {
+     "female": "",
+     "male": "c_m_shirt_fa",
+     "part": 12
+    },
+    {
+     "female": "",
+     "male": "c_m_shirt_wr",
+     "part": 8
+    },
+    {
+     "female": "",
+     "male": "c_m_shirt_wr",
+     "part": 9
+    }
+   ],
+   "record": "CLOT",
+   "script": "",
+   "type": 2,
+   "type_name": "Shirt",
+   "value": 10,
+   "weight": 2.0
+  },
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d4511000000746573745f73686972745f6368656170004d4f444c15000000746573745f73686972745f63686561702e4e494600464e414d11000000746573745f73686972745f636865617000435444540c0000000200000000000040040064004954455815000000746573745f73686972745f63686561702e74676100494e44580100000003424e414d0b000000635f6d5f63686561705f63",
+   "icon": "test_shirt_cheap.tga",
+   "id": "test_shirt_cheap",
+   "kind": "clothing",
+   "model": "test_shirt_cheap.NIF",
+   "name": "test_shirt_cheap",
+   "parts": [
+    {
+     "female": "",
+     "male": "c_m_cheap_c",
+     "part": 3
+    }
+   ],
+   "record": "CLOT",
+   "script": "",
+   "type": 2,
+   "type_name": "Shirt",
+   "value": 4,
+   "weight": 2.0
+  },
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d450a000000746573745f726f6265004d4f444c0e000000746573745f726f62652e4e494600464e414d0a000000746573745f726f626500435444540c000000040000000000004014006400495445580e000000746573745f726f62652e74676100494e44580100000003424e414d08000000635f6d5f726f6265494e44580100000011494e44580100000012",
+   "icon": "test_robe.tga",
+   "id": "test_robe",
+   "kind": "clothing",
+   "model": "test_robe.NIF",
+   "name": "test_robe",
+   "parts": [
+    {
+     "female": "",
+     "male": "c_m_robe",
+     "part": 3
+    },
+    {
+     "female": "",
+     "male": "",
+     "part": 17
+    },
+    {
+     "female": "",
+     "male": "",
+     "part": 18
+    }
+   ],
+   "record": "CLOT",
+   "script": "",
+   "type": 4,
+   "type_name": "Robe",
+   "value": 20,
+   "weight": 2.0
+  },
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d450b000000746573745f736b697274004d4f444c0f000000746573745f736b6972742e4e494600464e414d0b000000746573745f736b69727400435444540c000000070000000000004005006400495445580f000000746573745f736b6972742e74676100494e44580100000005424e414d09000000635f6d5f736b697274",
+   "icon": "test_skirt.tga",
+   "id": "test_skirt",
+   "kind": "clothing",
+   "model": "test_skirt.NIF",
+   "name": "test_skirt",
+   "parts": [
+    {
+     "female": "",
+     "male": "c_m_skirt",
+     "part": 5
+    }
+   ],
+   "record": "CLOT",
+   "script": "",
+   "type": 7,
+   "type_name": "Skirt",
+   "value": 5,
+   "weight": 2.0
+  },
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d450b000000746573745f70616e7473004d4f444c0f000000746573745f70616e74732e4e494600464e414d0b000000746573745f70616e747300435444540c000000000000000000004006006400495445580f000000746573745f70616e74732e74676100494e44580100000004424e414d0c000000635f6d5f70616e74735f6772494e44580100000011424e414d0c000000635f6d5f70616e74735f616e494e44580100000012424e414d0c000000635f6d5f70616e74735f616e494e44580100000015424e414d0c000000635f6d5f70616e74735f756c494e44580100000016424e414d0c000000635f6d5f70616e74735f756c494e44580100000013424e414d0c000000635f6d5f70616e74735f6b6e494e44580100000014424e414d0c000000635f6d5f70616e74735f6b6e",
+   "icon": "test_pants.tga",
+   "id": "test_pants",
+   "kind": "clothing",
+   "model": "test_pants.NIF",
+   "name": "test_pants",
+   "parts": [
+    {
+     "female": "",
+     "male": "c_m_pants_gr",
+     "part": 4
+    },
+    {
+     "female": "",
+     "male": "c_m_pants_an",
+     "part": 17
+    },
+    {
+     "female": "",
+     "male": "c_m_pants_an",
+     "part": 18
+    },
+    {
+     "female": "",
+     "male": "c_m_pants_ul",
+     "part": 21
+    },
+    {
+     "female": "",
+     "male": "c_m_pants_ul",
+     "part": 22
+    },
+    {
+     "female": "",
+     "male": "c_m_pants_kn",
+     "part": 19
+    },
+    {
+     "female": "",
+     "male": "c_m_pants_kn",
+     "part": 20
+    }
+   ],
+   "record": "CLOT",
+   "script": "",
+   "type": 0,
+   "type_name": "Pants",
+   "value": 6,
+   "weight": 2.0
+  },
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d450b000000746573745f73686f6573004d4f444c0f000000746573745f73686f65732e4e494600464e414d0b000000746573745f73686f657300435444540c000000010000000000004007006400495445580f000000746573745f73686f65732e74676100494e4458010000000f424e414d0c000000635f6d5f73686f65735f666f494e44580100000010424e414d0c000000635f6d5f73686f65735f666f",
+   "icon": "test_shoes.tga",
+   "id": "test_shoes",
+   "kind": "clothing",
+   "model": "test_shoes.NIF",
+   "name": "test_shoes",
+   "parts": [
+    {
+     "female": "",
+     "male": "c_m_shoes_fo",
+     "part": 15
+    },
+    {
+     "female": "",
+     "male": "c_m_shoes_fo",
+     "part": 16
+    }
+   ],
+   "record": "CLOT",
+   "script": "",
+   "type": 1,
+   "type_name": "Shoes",
+   "value": 7,
+   "weight": 2.0
+  },
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d4510000000746573745f676c6f76655f6c656674004d4f444c14000000746573745f676c6f76655f6c6566742e4e494600464e414d10000000746573745f676c6f76655f6c65667400435444540c0000000600000000000040080064004954455814000000746573745f676c6f76655f6c6566742e74676100494e44580100000009424e414d0f000000635f6d5f6761756e746c65745f7772494e4458010000000c",
+   "icon": "test_glove_left.tga",
+   "id": "test_glove_left",
+   "kind": "clothing",
+   "model": "test_glove_left.NIF",
+   "name": "test_glove_left",
+   "parts": [
+    {
+     "female": "",
+     "male": "c_m_gauntlet_wr",
+     "part": 9
+    },
+    {
+     "female": "",
+     "male": "",
+     "part": 12
+    }
+   ],
+   "record": "CLOT",
+   "script": "",
+   "type": 6,
+   "type_name": "LGlove",
+   "value": 8,
+   "weight": 2.0
+  },
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d450c000000746573745f72696e675f61004d4f444c10000000746573745f72696e675f612e4e494600464e414d0c000000746573745f72696e675f6100435444540c0000000800000000000040640064004954455810000000746573745f72696e675f612e74676100",
+   "icon": "test_ring_a.tga",
+   "id": "test_ring_a",
+   "kind": "clothing",
+   "model": "test_ring_a.NIF",
+   "name": "test_ring_a",
+   "parts": [],
+   "record": "CLOT",
+   "script": "",
+   "type": 8,
+   "type_name": "Ring",
+   "value": 100,
+   "weight": 2.0
+  },
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d450c000000746573745f72696e675f62004d4f444c10000000746573745f72696e675f622e4e494600464e414d0c000000746573745f72696e675f6200435444540c0000000800000000000040320064004954455810000000746573745f72696e675f622e74676100",
+   "icon": "test_ring_b.tga",
+   "id": "test_ring_b",
+   "kind": "clothing",
+   "model": "test_ring_b.NIF",
+   "name": "test_ring_b",
+   "parts": [],
+   "record": "CLOT",
+   "script": "",
+   "type": 8,
+   "type_name": "Ring",
+   "value": 50,
+   "weight": 2.0
+  },
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d450c000000746573745f72696e675f63004d4f444c10000000746573745f72696e675f632e4e494600464e414d0c000000746573745f72696e675f6300435444540c0000000800000000000040c80064004954455810000000746573745f72696e675f632e74676100",
+   "icon": "test_ring_c.tga",
+   "id": "test_ring_c",
+   "kind": "clothing",
+   "model": "test_ring_c.NIF",
+   "name": "test_ring_c",
+   "parts": [],
+   "record": "CLOT",
+   "script": "",
+   "type": 8,
+   "type_name": "Ring",
+   "value": 200,
+   "weight": 2.0
+  },
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d450c000000746573745f616d756c6574004d4f444c10000000746573745f616d756c65742e4e494600464e414d0c000000746573745f616d756c657400435444540c00000009000000000000401e0064004954455810000000746573745f616d756c65742e74676100",
+   "icon": "test_amulet.tga",
+   "id": "test_amulet",
+   "kind": "clothing",
+   "model": "test_amulet.NIF",
+   "name": "test_amulet",
+   "parts": [],
+   "record": "CLOT",
+   "script": "",
+   "type": 9,
+   "type_name": "Amulet",
+   "value": 30,
+   "weight": 2.0
+  },
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d4512000000746573745f62726f6b656e5f7368697274004d4f444c16000000746573745f62726f6b656e5f73686972742e4e494600464e414d12000000746573745f62726f6b656e5f736869727400435444540c00000002000000000000405a0064004954455816000000746573745f62726f6b656e5f73686972742e74676100494e44580100000003424e414d0b000000635f6d5f6d697373696e67",
+   "icon": "test_broken_shirt.tga",
+   "id": "test_broken_shirt",
+   "kind": "clothing",
+   "model": "test_broken_shirt.NIF",
+   "name": "test_broken_shirt",
+   "parts": [
+    {
+     "female": "",
+     "male": "c_m_missing",
+     "part": 3
+    }
+   ],
+   "record": "CLOT",
+   "script": "",
+   "type": 2,
+   "type_name": "Shirt",
+   "value": 90,
+   "weight": 2.0
+  }
+ ],
+ "npcs": [
+  {
+   "class": "",
+   "female": false,
+   "hair": "de_m_hair",
+   "head": "de_m_head",
+   "hex": "4e414d4509000000626172655f656c6600524e414d090000004461726b20456c6600424e414d0a00000064655f6d5f68656164004b4e414d0a00000064655f6d5f6861697200464c41470400000000000000",
+   "id": "bare_elf",
+   "items": [],
+   "model": "",
+   "name": "",
+   "race": "Dark Elf"
+  },
+  {
+   "class": "",
+   "female": false,
+   "hair": "de_m_hair",
+   "head": "de_m_head",
+   "hex": "4e414d450a00000073686972745f656c6600524e414d090000004461726b20456c6600424e414d0a00000064655f6d5f68656164004b4e414d0a00000064655f6d5f68616972004e50434f2400000001000000746573745f73686972745f6368656170000000000000000000000000000000004e50434f2400000001000000746573745f736869727400000000000000000000000000000000000000000000464c41470400000000000000",
+   "id": "shirt_elf",
+   "items": [
+    "test_shirt_cheap",
+    "test_shirt"
+   ],
+   "model": "",
+   "name": "",
+   "race": "Dark Elf"
+  },
+  {
+   "class": "",
+   "female": false,
+   "hair": "de_m_hair",
+   "head": "de_m_head",
+   "hex": "4e414d4509000000726f62655f656c6600524e414d090000004461726b20456c6600424e414d0a00000064655f6d5f68656164004b4e414d0a00000064655f6d5f68616972004e50434f2400000001000000746573745f726f626500000000000000000000000000000000000000000000004e50434f2400000001000000746573745f736869727400000000000000000000000000000000000000000000464c41470400000000000000",
+   "id": "robe_elf",
+   "items": [
+    "test_robe",
+    "test_shirt"
+   ],
+   "model": "",
+   "name": "",
+   "race": "Dark Elf"
+  },
+  {
+   "class": "",
+   "female": false,
+   "hair": "de_m_hair",
+   "head": "de_m_head",
+   "hex": "4e414d450b00000061726d6f75725f656c6600524e414d090000004461726b20456c6600424e414d0a00000064655f6d5f68656164004b4e414d0a00000064655f6d5f68616972004e50434f2400000001000000746573745f7368697274000000000000000000000000000000000000000000004e50434f240000000100000069726f6e5f6375697261737300000000000000000000000000000000000000004e50434f240000000100000063686974696e5f637569726173730000000000000000000000000000000000004e50434f240000000100000063686974696e5f677265617665730000000000000000000000000000000000004e50434f240000000100000063686974696e5f626f6f747300000000000000000000000000000000000000004e50434f240000000100000063686974696e5f68656c6d6574000000000000000000000000000000000000004e50434f240000000100000063686974696e5f6272616365725f6c65667400000000000000000000000000004e50434f240000000100000063686974696e5f6761756e746c65745f6c6566740000000000000000000000004e50434f240000000100000063686974696e5f736869656c64000000000000000000000000000000000000004e50434f24000000010000007a65726f5f6375697261737300000000000000000000000000000000000000004e50434f2400000002000000746573745f72696e675f61000000000000000000000000000000000000000000464c41470400000000000000",
+   "id": "armour_elf",
+   "items": [
+    "test_shirt",
+    "iron_cuirass",
+    "chitin_cuirass",
+    "chitin_greaves",
+    "chitin_boots",
+    "chitin_helmet",
+    "chitin_bracer_left",
+    "chitin_gauntlet_left",
+    "chitin_shield",
+    "zero_cuirass",
+    "test_ring_a"
+   ],
+   "model": "",
+   "name": "",
+   "race": "Dark Elf"
+  },
+  {
+   "class": "",
+   "female": false,
+   "hair": "de_m_hair",
+   "head": "de_m_head",
+   "hex": "4e414d450a00000072696e67735f656c6600524e414d090000004461726b20456c6600424e414d0a00000064655f6d5f68656164004b4e414d0a00000064655f6d5f68616972004e50434f2400000001000000746573745f72696e675f610000000000000000000000000000000000000000004e50434f2400000001000000746573745f72696e675f620000000000000000000000000000000000000000004e50434f2400000001000000746573745f72696e675f630000000000000000000000000000000000000000004e50434f2400000001000000746573745f616d756c6574000000000000000000000000000000000000000000464c41470400000000000000",
+   "id": "rings_elf",
+   "items": [
+    "test_ring_a",
+    "test_ring_b",
+    "test_ring_c",
+    "test_amulet"
+   ],
+   "model": "",
+   "name": "",
+   "race": "Dark Elf"
+  },
+  {
+   "class": "",
+   "female": true,
+   "hair": "de_m_hair",
+   "head": "de_m_head",
+   "hex": "4e414d450a000000776f6d616e5f656c6600524e414d090000004461726b20456c6600424e414d0a00000064655f6d5f68656164004b4e414d0a00000064655f6d5f68616972004e50434f2400000001000000746573745f7368697274000000000000000000000000000000000000000000004e50434f2400000001000000746573745f70616e747300000000000000000000000000000000000000000000464c41470400000001000000",
+   "id": "woman_elf",
+   "items": [
+    "test_shirt",
+    "test_pants"
+   ],
+   "model": "",
+   "name": "",
+   "race": "Dark Elf"
+  },
+  {
+   "class": "",
+   "female": false,
+   "hair": "de_m_hair",
+   "head": "de_m_head",
+   "hex": "4e414d450b00000062726f6b656e5f656c6600524e414d090000004461726b20456c6600424e414d0a00000064655f6d5f68656164004b4e414d0a00000064655f6d5f68616972004e50434f2400000001000000746573745f62726f6b656e5f7368697274000000000000000000000000000000464c41470400000000000000",
+   "id": "broken_elf",
+   "items": [
+    "test_broken_shirt"
+   ],
+   "model": "",
+   "name": "",
+   "race": "Dark Elf"
+  },
+  {
+   "class": "",
+   "female": false,
+   "hair": "de_m_hair",
+   "head": "de_m_head",
+   "hex": "4e414d450a000000736b6972745f656c6600524e414d090000004461726b20456c6600424e414d0a00000064655f6d5f68656164004b4e414d0a00000064655f6d5f68616972004e50434f2400000001000000746573745f736b697274000000000000000000000000000000000000000000004e50434f2400000001000000746573745f70616e7473000000000000000000000000000000000000000000004e50434f2400000001000000746573745f73686f657300000000000000000000000000000000000000000000464c41470400000000000000",
+   "id": "skirt_elf",
+   "items": [
+    "test_skirt",
+    "test_pants",
+    "test_shoes"
+   ],
+   "model": "",
+   "name": "",
+   "race": "Dark Elf"
+  }
+ ],
+ "part_types": [
+  "Head",
+  "Hair",
+  "Neck",
+  "Cuirass",
+  "Groin",
+  "Skirt",
+  "RHand",
+  "LHand",
+  "RWrist",
+  "LWrist",
+  "Shield",
+  "RForearm",
+  "LForearm",
+  "RUpperarm",
+  "LUpperarm",
+  "RFoot",
+  "LFoot",
+  "RAnkle",
+  "LAnkle",
+  "RKnee",
+  "LKnee",
+  "RLeg",
+  "LLeg",
+  "RPauldron",
+  "LPauldron",
+  "Weapon",
+  "Tail"
+ ],
+ "slot_order": [
+  "Robe",
+  "Skirt",
+  "Helmet",
+  "Cuirass",
+  "Greaves",
+  "LeftPauldron",
+  "RightPauldron",
+  "Boots",
+  "LeftGauntlet",
+  "RightGauntlet",
+  "Shirt",
+  "Pants",
+  "CarriedLeft",
+  "CarriedRight"
+ ],
+ "slot_priority_base": {
+  "Boots": 0,
+  "CarriedLeft": 0,
+  "CarriedRight": 0,
+  "Cuirass": 0,
+  "Greaves": 0,
+  "Helmet": 0,
+  "LeftGauntlet": 0,
+  "LeftPauldron": 0,
+  "Pants": 0,
+  "RightGauntlet": 0,
+  "RightPauldron": 0,
+  "Robe": 11,
+  "Shirt": 0,
+  "Skirt": 3
+ },
+ "slots": {
+  "armor": {
+   "0": [
+    "Helmet"
+   ],
+   "1": [
+    "Cuirass"
+   ],
+   "10": [
+    "RightGauntlet"
+   ],
+   "2": [
+    "LeftPauldron"
+   ],
+   "3": [
+    "RightPauldron"
+   ],
+   "4": [
+    "Greaves"
+   ],
+   "5": [
+    "Boots"
+   ],
+   "6": [
+    "LeftGauntlet"
+   ],
+   "7": [
+    "RightGauntlet"
+   ],
+   "8": [
+    "CarriedLeft"
+   ],
+   "9": [
+    "LeftGauntlet"
+   ]
+  },
+  "clothing": {
+   "0": [
+    "Pants"
+   ],
+   "1": [
+    "Boots"
+   ],
+   "2": [
+    "Shirt"
+   ],
+   "3": [
+    "Belt"
+   ],
+   "4": [
+    "Robe"
+   ],
+   "5": [
+    "RightGauntlet"
+   ],
+   "6": [
+    "LeftGauntlet"
+   ],
+   "7": [
+    "Skirt"
+   ],
+   "8": [
+    "LeftRing",
+    "RightRing"
+   ],
+   "9": [
+    "Amulet"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1863 @@
+{
+ "armor": [
+  {
+   "armor": 6,
+   "enchant": "",
+   "health": 150,
+   "hex": "4e414d450e00000065785f69726f6e5f626f6f7473004d4f444c1200000065785f69726f6e5f626f6f74732e4e494600464e414d0b00000049726f6e20426f6f747300414f445418000000050000000000404032000000960000000000000006000000495445581200000065785f69726f6e5f626f6f74732e74676100",
+   "icon": "ex_iron_boots.tga",
+   "id": "ex_iron_boots",
+   "kind": "armor",
+   "model": "ex_iron_boots.NIF",
+   "name": "Iron Boots",
+   "parts": [],
+   "record": "ARMO",
+   "script": "",
+   "type": 5,
+   "type_name": "Boots",
+   "value": 50,
+   "weight": 3.0
+  }
+ ],
+ "cells": [
+  {
+   "grid": [
+    -2,
+    -9
+   ],
+   "hex": "4e414d450b0000005365796461204e65656e00444154410c00000000000000fefffffff7ffffff46524d520400000033a302004e414d450f00000065785f62617272656c5f72696e67004441544118000000667428c68d5b8cc76666394300000000000000000000000046524d5204000000020000004e414d451000000065785f62617272656c5f706c61696e004441544118000000000020410000a0410000f041000000000000000000000000414e414d0f000000496d70657269616c204775617264005853434c040000000000a03f46524d5204000000030000004e414d451000000065785f6b65795f72616d7361796265004441544118000000000000000000000000000000000000000000000000000000494e545604000000050000004e414d39040000000500000046524d5204000000040000004e414d451000000065785f62617272656c5f706c61696e004441544118000000000000000000000000000000000000000000000000000000464c545604000000000000004b4e414d1000000065785f6b65795f72616d736179626500544e414d0b00000065785f747261705f30310046524d5204000000050000004e414d451000000065785f62617272656c5f706c61696e004441544118000000000000000000000000000000000000000000000000000000464c545604000000320000004b4e414d1000000065785f6b65795f72616d736179626500544e414d0b00000065785f747261705f30310046524d5204000000060000004e414d451100000065785f6d6973635f776f6f645f6375700044415441180000000000000000000000000000000000000000000000000000005853434c04000000cdcccc3d46524d5204000000070000004e414d451100000065785f6d6973635f776f6f645f6375700044415441180000000000000000000000000000000000000000000000000000005853434c040000000000404046524d5204000000080000004e414d451100000065785f6d6973635f776f6f645f63757000444154411800000000000000000000000000000000000000000000000000000044454c45040000000000000046524d5204000000090000004e414d451800000065785f65626f6e795f6461676765725f6f665f66697265004441544118000000000000000000000000000000000000000000000000000000414e414d0e00000054686965766573204775696c6400434e414d0e00000054686965766573204775696c6400494e44580400000003000000424e414d1100000065785f676c6f625f6461796c696768740058534f4c0b00000065785f736f756c5f303100584348470400000000004841494e545604000000fcffffff554e414d010000000146524d52040000000a0000004e414d451000000065785f62617272656c5f706c61696e004441544118000000000000000000000000000000000000000000000000000000444f4454180000000000803f000000400000404000000000000000000000b442444e414d280000005365796461204e65656e2c2043656e73757320616e64204578636973652057617265686f7573650046524d52040000000b0000004e414d4501000000004441544118000000000000000000000000000000000000000000000000000000",
+   "name": "Seyda Neen",
+   "refs": [
+    {
+     "base_id": "ex_barrel_ring",
+     "charge": null,
+     "deleted": false,
+     "dest_cell": "",
+     "door_dest": null,
+     "enchant_charge": null,
+     "faction": "",
+     "faction_rank": 0,
+     "global_variable": "",
+     "gold_value": 0,
+     "key": "",
+     "lock_level": 0,
+     "owner": "",
+     "pos": [
+      -10781.099609375,
+      -71863.1015625,
+      185.39999389648438
+     ],
+     "reference_blocked": -1,
+     "refnum": 172851,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "soul": "",
+     "teleport": false,
+     "trap": ""
+    },
+    {
+     "base_id": "ex_barrel_plain",
+     "charge": null,
+     "deleted": false,
+     "dest_cell": "",
+     "door_dest": null,
+     "enchant_charge": null,
+     "faction": "",
+     "faction_rank": 0,
+     "global_variable": "",
+     "gold_value": 0,
+     "key": "",
+     "lock_level": 0,
+     "owner": "Imperial Guard",
+     "pos": [
+      10.0,
+      20.0,
+      30.0
+     ],
+     "reference_blocked": -1,
+     "refnum": 2,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.25,
+     "scale_stored": 1.25,
+     "soul": "",
+     "teleport": false,
+     "trap": ""
+    },
+    {
+     "base_id": "ex_key_ramsaybe",
+     "charge": 5,
+     "deleted": false,
+     "dest_cell": "",
+     "door_dest": null,
+     "enchant_charge": null,
+     "faction": "",
+     "faction_rank": 0,
+     "global_variable": "",
+     "gold_value": 5,
+     "key": "",
+     "lock_level": 0,
+     "owner": "",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference_blocked": -1,
+     "refnum": 3,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "soul": "",
+     "teleport": false,
+     "trap": ""
+    },
+    {
+     "base_id": "ex_barrel_plain",
+     "charge": null,
+     "deleted": false,
+     "dest_cell": "",
+     "door_dest": null,
+     "enchant_charge": null,
+     "faction": "",
+     "faction_rank": 0,
+     "global_variable": "",
+     "gold_value": 0,
+     "key": "ex_key_ramsaybe",
+     "lock_level": 2147483647,
+     "owner": "",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference_blocked": -1,
+     "refnum": 4,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "soul": "",
+     "teleport": false,
+     "trap": ""
+    },
+    {
+     "base_id": "ex_barrel_plain",
+     "charge": null,
+     "deleted": false,
+     "dest_cell": "",
+     "door_dest": null,
+     "enchant_charge": null,
+     "faction": "",
+     "faction_rank": 0,
+     "global_variable": "",
+     "gold_value": 0,
+     "key": "ex_key_ramsaybe",
+     "lock_level": 50,
+     "owner": "",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference_blocked": -1,
+     "refnum": 5,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "soul": "",
+     "teleport": false,
+     "trap": "ex_trap_01"
+    },
+    {
+     "base_id": "ex_misc_wood_cup",
+     "charge": null,
+     "deleted": false,
+     "dest_cell": "",
+     "door_dest": null,
+     "enchant_charge": null,
+     "faction": "",
+     "faction_rank": 0,
+     "global_variable": "",
+     "gold_value": 0,
+     "key": "",
+     "lock_level": 0,
+     "owner": "",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference_blocked": -1,
+     "refnum": 6,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "scale_stored": 0.10000000149011612,
+     "soul": "",
+     "teleport": false,
+     "trap": ""
+    },
+    {
+     "base_id": "ex_misc_wood_cup",
+     "charge": null,
+     "deleted": false,
+     "dest_cell": "",
+     "door_dest": null,
+     "enchant_charge": null,
+     "faction": "",
+     "faction_rank": 0,
+     "global_variable": "",
+     "gold_value": 0,
+     "key": "",
+     "lock_level": 0,
+     "owner": "",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference_blocked": -1,
+     "refnum": 7,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 2.0,
+     "scale_stored": 3.0,
+     "soul": "",
+     "teleport": false,
+     "trap": ""
+    },
+    {
+     "base_id": "ex_ebony_dagger_of_fire",
+     "charge": -4,
+     "deleted": false,
+     "dest_cell": "",
+     "door_dest": null,
+     "enchant_charge": 12.5,
+     "faction": "Thieves Guild",
+     "faction_rank": 3,
+     "global_variable": "ex_glob_daylight",
+     "gold_value": 0,
+     "key": "",
+     "lock_level": 0,
+     "owner": "Thieves Guild",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference_blocked": 1,
+     "refnum": 9,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "soul": "ex_soul_01",
+     "teleport": false,
+     "trap": ""
+    },
+    {
+     "base_id": "ex_barrel_plain",
+     "charge": null,
+     "deleted": false,
+     "dest_cell": "Seyda Neen, Census and Excise Warehouse",
+     "door_dest": {
+      "pos": [
+       1.0,
+       2.0,
+       3.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       90.0
+      ]
+     },
+     "enchant_charge": null,
+     "faction": "",
+     "faction_rank": 0,
+     "global_variable": "",
+     "gold_value": 0,
+     "key": "",
+     "lock_level": 0,
+     "owner": "",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference_blocked": -1,
+     "refnum": 10,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "soul": "",
+     "teleport": true,
+     "trap": ""
+    }
+   ]
+  },
+  {
+   "grid": null,
+   "hex": "4e414d450e00000065785f6974656d735f63656c6c00444154410c00000001000000000000000000000046524d5204000000010000004e414d450d00000065785f7361636b5f676f6c640044415441180000000000803f000000400000404000000000000000000000000046524d5204000000020000004e414d450e00000065785f7361636b5f6d6978656400444154411800000000000000000000000000000000000000000000000000000046524d5204000000030000004e414d450f00000065785f63686573745f656d70747900444154411800000000000000000000000000000000000000000000000000000046524d5204000000040000004e414d451200000065785f6f7267616e69635f6261736b65740044415441180000000000000000000000000000000000000000000000000000005853434c0400000000000040",
+   "name": "ex_items_cell",
+   "refs": [
+    {
+     "base_id": "ex_sack_gold",
+     "charge": null,
+     "deleted": false,
+     "dest_cell": "",
+     "door_dest": null,
+     "enchant_charge": null,
+     "faction": "",
+     "faction_rank": 0,
+     "global_variable": "",
+     "gold_value": 0,
+     "key": "",
+     "lock_level": 0,
+     "owner": "",
+     "pos": [
+      1.0,
+      2.0,
+      3.0
+     ],
+     "reference_blocked": -1,
+     "refnum": 1,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "soul": "",
+     "teleport": false,
+     "trap": ""
+    },
+    {
+     "base_id": "ex_sack_mixed",
+     "charge": null,
+     "deleted": false,
+     "dest_cell": "",
+     "door_dest": null,
+     "enchant_charge": null,
+     "faction": "",
+     "faction_rank": 0,
+     "global_variable": "",
+     "gold_value": 0,
+     "key": "",
+     "lock_level": 0,
+     "owner": "",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference_blocked": -1,
+     "refnum": 2,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "soul": "",
+     "teleport": false,
+     "trap": ""
+    },
+    {
+     "base_id": "ex_chest_empty",
+     "charge": null,
+     "deleted": false,
+     "dest_cell": "",
+     "door_dest": null,
+     "enchant_charge": null,
+     "faction": "",
+     "faction_rank": 0,
+     "global_variable": "",
+     "gold_value": 0,
+     "key": "",
+     "lock_level": 0,
+     "owner": "",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference_blocked": -1,
+     "refnum": 3,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "soul": "",
+     "teleport": false,
+     "trap": ""
+    },
+    {
+     "base_id": "ex_organic_basket",
+     "charge": null,
+     "deleted": false,
+     "dest_cell": "",
+     "door_dest": null,
+     "enchant_charge": null,
+     "faction": "",
+     "faction_rank": 0,
+     "global_variable": "",
+     "gold_value": 0,
+     "key": "",
+     "lock_level": 0,
+     "owner": "",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference_blocked": -1,
+     "refnum": 4,
+     "rot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 2.0,
+     "scale_stored": 2.0,
+     "soul": "",
+     "teleport": false,
+     "trap": ""
+    }
+   ]
+  }
+ ],
+ "clothing": [
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d450f00000065785f636c6f74685f7368697274004d4f444c1300000065785f636c6f74685f73686972742e4e494600464e414d0d000000436f6d6d6f6e20536869727400435444540c000000080000000000803f64000000495445581300000065785f636c6f74685f73686972742e74676100",
+   "icon": "ex_cloth_shirt.tga",
+   "id": "ex_cloth_shirt",
+   "kind": "clothing",
+   "model": "ex_cloth_shirt.NIF",
+   "name": "Common Shirt",
+   "parts": [],
+   "record": "CLOT",
+   "script": "",
+   "type": 8,
+   "type_name": "Ring",
+   "value": 100,
+   "weight": 1.0
+  },
+  {
+   "armor": null,
+   "enchant": "",
+   "health": null,
+   "hex": "4e414d450e00000065785f72696e675f6b656c6579004d4f444c1200000065785f72696e675f6b656c65792e4e494600464e414d19000000456e6772617665642052696e67206f66204865616c696e6700435444540c00000008000000cdcccc3d64000000495445581200000065785f72696e675f6b656c65792e74676100",
+   "icon": "ex_ring_keley.tga",
+   "id": "ex_ring_keley",
+   "kind": "clothing",
+   "model": "ex_ring_keley.NIF",
+   "name": "Engraved Ring of Healing",
+   "parts": [],
+   "record": "CLOT",
+   "script": "",
+   "type": 8,
+   "type_name": "Ring",
+   "value": 100,
+   "weight": 0.10000000149011612
+  }
+ ],
+ "containers": [
+  {
+   "capacity": 25.0,
+   "contents": [
+    {
+     "count": 1,
+     "id": "ex_ring_keley"
+    },
+    {
+     "count": 2,
+     "id": "ex_list_cups"
+    }
+   ],
+   "flags": {
+    "organic": false,
+    "other": [],
+    "respawns": false,
+    "unknown": true,
+    "value": 8
+   },
+   "hex": "4e414d450f00000065785f62617272656c5f72696e6700464e414d0700000042617272656c004d4f444c1300000065785f62617272656c5f72696e672e4e494600434e4454040000000000c841464c414704000000080000004e50434f240000000100000065785f72696e675f6b656c6579000000000000000000000000000000000000004e50434f240000000200000065785f6c6973745f63757073000000000000000000000000000000000000000053435249150000004368617247656e4661746967756542617272656c00",
+   "icon": "",
+   "id": "ex_barrel_ring",
+   "kind": "container",
+   "model": "ex_barrel_ring.NIF",
+   "name": "Barrel",
+   "organic": false,
+   "record": "CONT",
+   "respawns": false,
+   "script": "CharGenFatigueBarrel"
+  },
+  {
+   "capacity": 50.0,
+   "contents": [
+    {
+     "count": 250,
+     "id": "ex_iron_arrow"
+    },
+    {
+     "count": 2,
+     "id": "ex_cloth_shirt"
+    },
+    {
+     "count": -1,
+     "id": "ex_iron_boots"
+    }
+   ],
+   "flags": {
+    "organic": false,
+    "other": [],
+    "respawns": false,
+    "unknown": true,
+    "value": 8
+   },
+   "hex": "4e414d451000000065785f62617272656c5f706c61696e00464e414d0700000042617272656c004d4f444c1400000065785f62617272656c5f706c61696e2e4e494600434e44540400000000004842464c414704000000080000004e50434f24000000fa00000065785f69726f6e5f6172726f77000000000000000000000000000000000000004e50434f240000000200000065785f636c6f74685f73686972740000000000000000000000000000000000004e50434f24000000ffffffff65785f69726f6e5f626f6f747300000000000000000000000000000000000000",
+   "icon": "",
+   "id": "ex_barrel_plain",
+   "kind": "container",
+   "model": "ex_barrel_plain.NIF",
+   "name": "Barrel",
+   "organic": false,
+   "record": "CONT",
+   "respawns": false,
+   "script": ""
+  },
+  {
+   "capacity": 10.0,
+   "contents": [
+    {
+     "count": 6,
+     "id": "ex_list_gold"
+    },
+    {
+     "count": 1,
+     "id": "ex_list_none"
+    }
+   ],
+   "flags": {
+    "organic": false,
+    "other": [],
+    "respawns": false,
+    "unknown": true,
+    "value": 8
+   },
+   "hex": "4e414d450d00000065785f7361636b5f676f6c6400464e414d050000005361636b004d4f444c1100000065785f7361636b5f676f6c642e4e494600434e44540400000000002041464c414704000000080000004e50434f240000000600000065785f6c6973745f676f6c6400000000000000000000000000000000000000004e50434f240000000100000065785f6c6973745f6e6f6e650000000000000000000000000000000000000000",
+   "icon": "",
+   "id": "ex_sack_gold",
+   "kind": "container",
+   "model": "ex_sack_gold.NIF",
+   "name": "Sack",
+   "organic": false,
+   "record": "CONT",
+   "respawns": false,
+   "script": ""
+  },
+  {
+   "capacity": 5.0,
+   "contents": [
+    {
+     "count": 3,
+     "id": "ex_list_once"
+    },
+    {
+     "count": 1,
+     "id": "ex_list_nested"
+    },
+    {
+     "count": 1,
+     "id": "ex_list_broken"
+    },
+    {
+     "count": 2,
+     "id": "ex_list_high"
+    },
+    {
+     "count": 0,
+     "id": "ex_misc_wood_cup"
+    }
+   ],
+   "flags": {
+    "organic": false,
+    "other": [],
+    "respawns": false,
+    "unknown": true,
+    "value": 8
+   },
+   "hex": "4e414d450e00000065785f7361636b5f6d6978656400464e414d050000005361636b004d4f444c1200000065785f7361636b5f6d697865642e4e494600434e4454040000000000a040464c414704000000080000004e50434f240000000300000065785f6c6973745f6f6e636500000000000000000000000000000000000000004e50434f240000000100000065785f6c6973745f6e65737465640000000000000000000000000000000000004e50434f240000000100000065785f6c6973745f62726f6b656e0000000000000000000000000000000000004e50434f240000000200000065785f6c6973745f6869676800000000000000000000000000000000000000004e50434f240000000000000065785f6d6973635f776f6f645f63757000000000000000000000000000000000",
+   "icon": "",
+   "id": "ex_sack_mixed",
+   "kind": "container",
+   "model": "ex_sack_mixed.NIF",
+   "name": "Sack",
+   "organic": false,
+   "record": "CONT",
+   "respawns": false,
+   "script": ""
+  },
+  {
+   "capacity": 0.0,
+   "contents": [],
+   "flags": {
+    "organic": false,
+    "other": [],
+    "respawns": false,
+    "unknown": true,
+    "value": 8
+   },
+   "hex": "4e414d450f00000065785f63686573745f656d70747900464e414d060000004368657374004d4f444c1300000065785f63686573745f656d7074792e4e494600434e44540400000000000000464c41470400000008000000",
+   "icon": "",
+   "id": "ex_chest_empty",
+   "kind": "container",
+   "model": "ex_chest_empty.NIF",
+   "name": "Chest",
+   "organic": false,
+   "record": "CONT",
+   "respawns": false,
+   "script": ""
+  },
+  {
+   "capacity": 2.0,
+   "contents": [
+    {
+     "count": 1,
+     "id": "ex_misc_wood_cup"
+    }
+   ],
+   "flags": {
+    "organic": true,
+    "other": [],
+    "respawns": true,
+    "unknown": true,
+    "value": 11
+   },
+   "hex": "4e414d451200000065785f6f7267616e69635f6261736b657400464e414d070000004261736b6574004d4f444c1600000065785f6f7267616e69635f6261736b65742e4e494600434e44540400000000000040464c4147040000000b0000004e50434f240000000100000065785f6d6973635f776f6f645f63757000000000000000000000000000000000",
+   "icon": "",
+   "id": "ex_organic_basket",
+   "kind": "container",
+   "model": "ex_organic_basket.NIF",
+   "name": "Basket",
+   "organic": true,
+   "record": "CONT",
+   "respawns": true,
+   "script": ""
+  }
+ ],
+ "contents": [
+  {
+   "cell": "-2,-9",
+   "container": "ex_barrel_ring",
+   "contents": [
+    {
+     "count": 1,
+     "id": "ex_ring_keley"
+    },
+    {
+     "count": 2,
+     "id": "ex_misc_wood_cup"
+    }
+   ],
+   "picks": [
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "ex_ring_keley",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "ex_misc_wood_cup",
+     "kind": "item",
+     "list": "ex_list_cups",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "ex_misc_wood_cup",
+     "kind": "item",
+     "list": "ex_list_cups",
+     "why": ""
+    }
+   ],
+   "refnum": 172851,
+   "seed": "13796211640672465753",
+   "state": "4058838696836604845",
+   "weight": 2.100000001490116
+  },
+  {
+   "cell": "-2,-9",
+   "container": "ex_barrel_plain",
+   "contents": [
+    {
+     "count": 250,
+     "id": "ex_iron_arrow"
+    },
+    {
+     "count": 2,
+     "id": "ex_cloth_shirt"
+    },
+    {
+     "count": -1,
+     "id": "ex_iron_boots"
+    }
+   ],
+   "picks": [
+    {
+     "count": 250,
+     "depth": 0,
+     "id": "ex_iron_arrow",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    },
+    {
+     "count": 2,
+     "depth": 0,
+     "id": "ex_cloth_shirt",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    },
+    {
+     "count": -1,
+     "depth": 0,
+     "id": "ex_iron_boots",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "refnum": 2,
+   "seed": "8103095507930564405",
+   "state": "8103095507930564405",
+   "weight": -1.0
+  },
+  {
+   "cell": "-2,-9",
+   "container": "ex_barrel_plain",
+   "contents": [
+    {
+     "count": 250,
+     "id": "ex_iron_arrow"
+    },
+    {
+     "count": 2,
+     "id": "ex_cloth_shirt"
+    },
+    {
+     "count": -1,
+     "id": "ex_iron_boots"
+    }
+   ],
+   "picks": [
+    {
+     "count": 250,
+     "depth": 0,
+     "id": "ex_iron_arrow",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    },
+    {
+     "count": 2,
+     "depth": 0,
+     "id": "ex_cloth_shirt",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    },
+    {
+     "count": -1,
+     "depth": 0,
+     "id": "ex_iron_boots",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "refnum": 4,
+   "seed": "8103088910860795139",
+   "state": "8103088910860795139",
+   "weight": -1.0
+  },
+  {
+   "cell": "-2,-9",
+   "container": "ex_barrel_plain",
+   "contents": [
+    {
+     "count": 250,
+     "id": "ex_iron_arrow"
+    },
+    {
+     "count": 2,
+     "id": "ex_cloth_shirt"
+    },
+    {
+     "count": -1,
+     "id": "ex_iron_boots"
+    }
+   ],
+   "picks": [
+    {
+     "count": 250,
+     "depth": 0,
+     "id": "ex_iron_arrow",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    },
+    {
+     "count": 2,
+     "depth": 0,
+     "id": "ex_cloth_shirt",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    },
+    {
+     "count": -1,
+     "depth": 0,
+     "id": "ex_iron_boots",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "refnum": 5,
+   "seed": "8103087811349166928",
+   "state": "8103087811349166928",
+   "weight": -1.0
+  },
+  {
+   "cell": "-2,-9",
+   "container": "ex_barrel_plain",
+   "contents": [
+    {
+     "count": 250,
+     "id": "ex_iron_arrow"
+    },
+    {
+     "count": 2,
+     "id": "ex_cloth_shirt"
+    },
+    {
+     "count": -1,
+     "id": "ex_iron_boots"
+    }
+   ],
+   "picks": [
+    {
+     "count": 250,
+     "depth": 0,
+     "id": "ex_iron_arrow",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    },
+    {
+     "count": 2,
+     "depth": 0,
+     "id": "ex_cloth_shirt",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    },
+    {
+     "count": -1,
+     "depth": 0,
+     "id": "ex_iron_boots",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "refnum": 10,
+   "seed": "6399506333131010244",
+   "state": "6399506333131010244",
+   "weight": -1.0
+  },
+  {
+   "cell": "ex_items_cell",
+   "container": "ex_sack_gold",
+   "contents": [
+    {
+     "count": 6,
+     "id": "ex_key_ramsaybe"
+    }
+   ],
+   "picks": [
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "ex_key_ramsaybe",
+     "kind": "item",
+     "list": "ex_list_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "ex_key_ramsaybe",
+     "kind": "item",
+     "list": "ex_list_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "ex_key_ramsaybe",
+     "kind": "item",
+     "list": "ex_list_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "ex_key_ramsaybe",
+     "kind": "item",
+     "list": "ex_list_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "ex_key_ramsaybe",
+     "kind": "item",
+     "list": "ex_list_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "ex_key_ramsaybe",
+     "kind": "item",
+     "list": "ex_list_gold",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "",
+     "kind": "none",
+     "list": "ex_list_none",
+     "why": "chance_none"
+    }
+   ],
+   "refnum": 1,
+   "seed": "10731320902390679320",
+   "state": "11366660963915846697",
+   "weight": 0.0
+  },
+  {
+   "cell": "ex_items_cell",
+   "container": "ex_sack_mixed",
+   "contents": [
+    {
+     "count": 4,
+     "id": "ex_cloth_shirt"
+    }
+   ],
+   "picks": [
+    {
+     "count": 3,
+     "depth": 0,
+     "id": "ex_cloth_shirt",
+     "kind": "item",
+     "list": "ex_list_once",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 1,
+     "id": "ex_cloth_shirt",
+     "kind": "item",
+     "list": "ex_list_nested",
+     "why": ""
+    },
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "",
+     "kind": "fail",
+     "list": "ex_list_broken",
+     "why": "missing_record"
+    },
+    {
+     "count": 2,
+     "depth": 0,
+     "id": "",
+     "kind": "none",
+     "list": "ex_list_high",
+     "why": "no_entry_for_level"
+    }
+   ],
+   "refnum": 2,
+   "seed": "10731324200925563953",
+   "state": "2657293132577040622",
+   "weight": 4.0
+  },
+  {
+   "cell": "ex_items_cell",
+   "container": "ex_chest_empty",
+   "contents": [],
+   "picks": [],
+   "refnum": 3,
+   "seed": "10731323101413935742",
+   "state": "10731323101413935742",
+   "weight": 0.0
+  },
+  {
+   "cell": "ex_items_cell",
+   "container": "ex_organic_basket",
+   "contents": [
+    {
+     "count": 1,
+     "id": "ex_misc_wood_cup"
+    }
+   ],
+   "picks": [
+    {
+     "count": 1,
+     "depth": 0,
+     "id": "ex_misc_wood_cup",
+     "kind": "item",
+     "list": "",
+     "why": ""
+    }
+   ],
+   "refnum": 4,
+   "seed": "10731326399948820375",
+   "state": "10731326399948820375",
+   "weight": 1.0
+  }
+ ],
+ "items": [
+  {
+   "hex": "4e414d451000000065785f6b65795f72616d7361796265004d4f444c1400000065785f6b65795f72616d73617962652e4e494600464e414d1600000052616d73617962652042617220486f6d65204b6579004d4344540c0000000000000064000000010000004954455811000000695c6b5c6b65795f635f30312e74676100534352490e00000065785f6b65795f73637269707400",
+   "icon": "i\\k\\key_c_01.tga",
+   "id": "ex_key_ramsaybe",
+   "is_key": 1,
+   "kind": "misc",
+   "model": "ex_key_ramsaybe.NIF",
+   "name": "Ramsaybe Bar Home Key",
+   "record": "MISC",
+   "script": "ex_key_script",
+   "value": 100,
+   "weight": 0.0
+  },
+  {
+   "hex": "4e414d451100000065785f6d6973635f776f6f645f637570004d4f444c1500000065785f6d6973635f776f6f645f6375702e4e494600464e414d09000000576f6f6420437570004d4344540c0000000000803f0200000000000000495445580100000000",
+   "icon": "",
+   "id": "ex_misc_wood_cup",
+   "is_key": 0,
+   "kind": "misc",
+   "model": "ex_misc_wood_cup.NIF",
+   "name": "Wood Cup",
+   "record": "MISC",
+   "script": "",
+   "value": 2,
+   "weight": 1.0
+  },
+  {
+   "hex": "4e414d451300000065785f6d6973635f73686f72745f6d636474004d4f444c1700000065785f6d6973635f73686f72745f6d6364742e4e494600464e414d01000000004d434454080000000000404007000000495445580100000000",
+   "icon": "",
+   "id": "ex_misc_short_mcdt",
+   "is_key": 0,
+   "kind": "misc",
+   "model": "ex_misc_short_mcdt.NIF",
+   "name": "",
+   "record": "MISC",
+   "script": "",
+   "value": 0,
+   "weight": 0.0
+  },
+  {
+   "damage": {
+    "chop": [
+     5,
+     8
+    ],
+    "slash": [
+     6,
+     9
+    ],
+    "thrust": [
+     4,
+     7
+    ]
+   },
+   "enchant": "",
+   "enchant_points": 0,
+   "flags": {
+    "magical": false,
+    "other": [],
+    "silver": false,
+    "value": 0
+   },
+   "health": 200,
+   "hex": "4e414d451200000065785f69726f6e5f6c6f6e6773776f7264004d4f444c1600000065785f69726f6e5f6c6f6e6773776f72642e4e494600464e414d0f00000049726f6e204c6f6e6773776f72640057504454200000000000a040640000000100c8000000803f0000c03f0000050806090407000000004954455817000000695c6c5c69726f6e5f6c6f6e6773776f72642e74676100",
+   "icon": "i\\l\\iron_longsword.tga",
+   "id": "ex_iron_longsword",
+   "kind": "weapon",
+   "model": "ex_iron_longsword.NIF",
+   "name": "Iron Longsword",
+   "reach": 1.5,
+   "record": "WEAP",
+   "script": "",
+   "speed": 1.0,
+   "type": 1,
+   "type_name": "LongBladeOneHand",
+   "value": 100,
+   "weight": 5.0
+  },
+  {
+   "damage": {
+    "chop": [
+     3,
+     5
+    ],
+    "slash": [
+     4,
+     6
+    ],
+    "thrust": [
+     2,
+     4
+    ]
+   },
+   "enchant": "fire_en",
+   "enchant_points": 100,
+   "flags": {
+    "magical": true,
+    "other": [],
+    "silver": false,
+    "value": 1
+   },
+   "health": 150,
+   "hex": "4e414d451800000065785f65626f6e795f6461676765725f6f665f66697265004d4f444c1c00000065785f65626f6e795f6461676765725f6f665f666972652e4e494600464e414d1500000045626f6e7920446167676572206f6620466972650057504454200000000000c03fb6030000000096006666663f0000803f640003050406020401000000495445580100000000454e414d08000000666972655f656e00",
+   "icon": "",
+   "id": "ex_ebony_dagger_of_fire",
+   "kind": "weapon",
+   "model": "ex_ebony_dagger_of_fire.NIF",
+   "name": "Ebony Dagger of Fire",
+   "reach": 1.0,
+   "record": "WEAP",
+   "script": "",
+   "speed": 0.8999999761581421,
+   "type": 0,
+   "type_name": "ShortBladeOneHand",
+   "value": 950,
+   "weight": 1.5
+  },
+  {
+   "damage": {
+    "chop": [
+     3,
+     5
+    ],
+    "slash": [
+     4,
+     6
+    ],
+    "thrust": [
+     2,
+     4
+    ]
+   },
+   "enchant": "",
+   "enchant_points": 0,
+   "flags": {
+    "magical": false,
+    "other": [],
+    "silver": true,
+    "value": 2
+   },
+   "health": 150,
+   "hex": "4e414d451100000065785f73696c7665725f646167676572004d4f444c1500000065785f73696c7665725f6461676765722e4e494600464e414d010000000057504454200000000000a040dc000000000096006666663f0000803f000003050406020402000000495445580100000000",
+   "icon": "",
+   "id": "ex_silver_dagger",
+   "kind": "weapon",
+   "model": "ex_silver_dagger.NIF",
+   "name": "",
+   "reach": 1.0,
+   "record": "WEAP",
+   "script": "",
+   "speed": 0.8999999761581421,
+   "type": 0,
+   "type_name": "ShortBladeOneHand",
+   "value": 220,
+   "weight": 5.0
+  },
+  {
+   "damage": {
+    "chop": [
+     0,
+     0
+    ],
+    "slash": [
+     0,
+     0
+    ],
+    "thrust": [
+     0,
+     0
+    ]
+   },
+   "enchant": "",
+   "enchant_points": 0,
+   "flags": {},
+   "health": 0,
+   "hex": "4e414d451300000065785f776561705f73686f72745f7770647400575044541c000000000000400500000003000a000000803f0000803f0000010203040506",
+   "icon": "",
+   "id": "ex_weap_short_wpdt",
+   "kind": "weapon",
+   "model": "",
+   "name": "",
+   "reach": 0.0,
+   "record": "WEAP",
+   "script": "",
+   "speed": 0.0,
+   "type": -1,
+   "type_name": "None",
+   "value": 0,
+   "weight": 0.0
+  },
+  {
+   "enchant": "fire_en",
+   "enchant_points": 0,
+   "hex": "4e414d451500000065785f626f6f6b5f6c6f725f30315f30325f3031004d4f444c1900000065785f626f6f6b5f6c6f725f30315f30325f30312e4e494600464e414d1b00000054686520416e74696369706174696f6e732c205061727420494900424b4454140000000000803f32000000000000000c000000000000004954455810000000695c625c626f6f6b5f30312e74676100544558543100000054686520416e74696369706174696f6e732c20706172742049490a6f662074686520456c646572205363726f6c6c732e00454e414d08000000666972655f656e00",
+   "icon": "i\\b\\book_01.tga",
+   "id": "ex_book_lor_01_02_01",
+   "is_scroll": 0,
+   "kind": "book",
+   "model": "ex_book_lor_01_02_01.NIF",
+   "name": "The Anticipations, Part II",
+   "record": "BOOK",
+   "script": "",
+   "skill": 12,
+   "skill_name": "Illusion",
+   "text": "The Anticipations, part II\nof the Elder Scrolls.",
+   "value": 50,
+   "weight": 1.0
+  },
+  {
+   "enchant": "fire_en",
+   "enchant_points": 0,
+   "hex": "4e414d451400000065785f7363726f6c6c5f6f665f666c69676874004d4f444c1800000065785f7363726f6c6c5f6f665f666c696768742e4e494600464e414d110000005363726f6c6c206f6620466c6967687400424b445414000000000000001900000001000000ffffffff00000000495445580100000000544558540d000000466c792c206d6f7274616c2e00454e414d08000000666972655f656e00",
+   "icon": "",
+   "id": "ex_scroll_of_flight",
+   "is_scroll": 1,
+   "kind": "book",
+   "model": "ex_scroll_of_flight.NIF",
+   "name": "Scroll of Flight",
+   "record": "BOOK",
+   "script": "",
+   "skill": -1,
+   "skill_name": "",
+   "text": "Fly, mortal.",
+   "value": 25,
+   "weight": 0.0
+  },
+  {
+   "enchant": "fire_en",
+   "enchant_points": 0,
+   "hex": "4e414d451200000065785f626f6f6b5f6261645f736b696c6c004d4f444c1600000065785f626f6f6b5f6261645f736b696c6c2e4e494600464e414d0a00000042616420736b696c6c00424b4454140000000000803f0100000000000000630000000000000049544558010000000054455854090000004e6f7468696e672e00454e414d08000000666972655f656e00",
+   "icon": "",
+   "id": "ex_book_bad_skill",
+   "is_scroll": 0,
+   "kind": "book",
+   "model": "ex_book_bad_skill.NIF",
+   "name": "Bad skill",
+   "record": "BOOK",
+   "script": "",
+   "skill": 99,
+   "skill_name": "",
+   "text": "Nothing.",
+   "value": 1,
+   "weight": 1.0
+  },
+  {
+   "effects": [
+    {
+     "attribute": 0,
+     "effect": 85,
+     "skill": 0
+    },
+    {
+     "attribute": 1,
+     "effect": 26,
+     "skill": 1
+    },
+    {
+     "attribute": 2,
+     "effect": 17,
+     "skill": 2
+    },
+    {
+     "attribute": 3,
+     "effect": 999,
+     "skill": 3
+    }
+   ],
+   "fixed": [
+    {
+     "attribute": 0,
+     "effect": 85,
+     "skill": -1
+    },
+    {
+     "attribute": -1,
+     "effect": 26,
+     "skill": 1
+    },
+    {
+     "attribute": 2,
+     "effect": 17,
+     "skill": -1
+    },
+    {
+     "attribute": -1,
+     "effect": 999,
+     "skill": -1
+    }
+   ],
+   "hex": "4e414d450f00000065785f696e675f7265645f656172004d4f444c1300000065785f696e675f7265645f6561722e4e494600464e414d08000000526564204561720049524454380000000000003f19000000550000001a00000011000000e703000000000000010000000200000003000000000000000100000002000000030000004954455814000000695c695c696e675f7265645f6561722e74676100",
+   "icon": "i\\i\\ing_red_ear.tga",
+   "id": "ex_ing_red_ear",
+   "kind": "ingredient",
+   "model": "ex_ing_red_ear.NIF",
+   "name": "Red Ear",
+   "record": "INGR",
+   "script": "",
+   "value": 25,
+   "weight": 0.5
+  },
+  {
+   "effects": [
+    {
+     "attribute": 1,
+     "effect": 89,
+     "skill": 4
+    },
+    {
+     "attribute": 2,
+     "effect": 22,
+     "skill": 5
+    },
+    {
+     "attribute": 3,
+     "effect": 83,
+     "skill": 6
+    },
+    {
+     "attribute": 4,
+     "effect": 74,
+     "skill": 7
+    }
+   ],
+   "fixed": [
+    {
+     "attribute": -1,
+     "effect": 89,
+     "skill": 4
+    },
+    {
+     "attribute": 2,
+     "effect": 22,
+     "skill": -1
+    },
+    {
+     "attribute": -1,
+     "effect": 83,
+     "skill": 6
+    },
+    {
+     "attribute": 4,
+     "effect": 74,
+     "skill": -1
+    }
+   ],
+   "hex": "4e414d451200000065785f696e675f6b656570735f626f7468004d4f444c1600000065785f696e675f6b656570735f626f74682e4e494600464e414d0a0000004b65657020626f74680049524454380000000000803f050000005900000016000000530000004a0000000400000005000000060000000700000001000000020000000300000004000000495445580100000000",
+   "icon": "",
+   "id": "ex_ing_keeps_both",
+   "kind": "ingredient",
+   "model": "ex_ing_keeps_both.NIF",
+   "name": "Keep both",
+   "record": "INGR",
+   "script": "",
+   "value": 5,
+   "weight": 1.0
+  },
+  {
+   "effects": [],
+   "fixed": [],
+   "hex": "4e414d451200000065785f696e675f73686f72745f69726474004d4f444c1600000065785f696e675f73686f72745f697264742e4e494600464e414d0100000000495244540c000000000000400300000000000000495445580100000000",
+   "icon": "",
+   "id": "ex_ing_short_irdt",
+   "kind": "ingredient",
+   "model": "ex_ing_short_irdt.NIF",
+   "name": "",
+   "record": "INGR",
+   "script": "",
+   "value": 0,
+   "weight": 0.0
+  },
+  {
+   "auto_calc": 1,
+   "effects": [
+    {
+     "area": 0,
+     "attribute": 8,
+     "duration": 60,
+     "effect": 17,
+     "magnitude": [
+      1,
+      1
+     ],
+     "range": 0,
+     "skill": 4
+    },
+    {
+     "area": 0,
+     "attribute": 7,
+     "duration": 120,
+     "effect": 22,
+     "magnitude": [
+      2,
+      3
+     ],
+     "range": 0,
+     "skill": 3
+    }
+   ],
+   "hex": "4e414d451600000065785f706f74696f6e5f637572655f636f6d6d6f6e004d4f444c1a00000065785f706f74696f6e5f637572655f636f6d6d6f6e2e4e494600464e414d140000004375726520436f6d6d6f6e204469736561736500414c44540c0000000000003f1900000001000000454e414d180000001100040800000000000000003c0000000100000001000000454e414d180000001600030700000000000000007800000002000000030000005445585414000000695c705c706f74696f6e5f637572652e74676100",
+   "icon": "i\\p\\potion_cure.tga",
+   "id": "ex_potion_cure_common",
+   "kind": "potion",
+   "model": "ex_potion_cure_common.NIF",
+   "name": "Cure Common Disease",
+   "record": "ALCH",
+   "script": "",
+   "value": 25,
+   "weight": 0.5
+  },
+  {
+   "auto_calc": 0,
+   "effects": [
+    {
+     "area": 0,
+     "attribute": -1,
+     "duration": 1,
+     "effect": 1,
+     "magnitude": [
+      0,
+      0
+     ],
+     "range": 0,
+     "skill": -1
+    }
+   ],
+   "hex": "4e414d451400000065785f706f74696f6e5f697465785f6f6e6c79004d4f444c1800000065785f706f74696f6e5f697465785f6f6e6c792e4e494600464e414d0100000000414c44540c000000cdcc4c3e0500000000000000454e414d180000000100ffff0000000000000000010000000000000000000000495445580d000000695c705c697465782e74676100",
+   "icon": "i\\p\\itex.tga",
+   "id": "ex_potion_itex_only",
+   "kind": "potion",
+   "model": "ex_potion_itex_only.NIF",
+   "name": "",
+   "record": "ALCH",
+   "script": "",
+   "value": 5,
+   "weight": 0.20000000298023224
+  },
+  {
+   "carryable": true,
+   "color": [
+    255,
+    240,
+    200
+   ],
+   "flags": {
+    "carry": true,
+    "dynamic": false,
+    "fire": false,
+    "flicker": true,
+    "flicker_slow": false,
+    "negative": false,
+    "off_by_default": false,
+    "other": [],
+    "pulse": false,
+    "pulse_slow": false,
+    "value": 10
+   },
+   "hex": "4e414d450e00000065785f6c696768745f635f3031004d4f444c1200000065785f6c696768745f635f30312e4e494600464e414d0700000043616e646c65004c484454180000000000003f190000005802000000010000fff0c8000a0000004954455813000000695c6c5c6c696768745f635f30312e74676100534e414d0c000000666c616d6520746f72636800",
+   "icon": "i\\l\\light_c_01.tga",
+   "id": "ex_light_c_01",
+   "kind": "light",
+   "model": "ex_light_c_01.NIF",
+   "name": "Candle",
+   "radius": 256,
+   "record": "LIGH",
+   "script": "",
+   "sound": "flame torch",
+   "time": 600,
+   "value": 25,
+   "weight": 0.5
+  },
+  {
+   "carryable": false,
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "flags": {
+    "carry": false,
+    "dynamic": false,
+    "fire": false,
+    "flicker": false,
+    "flicker_slow": false,
+    "negative": false,
+    "off_by_default": true,
+    "other": [],
+    "pulse": false,
+    "pulse_slow": false,
+    "value": 32
+   },
+   "hex": "4e414d451500000065785f6c616d705f6f665f7468655f7761746368004d4f444c1900000065785f6c616d705f6f665f7468655f77617463682e4e494600464e414d0a00000057616c6c206c616d70004c484454180000000000000000000000ffffffff00020000ffffff0020000000495445580100000000",
+   "icon": "",
+   "id": "ex_lamp_of_the_watch",
+   "kind": "light",
+   "model": "ex_lamp_of_the_watch.NIF",
+   "name": "Wall lamp",
+   "radius": 512,
+   "record": "LIGH",
+   "script": "",
+   "sound": "",
+   "time": -1,
+   "value": 0,
+   "weight": 0.0
+  },
+  {
+   "carryable": true,
+   "color": [
+    1,
+    2,
+    3
+   ],
+   "flags": {
+    "carry": true,
+    "dynamic": true,
+    "fire": true,
+    "flicker": true,
+    "flicker_slow": true,
+    "negative": true,
+    "off_by_default": true,
+    "other": [],
+    "pulse": true,
+    "pulse_slow": true,
+    "value": 511
+   },
+   "hex": "4e414d451300000065785f6c696768745f616c6c5f666c616773004d4f444c1700000065785f6c696768745f616c6c5f666c6167732e4e494600464e414d0b000000457665727920666c6167004c484454180000000000803f0a000000010000000100000001020300ff010000495445580100000000",
+   "icon": "",
+   "id": "ex_light_all_flags",
+   "kind": "light",
+   "model": "ex_light_all_flags.NIF",
+   "name": "Every flag",
+   "radius": 1,
+   "record": "LIGH",
+   "script": "",
+   "sound": "",
+   "time": 1,
+   "value": 10,
+   "weight": 1.0
+  },
+  {
+   "hex": "4e414d451100000065785f6d6f727461725f706573746c65004d4f444c1500000065785f6d6f727461725f706573746c652e4e494600464e414d120000004d6f7274617220616e6420506573746c65004141445410000000000000000000f0410000004005000000",
+   "icon": "",
+   "id": "ex_mortar_pestle",
+   "kind": "apparatus",
+   "model": "ex_mortar_pestle.NIF",
+   "name": "Mortar and Pestle",
+   "quality": 30.0,
+   "record": "APPA",
+   "script": "",
+   "type": 0,
+   "type_name": "MortarPestle",
+   "value": 5,
+   "weight": 2.0
+  },
+  {
+   "hex": "4e414d450e00000065785f7265746f72745f617368004d4f444c1200000065785f7265746f72745f6173682e4e494600464e414d0b000000417368205265746f7274004141445410000000030000000000c842000040412c010000",
+   "icon": "",
+   "id": "ex_retort_ash",
+   "kind": "apparatus",
+   "model": "ex_retort_ash.NIF",
+   "name": "Ash Retort",
+   "quality": 100.0,
+   "record": "APPA",
+   "script": "",
+   "type": 3,
+   "type_name": "Retort",
+   "value": 300,
+   "weight": 12.0
+  },
+  {
+   "hex": "4e414d451100000065785f617070615f6261645f74797065004d4f444c1500000065785f617070615f6261645f747970652e4e494600464e414d01000000004141445410000000070000000000803f0000803f01000000",
+   "icon": "",
+   "id": "ex_appa_bad_type",
+   "kind": "apparatus",
+   "model": "ex_appa_bad_type.NIF",
+   "name": "",
+   "quality": 1.0,
+   "record": "APPA",
+   "script": "",
+   "type": 7,
+   "type_name": "",
+   "value": 1,
+   "weight": 1.0
+  },
+  {
+   "hex": "4e414d450e00000065785f6c6f636b7069636b5f62004d4f444c1200000065785f6c6f636b7069636b5f622e4e494600464e414d1000000053696c766572204c6f636b7069636b004c4b445410000000cdcc4c3e140000000000a0410a000000",
+   "icon": "",
+   "id": "ex_lockpick_b",
+   "kind": "lockpick",
+   "model": "ex_lockpick_b.NIF",
+   "name": "Silver Lockpick",
+   "quality": 20.0,
+   "record": "LOCK",
+   "script": "",
+   "uses": 10,
+   "value": 20,
+   "weight": 0.20000000298023224
+  },
+  {
+   "hex": "4e414d450b00000065785f70726f62655f62004d4f444c0f00000065785f70726f62655f622e4e494600464e414d0d00000053696c7665722050726f6265005042445410000000cdcccc3e1e0000000000c8410c000000",
+   "icon": "",
+   "id": "ex_probe_b",
+   "kind": "probe",
+   "model": "ex_probe_b.NIF",
+   "name": "Silver Probe",
+   "quality": 25.0,
+   "record": "PROB",
+   "script": "",
+   "uses": 12,
+   "value": 30,
+   "weight": 0.4000000059604645
+  },
+  {
+   "hex": "4e414d450c00000065785f7265706169725f62004d4f444c1000000065785f7265706169725f622e4e494600464e414d0f0000004164616d697465205265706169720052494454100000000000c03f1e0000000f00000000002042",
+   "icon": "",
+   "id": "ex_repair_b",
+   "kind": "repair",
+   "model": "ex_repair_b.NIF",
+   "name": "Adamite Repair",
+   "quality": 40.0,
+   "record": "REPA",
+   "script": "",
+   "uses": 15,
+   "value": 30,
+   "weight": 1.5
+  }
+ ],
+ "lists": [
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "ex_misc_wood_cup",
+     "level": 1
+    }
+   ],
+   "flags": 1,
+   "hex": "4e414d450d00000065785f6c6973745f63757073004441544104000000010000004e4e414d0100000000494e44580400000001000000494e414d1100000065785f6d6973635f776f6f645f63757000494e5456020000000100",
+   "id": "ex_list_cups"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "ex_key_ramsaybe",
+     "level": 1
+    }
+   ],
+   "flags": 1,
+   "hex": "4e414d450d00000065785f6c6973745f676f6c64004441544104000000010000004e4e414d0100000000494e44580400000001000000494e414d1000000065785f6b65795f72616d736179626500494e5456020000000100",
+   "id": "ex_list_gold"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "ex_misc_wood_cup",
+     "level": 1
+    },
+    {
+     "id": "ex_cloth_shirt",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "hex": "4e414d450d00000065785f6c6973745f6f6e6365004441544104000000000000004e4e414d0100000000494e44580400000002000000494e414d1100000065785f6d6973635f776f6f645f63757000494e5456020000000100494e414d0f00000065785f636c6f74685f736869727400494e5456020000000100",
+   "id": "ex_list_once"
+  },
+  {
+   "chance_none": 100,
+   "entries": [
+    {
+     "id": "ex_misc_wood_cup",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "hex": "4e414d450d00000065785f6c6973745f6e6f6e65004441544104000000000000004e4e414d0100000064494e44580400000001000000494e414d1100000065785f6d6973635f776f6f645f63757000494e5456020000000100",
+   "id": "ex_list_none"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "ex_iron_boots",
+     "level": 5
+    }
+   ],
+   "flags": 0,
+   "hex": "4e414d450d00000065785f6c6973745f68696768004441544104000000000000004e4e414d0100000000494e44580400000001000000494e414d0e00000065785f69726f6e5f626f6f747300494e5456020000000500",
+   "id": "ex_list_high"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "ex_list_once",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "hex": "4e414d450f00000065785f6c6973745f6e6573746564004441544104000000000000004e4e414d0100000000494e44580400000001000000494e414d0d00000065785f6c6973745f6f6e636500494e5456020000000100",
+   "id": "ex_list_nested"
+  },
+  {
+   "chance_none": 0,
+   "entries": [
+    {
+     "id": "no_such_item",
+     "level": 1
+    }
+   ],
+   "flags": 0,
+   "hex": "4e414d450f00000065785f6c6973745f62726f6b656e004441544104000000000000004e4e414d0100000000494e44580400000001000000494e414d0d0000006e6f5f737563685f6974656d00494e5456020000000100",
+   "id": "ex_list_broken"
+  }
+ ],
+ "names": {
+  "apparatus_types": [
+   "MortarPestle",
+   "Alembic",
+   "Calcinator",
+   "Retort"
+  ],
+  "kinds": {
+   "ALCH": "potion",
+   "APPA": "apparatus",
+   "ARMO": "armor",
+   "BOOK": "book",
+   "CLOT": "clothing",
+   "CONT": "container",
+   "INGR": "ingredient",
+   "LIGH": "light",
+   "LOCK": "lockpick",
+   "MISC": "misc",
+   "PROB": "probe",
+   "REPA": "repair",
+   "WEAP": "weapon"
+  },
+  "skills": [
+   "Block",
+   "Armorer",
+   "MediumArmor",
+   "HeavyArmor",
+   "BluntWeapon",
+   "LongBlade",
+   "Axe",
+   "Spear",
+   "Athletics",
+   "Enchant",
+   "Destruction",
+   "Alteration",
+   "Illusion",
+   "Conjuration",
+   "Mysticism",
+   "Restoration",
+   "Alchemy",
+   "Unarmored",
+   "Security",
+   "Sneak",
+   "Acrobatics",
+   "LightArmor",
+   "ShortBlade",
+   "Marksman",
+   "Mercantile",
+   "Speechcraft",
+   "HandToHand"
+  ],
+  "weapon_types": {
+   "-1": "None",
+   "-2": "Spell",
+   "-3": "HandToHand",
+   "-4": "PickProbe",
+   "0": "ShortBladeOneHand",
+   "1": "LongBladeOneHand",
+   "10": "MarksmanCrossbow",
+   "11": "MarksmanThrown",
+   "12": "Arrow",
+   "13": "Bolt",
+   "2": "LongBladeTwoHand",
+   "3": "BluntOneHand",
+   "4": "BluntTwoClose",
+   "5": "BluntTwoWide",
+   "6": "SpearTwoWide",
+   "7": "AxeOneHand",
+   "8": "AxeTwoHand",
+   "9": "MarksmanBow"
+  }
+ }
+}

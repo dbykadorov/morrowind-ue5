@@ -1,0 +1,23 @@
+name: Python smoke
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Prepare local configuration
+        run: Copy-Item config/paths.example.json config/paths.json
+      - name: Run tests
+        run: python -m pytest -q tests/test_runtime_fixtures.py tests/test_hypertext.py tests/test_mods_cfg.py tests/test_paths.py tests/test_lights.py

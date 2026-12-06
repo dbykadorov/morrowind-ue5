@@ -1,0 +1,13 @@
+{
+  "morrowind_data_path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Morrowind\\Data Files",
+  "runtime_root": "runtime",
+  "cache_dir": "runtime/cache",
+  "logs_dir": "runtime/logs",
+  "captures_dir": "runtime/captures",
+  "source_esms": ["Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm"],
+  "content_files": ["Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm"],
+  "openmw_bsatool_path": "",
+  "openmw_install_path": "",
+  "blender_path": "vendor/blender/blender.exe",
+  "unreal_engine_dir": "C:/Program Files/Epic Games/UE_5.8"
+}

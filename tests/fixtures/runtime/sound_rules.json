@@ -1,0 +1,904 @@
+{
+ "attenuation": [
+  {
+   "distance": 0.0,
+   "gain": 1.0,
+   "max": 2000.0,
+   "min": 100.0
+  },
+  {
+   "distance": 50.0,
+   "gain": 1.0,
+   "max": 2000.0,
+   "min": 100.0
+  },
+  {
+   "distance": 100.0,
+   "gain": 1.0,
+   "max": 2000.0,
+   "min": 100.0
+  },
+  {
+   "distance": 200.0,
+   "gain": 0.5,
+   "max": 2000.0,
+   "min": 100.0
+  },
+  {
+   "distance": 1999.0,
+   "gain": 0.05002501250625312,
+   "max": 2000.0,
+   "min": 100.0
+  },
+  {
+   "distance": 2000.0,
+   "gain": 0.05,
+   "max": 2000.0,
+   "min": 100.0
+  },
+  {
+   "distance": 2001.0,
+   "gain": 0.0,
+   "max": 2000.0,
+   "min": 100.0
+  }
+ ],
+ "door_offsets": [
+  {
+   "angle": 0.0,
+   "offset": 0.0,
+   "opening": true
+  },
+  {
+   "angle": 45.0,
+   "offset": 0.5,
+   "opening": true
+  },
+  {
+   "angle": 90.0,
+   "offset": 1.0,
+   "opening": true
+  },
+  {
+   "angle": 90.0,
+   "offset": 0.0,
+   "opening": false
+  },
+  {
+   "angle": 30.0,
+   "offset": 0.6666666666666667,
+   "opening": false
+  },
+  {
+   "angle": 120.0,
+   "offset": 0.0,
+   "opening": false
+  }
+ ],
+ "footsteps": [
+  {
+   "flying": false,
+   "in_water": false,
+   "left": true,
+   "on_ground": false,
+   "sound": "",
+   "swimming": false
+  },
+  {
+   "flying": false,
+   "in_water": false,
+   "left": true,
+   "on_ground": true,
+   "sound": "FootBareLeft",
+   "swimming": false
+  },
+  {
+   "flying": false,
+   "in_water": true,
+   "left": true,
+   "on_ground": false,
+   "sound": "FootWaterLeft",
+   "swimming": false
+  },
+  {
+   "flying": false,
+   "in_water": true,
+   "left": true,
+   "on_ground": true,
+   "sound": "FootWaterLeft",
+   "swimming": false
+  },
+  {
+   "flying": false,
+   "in_water": false,
+   "left": true,
+   "on_ground": false,
+   "sound": "Swim Left",
+   "swimming": true
+  },
+  {
+   "flying": false,
+   "in_water": false,
+   "left": true,
+   "on_ground": true,
+   "sound": "Swim Left",
+   "swimming": true
+  },
+  {
+   "flying": false,
+   "in_water": true,
+   "left": true,
+   "on_ground": false,
+   "sound": "Swim Left",
+   "swimming": true
+  },
+  {
+   "flying": false,
+   "in_water": true,
+   "left": true,
+   "on_ground": true,
+   "sound": "Swim Left",
+   "swimming": true
+  },
+  {
+   "flying": true,
+   "in_water": false,
+   "left": true,
+   "on_ground": false,
+   "sound": "",
+   "swimming": false
+  },
+  {
+   "flying": true,
+   "in_water": false,
+   "left": true,
+   "on_ground": true,
+   "sound": "",
+   "swimming": false
+  },
+  {
+   "flying": true,
+   "in_water": true,
+   "left": true,
+   "on_ground": false,
+   "sound": "",
+   "swimming": false
+  },
+  {
+   "flying": true,
+   "in_water": true,
+   "left": true,
+   "on_ground": true,
+   "sound": "",
+   "swimming": false
+  },
+  {
+   "flying": true,
+   "in_water": false,
+   "left": true,
+   "on_ground": false,
+   "sound": "",
+   "swimming": true
+  },
+  {
+   "flying": true,
+   "in_water": false,
+   "left": true,
+   "on_ground": true,
+   "sound": "",
+   "swimming": true
+  },
+  {
+   "flying": true,
+   "in_water": true,
+   "left": true,
+   "on_ground": false,
+   "sound": "",
+   "swimming": true
+  },
+  {
+   "flying": true,
+   "in_water": true,
+   "left": true,
+   "on_ground": true,
+   "sound": "",
+   "swimming": true
+  },
+  {
+   "flying": false,
+   "in_water": false,
+   "left": false,
+   "on_ground": false,
+   "sound": "",
+   "swimming": false
+  },
+  {
+   "flying": false,
+   "in_water": false,
+   "left": false,
+   "on_ground": true,
+   "sound": "FootBareRight",
+   "swimming": false
+  },
+  {
+   "flying": false,
+   "in_water": true,
+   "left": false,
+   "on_ground": false,
+   "sound": "FootWaterRight",
+   "swimming": false
+  },
+  {
+   "flying": false,
+   "in_water": true,
+   "left": false,
+   "on_ground": true,
+   "sound": "FootWaterRight",
+   "swimming": false
+  },
+  {
+   "flying": false,
+   "in_water": false,
+   "left": false,
+   "on_ground": false,
+   "sound": "Swim Right",
+   "swimming": true
+  },
+  {
+   "flying": false,
+   "in_water": false,
+   "left": false,
+   "on_ground": true,
+   "sound": "Swim Right",
+   "swimming": true
+  },
+  {
+   "flying": false,
+   "in_water": true,
+   "left": false,
+   "on_ground": false,
+   "sound": "Swim Right",
+   "swimming": true
+  },
+  {
+   "flying": false,
+   "in_water": true,
+   "left": false,
+   "on_ground": true,
+   "sound": "Swim Right",
+   "swimming": true
+  },
+  {
+   "flying": true,
+   "in_water": false,
+   "left": false,
+   "on_ground": false,
+   "sound": "",
+   "swimming": false
+  },
+  {
+   "flying": true,
+   "in_water": false,
+   "left": false,
+   "on_ground": true,
+   "sound": "",
+   "swimming": false
+  },
+  {
+   "flying": true,
+   "in_water": true,
+   "left": false,
+   "on_ground": false,
+   "sound": "",
+   "swimming": false
+  },
+  {
+   "flying": true,
+   "in_water": true,
+   "left": false,
+   "on_ground": true,
+   "sound": "",
+   "swimming": false
+  },
+  {
+   "flying": true,
+   "in_water": false,
+   "left": false,
+   "on_ground": false,
+   "sound": "",
+   "swimming": true
+  },
+  {
+   "flying": true,
+   "in_water": false,
+   "left": false,
+   "on_ground": true,
+   "sound": "",
+   "swimming": true
+  },
+  {
+   "flying": true,
+   "in_water": true,
+   "left": false,
+   "on_ground": false,
+   "sound": "",
+   "swimming": true
+  },
+  {
+   "flying": true,
+   "in_water": true,
+   "left": false,
+   "on_ground": true,
+   "sound": "",
+   "swimming": true
+  }
+ ],
+ "loop_volumes": [
+  {
+   "factor": 0.0,
+   "threshold": 0.0,
+   "volume": 1.0,
+   "which": "current"
+  },
+  {
+   "factor": 0.25,
+   "threshold": 0.0,
+   "volume": 0.5,
+   "which": "current"
+  },
+  {
+   "factor": 0.5,
+   "threshold": 0.0,
+   "volume": 0.0,
+   "which": "next"
+  },
+  {
+   "factor": 0.75,
+   "threshold": 0.0,
+   "volume": 0.5,
+   "which": "next"
+  },
+  {
+   "factor": 1.0,
+   "threshold": 0.0,
+   "volume": 1.0,
+   "which": "next"
+  },
+  {
+   "factor": 0.3,
+   "threshold": 0.6,
+   "volume": 0.5,
+   "which": "current"
+  },
+  {
+   "factor": 0.6,
+   "threshold": 0.6,
+   "volume": 0.0,
+   "which": "next"
+  },
+  {
+   "factor": 0.8,
+   "threshold": 0.6,
+   "volume": 0.5000000000000001,
+   "which": "next"
+  }
+ ],
+ "params": [
+  {
+   "bytes": [
+    255,
+    5,
+    40
+   ],
+   "max_distance": 2000.0,
+   "min_distance": 100.0,
+   "volume": 1.0
+  },
+  {
+   "bytes": [
+    128,
+    0,
+    0
+   ],
+   "max_distance": 2000.0,
+   "min_distance": 100.0,
+   "volume": 0.14665009644806443
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    255
+   ],
+   "max_distance": 12750.0,
+   "min_distance": 1.0,
+   "volume": 0.021183611352485022
+  },
+  {
+   "bytes": [
+    255,
+    10,
+    1
+   ],
+   "max_distance": 200.0,
+   "min_distance": 200.0,
+   "volume": 1.0
+  },
+  {
+   "bytes": [
+    64,
+    0,
+    1
+   ],
+   "max_distance": 50.0,
+   "min_distance": 1.0,
+   "volume": 0.05573669032119003
+  },
+  {
+   "bytes": [
+    200,
+    3,
+    0
+   ],
+   "max_distance": 60.0,
+   "min_distance": 60.0,
+   "volume": 0.4354528892597858
+  }
+ ],
+ "region_picks": [
+  {
+   "dice": 100,
+   "roll": 0,
+   "sound": "a",
+   "sounds": [
+    [
+     "a",
+     15
+    ],
+    [
+     "b",
+     20
+    ]
+   ]
+  },
+  {
+   "dice": 100,
+   "roll": 14,
+   "sound": "a",
+   "sounds": [
+    [
+     "a",
+     15
+    ],
+    [
+     "b",
+     20
+    ]
+   ]
+  },
+  {
+   "dice": 100,
+   "roll": 15,
+   "sound": "b",
+   "sounds": [
+    [
+     "a",
+     15
+    ],
+    [
+     "b",
+     20
+    ]
+   ]
+  },
+  {
+   "dice": 100,
+   "roll": 34,
+   "sound": "b",
+   "sounds": [
+    [
+     "a",
+     15
+    ],
+    [
+     "b",
+     20
+    ]
+   ]
+  },
+  {
+   "dice": 100,
+   "roll": 35,
+   "sound": "",
+   "sounds": [
+    [
+     "a",
+     15
+    ],
+    [
+     "b",
+     20
+    ]
+   ]
+  },
+  {
+   "dice": 100,
+   "roll": 99,
+   "sound": "",
+   "sounds": [
+    [
+     "a",
+     15
+    ],
+    [
+     "b",
+     20
+    ]
+   ]
+  },
+  {
+   "dice": 140,
+   "roll": 79,
+   "sound": "a",
+   "sounds": [
+    [
+     "a",
+     80
+    ],
+    [
+     "b",
+     60
+    ]
+   ]
+  },
+  {
+   "dice": 140,
+   "roll": 80,
+   "sound": "b",
+   "sounds": [
+    [
+     "a",
+     80
+    ],
+    [
+     "b",
+     60
+    ]
+   ]
+  },
+  {
+   "dice": 140,
+   "roll": 139,
+   "sound": "b",
+   "sounds": [
+    [
+     "a",
+     80
+    ],
+    [
+     "b",
+     60
+    ]
+   ]
+  },
+  {
+   "dice": 100,
+   "roll": 0,
+   "sound": "",
+   "sounds": []
+  }
+ ],
+ "region_ticks": [
+  {
+   "due": true,
+   "roll": 0.25,
+   "seconds": 0.5,
+   "state": {
+    "time_passed": 0.0,
+    "time_to_next": 2.0
+   }
+  },
+  {
+   "due": false,
+   "roll": 0.5,
+   "seconds": 1.9,
+   "state": {
+    "time_passed": 1.9,
+    "time_to_next": 2.0
+   }
+  },
+  {
+   "due": true,
+   "roll": 1.0,
+   "seconds": 0.1,
+   "state": {
+    "time_passed": 0.0,
+    "time_to_next": 5.0
+   }
+  },
+  {
+   "due": false,
+   "roll": 0.0,
+   "seconds": 4.0,
+   "state": {
+    "time_passed": 4.0,
+    "time_to_next": 5.0
+   }
+  },
+  {
+   "due": false,
+   "roll": 0.0,
+   "seconds": 0.5,
+   "state": {
+    "time_passed": 4.5,
+    "time_to_next": 5.0
+   }
+  },
+  {
+   "due": true,
+   "roll": 0.75,
+   "seconds": 0.6,
+   "state": {
+    "time_passed": 0.0,
+    "time_to_next": 4.0
+   }
+  }
+ ],
+ "steps_due": [
+  {
+   "after": 99.0,
+   "before": 0.0,
+   "steps": 0,
+   "stride": 100.0
+  },
+  {
+   "after": 100.0,
+   "before": 99.0,
+   "steps": 1,
+   "stride": 100.0
+  },
+  {
+   "after": 350.0,
+   "before": 50.0,
+   "steps": 3,
+   "stride": 100.0
+  },
+  {
+   "after": 10.0,
+   "before": 0.0,
+   "steps": 0,
+   "stride": 0.0
+  },
+  {
+   "after": 200.5,
+   "before": 199.5,
+   "steps": 1,
+   "stride": 100.0
+  }
+ ],
+ "thunder_steps": [
+  {
+   "args": [
+    1.0,
+    1.0,
+    0.1,
+    0.4,
+    0.6,
+    4.0,
+    0.9,
+    2
+   ],
+   "flash": 0.6,
+   "sound": -1
+  },
+  {
+   "args": [
+    1.0,
+    1.0,
+    0.1,
+    0.4,
+    0.6,
+    4.0,
+    0.001,
+    2
+   ],
+   "flash": 1.1,
+   "sound": 2
+  },
+  {
+   "args": [
+    0.2,
+    1.0,
+    0.1,
+    0.4,
+    0.6,
+    4.0,
+    0.9,
+    0
+   ],
+   "flash": 0.0,
+   "sound": -1
+  },
+  {
+   "args": [
+    1.0,
+    0.5,
+    0.1,
+    0.4,
+    0.6,
+    4.0,
+    0.0,
+    1
+   ],
+   "flash": 0.0,
+   "sound": -1
+  },
+  {
+   "args": [
+    1.0,
+    1.0,
+    0.1,
+    0.0,
+    0.6,
+    4.0,
+    0.0,
+    1
+   ],
+   "flash": 0.0,
+   "sound": -1
+  },
+  {
+   "args": [
+    0.0,
+    0.8,
+    0.016,
+    0.4,
+    0.6,
+    4.0,
+    0.0,
+    3
+   ],
+   "flash": 0.25,
+   "sound": 3
+  },
+  {
+   "args": [
+    0.5,
+    0.6,
+    0.016,
+    0.4,
+    0.6,
+    4.0,
+    0.0,
+    0
+   ],
+   "flash": 1.436,
+   "sound": 0
+  }
+ ],
+ "tracks": [
+  {
+   "last_played": -1,
+   "roll": 1,
+   "track": 1,
+   "tracklist": [
+    0,
+    2
+   ]
+  },
+  {
+   "last_played": 1,
+   "roll": 0,
+   "track": 0,
+   "tracklist": [
+    2
+   ]
+  },
+  {
+   "last_played": 0,
+   "roll": 5,
+   "track": 2,
+   "tracklist": []
+  },
+  {
+   "last_played": 2,
+   "roll": 2,
+   "track": 0,
+   "tracklist": [
+    2,
+    1
+   ]
+  },
+  {
+   "last_played": 0,
+   "roll": 7,
+   "track": 1,
+   "tracklist": [
+    2
+   ]
+  },
+  {
+   "last_played": 1,
+   "roll": 3,
+   "track": 2,
+   "tracklist": []
+  },
+  {
+   "last_played": 2,
+   "roll": 0,
+   "track": 0,
+   "tracklist": [
+    2,
+    1
+   ]
+  },
+  {
+   "last_played": 0,
+   "roll": 0,
+   "track": 2,
+   "tracklist": [
+    1
+   ]
+  }
+ ],
+ "underwater": [
+  {
+   "gain": 1.0,
+   "pitch": 1.0,
+   "result": [
+    0.9,
+    0.7
+   ]
+  },
+  {
+   "gain": 0.5,
+   "pitch": 2.0,
+   "result": [
+    0.45,
+    1.4
+   ]
+  }
+ ],
+ "weather_loops": [
+  {
+   "sound": "",
+   "weather": "Clear"
+  },
+  {
+   "sound": "",
+   "weather": "Cloudy"
+  },
+  {
+   "sound": "",
+   "weather": "Foggy"
+  },
+  {
+   "sound": "",
+   "weather": "Overcast"
+  },
+  {
+   "sound": "rain",
+   "weather": "Rain"
+  },
+  {
+   "sound": "rain",
+   "weather": "Thunderstorm"
+  },
+  {
+   "sound": "Ashstorm",
+   "weather": "Ashstorm"
+  },
+  {
+   "sound": "Blight",
+   "weather": "Blight"
+  },
+  {
+   "sound": "",
+   "weather": "Snow"
+  },
+  {
+   "sound": "Blizzard",
+   "weather": "Blizzard"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "profile": "dev",
+  "description": "Local development",
+  "cache_compression": "none",
+  "verbose_logging": true
+}

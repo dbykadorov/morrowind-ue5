@@ -1,0 +1,101 @@
+{
+ "doors": [
+  {
+   "close": "Door Latched One Close",
+   "hex": "4e414d450f000000696e5f686c61616c755f646f6f72004d4f444c15000000645c696e5f686c61616c755f646f6f722e6e696600464e414d05000000446f6f7200534e414d16000000446f6f72204c617463686564204f6e65204f70656e00414e414d17000000446f6f72204c617463686564204f6e6520436c6f736500",
+   "id": "in_hlaalu_door",
+   "open": "Door Latched One Open"
+  },
+  {
+   "close": "",
+   "hex": "4e414d450a0000006f70656e5f6f6e6c7900534e414d10000000446f6f722053746f6e65204f70656e00",
+   "id": "open_only",
+   "open": "Door Stone Open"
+  },
+  {
+   "close": "Door Stone Close",
+   "hex": "4e414d450b000000636c6f73655f6f6e6c7900414e414d11000000446f6f722053746f6e6520436c6f736500",
+   "id": "close_only",
+   "open": ""
+  },
+  {
+   "close": "",
+   "hex": "4e414d450c00000073696c656e745f646f6f72004d4f444c0b000000645c646f6f722e6e696600",
+   "id": "silent_door",
+   "open": ""
+  },
+  {
+   "close": "Close",
+   "hex": "4e414d450d0000006e6f5f7465726d696e61746f72534e414d040000004f70656e414e414d05000000436c6f7365",
+   "id": "no_terminator",
+   "open": "Open"
+  }
+ ],
+ "lights": [
+  {
+   "hex": "4e414d450b0000006c696768745f66697265004d4f444c110000006c5c6c696768745f666972652e6e6966004c484454180000000000803f00000000ffffffff00010000ff80000008000000534e414d050000004669726500",
+   "id": "light_fire",
+   "sound": "Fire"
+  },
+  {
+   "hex": "4e414d450c0000006c696768745f7175696574004c48445418000000000000000000000000000000400000000102030000000000",
+   "id": "light_quiet",
+   "sound": ""
+  },
+  {
+   "hex": "4e414d45120000006c696768745f656d7074795f736f756e6400534e414d0100000000",
+   "id": "light_empty_sound",
+   "sound": ""
+  }
+ ],
+ "sounds": [
+  {
+   "file": "Fx\\envrn\\latch.wav",
+   "hex": "4e414d4516000000446f6f72204c617463686564204f6e65204f70656e00464e414d1300000046785c656e76726e5c6c617463682e776176004441544103000000ff0528",
+   "id": "Door Latched One Open",
+   "max_range": 40,
+   "min_range": 5,
+   "volume": 255
+  },
+  {
+   "file": "Fx\\envrn\\rainmed.wav",
+   "hex": "4e414d45050000007261696e00464e414d1500000046785c656e76726e5c7261696e6d65642e776176004441544103000000800000",
+   "id": "rain",
+   "max_range": 0,
+   "min_range": 0,
+   "volume": 128
+  },
+  {
+   "file": "",
+   "hex": "4e414d45070000004e6f46696c65004441544103000000010203",
+   "id": "NoFile",
+   "max_range": 3,
+   "min_range": 2,
+   "volume": 1
+  },
+  {
+   "file": "Fx\\a.wav",
+   "hex": "4e414d450a00000053686f72744461746100464e414d0900000046785c612e7761760044415441020000000909",
+   "id": "ShortData",
+   "max_range": 0,
+   "min_range": 0,
+   "volume": 0
+  },
+  {
+   "file": "Fx\\b.wav",
+   "hex": "4e414d45070000004e6f4461746100464e414d0900000046785c622e77617600",
+   "id": "NoData",
+   "max_range": 0,
+   "min_range": 0,
+   "volume": 0
+  },
+  {
+   "file": "Fx\\noname.wav",
+   "hex": "464e414d0e00000046785c6e6f6e616d652e7761760044415441030000000000ff",
+   "id": "",
+   "max_range": 255,
+   "min_range": 0,
+   "volume": 0
+  }
+ ]
+}

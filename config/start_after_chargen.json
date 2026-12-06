@@ -1,0 +1,583 @@
+{
+ "version": 1,
+ "esm": "Morrowind.esm",
+ "main_path": "The ship (name, walk below deck, deck guards), the dock (race), the first room of the office (class, birth, review, the papers on the table), the courtyard (the barrel with the ring), the door guard with the papers, the door of the captain's room with the ring, Sellus Gravius (the papers greeting, the topic duties), and the door out of his room. The answers of the menus - class, birth sign, race, name - are the branches: only what every answer leaves is kept. The dagger, the bread, the candle, the lockpick, the whiskey and the note of the stuff room and the bed are optional and not kept.",
+ "start": {
+  "cell": "-2,-9",
+  "cell_name": "",
+  "pos": {
+   "x": -10198.9423828125,
+   "y": -71534.1796875,
+   "z": 232.0
+  },
+  "facing_rad": 0.7853981852531433,
+  "from_cell": "Seyda Neen, Census and Excise Office",
+  "from_ref": 119659,
+  "from_base_id": "CharGen Exit Door",
+  "source": "DOOR reference 119659 ('CharGen Exit Door', script CharGenDoorExitCaptain) of the cell 'Seyda Neen, Census and Excise Office': DODT -10198.9423828125, -71534.1796875, 232.0 and the facing 0.7853981852531433; no DNAM, so the cell is the exterior of that position"
+ },
+ "items": [
+  {
+   "id": "bk_A1_1_DirectionsCaiusCosades",
+   "count": 1,
+   "source": "INFO 1729913769476329813 line 2: player->AddItem, \"bk_A1_1_DirectionsCaiusCosades\", 1",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 2,
+    "text": "player->AddItem, \"bk_A1_1_DirectionsCaiusCosades\", 1"
+   }
+  },
+  {
+   "id": "bk_a1_1_caiuspackage",
+   "count": 1,
+   "source": "INFO 1729913769476329813 line 3: player->AddItem,  \"bk_a1_1_caiuspackage\", 1",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 3,
+    "text": "player->AddItem,  \"bk_a1_1_caiuspackage\", 1"
+   }
+  },
+  {
+   "id": "Gold_001",
+   "count": 87,
+   "source": "INFO 1729913769476329813 line 4: player->Additem, \"Gold_001\", 87",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 4,
+    "text": "player->Additem, \"Gold_001\", 87"
+   }
+  }
+ ],
+ "removed_items": [
+  {
+   "id": "chargen statssheet",
+   "count": 1,
+   "source": "INFO 103402350204808451 line 1: player->removeitem \"chargen statssheet\", 1",
+   "origin": {
+    "kind": "info",
+    "name": "103402350204808451",
+    "line": 1,
+    "text": "player->removeitem \"chargen statssheet\", 1"
+   }
+  }
+ ],
+ "journal": [
+  {
+   "quest": "A1_1_FindSpymaster",
+   "index": 1,
+   "source": "INFO 1729913769476329813 line 1: Journal, \"A1_1_FindSpymaster\", 1",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 1,
+    "text": "Journal, \"A1_1_FindSpymaster\", 1"
+   }
+  }
+ ],
+ "globals": [
+  {
+   "id": "CharGenState",
+   "value": -1,
+   "source": "CharGenDoorExitCaptain line 21: set CharGenState to -1",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenDoorExitCaptain",
+    "line": 21,
+    "text": "set CharGenState to -1"
+   }
+  },
+  {
+   "id": "PCRace",
+   "value": 3,
+   "source": "RaceCheck line 12: set PCRace to 3",
+   "origin": {
+    "kind": "script",
+    "name": "RaceCheck",
+    "line": 12,
+    "text": "set PCRace to 3"
+   }
+  }
+ ],
+ "race_values": {
+  "Argonian": 1,
+  "Breton": 2,
+  "Dark Elf": 3,
+  "High Elf": 4,
+  "Imperial": 5,
+  "Khajiit": 6,
+  "Nord": 7,
+  "Orc": 8,
+  "Redguard": 9,
+  "Wood Elf": 10
+ },
+ "locals": [
+  {
+   "ref": "chargen name",
+   "script": "CharGenNameNPC",
+   "name": "state",
+   "value": -1,
+   "source": "CharGenNameNPC line 75: set State to -1",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenNameNPC",
+    "line": 75,
+    "text": "set State to -1"
+   }
+  },
+  {
+   "ref": "chargen boat guard 2",
+   "script": "CharGenWalkNPC",
+   "name": "state",
+   "value": -1,
+   "source": "CharGenWalkNPC line 102: set state to -1",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenWalkNPC",
+    "line": 102,
+    "text": "set state to -1"
+   }
+  },
+  {
+   "ref": "chargen boat guard 1",
+   "script": "CharGenBoatNPC",
+   "name": "state",
+   "value": 10,
+   "source": "CharGenBoatNPC line 28: set state to 10",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenBoatNPC",
+    "line": 28,
+    "text": "set state to 10"
+   }
+  },
+  {
+   "ref": "chargen boat guard 3",
+   "script": "CharGenBoatWomen",
+   "name": "state",
+   "value": 10,
+   "source": "CharGenBoatWomen line 24: set state to 10",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenBoatWomen",
+    "line": 24,
+    "text": "set state to 10"
+   }
+  },
+  {
+   "ref": "chargen dock guard",
+   "script": "CharGenRaceNPC",
+   "name": "state",
+   "value": -1,
+   "source": "CharGenRaceNPC line 79: set state to -1",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenRaceNPC",
+    "line": 79,
+    "text": "set state to -1"
+   }
+  },
+  {
+   "ref": "chargen class",
+   "script": "CharGenClassNPC",
+   "name": "state",
+   "value": -1,
+   "source": "CharGenClassNPC line 167: set State to -1",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 167,
+    "text": "set State to -1"
+   }
+  },
+  {
+   "ref": "chargen statssheet",
+   "script": "CharGenStatsSheet",
+   "name": "state",
+   "value": 20,
+   "source": "CharGenStatsSheet line 41: set state to 20",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenStatsSheet",
+    "line": 41,
+    "text": "set state to 20"
+   }
+  },
+  {
+   "ref": "chargen door guard",
+   "script": "CharGenDoorGuardTalker",
+   "name": "done",
+   "value": 1,
+   "source": "CharGenDoorGuardTalker line 25: set done to 1",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenDoorGuardTalker",
+    "line": 25,
+    "text": "set done to 1"
+   }
+  },
+  {
+   "ref": "chargen barrel fatigue",
+   "script": "CharGenFatigueBarrel",
+   "name": "done",
+   "value": 1,
+   "source": "CharGenFatigueBarrel line 25: set done to 1",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenFatigueBarrel",
+    "line": 25,
+    "text": "set done to 1"
+   }
+  },
+  {
+   "ref": "chargen door captain",
+   "script": "CharGenDoorEnterCaptain",
+   "name": "done",
+   "value": 1,
+   "source": "CharGenDoorEnterCaptain line 19: set done to 1",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenDoorEnterCaptain",
+    "line": 19,
+    "text": "set done to 1"
+   }
+  },
+  {
+   "ref": "chargen captain",
+   "script": "CharGenDialogueMessage",
+   "name": "done",
+   "value": 1,
+   "source": "CharGenDialogueMessage line 24: set done to 1",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenDialogueMessage",
+    "line": 24,
+    "text": "set done to 1"
+   }
+  },
+  {
+   "ref": "chargen captain",
+   "script": "CharGenDialogueMessage",
+   "name": "state",
+   "value": -1,
+   "source": "INFO 103402350204808451 line 2: set state to -1",
+   "origin": {
+    "kind": "info",
+    "name": "103402350204808451",
+    "line": 2,
+    "text": "set state to -1"
+   }
+  },
+  {
+   "ref": "chargen exit door",
+   "script": "CharGenDoorExitCaptain",
+   "name": "done",
+   "value": 1,
+   "source": "CharGenDoorExitCaptain line 18: set done to 1",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenDoorExitCaptain",
+    "line": 18,
+    "text": "set done to 1"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "Caius Cosades",
+   "source": "INFO 1729913769476329813 line 5: addtopic \"Caius Cosades\"",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 5,
+    "text": "addtopic \"Caius Cosades\""
+   }
+  },
+  {
+   "id": "South Wall",
+   "source": "INFO 1729913769476329813 line 6: Addtopic \"South Wall\"",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 6,
+    "text": "Addtopic \"South Wall\""
+   }
+  },
+  {
+   "id": "specific place",
+   "source": "INFO 1729913769476329813 line 7: addtopic \"specific place\"",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 7,
+    "text": "addtopic \"specific place\""
+   }
+  },
+  {
+   "id": "someone in particular",
+   "source": "INFO 1729913769476329813 line 8: addtopic \"someone in particular\"",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 8,
+    "text": "addtopic \"someone in particular\""
+   }
+  },
+  {
+   "id": "services",
+   "source": "INFO 1729913769476329813 line 9: addtopic \"services\"",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 9,
+    "text": "addtopic \"services\""
+   }
+  },
+  {
+   "id": "my trade",
+   "source": "INFO 1729913769476329813 line 10: addtopic \"my trade\"",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 10,
+    "text": "addtopic \"my trade\""
+   }
+  },
+  {
+   "id": "little secret",
+   "source": "INFO 1729913769476329813 line 11: addtopic \"little secret\"",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 11,
+    "text": "addtopic \"little secret\""
+   }
+  },
+  {
+   "id": "latest rumors",
+   "source": "INFO 1729913769476329813 line 12: addtopic \"latest rumors\"",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 12,
+    "text": "addtopic \"latest rumors\""
+   }
+  },
+  {
+   "id": "little advice",
+   "source": "INFO 1729913769476329813 line 13: addtopic \"little advice\"",
+   "origin": {
+    "kind": "info",
+    "name": "1729913769476329813",
+    "line": 13,
+    "text": "addtopic \"little advice\""
+   }
+  },
+  {
+   "id": "duties",
+   "source": "3253423749290424070 line 1: Yes. You're in Morrowind. I don't know why you're here. Or why you were released from prison and shipped here. But your authorization comes directly from Emperor Uriel Septim VII himself. And I don't need to know any more than that. When you leave this office, you are a free man. But before you go, I have instructions on your duties. Instructions from the Emperor. So pay careful attention.",
+   "origin": {
+    "kind": "info_text",
+    "name": "3253423749290424070",
+    "line": 1,
+    "text": "Yes. You're in Morrowind. I don't know why you're here. Or why you were released from prison and shipped here. But your authorization comes directly from Emperor Uriel Septim VII himself. And I don't need to know any more than that. When you leave this office, you are a free man. But before you go, I have instructions on your duties. Instructions from the Emperor. So pay careful attention."
+   }
+  }
+ ],
+ "disabled_refs": [
+  {
+   "ref": "CharGen Boat",
+   "source": "CharGenClassNPC line 36: \"CharGen Boat\"->Disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 36,
+    "text": "\"CharGen Boat\"->Disable"
+   }
+  },
+  {
+   "ref": "CharGen Boat Guard 1",
+   "source": "CharGenClassNPC line 37: \"CharGen Boat Guard 1\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 37,
+    "text": "\"CharGen Boat Guard 1\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen Boat Guard 2",
+   "source": "CharGenClassNPC line 38: \"CharGen Boat Guard 2\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 38,
+    "text": "\"CharGen Boat Guard 2\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen Dock Guard",
+   "source": "CharGenClassNPC line 39: \"CharGen Dock Guard\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 39,
+    "text": "\"CharGen Dock Guard\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen_cabindoor",
+   "source": "CharGenClassNPC line 40: \"CharGen_cabindoor\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 40,
+    "text": "\"CharGen_cabindoor\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen_chest_02_empty",
+   "source": "CharGenClassNPC line 41: \"CharGen_chest_02_empty\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 41,
+    "text": "\"CharGen_chest_02_empty\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen_crate_01",
+   "source": "CharGenClassNPC line 42: \"CharGen_crate_01\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 42,
+    "text": "\"CharGen_crate_01\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen_crate_01_empty",
+   "source": "CharGenClassNPC line 43: \"CharGen_crate_01_empty\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 43,
+    "text": "\"CharGen_crate_01_empty\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen_crate_01_misc01",
+   "source": "CharGenClassNPC line 44: \"CharGen_crate_01_misc01\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 44,
+    "text": "\"CharGen_crate_01_misc01\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen_crate_02",
+   "source": "CharGenClassNPC line 45: \"CharGen_crate_02\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 45,
+    "text": "\"CharGen_crate_02\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen_lantern_03_sway",
+   "source": "CharGenClassNPC line 46: \"CharGen_lantern_03_sway\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 46,
+    "text": "\"CharGen_lantern_03_sway\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen_ship_trapdoor",
+   "source": "CharGenClassNPC line 47: \"CharGen_ship_trapdoor\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 47,
+    "text": "\"CharGen_ship_trapdoor\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen_barrel_01",
+   "source": "CharGenClassNPC line 48: \"CharGen_barrel_01\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 48,
+    "text": "\"CharGen_barrel_01\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen_barrel_02",
+   "source": "CharGenClassNPC line 49: \"CharGen_barrel_02\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 49,
+    "text": "\"CharGen_barrel_02\"->disable"
+   }
+  },
+  {
+   "ref": "CharGenbarrel_01_drinks",
+   "source": "CharGenClassNPC line 50: \"CharGenbarrel_01_drinks\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 50,
+    "text": "\"CharGenbarrel_01_drinks\"->disable"
+   }
+  },
+  {
+   "ref": "CharGen_plank",
+   "source": "CharGenClassNPC line 51: \"CharGen_plank\"->disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 51,
+    "text": "\"CharGen_plank\"->disable"
+   }
+  },
+  {
+   "ref": "CharGenCollision - extra",
+   "source": "CharGenDisable line 8: disable",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenDisable",
+    "line": 8,
+    "text": "disable"
+   }
+  },
+  {
+   "ref": "chargen statssheet",
+   "source": "INFO 103402350204808451 line 1: player->removeitem \"chargen statssheet\", 1",
+   "origin": {
+    "kind": "info",
+    "name": "103402350204808451",
+    "line": 1,
+    "text": "player->removeitem \"chargen statssheet\", 1"
+   }
+  }
+ ],
+ "enabled_refs": [
+  {
+   "ref": "chargen statssheet",
+   "source": "CharGenClassNPC line 145: \"CharGen StatsSheet\"->Enable\t\t;make the actual scroll show itself",
+   "origin": {
+    "kind": "script",
+    "name": "CharGenClassNPC",
+    "line": 145,
+    "text": "\"CharGen StatsSheet\"->Enable\t\t;make the actual scroll show itself"
+   }
+  }
+ ]
+}

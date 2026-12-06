@@ -1,0 +1,1061 @@
+{
+ "default_values": {
+  "actionactivate": null,
+  "actionback": null,
+  "actioncrouch": null,
+  "actionforward": null,
+  "actionjournal": null,
+  "actionjump": null,
+  "actionmenumode": null,
+  "actionnextspell": null,
+  "actionnextweapon": null,
+  "actionprevspell": null,
+  "actionprevweapon": null,
+  "actionreadyitem": null,
+  "actionreadymagic": null,
+  "actionrestmenu": null,
+  "actionrun": null,
+  "actionslideleft": null,
+  "actionslideright": null,
+  "actiontogglerun": null,
+  "actionuse": null,
+  "cell": "Seyda Neen, Census Office",
+  "class": "Commoner",
+  "faction": null,
+  "name": "Fargoth",
+  "nextpcrank": null,
+  "pcclass": "Rogue",
+  "pccrimelevel": "0",
+  "pcname": "Terun Marbrus",
+  "pcnextrank": null,
+  "pcrace": "Dark Elf",
+  "pcrank": null,
+  "race": "Wood Elf",
+  "rank": null
+ },
+ "defines": [
+  {
+   "dialogue": true,
+   "globals": {},
+   "name": "the player variables",
+   "out": "Hello Terun Marbrus",
+   "text": "Hello %PCName",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {},
+   "name": "race and cell",
+   "out": "Dark Elf from Seyda Neen, Census Office",
+   "text": "%PCRace from %Cell",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {},
+   "name": "the bounty",
+   "out": "0 gold",
+   "text": "%PcCrimeLevel gold",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {},
+   "name": "the actor variables in a reply",
+   "out": "Fargoth the Wood Elf Commoner",
+   "text": "%name the %race %class",
+   "values": null
+  },
+  {
+   "dialogue": false,
+   "globals": {},
+   "name": "outside a reply the actor variables name the player",
+   "out": "Terun Marbrus the Dark Elf Rogue",
+   "text": "%name the %race %class",
+   "values": null
+  },
+  {
+   "dialogue": false,
+   "globals": {},
+   "name": "outside a reply the ranks name nothing",
+   "out": "rank  and ",
+   "text": "rank %Rank and %PCRank",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {},
+   "name": "a getter that throws drops the name",
+   "out": "rank  of  here",
+   "text": "rank %Rank of %PCRank here",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {},
+   "name": "an unknown variable stays in the text",
+   "out": "100% done",
+   "text": "100% done",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {},
+   "name": "an unknown name stays in the text",
+   "out": "%foo bar",
+   "text": "%foo bar",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {},
+   "name": "a variable name matches by prefix",
+   "out": "Wood Elfcar",
+   "text": "%racecar",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {},
+   "name": "the longer name wins",
+   "out": "Adept Initiate Initiates",
+   "text": "%NextPcRank %PcRank %PcRanks",
+   "values": {
+    "actionactivate": null,
+    "actionback": null,
+    "actioncrouch": null,
+    "actionforward": null,
+    "actionjournal": null,
+    "actionjump": null,
+    "actionmenumode": null,
+    "actionnextspell": null,
+    "actionnextweapon": null,
+    "actionprevspell": null,
+    "actionprevweapon": null,
+    "actionreadyitem": null,
+    "actionreadymagic": null,
+    "actionrestmenu": null,
+    "actionrun": null,
+    "actionslideleft": null,
+    "actionslideright": null,
+    "actiontogglerun": null,
+    "actionuse": null,
+    "cell": "Seyda Neen, Census Office",
+    "class": "Commoner",
+    "faction": null,
+    "name": "Fargoth",
+    "nextpcrank": "Adept",
+    "pcclass": "Rogue",
+    "pccrimelevel": "0",
+    "pcname": "Terun Marbrus",
+    "pcnextrank": "Adept",
+    "pcrace": "Dark Elf",
+    "pcrank": "Initiate",
+    "race": "Wood Elf",
+    "rank": null
+   }
+  },
+  {
+   "dialogue": true,
+   "globals": {},
+   "name": "a double percent is not a variable",
+   "out": "%%pcname",
+   "text": "%%pcname",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {},
+   "name": "a caret escapes a variable too",
+   "out": "Terun Marbrus",
+   "text": "^pcname",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {
+    "myglob": "42"
+   },
+   "name": "a global name is matched against the lower-cased text",
+   "out": "42 here",
+   "text": "%myglob here",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {
+    "MyGlob": "42"
+   },
+   "name": "a global with a capital does not match",
+   "out": "%MyGlob here",
+   "text": "%MyGlob here",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {
+    "cell": "elsewhere"
+   },
+   "name": "a builtin wins over a global of the same name",
+   "out": "Seyda Neen, Census Office",
+   "text": "%cell",
+   "values": null
+  },
+  {
+   "dialogue": true,
+   "globals": {},
+   "name": "an action binding",
+   "out": "W and R",
+   "text": "%ActionJump and %ActionRestMenu",
+   "values": {
+    "actionactivate": null,
+    "actionback": null,
+    "actioncrouch": null,
+    "actionforward": null,
+    "actionjournal": null,
+    "actionjump": "W",
+    "actionmenumode": null,
+    "actionnextspell": null,
+    "actionnextweapon": null,
+    "actionprevspell": null,
+    "actionprevweapon": null,
+    "actionreadyitem": null,
+    "actionreadymagic": null,
+    "actionrestmenu": "R",
+    "actionrun": null,
+    "actionslideleft": null,
+    "actionslideright": null,
+    "actiontogglerun": null,
+    "actionuse": null,
+    "cell": "Seyda Neen, Census Office",
+    "class": "Commoner",
+    "faction": null,
+    "name": "Fargoth",
+    "nextpcrank": null,
+    "pcclass": "Rogue",
+    "pccrimelevel": "0",
+    "pcname": "Terun Marbrus",
+    "pcnextrank": null,
+    "pcrace": "Dark Elf",
+    "pcrank": null,
+    "race": "Wood Elf",
+    "rank": null
+   }
+  }
+ ],
+ "markup": [
+  {
+   "spans": [
+    {
+     "begin": 5,
+     "display": "ring",
+     "end": 9,
+     "topic": "ring"
+    }
+   ],
+   "stripped": "take ring please",
+   "text": "take @ring# please"
+  },
+  {
+   "spans": [
+    {
+     "begin": 0,
+     "display": "ring",
+     "end": 4,
+     "topic": "ring*"
+    }
+   ],
+   "stripped": "ring",
+   "text": "@ring\u007f#"
+  },
+  {
+   "spans": [
+    {
+     "begin": 0,
+     "display": "ring",
+     "end": 4,
+     "topic": "ring**"
+    }
+   ],
+   "stripped": "ring",
+   "text": "@ring\u007f\u007f#"
+  },
+  {
+   "spans": [
+    {
+     "begin": 0,
+     "display": "a*b",
+     "end": 3,
+     "topic": "a*b"
+    }
+   ],
+   "stripped": "a*b",
+   "text": "@a*b#"
+  },
+  {
+   "spans": [],
+   "stripped": "a @b c",
+   "text": "a @b c"
+  },
+  {
+   "spans": [
+    {
+     "begin": 3,
+     "display": "c",
+     "end": 4,
+     "topic": "c"
+    }
+   ],
+   "stripped": "a#bc",
+   "text": "a#b@c#"
+  },
+  {
+   "spans": [
+    {
+     "begin": 0,
+     "display": "a",
+     "end": 1,
+     "topic": "a"
+    },
+    {
+     "begin": 1,
+     "display": "b",
+     "end": 2,
+     "topic": "b"
+    }
+   ],
+   "stripped": "ab",
+   "text": "@a#@b#"
+  },
+  {
+   "spans": [
+    {
+     "begin": 0,
+     "display": "a@b",
+     "end": 3,
+     "topic": "a@b"
+    }
+   ],
+   "stripped": "a@b tail#",
+   "text": "@a@b# tail#"
+  },
+  {
+   "spans": [],
+   "stripped": "no markup here",
+   "text": "no markup here"
+  }
+ ],
+ "pseudo_asterisk": 127,
+ "runs": [
+  {
+   "journal": false,
+   "name": "links only the offered topics",
+   "runs": [
+    {
+     "kind": "plain",
+     "text": "my ",
+     "topic": null
+    },
+    {
+     "kind": "keyword",
+     "text": "ring",
+     "topic": "ring"
+    },
+    {
+     "kind": "plain",
+     "text": " and my sword",
+     "topic": null
+    }
+   ],
+   "text": "my ring and my sword",
+   "topics": [
+    "ring"
+   ],
+   "translation": false
+  },
+  {
+   "journal": false,
+   "name": "the link keeps the case the topic was offered with",
+   "runs": [
+    {
+     "kind": "plain",
+     "text": "my ",
+     "topic": null
+    },
+    {
+     "kind": "keyword",
+     "text": "RING",
+     "topic": "Ring"
+    }
+   ],
+   "text": "my RING",
+   "topics": [
+    "Ring"
+   ],
+   "translation": false
+  },
+  {
+   "journal": false,
+   "name": "nothing to link is one plain run",
+   "runs": [
+    {
+     "kind": "plain",
+     "text": "hello there",
+     "topic": null
+    }
+   ],
+   "text": "hello there",
+   "topics": [
+    "ring"
+   ],
+   "translation": false
+  },
+  {
+   "journal": false,
+   "name": "the markup goes away even when the topic is not offered",
+   "runs": [
+    {
+     "kind": "plain",
+     "text": "take secret please",
+     "topic": null
+    }
+   ],
+   "text": "take @secret# please",
+   "topics": [
+    "ring"
+   ],
+   "translation": false
+  },
+  {
+   "journal": false,
+   "name": "the text of a span is searched for topics again",
+   "runs": [
+    {
+     "kind": "plain",
+     "text": "take my ",
+     "topic": null
+    },
+    {
+     "kind": "keyword",
+     "text": "ring",
+     "topic": "ring"
+    },
+    {
+     "kind": "plain",
+     "text": " please",
+     "topic": null
+    }
+   ],
+   "text": "take @my ring# please",
+   "topics": [
+    "ring"
+   ],
+   "translation": false
+  },
+  {
+   "journal": false,
+   "name": "an explicit span is a link only with a translation",
+   "runs": [
+    {
+     "kind": "plain",
+     "text": "take ",
+     "topic": null
+    },
+    {
+     "kind": "explicit",
+     "text": "ring",
+     "topic": "ring"
+    },
+    {
+     "kind": "plain",
+     "text": " please",
+     "topic": null
+    }
+   ],
+   "text": "take @ring# please",
+   "topics": [
+    "ring"
+   ],
+   "translation": true
+  },
+  {
+   "journal": false,
+   "name": "an explicit span of an unoffered topic is no link",
+   "runs": [
+    {
+     "kind": "plain",
+     "text": "take secret please",
+     "topic": null
+    }
+   ],
+   "text": "take @secret# please",
+   "topics": [
+    "ring"
+   ],
+   "translation": true
+  },
+  {
+   "journal": false,
+   "name": "the pseudo asterisks of a span go away",
+   "runs": [
+    {
+     "kind": "explicit",
+     "text": "ring",
+     "topic": "ring**"
+    }
+   ],
+   "text": "@ring\u007f\u007f#",
+   "topics": [
+    "ring**"
+   ],
+   "translation": true
+  },
+  {
+   "journal": false,
+   "name": "a starred span of a plain topic is searched as text",
+   "runs": [
+    {
+     "kind": "keyword",
+     "text": "ring",
+     "topic": "ring"
+    }
+   ],
+   "text": "@ring\u007f#",
+   "topics": [
+    "ring"
+   ],
+   "translation": true
+  },
+  {
+   "journal": false,
+   "name": "the topics of the first scene",
+   "runs": [
+    {
+     "kind": "plain",
+     "text": "My silver ",
+     "topic": null
+    },
+    {
+     "kind": "keyword",
+     "text": "ring",
+     "topic": "ring"
+    },
+    {
+     "kind": "plain",
+     "text": " is missing. Could you help me find it?",
+     "topic": null
+    }
+   ],
+   "text": "My silver ring is missing. Could you help me find it?",
+   "topics": [
+    "ring"
+   ],
+   "translation": false
+  },
+  {
+   "journal": true,
+   "name": "a logged topic found in the markup",
+   "runs": [
+    {
+     "kind": "plain",
+     "text": "found ",
+     "topic": null
+    },
+    {
+     "kind": "explicit",
+     "text": "Ring",
+     "topic": "ring"
+    },
+    {
+     "kind": "plain",
+     "text": " today",
+     "topic": null
+    }
+   ],
+   "text": "found @Ring# today",
+   "topics": [
+    "ring"
+   ],
+   "translation": true
+  },
+  {
+   "journal": true,
+   "name": "markup that names no logged topic stays text",
+   "runs": [
+    {
+     "kind": "plain",
+     "text": "found secret today",
+     "topic": null
+    }
+   ],
+   "text": "found @secret# today",
+   "topics": [
+    "ring"
+   ],
+   "translation": true
+  },
+  {
+   "journal": true,
+   "name": "a logged topic found in the text",
+   "runs": [
+    {
+     "kind": "plain",
+     "text": "I want my ",
+     "topic": null
+    },
+    {
+     "kind": "keyword",
+     "text": "ring",
+     "topic": "ring"
+    },
+    {
+     "kind": "plain",
+     "text": " back",
+     "topic": null
+    }
+   ],
+   "text": "I want my ring back",
+   "topics": [
+    "ring"
+   ],
+   "translation": false
+  }
+ ],
+ "scene": {
+  "actor": "fargoth",
+  "actor_topics": [
+   "Bitter Coast region",
+   "ring"
+  ],
+  "entries": [
+   {
+    "index": 10,
+    "info": "107293085298027187",
+    "runs_known_topics": [
+     {
+      "kind": "plain",
+      "text": "A villager has lost a ",
+      "topic": null
+     },
+     {
+      "kind": "keyword",
+      "text": "ring",
+      "topic": "ring"
+     },
+     {
+      "kind": "plain",
+      "text": " and asked me to look for it.",
+      "topic": null
+     }
+    ],
+    "runs_no_logged_topic": [
+     {
+      "kind": "plain",
+      "text": "A villager has lost a ring and asked me to look for it.",
+      "topic": null
+     }
+    ],
+    "text": "A villager has lost a ring and asked me to look for it."
+   },
+   {
+    "index": 100,
+    "info": "28408258022762328016",
+    "runs_known_topics": [
+     {
+      "kind": "plain",
+      "text": "I returned the ",
+      "topic": null
+     },
+     {
+      "kind": "keyword",
+      "text": "ring",
+      "topic": "ring"
+     },
+     {
+      "kind": "plain",
+      "text": " to its owner.",
+      "topic": null
+     }
+    ],
+    "runs_no_logged_topic": [
+     {
+      "kind": "plain",
+      "text": "I returned the ring to its owner.",
+      "topic": null
+     }
+    ],
+    "text": "I returned the ring to its owner."
+   }
+  ],
+  "greeting_info": "31191105114705102",
+  "greeting_runs": [
+   {
+    "kind": "plain",
+    "text": "My silver ",
+    "topic": null
+   },
+   {
+    "kind": "keyword",
+    "text": "ring",
+    "topic": "ring"
+   },
+   {
+    "kind": "plain",
+    "text": " is missing. Could you help me find it?",
+    "topic": null
+   }
+  ],
+  "greeting_substituted": "My silver ring is missing. Could you help me find it?",
+  "greeting_text": "My silver ring is missing. Could you help me find it?",
+  "greeting_topic": "Greeting 5",
+  "journal_topic": "MS_FargothRing",
+  "known_topics": [
+   "ring"
+  ]
+ },
+ "searches": [
+  {
+   "contains": [
+    {
+     "found": true,
+     "keyword": "ring",
+     "value": "ring"
+    },
+    {
+     "found": true,
+     "keyword": "RING",
+     "value": "ring"
+    },
+    {
+     "found": false,
+     "keyword": "rin",
+     "value": null
+    },
+    {
+     "found": false,
+     "keyword": "rings",
+     "value": null
+    },
+    {
+     "found": false,
+     "keyword": "",
+     "value": null
+    }
+   ],
+   "error": "",
+   "matches": [
+    {
+     "begin": 3,
+     "end": 7,
+     "text": "ring",
+     "value": "ring"
+    }
+   ],
+   "name": "a topic is found wherever it appears",
+   "seed": [
+    [
+     "ring",
+     "ring"
+    ]
+   ],
+   "text": "my ring."
+  },
+  {
+   "contains": [],
+   "error": "",
+   "matches": [
+    {
+     "begin": 9,
+     "end": 20,
+     "text": "door handle",
+     "value": "door handle"
+    }
+   ],
+   "name": "the longer topic wins an overlap",
+   "seed": [
+    [
+     "door",
+     "door"
+    ],
+    [
+     "door handle",
+     "door handle"
+    ]
+   ],
+   "text": "open the door handle"
+  },
+  {
+   "contains": [],
+   "error": "",
+   "matches": [
+    {
+     "begin": 4,
+     "end": 8,
+     "text": "gate",
+     "value": "gate"
+    }
+   ],
+   "name": "the longer topic wins even when it starts later",
+   "seed": [
+    [
+     "ate",
+     "ate"
+    ],
+    [
+     "gate",
+     "gate"
+    ]
+   ],
+   "text": "the gate"
+  },
+  {
+   "contains": [],
+   "error": "",
+   "matches": [
+    {
+     "begin": 1,
+     "end": 5,
+     "text": "ring",
+     "value": "ring"
+    }
+   ],
+   "name": "a topic inside a word is a match too",
+   "seed": [
+    [
+     "ring",
+     "ring"
+    ]
+   ],
+   "text": "wringing"
+  },
+  {
+   "contains": [],
+   "error": "",
+   "matches": [
+    {
+     "begin": 2,
+     "end": 6,
+     "text": "RING",
+     "value": "Ring"
+    },
+    {
+     "begin": 13,
+     "end": 17,
+     "text": "ring",
+     "value": "Ring"
+    }
+   ],
+   "name": "the compare ignores case, but only for A-Z",
+   "seed": [
+    [
+     "Ring",
+     "Ring"
+    ]
+   ],
+   "text": "a RING and a ring"
+  },
+  {
+   "contains": [],
+   "error": "",
+   "matches": [],
+   "name": "toLower leaves anything outside A-Z alone",
+   "seed": [
+    [
+     "\u00e9lf",
+     "\u00e9lf"
+    ]
+   ],
+   "text": "an \u00c9lf"
+  },
+  {
+   "contains": [
+    {
+     "found": true,
+     "keyword": "Argonian",
+     "value": "argonian"
+    },
+    {
+     "found": true,
+     "keyword": "Argonians",
+     "value": "argonians"
+    },
+    {
+     "found": true,
+     "keyword": "argonian",
+     "value": "argonian"
+    },
+    {
+     "found": false,
+     "keyword": "argoni",
+     "value": null
+    }
+   ],
+   "error": "",
+   "matches": [
+    {
+     "begin": 4,
+     "end": 12,
+     "text": "argonian",
+     "value": "argonian"
+    },
+    {
+     "begin": 21,
+     "end": 30,
+     "text": "argonians",
+     "value": "argonians"
+    }
+   ],
+   "name": "a keyword that is a prefix of another is still found",
+   "seed": [
+    [
+     "argonian",
+     "argonian"
+    ],
+    [
+     "argonians",
+     "argonians"
+    ]
+   ],
+   "text": "the argonian and the argonians"
+  },
+  {
+   "contains": [],
+   "error": "duplicate keyword inserted",
+   "matches": [
+    {
+     "begin": 0,
+     "end": 4,
+     "text": "ring",
+     "value": "ring"
+    }
+   ],
+   "name": "seeding the same keyword twice throws",
+   "seed": [
+    [
+     "ring",
+     "ring"
+    ],
+    [
+     "ring",
+     "ring"
+    ]
+   ],
+   "text": "ring"
+  },
+  {
+   "contains": [
+    {
+     "found": true,
+     "keyword": "X",
+     "value": "first"
+    },
+    {
+     "found": true,
+     "keyword": "x",
+     "value": "first"
+    }
+   ],
+   "error": "duplicate keyword inserted",
+   "matches": [
+    {
+     "begin": 7,
+     "end": 8,
+     "text": "x",
+     "value": "first"
+    }
+   ],
+   "name": "normalized duplicate keeps the first value and matches at the end",
+   "seed": [
+    [
+     "x",
+     "first"
+    ],
+    [
+     "X",
+     "second"
+    ]
+   ],
+   "text": "before x"
+  },
+  {
+   "contains": [
+    {
+     "found": true,
+     "keyword": "ring",
+     "value": "ring"
+    },
+    {
+     "found": true,
+     "keyword": "Ring",
+     "value": "ring"
+    },
+    {
+     "found": true,
+     "keyword": "bitter coast region",
+     "value": "bitter coast region"
+    }
+   ],
+   "error": "",
+   "matches": [
+    {
+     "begin": 3,
+     "end": 7,
+     "text": "RING",
+     "value": "ring"
+    },
+    {
+     "begin": 16,
+     "end": 35,
+     "text": "Bitter Coast region",
+     "value": "bitter coast region"
+    }
+   ],
+   "name": "the store search holds every dialogue id lower-cased",
+   "seed": [
+    [
+     "bitter coast region",
+     "bitter coast region"
+    ],
+    [
+     "ring",
+     "ring"
+    ]
+   ],
+   "text": "my RING and the Bitter Coast region"
+  }
+ ],
+ "variable_names": [
+  "actionslideright",
+  "actionreadymagic",
+  "actionprevweapon",
+  "actionnextweapon",
+  "actiontogglerun",
+  "actionslideleft",
+  "actionreadyitem",
+  "actionprevspell",
+  "actionnextspell",
+  "actionrestmenu",
+  "actionmenumode",
+  "actionactivate",
+  "actionjournal",
+  "actionforward",
+  "pccrimelevel",
+  "actioncrouch",
+  "actionjump",
+  "actionback",
+  "actionuse",
+  "actionrun",
+  "pcclass",
+  "pcrace",
+  "pcname",
+  "cell",
+  "faction",
+  "nextpcrank",
+  "pcnextrank",
+  "pcrank",
+  "rank",
+  "class",
+  "race",
+  "name"
+ ]
+}

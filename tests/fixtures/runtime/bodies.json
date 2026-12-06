@@ -1,0 +1,389 @@
+{
+ "bodies": [
+  {
+   "female": false,
+   "hex": "4e414d4517000000625f6e5f6461726b20656c665f6d5f686561645f3031004d4f444c1d000000625c425f4e5f4461726b20456c665f4d5f486561645f30312e4e494600464e414d090000004461726b20456c6600425944540400000000000000",
+   "id": "b_n_dark elf_m_head_01",
+   "model": "b\\B_N_Dark Elf_M_Head_01.NIF",
+   "not_playable": false,
+   "part": 0,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4517000000625f6e5f6461726b20656c665f6d5f686169725f3031004d4f444c1d000000625c425f4e5f4461726b20456c665f4d5f486169725f30312e4e494600464e414d090000004461726b20456c6600425944540400000001000000",
+   "id": "b_n_dark elf_m_hair_01",
+   "model": "b\\B_N_Dark Elf_M_Hair_01.NIF",
+   "not_playable": false,
+   "part": 1,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": true,
+   "hex": "4e414d4517000000625f6e5f6461726b20656c665f665f686561645f3031004d4f444c1d000000625c425f4e5f4461726b20456c665f465f486561645f30312e4e494600464e414d090000004461726b20456c6600425944540400000000000100",
+   "id": "b_n_dark elf_f_head_01",
+   "model": "b\\B_N_Dark Elf_F_Head_01.NIF",
+   "not_playable": false,
+   "part": 0,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4515000000625f6d5f6461726b20656c665f6d5f6e655f3030004d4f444c1b000000625c425f4d5f4461726b20456c665f4d5f4e655f30302e4e494600464e414d090000004461726b20456c6600425944540400000002000000",
+   "id": "b_m_dark elf_m_ne_00",
+   "model": "b\\B_M_Dark Elf_M_Ne_00.NIF",
+   "not_playable": false,
+   "part": 2,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4515000000625f6d5f6461726b20656c665f6d5f63755f3030004d4f444c1b000000625c425f4d5f4461726b20456c665f4d5f43755f30302e4e494600464e414d090000004461726b20456c6600425944540400000003000000",
+   "id": "b_m_dark elf_m_cu_00",
+   "model": "b\\B_M_Dark Elf_M_Cu_00.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4517000000625f6d5f6461726b20656c665f6d5f63755f30305f62004d4f444c1d000000625c425f4d5f4461726b20456c665f4d5f43755f30305f422e4e494600464e414d090000004461726b20456c6600425944540400000003000000",
+   "id": "b_m_dark elf_m_cu_00_b",
+   "model": "b\\B_M_Dark Elf_M_Cu_00_B.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": true,
+   "hex": "4e414d4515000000625f6d5f6461726b20656c665f665f63755f3030004d4f444c1b000000625c425f4d5f4461726b20456c665f465f43755f30302e4e494600464e414d090000004461726b20456c6600425944540400000003000100",
+   "id": "b_m_dark elf_f_cu_00",
+   "model": "b\\B_M_Dark Elf_F_Cu_00.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4518000000625f6d5f6461726b20656c665f6d5f68616e64735f3030004d4f444c1e000000625c425f4d5f4461726b20456c665f4d5f48616e64735f30302e4e494600464e414d090000004461726b20456c6600425944540400000005000000",
+   "id": "b_m_dark elf_m_hands_00",
+   "model": "b\\B_M_Dark Elf_M_Hands_00.NIF",
+   "not_playable": false,
+   "part": 5,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d451c000000625f6d5f6461726b20656c665f6d5f68616e64735f30305f317374004d4f444c22000000625c425f4d5f4461726b20456c665f4d5f48616e64735f30305f3173742e4e494600464e414d090000004461726b20456c6600425944540400000005000000",
+   "id": "b_m_dark elf_m_hands_00_1st",
+   "model": "b\\B_M_Dark Elf_M_Hands_00_1st.NIF",
+   "not_playable": false,
+   "part": 5,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4519000000625f6d5f6461726b20656c665f6d5f63755f30305f6e7063004d4f444c1f000000625c425f4d5f4461726b20456c665f4d5f43755f30305f4e70632e4e494600464e414d090000004461726b20456c6600425944540400000003000200",
+   "id": "b_m_dark elf_m_cu_00_npc",
+   "model": "b\\B_M_Dark Elf_M_Cu_00_Npc.NIF",
+   "not_playable": true,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4517000000625f6d5f6461726b20656c665f6d5f7461696c5f3030004d4f444c1d000000625c425f4d5f4461726b20456c665f4d5f5461696c5f30302e4e494600464e414d090000004461726b20456c660042594454040000000e000000",
+   "id": "b_m_dark elf_m_tail_00",
+   "model": "b\\B_M_Dark Elf_M_Tail_00.NIF",
+   "not_playable": false,
+   "part": 14,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4515000000625f765f6461726b20656c665f6d5f63755f3030004d4f444c1b000000625c425f565f4461726b20456c665f4d5f43755f30302e4e494600464e414d090000004461726b20456c6600425944540400000003010000",
+   "id": "b_v_dark elf_m_cu_00",
+   "model": "b\\B_V_Dark Elf_M_Cu_00.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 0,
+   "vampire": true
+  },
+  {
+   "female": false,
+   "hex": "4e414d4515000000625f6d5f696d70657269616c5f6d5f63755f3030004d4f444c1b000000625c425f4d5f496d70657269616c5f4d5f43755f30302e4e494600464e414d09000000496d70657269616c00425944540400000003000000",
+   "id": "b_m_imperial_m_cu_00",
+   "model": "b\\B_M_Imperial_M_Cu_00.NIF",
+   "not_playable": false,
+   "part": 3,
+   "race": "Imperial",
+   "type": 0,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d4511000000615f63686974696e5f63756972617373004d4f444c15000000615c43686974696e5f637569726173732e6e696600464e414d090000004461726b20456c6600425944540400000003000002",
+   "id": "a_chitin_cuirass",
+   "model": "a\\Chitin_cuirass.nif",
+   "not_playable": false,
+   "part": 3,
+   "race": "Dark Elf",
+   "type": 2,
+   "vampire": false
+  },
+  {
+   "female": false,
+   "hex": "4e414d450b00000073686f72745f627964740042594454020000000301",
+   "id": "short_bydt",
+   "model": "",
+   "not_playable": false,
+   "part": -1,
+   "race": "",
+   "type": -1,
+   "vampire": false
+  }
+ ],
+ "cases": [
+  {
+   "female": false,
+   "npc": "test_male",
+   "parts": [
+    {
+     "body": "b_n_dark elf_m_head_01",
+     "bone": "Head",
+     "filter": "Head",
+     "model": "meshes/b/b_n_dark elf_m_head_01.nif",
+     "type": "Head"
+    },
+    {
+     "body": "b_n_dark elf_m_hair_01",
+     "bone": "Head",
+     "filter": "hair",
+     "model": "meshes/b/b_n_dark elf_m_hair_01.nif",
+     "type": "Hair"
+    },
+    {
+     "body": "b_m_dark elf_m_ne_00",
+     "bone": "Neck",
+     "filter": "Neck",
+     "model": "meshes/b/b_m_dark elf_m_ne_00.nif",
+     "type": "Neck"
+    },
+    {
+     "body": "b_v_dark elf_m_cu_00",
+     "bone": "Chest",
+     "filter": "Chest",
+     "model": "meshes/b/b_v_dark elf_m_cu_00.nif",
+     "type": "Cuirass"
+    },
+    {
+     "body": "b_m_dark elf_m_hands_00",
+     "bone": "Right Hand",
+     "filter": "Right Hand",
+     "model": "meshes/b/b_m_dark elf_m_hands_00.nif",
+     "type": "RHand"
+    },
+    {
+     "body": "b_m_dark elf_m_hands_00",
+     "bone": "Left Hand",
+     "filter": "Left Hand",
+     "model": "meshes/b/b_m_dark elf_m_hands_00.nif",
+     "type": "LHand"
+    },
+    {
+     "body": "b_m_dark elf_m_tail_00",
+     "bone": "Tail",
+     "filter": "Tail",
+     "model": "meshes/b/b_m_dark elf_m_tail_00.nif",
+     "type": "Tail"
+    }
+   ],
+   "race": "Dark Elf"
+  },
+  {
+   "female": true,
+   "npc": "test_female",
+   "parts": [
+    {
+     "body": "b_n_dark elf_f_head_01",
+     "bone": "Head",
+     "filter": "Head",
+     "model": "meshes/b/b_n_dark elf_f_head_01.nif",
+     "type": "Head"
+    },
+    {
+     "body": "b_m_dark elf_m_ne_00",
+     "bone": "Neck",
+     "filter": "Neck",
+     "model": "meshes/b/b_m_dark elf_m_ne_00.nif",
+     "type": "Neck"
+    },
+    {
+     "body": "b_m_dark elf_f_cu_00",
+     "bone": "Chest",
+     "filter": "Chest",
+     "model": "meshes/b/b_m_dark elf_f_cu_00.nif",
+     "type": "Cuirass"
+    },
+    {
+     "body": "b_m_dark elf_m_hands_00",
+     "bone": "Right Hand",
+     "filter": "Right Hand",
+     "model": "meshes/b/b_m_dark elf_m_hands_00.nif",
+     "type": "RHand"
+    },
+    {
+     "body": "b_m_dark elf_m_hands_00",
+     "bone": "Left Hand",
+     "filter": "Left Hand",
+     "model": "meshes/b/b_m_dark elf_m_hands_00.nif",
+     "type": "LHand"
+    },
+    {
+     "body": "b_m_dark elf_m_tail_00",
+     "bone": "Tail",
+     "filter": "Tail",
+     "model": "meshes/b/b_m_dark elf_m_tail_00.nif",
+     "type": "Tail"
+    }
+   ],
+   "race": "Dark Elf"
+  },
+  {
+   "female": false,
+   "npc": "test_imperial",
+   "parts": [
+    {
+     "body": "b_n_dark elf_m_head_01",
+     "bone": "Head",
+     "filter": "Head",
+     "model": "meshes/b/b_n_dark elf_m_head_01.nif",
+     "type": "Head"
+    },
+    {
+     "body": "b_m_imperial_m_cu_00",
+     "bone": "Chest",
+     "filter": "Chest",
+     "model": "meshes/b/b_m_imperial_m_cu_00.nif",
+     "type": "Cuirass"
+    }
+   ],
+   "race": "Imperial"
+  },
+  {
+   "female": false,
+   "npc": "test_bare",
+   "parts": [
+    {
+     "body": "b_m_dark elf_m_ne_00",
+     "bone": "Neck",
+     "filter": "Neck",
+     "model": "meshes/b/b_m_dark elf_m_ne_00.nif",
+     "type": "Neck"
+    },
+    {
+     "body": "b_v_dark elf_m_cu_00",
+     "bone": "Chest",
+     "filter": "Chest",
+     "model": "meshes/b/b_v_dark elf_m_cu_00.nif",
+     "type": "Cuirass"
+    },
+    {
+     "body": "b_m_dark elf_m_hands_00",
+     "bone": "Right Hand",
+     "filter": "Right Hand",
+     "model": "meshes/b/b_m_dark elf_m_hands_00.nif",
+     "type": "RHand"
+    },
+    {
+     "body": "b_m_dark elf_m_hands_00",
+     "bone": "Left Hand",
+     "filter": "Left Hand",
+     "model": "meshes/b/b_m_dark elf_m_hands_00.nif",
+     "type": "LHand"
+    },
+    {
+     "body": "b_m_dark elf_m_tail_00",
+     "bone": "Tail",
+     "filter": "Tail",
+     "model": "meshes/b/b_m_dark elf_m_tail_00.nif",
+     "type": "Tail"
+    }
+   ],
+   "race": "Dark Elf"
+  }
+ ],
+ "npcs": [
+  {
+   "class": "",
+   "female": false,
+   "hair": "b_n_dark elf_m_hair_01",
+   "head": "b_n_dark elf_m_head_01",
+   "hex": "4e414d450a000000746573745f6d616c6500524e414d090000004461726b20456c6600424e414d17000000625f6e5f6461726b20656c665f6d5f686561645f3031004b4e414d17000000625f6e5f6461726b20656c665f6d5f686169725f303100464c41470400000000000000",
+   "id": "test_male",
+   "items": [],
+   "model": "",
+   "name": "",
+   "race": "Dark Elf"
+  },
+  {
+   "class": "",
+   "female": true,
+   "hair": "missing_hair",
+   "head": "b_n_dark elf_f_head_01",
+   "hex": "4e414d450c000000746573745f66656d616c6500524e414d090000004461726b20456c6600424e414d17000000625f6e5f6461726b20656c665f665f686561645f3031004b4e414d0d0000006d697373696e675f6861697200464c41470400000001000000",
+   "id": "test_female",
+   "items": [],
+   "model": "",
+   "name": "",
+   "race": "Dark Elf"
+  },
+  {
+   "class": "",
+   "female": false,
+   "hair": "",
+   "head": "b_n_dark elf_m_head_01",
+   "hex": "4e414d450e000000746573745f696d70657269616c00524e414d09000000496d70657269616c00424e414d17000000625f6e5f6461726b20656c665f6d5f686561645f303100464c41470400000000000000",
+   "id": "test_imperial",
+   "items": [],
+   "model": "",
+   "name": "",
+   "race": "Imperial"
+  },
+  {
+   "class": "",
+   "female": false,
+   "hair": "",
+   "head": "",
+   "hex": "4e414d450a000000746573745f6261726500524e414d090000004461726b20456c6600464c41470400000000000000",
+   "id": "test_bare",
+   "items": [],
+   "model": "",
+   "name": "",
+   "race": "Dark Elf"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "seyda_neen",
+  "level_name": "SeydaNeen",
+  "cells": [[-2, -9]],
+  "player_start": {"x": -9295.8, "y": -72851.8, "z": 250.0, "rot_z": 300.0},
+  "skip_models": [],
+  "interiors": ["Seyda Neen, Census and Excise Office"],
+  "allowed_missing_models": [],
+  "no_collision_models": ["f\\flora_ash_grass_b_01.nif", "f\\flora_ash_grass_r_01.nif", "f\\flora_ash_grass_w_01.nif", "f\\flora_bc_grass_01.nif", "f\\flora_bc_grass_02.nif", "f\\flora_grass_01.nif", "f\\flora_grass_02.nif", "f\\flora_grass_03.nif", "f\\flora_grass_04.nif", "f\\flora_kelp_01.nif", "f\\flora_kelp_02.nif", "f\\flora_kelp_03.nif", "f\\flora_kelp_04.nif"],
+  "allowed_missing_textures": []
+}
