@@ -29,6 +29,7 @@ Each timelapse shows one in-game day with changing weather in a 24-second loop.
 | Ald'ruhn · Classic | Vivec · Classic | Seyda Neen · Remaster |
 | --- | --- | --- |
 | ![Ald'ruhn from morning through an ashstorm, sunset and night](docs/media/classic-ald-ruhn-loop.gif) | ![A Vivec canton in daylight, under clouds and at night](docs/media/classic-vivec-loop.gif) | ![Remaster timelapse of Seyda Neen with grass, rain, sunset and volumetric clouds](docs/media/remaster-seyda-neen-loop.gif) |
+| [MP4 (1080p)](docs/media/classic-ald-ruhn-loop.mp4) | [MP4 (1080p)](docs/media/classic-vivec-loop.mp4) | [MP4 (1080p)](docs/media/remaster-seyda-neen-loop.mp4) |
 
 ## Repo layout
 
