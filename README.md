@@ -4,6 +4,8 @@
 
 Independent Windows C++ runtime that loads user-provided Morrowind GOTY Data Files directly (ESM/BSA, NIF/DDS), with Classic and enhanced Remaster modes and optional local mods. Not a standalone game download; no commercial Data Files, assets or mod packs are shipped. Source and build scripts are available.
 
+![Seyda Neen at sunset in Remaster, with warm light over the lagoon and the village roofs](docs/media/remaster-seyda-neen.jpg)
+
 ## Requirements
 
 - Windows x64
@@ -13,6 +15,20 @@ Independent Windows C++ runtime that loads user-provided Morrowind GOTY Data Fil
 ## Quick start
 
 See [docs/runbooks/classic.md](docs/runbooks/classic.md) (clean clone, presets, commands) and [docs/runbooks/remaster.md](docs/runbooks/remaster.md) (local mods).
+
+## Classic and Remaster in motion
+
+The same view of Pelagiad in both UE5 presets. Remaster uses volumetric clouds and adds grass when Remiros' Groundcover is enabled.
+
+| Classic | Remaster |
+| --- | --- |
+| ![Pelagiad in Classic, looking across the hillside toward the fort](docs/media/classic-pelagiad.jpg) | ![Pelagiad in Remaster, with grass in the foreground and volumetric clouds above the fort](docs/media/remaster-pelagiad.jpg) |
+
+Each timelapse shows one in-game day with changing weather in a 24-second loop.
+
+| Ald'ruhn · Classic | Vivec · Classic | Seyda Neen · Remaster |
+| --- | --- | --- |
+| ![Ald'ruhn from morning through an ashstorm, sunset and night](docs/media/classic-ald-ruhn-loop.gif) | ![A Vivec canton in daylight, under clouds and at night](docs/media/classic-vivec-loop.gif) | ![Remaster timelapse of Seyda Neen with grass, rain, sunset and volumetric clouds](docs/media/remaster-seyda-neen-loop.gif) |
 
 ## Repo layout
 
