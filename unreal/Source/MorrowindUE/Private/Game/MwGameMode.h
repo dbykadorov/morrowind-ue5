@@ -5,9 +5,11 @@
 #include "Data/MwScene.h"
 #include "Game/MwGameInstance.h"
 #include "GameFramework/GameModeBase.h"
+#include "World/MwSuspendedActor.h"
 #include "MwGameMode.generated.h"
 
 class AMwHUD;
+class APostProcessVolume;
 
 // One game mode for both maps. Reads the scene of the cache and picks the start: the travel target of the game
 // instance, else -MWStart, else the scene's player start. The island map loads the ring of cells around it, the
@@ -26,6 +28,10 @@ public:
 	 world starts the way it starts when no screen is shown at all. */
 	void StartWorld();
 	bool IsSceneReady() const { return bSceneReady; }
+	bool IsOneWorldEnabled() const;
+	bool BeginOneWorldInterior(const FMwTravelTarget& Destination);
+	bool IsEnteringOneWorldInterior() const { return OneWorldEntry.IsSet() || OneWorldRevealAt > 0.0; }
+	bool IsOneWorldInterior() const { return bOneWorldInterior; }
 	// False until StartPlay has read the scene; GetScene() is empty until then.
 	bool HasScene() const { return Scene.Cells.Num() > 0; }
 	const FMwSceneDesc& GetScene() const { return Scene; }
@@ -47,12 +53,31 @@ private:
 	void FinishInterior();
 	void PlacePawn(const FVector& Location, double Yaw);
 	// The pawn at the target's position and rotation (a travel through a door, the scene start); false without one.
-	bool PlaceAtTargetPosition();
+	bool PlaceAtTargetPosition(FVector WorldOffset = FVector::ZeroVector);
 	void Fail(const FString& Text);
 	AMwHUD* Hud() const;
 
 	FMwSceneDesc Scene;
 	FMwTravelTarget Target;
+	TOptional<FMwTravelTarget> OneWorldEntry;
+	double OneWorldRevealAt = 0.0;
+	bool bOneWorldInterior = false;
+	void TickOneWorldEntry();
+	bool bOneWorldBuildPending = false;
+	FMwInteriorCache OneWorldInteriorCache;
+	TOptional<FVector> FreeOneWorldInteriorOffset() const;
+	void RememberOneWorldInterior(const FString& File);
+	void TrimOneWorldInteriorCacheForPressure();
+	void SuspendExteriorEnvironment();
+	void RestoreExteriorEnvironment();
+	// The exterior actors suspended by SuspendExteriorEnvironment, restored by RestoreExteriorEnvironment.
+	TArray<FMwSuspendedActor> SuspendedExteriorActors;
+	// The post process volumes of the exterior and their bEnabled, restored by RestoreExteriorEnvironment.
+	TArray<TPair<TWeakObjectPtr<APostProcessVolume>, bool>> SuspendedExteriorVolumes;
+	// The sun and the fog of the exterior, restored by RestoreExteriorEnvironment.
+	TOptional<bool> ExteriorSunShadows;
+	TOptional<float> ExteriorFogEnd;
+	TOptional<bool> ExteriorVolumetricFog;
 	FString CacheRoot;
 	// Height of the water of the interior, cm: the tick turns the underwater look on and off.
 	TOptional<double> WaterZ;

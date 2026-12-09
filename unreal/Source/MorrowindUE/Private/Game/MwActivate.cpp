@@ -139,6 +139,10 @@ bool MwActivate(UWorld* World, const FMwLookTarget& Target, FString& OutMessage,
 		const UMwWorldSubsystem* Loader = World ? World->GetSubsystem<UMwWorldSubsystem>() : nullptr;
 		const FString CellName = Loader != nullptr ? Loader->DialogueCellName(Actor->CellKey) : Actor->CellKey;
 		Context.Player.Cell = CellName;
+		if (Loader)
+		{
+			Context.PlayerCellOverride = Loader->OneWorldDialoguePlayerCell();
+		}
 		/* The factions of the player (Function_FactionRank, Function_SameFaction of filter.cpp). The character of
 		   config/player.json is the **start** value: it seeds the state once, and after a result script of
 		   roadmap stage 5 has joined or raised a faction the state is the truth the filter reads (step 24

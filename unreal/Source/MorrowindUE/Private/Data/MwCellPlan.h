@@ -142,7 +142,7 @@ struct FMwCellPlan
 };
 
 FMwCellPlan MwPlanCell(const FMwCellDoc& Doc, const TSet<FString>& SkipKeys, const TSet<FString>& NoCollisionKeys,
-					   const FMwContent* Content = nullptr);
+					   const FMwContent* Content = nullptr, FVector WorldOffset = FVector::ZeroVector);
 
 /* The activatable references of a plan that are still to build: the ones `IsTaken` answers true for are left out,
    because a reference the player has taken is not built at all when its cell loads again (spec 4 of step 22 and

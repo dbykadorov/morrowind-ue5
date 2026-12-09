@@ -21,6 +21,7 @@
 #include "Game/MwCellListWidget.h"
 #include "Game/MwActivate.h"
 #include "Game/MwDoorLook.h"
+#include "Data/MwOneWorld.h"
 #include "Game/MwFlyPawn.h"
 #include "Game/MwGameInstance.h"
 #include "Game/MwGameMode.h"
@@ -89,6 +90,7 @@
 #include "Data/MwJournal.h"
 #include "Misc/SecureHash.h"
 #include "Misc/FileHelper.h"
+#include "Misc/Guid.h"
 #include "Data/MwTextureSource.h"
 #include "Data/MwImage.h"
 #include "Data/MwDds.h"
@@ -10996,4 +10998,346 @@ static FAutoConsoleCommandWithWorldAndArgs GMwTradeInputTest(
 				}
 			}));
 		}, TEXT("mw.trade_input_test"), 1800, 0);
+	}));
+
+namespace
+{
+	FString SaveProbeCell(const AMwGameMode& Mode, const UMwWorldSubsystem& Loader, const FVector& Position)
+	{
+		if (Mode.CellTarget().Kind == EMwCellKind::Interior)
+		{
+			return Loader.DialogueCellName(Mode.CellTarget().File);
+		}
+		const FIntPoint Grid = MwCoords::GridOf(MwCoords::ToMwPosition(Position));
+		return FString::Printf(TEXT("%d,%d"), Grid.X, Grid.Y);
+	}
+
+	void RunDoorSaveProbe(UWorld* World)
+	{
+		const FString Slot = TEXT("c4_probe_") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+		const auto Finish = [Slot](const FString& Error)
+		{
+			IFileManager::Get().Delete(*MwSaveGame::SlotPath(Slot), false, true);
+			if (!Error.IsEmpty())
+			{
+				UE_LOG(LogMw, Error, TEXT("door_save: FAIL %s"), *Error);
+			}
+			FPlatformMisc::RequestExitWithStatus(false, Error.IsEmpty() ? 0 : 1);
+		};
+
+		UMwGameInstance* Game = World->GetGameInstance<UMwGameInstance>();
+		const AMwGameMode* Mode = World->GetAuthGameMode<AMwGameMode>();
+		const UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
+		const APlayerController* Controller = World->GetFirstPlayerController();
+		const APawn* Pawn = Controller ? Controller->GetPawn() : nullptr;
+		if (!Game || !Mode || !Loader || !Pawn)
+		{
+			Finish(TEXT("missing initial scene state"));
+			return;
+		}
+
+		FVector Position = Pawn->GetActorLocation();
+		if (Mode->CellTarget().Kind == EMwCellKind::Interior)
+		{
+			const AMwCell* Interior = Loader->FindInterior(Mode->CellTarget().File);
+			if (!Interior)
+			{
+				Finish(TEXT("active interior is missing"));
+				return;
+			}
+			Position -= Interior->PlacementOffset;
+		}
+		const FString Cell = SaveProbeCell(*Mode, *Loader, Position);
+		const double Yaw = Pawn->GetActorRotation().Yaw;
+		FString Message;
+		if (!MwSaveGame::WriteSlot(World, Slot, Message))
+		{
+			Finish(TEXT("write slot: ") + Message);
+			return;
+		}
+
+		const MwSaveGame::FSlotCheck Check = MwSaveGame::CheckSlot(World, Slot);
+		const MwSave::FPlayerSection& Saved = Check.Snapshot.Player;
+		const FVector ExpectedMw = MwCoords::ToMwPosition(Position);
+		if (Check.Result != MwSaveGame::ESlotCheck::Ok
+			|| !Saved.CellKey.Equals(Cell, ESearchCase::IgnoreCase) || !Saved.Pos.Equals(ExpectedMw, 1.0))
+		{
+			Finish(FString::Printf(TEXT("snapshot expected cell=%s pos=%s, got cell=%s pos=%s"), *Cell,
+				*ExpectedMw.ToString(), *Saved.CellKey, *Saved.Pos.ToString()));
+			return;
+		}
+		if (!MwSaveGame::LoadSlot(World, Slot, Message))
+		{
+			Finish(TEXT("load slot: ") + Message);
+			return;
+		}
+
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([
+			Instance = TWeakObjectPtr<UMwGameInstance>(Game), Previous = TWeakObjectPtr<UWorld>(World),
+			Deadline = FPlatformTime::Seconds() + 180.0, Position, Yaw, Cell, Finish, SettledFrames = 0](float) mutable
+		{
+			if (!Instance.IsValid() || FPlatformTime::Seconds() >= Deadline)
+			{
+				Finish(TEXT("loaded world did not become ready"));
+				return false;
+			}
+			UWorld* Loaded = Instance->GetWorld();
+			const AMwGameMode* Mode = Loaded ? Loaded->GetAuthGameMode<AMwGameMode>() : nullptr;
+			if (!Mode || Loaded == Previous.Get() || !Mode->IsSceneReady() || ++SettledFrames < 30)
+			{
+				return true;
+			}
+			const APlayerController* Controller = Loaded->GetFirstPlayerController();
+			const APawn* Pawn = Controller ? Controller->GetPawn() : nullptr;
+			const UMwWorldSubsystem* Loader = Loaded->GetSubsystem<UMwWorldSubsystem>();
+			if (!Pawn || !Loader)
+			{
+				Finish(TEXT("missing loaded scene state"));
+				return false;
+			}
+			const FVector At = Pawn->GetActorLocation();
+			const FString LoadedCell = SaveProbeCell(*Mode, *Loader, At);
+			const double XY = FVector::Dist2D(Position, At);
+			const double Z = FMath::Abs(Position.Z - At.Z);
+			const double DeltaYaw = FMath::Abs(FMath::FindDeltaAngleDegrees(Yaw, Pawn->GetActorRotation().Yaw));
+			if (!Cell.Equals(LoadedCell, ESearchCase::IgnoreCase) || XY > 20.0 || Z > 160.0 || DeltaYaw > 2.0)
+			{
+				Finish(FString::Printf(TEXT("load expected %s, got %s, delta_xy=%.1f delta_z=%.1f delta_yaw=%.1f"),
+					*Cell, *LoadedCell, XY, Z, DeltaYaw));
+				return false;
+			}
+			UE_LOG(LogMw, Display, TEXT("door_save: PASS cell=%s delta_xy=%.1f delta_z=%.1f delta_yaw=%.1f"),
+				*Cell, XY, Z, DeltaYaw);
+			Finish(FString());
+			return false;
+		}));
+	}
+}
+
+/* mw.door_timing <interior name> [n=<runs>] [in] [shot] [expect=0|1] [route=<a+out+b>] [rest=<hours>] [take=<refnum>] [savecheck] [quit] (runtime step 44): through the door of the cell the player stands in
+   that leads to that interior (a part of its name: -ExecCmds splits on commas), and back out through a door of the interior that leads outside, n times (5 by
+   default). Every transition logs its "door timing" line (UMwGameInstance::DoorTimingShown); at the end the summary
+   of MwOneWorld::Summary. Spaces of the name may be written as underscores. */
+static FAutoConsoleCommandWithWorldAndArgs GMwDoorTiming(
+	TEXT("mw.door_timing"),
+	TEXT("mw.door_timing <interior name> [n=<runs>] [in] [shot] [expect=0|1] [route=<a+out+b>] [rest=<hours>] [take=<refnum>] [savecheck] [quest=<id>] [quit]: time doors, check saves, or run a quest after the last door"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		FString Name;
+		FString RouteText;
+		FString Quest;
+		int32 RestHours = 0;
+		uint32 TakeRef = 0;
+		int32 Runs = 5;
+		int32 ExpectedOneWorld = INDEX_NONE;
+		bool bEnterOnly = false;
+		bool bShot = false;
+		bool bSaveCheck = false;
+		bool bQuit = false;
+		for (const FString& Arg : Args)
+		{
+			if (Arg.Equals(TEXT("quit"), ESearchCase::IgnoreCase)) { bQuit = true; }
+			else if (Arg.Equals(TEXT("in"), ESearchCase::IgnoreCase)) { bEnterOnly = true; }
+			else if (Arg.Equals(TEXT("savecheck"), ESearchCase::IgnoreCase)) { bSaveCheck = true; }
+			else if (Arg.Equals(TEXT("shot"), ESearchCase::IgnoreCase)) { bShot = true; }
+			else if (FParse::Value(*Arg, TEXT("n="), Runs) || FParse::Value(*Arg, TEXT("expect="), ExpectedOneWorld)
+				|| FParse::Value(*Arg, TEXT("route="), RouteText) || FParse::Value(*Arg, TEXT("rest="), RestHours)
+				|| FParse::Value(*Arg, TEXT("take="), TakeRef) || FParse::Value(*Arg, TEXT("quest="), Quest)) {}
+			else if (!Arg.StartsWith(TEXT("after="))) { Name += (Name.IsEmpty() ? TEXT("") : TEXT(" ")) + Arg.Replace(TEXT("_"), TEXT(" ")); }
+		}
+		TArray<FString> Route;
+		RouteText.ParseIntoArray(Route, TEXT("+"), true);
+		for (FString& Step : Route) { Step.ReplaceInline(TEXT("_"), TEXT(" ")); }
+		const int32 Transitions = !Route.IsEmpty() ? Route.Num() : (bEnterOnly ? 1 : FMath::Clamp(Runs, 1, 1000) * 2);
+		MwWhenWorldReady([Name, Route, Quest, RestHours, TakeRef, Transitions, ExpectedOneWorld, bShot, bSaveCheck, bQuit](UWorld* StartWorld)
+		{
+			struct FState
+			{
+				int32 Done = 0;
+				int32 RecoveriesBefore = INDEX_NONE;
+				int32 Wait = 120;
+				bool bInside = false;
+				bool bInFlight = false;
+				bool bShotRequested = false;
+				bool bRestStarted = false;
+				FString TakenCell;
+				int32 Frames = 0;
+			};
+			TSharedRef<FState> S = MakeShared<FState>();
+			if (UMwGameInstance* Game = StartWorld->GetGameInstance<UMwGameInstance>())
+			{
+				Game->DoorRuns.Reset();
+			}
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([S, Name, Route, Quest, RestHours, TakeRef, Transitions, ExpectedOneWorld, bShot, bSaveCheck, bQuit, InitialWorld = TWeakObjectPtr<UWorld>(StartWorld)](float) -> bool
+			{
+				UWorld* World = nullptr;
+				if (GEngine != nullptr)
+				{
+					for (const FWorldContext& Context : GEngine->GetWorldContexts())
+					{
+						if (Context.WorldType == EWorldType::Game && Context.World() != nullptr)
+						{
+							World = Context.World();
+							break;
+						}
+					}
+				}
+				UMwGameInstance* Game = World ? World->GetGameInstance<UMwGameInstance>() : nullptr;
+				UMwUiSubsystem* Ui = World ? UMwUiSubsystem::Get(World) : nullptr;
+				auto Finish = [&](const FString& Why) -> bool
+				{
+					if (!Why.IsEmpty()) { UE_LOG(LogMw, Error, TEXT("door_timing: FAIL %s"), *Why); }
+					if (Game)
+					{
+						for (const FString& Line : MwOneWorld::Summary(Game->DoorRuns))
+						{
+							UE_LOG(LogMw, Display, TEXT("%s"), *Line);
+						}
+					}
+					UE_LOG(LogMw, Display, TEXT("door_timing: done %d transitions"), S->Done);
+					if (bQuit && World)
+					{
+						if (Why.IsEmpty()) { GEngine->Exec(World, TEXT("quit")); }
+						else { FPlatformMisc::RequestExitWithStatus(false, 1); }
+					}
+					return false;
+				};
+				if (++S->Frames > 60 * 600) { return Finish(TEXT("timeout")); }
+				if (Game == nullptr || Ui == nullptr) { return true; }
+				// A transition is over when the loading screen is off and the timing was logged.
+				if (S->bInFlight)
+				{
+					if (Game->bDoorTimingActive || Ui->bLoadingVisible()) { return true; }
+					if (Game->DoorRuns.Num() <= S->Done) { return Finish(TEXT("missing door timing")); }
+					const FMwDoorTiming& Timing = Game->DoorRuns.Last();
+					if (ExpectedOneWorld != INDEX_NONE
+						&& (Timing.bOneWorld != (ExpectedOneWorld != 0)
+							|| (World == InitialWorld.Get()) != (ExpectedOneWorld != 0)))
+					{
+						return Finish(TEXT("entry took the wrong travel path"));
+					}
+					S->bInFlight = false;
+					const AMwGameMode* Mode = World ? World->GetAuthGameMode<AMwGameMode>() : nullptr;
+					S->bInside = Mode && Mode->CellTarget().Kind == EMwCellKind::Interior;
+					++S->Done;
+					if (S->Done == 5 || S->Done == 10)
+					{
+						const UMwWorldSubsystem* Loader = World ? World->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+						UE_LOG(LogMw, Display, TEXT("door_timing mem transitions=%d %s"), S->Done, Loader ? *Loader->MemLineString() : TEXT("no loader"));
+					}
+					S->Wait = 60;
+				}
+				if (S->Wait > 0) { --S->Wait; return true; }
+				if (TakeRef != 0 && S->bInside && S->Done == 1 && S->TakenCell.IsEmpty())
+				{
+					const AMwGameMode* Mode = World->GetAuthGameMode<AMwGameMode>();
+					const UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
+					const AMwCell* Cell = Mode && Loader ? Loader->FindInterior(Mode->CellTarget().File) : nullptr;
+					TArray<UMwActivatableComponent*> Items;
+					if (Cell) { Cell->GetComponents(Items); }
+					for (UMwActivatableComponent* Item : Items)
+					{
+						if (Item->RefNum != TakeRef) { continue; }
+						const FString ItemCell = Item->CellKey;
+						FMwLookTarget Look;
+						Look.Activatable = Item;
+						FString Message;
+						if (!MwActivate(World, Look, Message)) { return Finish(TEXT("taking probe item failed")); }
+						S->TakenCell = ItemCell;
+						UE_LOG(LogMw, Display, TEXT("door_timing: took ref=%u cell=%s"), TakeRef, *S->TakenCell);
+						break;
+					}
+					if (S->TakenCell.IsEmpty()) { return Finish(TEXT("probe item absent on first entry")); }
+				}
+				if (S->Done >= Transitions)
+				{
+					if (TakeRef != 0 && !S->bShotRequested)
+					{
+						const AMwGameMode* Mode = World->GetAuthGameMode<AMwGameMode>();
+						const UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
+						const AMwCell* Cell = Mode && Loader && S->bInside ? Loader->FindInterior(Mode->CellTarget().File) : nullptr;
+						const UMwWorldState* State = UMwWorldState::Get(World);
+						TArray<UMwActivatableComponent*> Items;
+						if (Cell) { Cell->GetComponents(Items); }
+						if (!Cell || !State || Game->DoorRuns.Last().bCached
+							|| !Loader->DialogueCellName(Cell->InteriorFile).Equals(S->TakenCell, ESearchCase::IgnoreCase)
+							|| !State->IsTaken(S->TakenCell, TakeRef)
+							|| Items.ContainsByPredicate([TakeRef](const UMwActivatableComponent* Item) { return Item->RefNum == TakeRef; }))
+						{
+							return Finish(TEXT("taken item probe failed on cold reentry"));
+						}
+						UE_LOG(LogMw, Display, TEXT("door_timing: taken ref=%u still absent after cold reentry"), TakeRef);
+					}
+
+					if (ExpectedOneWorld == 1 && S->bInside)
+					{
+						const APlayerController* PC = World->GetFirstPlayerController();
+						const AMwWalkPawn* Walk = PC ? Cast<AMwWalkPawn>(PC->GetPawn()) : nullptr;
+						const AMwGameMode* Mode = World->GetAuthGameMode<AMwGameMode>();
+						const UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
+						const AMwCell* Cell = Mode && Loader ? Loader->FindInterior(Mode->CellTarget().File) : nullptr;
+						if (!Walk || !Cell || Walk->GetRecoveries() != S->RecoveriesBefore
+							|| (!Walk->GetCharacterMovement()->IsMovingOnGround() && !Walk->GetCharacterMovement()->IsSwimming())
+							|| !Cell->GetComponentsBoundingBox(true).ExpandBy(50.0).IsInsideOrOn(Walk->GetActorLocation()))
+						{
+							return Finish(TEXT("walking pawn did not stay on the destination floor"));
+						}
+					}
+					if (!Quest.IsEmpty())
+					{
+						UE_LOG(LogMw, Display, TEXT("door_timing: starting quest %s after %d transitions"), *Quest, S->Done);
+						const TArray<FString> QuestArgs = { Quest, TEXT("quit") };
+						MwQuestRun::Start(QuestArgs, false);
+						return false;
+					}
+					if (bSaveCheck)
+					{
+						RunDoorSaveProbe(World);
+						return false;
+					}
+					if (bShot && !S->bShotRequested)
+					{
+						const FString Folder = FMwCachePaths::FromCommandLine(FCommandLine::Get()).Root / TEXT("reports/s44");
+						IFileManager::Get().MakeDirectory(*Folder, true);
+						const FString File = Folder / (S->bInside ? (Game->DoorRuns.Last().bOneWorld ? TEXT("inside.png") : TEXT("inside-map.png")) : FString::Printf(TEXT("outside_after%d.png"), S->Done / 2));
+						FScreenshotRequest::RequestScreenshot(File, false, false);
+						UE_LOG(LogMw, Display, TEXT("door_timing: shot %s"), *File);
+						S->bShotRequested = true;
+						S->Wait = 30;
+						return true;
+					}
+					return Finish(FString());
+				}
+				if (S->bInside && RestHours > 0 && !S->bRestStarted)
+				{
+					S->bRestStarted = true;
+					if (!Ui->StartRest(RestHours, false)) { return Finish(TEXT("rest refused")); }
+				}
+				if (Ui->IsResting()) { return true; }
+				const FString& Next = Route.IsEmpty() ? Name : Route[S->Done];
+				const bool bGoOut = Route.IsEmpty() ? S->bInside : Next.Equals(TEXT("out"), ESearchCase::IgnoreCase);
+				const UMwDoorComponent* Door = nullptr;
+				for (TObjectIterator<UMwDoorComponent> It; It; ++It)
+				{
+					const AMwCell* Cell = Cast<AMwCell>(It->GetOwner());
+					if (It->GetWorld() != World || It->bSwing || !Cell || Cell->IsHidden()
+						|| S->bInside != !Cell->InteriorFile.IsEmpty())
+					{
+						continue;
+					}
+					const bool bMatch = bGoOut ? It->Door.Cell.IsEmpty() : It->Door.Cell.Contains(Next, ESearchCase::IgnoreCase);
+					if (bMatch) { Door = *It; break; }
+				}
+				if (Door == nullptr) { return Finish(bGoOut ? TEXT("no door leads outside") : TEXT("no door leads to ") + Next); }
+				if (S->Done == 0 && ExpectedOneWorld == 1)
+				{
+					const APlayerController* PC = World->GetFirstPlayerController();
+					const AMwWalkPawn* Walk = PC ? Cast<AMwWalkPawn>(PC->GetPawn()) : nullptr;
+					S->RecoveriesBefore = Walk ? Walk->GetRecoveries() : INDEX_NONE;
+				}
+				if (!MwUseDoor(World, Door)) { return Finish(TEXT("the door did not open")); }
+				S->bInFlight = true;
+				return true;
+			}));
+		}, TEXT("mw.door_timing"), 1800, MwAfterArg(Args));
 	}));

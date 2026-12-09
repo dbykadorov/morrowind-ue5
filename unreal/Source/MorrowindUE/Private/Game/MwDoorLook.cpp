@@ -147,7 +147,7 @@ bool MwUseDoor(UWorld* World, const UMwDoorComponent* Door)
 			Sounds->Play(Record->Open);
 		}
 	}
-	Instance->Travel(World, Target);
+	Instance->Travel(World, Target, true);
 	return true;
 }
 

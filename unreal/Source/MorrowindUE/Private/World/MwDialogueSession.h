@@ -47,8 +47,9 @@ public:
 		// The same character as the filter of Data/MwDialogue.h asks about: race, class, sex, level, the ranks
 		// in factions, and the journal and the inventory the world state keeps.
 		MwDialogue::FPlayer Player;
-		// The cell the player stands in (the ANAM filter, Function_NotCell and %cell).
+		// The speaker's cell. The player can stand in a different cell.
 		FString Cell;
+		TOptional<FString> PlayerCellOverride;
 		// The lower-cased topic ids the player knows (DialogueManager::mKnownTopics).
 		TSet<FString>* KnownTopics = nullptr;
 		// The disposition of the actor; < 0 keeps the base disposition of the NPC_ record.

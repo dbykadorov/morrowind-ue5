@@ -770,3 +770,54 @@ end SignRotate)";
 	}
 	return true;
 }
+
+// --------------------------------------------------------------------------- GetPCCell
+
+// GetPCCell compares the current cell name with a case-insensitive prefix.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMwScriptGetPCCellTest, "MorrowindUE.Script.Frame.GetPCCell", MW_TEST_FLAGS)
+
+bool FMwScriptGetPCCellTest::RunTest(const FString&)
+{
+	using namespace MwScriptFrameTest;
+
+	// One SCPT that writes the answer of GetPCCell into the global `pccellprobe`.
+	static const TCHAR* Source = LR"(begin Pccellprobe
+
+if ( GetPCCell "Balmora" == 1 )
+	set pccellprobe to 1
+else
+	set pccellprobe to 0
+endif
+
+end)";
+
+	// One run of the script on a world whose player stands in `PlayerCell`, and the value the global holds.
+	auto Probe = [](const FString& PlayerCell) -> int32
+	{
+		FFakeWorld World;
+		World.bFrameModel = true;
+		World.Globals.Add(TEXT("pccellprobe"), FGlobal{ TEXT('s'), 0.0 });
+		World.PlayerCellName = PlayerCell;
+		World.AddScript(TEXT("Pccellprobe"), Source, TMap<FString, TCHAR>());
+		World.AddStartup({ TEXT("Pccellprobe") });
+		World.FrameRun(Dt);
+		return static_cast<int32>(World.Globals.FindChecked(TEXT("pccellprobe")).Value);
+	};
+
+	// No player cell at all: the name is empty, so no prefix can match and the answer is false.
+	TestEqual(TEXT("no player cell: GetPCCell is false"), Probe(FString()), 0);
+
+	// The prefix of the current named cell, in either casing: true.
+	TestEqual(TEXT("the prefix of the named cell, as the cell spells it: true"),
+		Probe(TEXT("Balmora, Guildclan Hall")), 1);
+	TestEqual(TEXT("the same prefix in lower case: true"),
+		Probe(TEXT("balmora, guildclan hall")), 1);
+	TestEqual(TEXT("the prefix in upper case: true"),
+		Probe(TEXT("BALMORA, GUILDCLAN HALL")), 1);
+
+	// An unrelated name, and a substring from the middle of the cell: both false.
+	TestEqual(TEXT("an unrelated cell name: false"), Probe(TEXT("Seyda Neen")), 0);
+	TestEqual(TEXT("a middle substring of the cell name: false"),
+		Probe(TEXT("West Balmora")), 0);
+	return true;
+}

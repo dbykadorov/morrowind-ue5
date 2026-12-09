@@ -343,7 +343,7 @@ namespace
 	{
 		for (TActorIterator<AMwCell> It(World); It; ++It)
 		{
-			if (It->CellKey().Equals(CellKey, ESearchCase::IgnoreCase))
+			if (!It->IsHidden() && It->CellKey().Equals(CellKey, ESearchCase::IgnoreCase))
 			{
 				return *It;
 			}
@@ -401,7 +401,7 @@ namespace
 		pawn on that ground. The conversation and the activation do not need the pawn to be close - they are called
 		with the reference itself - but the route says the player is there, and the cell the filter asks about is
 		the cell the pawn is in. */
-	void PlacePawn(UWorld* World, const FVector& MwPos)
+	void PlacePawn(UWorld* World, const FVector& MwPos, const FVector& PlacementOffset)
 	{
 		APlayerController* PC = World->GetFirstPlayerController();
 		APawn* Pawn = PC ? PC->GetPawn() : nullptr;
@@ -409,7 +409,7 @@ namespace
 		{
 			return;
 		}
-		const FVector Base = MwCoords::ToUePosition(MwPos);
+		const FVector Base = MwCoords::ToUePosition(MwPos) + PlacementOffset;
 		FVector Feet = Base;
 		FHitResult Ground;
 		FCollisionQueryParams Params(SCENE_QUERY_STAT(MwQuestGoto), false, Pawn);
@@ -671,6 +671,10 @@ namespace
 		const FString CellName = Loader != nullptr ? Loader->DialogueCellName(Collider->CellKey) : Collider->CellKey;
 		Context.Player.Cell = Runner.PlayerCell.IsEmpty() ? CellName : Runner.PlayerCell;
 		Context.Cell = CellName;
+		if (Loader && Runner.PlayerCell.IsEmpty())
+		{
+			Context.PlayerCellOverride = Loader->OneWorldDialoguePlayerCell();
+		}
 		Context.bTalkedToPc = Runner.bTalkedToPc;
 		State->SeedPlayerFactions(Context.Character);
 		for (const TPair<FString, int32>& Pair : State->PlayerFactionRanks())
@@ -942,12 +946,13 @@ namespace
 			CloseConversation();
 			const FMwTravelTarget Target = MwTravelTargetFor(Mode->GetScene().Index, Step.Cell);
 			const FString Key = Target.Kind == EMwCellKind::Interior ? Target.File : Step.Cell;
+			const AMwCell* BuiltCell = FindCell(World, Key);
 			if (Target.Kind == EMwCellKind::None)
 			{
 				bOk = false;
 				Reason = FString::Printf(TEXT("the scene has no cell %s"), *Step.Cell);
 			}
-			else if (FindCell(World, Key) == nullptr)
+			else if (BuiltCell == nullptr)
 			{
 				Runner.FromWorld = FObjectKey(World);
 				Runner.TravelCell = Step.Cell;
@@ -971,7 +976,7 @@ namespace
 				}
 				else
 				{
-					PlacePawn(World, Step.PosMw);
+					PlacePawn(World, Step.PosMw, BuiltCell->PlacementOffset);
 					Detail = FString::Printf(TEXT("%s ref %u %s at %s"), *Step.Cell, Step.RefNum, *Step.BaseId,
 						*Step.PosMw.ToString());
 				}

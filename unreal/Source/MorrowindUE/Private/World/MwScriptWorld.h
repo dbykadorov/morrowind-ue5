@@ -82,6 +82,7 @@ struct FMwFrameClock
 	bool bCellChanged = false;
 	FVector PlayerPosMw = FVector::ZeroVector;
 	FString PlayerCell;
+	TOptional<FString> PlayerCellName;
 	/* The cells whose references run their scripts: the player's cell and its eight neighbours outside, the
 	   interior the player is in (World::isCellActive, mwworld_worldimp.cpp:595-598, and the set the same file
 	   walks at :709, :794, :1122, :2727). */
@@ -327,6 +328,7 @@ private:
 	double FrameDuration() const override { return FrameSecs; }
 	bool MenuMode() const override { return bMenuMode; }
 	bool CellChanged() const override { return bCellChanged; }
+	const TOptional<FString>& GetPCCellName() const override { return PlayerCellName; }
 
 	void ActiveRefs(TArray<MwScriptFrame::FFrameRef*>& OutRefs) override;
 	MwScriptFrame::FFrameRef* FindRef(const FString& Name) override;
@@ -376,6 +378,7 @@ private:
 	bool bCellChanged = false;
 	FVector PlayerPosMw = FVector::ZeroVector;
 	FString PlayerCell;
+	TOptional<FString> PlayerCellName;
 	TSet<FString> ActiveCells;
 
 	/* The references with a script, keyed by the stable number of the loader, and the order they were first seen

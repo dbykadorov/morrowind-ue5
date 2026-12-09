@@ -3,6 +3,17 @@
 #include "Camera/PlayerCameraManager.h"
 #include "Data/MwCachePaths.h"
 #include "Data/MwCoords.h"
+#include "Data/MwOneWorld.h"
+#include "Engine/PostProcessVolume.h"
+#include "Engine/DirectionalLight.h"
+#include "Engine/ExponentialHeightFog.h"
+#include "Components/LightComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
+#include "EngineUtils.h"
+#include "GameFramework/PawnMovementComponent.h"
+#include "WaterBodyOceanActor.h"
+#include "WaterZoneActor.h"
+#include "World/MwClouds.h"
 #include "Data/MwRing.h"
 #include "Game/MwFlyPawn.h"
 #include "Game/MwWalkPawn.h"
@@ -40,6 +51,20 @@ namespace
 	TAutoConsoleVariable<int32> GMwLoadingHoldFrames(
 		TEXT("mw.UI.LoadingHoldFrames"), 45,
 		TEXT("Frames the loading screen is held after the start cells are ready"), ECVF_Default);
+
+	TAutoConsoleVariable<int32> GMwOneWorld(
+		TEXT("mw.one_world"), -1,
+		TEXT("Exterior doors enter interiors in the current world: -1 follows -MWOneWorld, 0 off, 1 on"));
+	constexpr float OneWorldRevealSeconds = 0.25f;
+
+	template <typename T>
+	void SuspendExteriorActors(UWorld* World, TArray<FMwSuspendedActor>& Snapshots)
+	{
+		for (TActorIterator<T> It(World); It; ++It)
+		{
+			Snapshots.AddDefaulted_GetRef().Suspend(**It, true);
+		}
+	}
 
 	FString TargetText(const FMwTravelTarget& Target)
 	{
@@ -331,9 +356,282 @@ void AMwGameMode::StartWorld()
 	SetActorTickEnabled(true);
 }
 
+bool AMwGameMode::IsOneWorldEnabled() const
+{
+	const int32 Enable = GMwOneWorld.GetValueOnGameThread();
+	return Enable < 0 ? MwOneWorld::SwitchOn(FCommandLine::Get()) : Enable != 0;
+}
+
+bool AMwGameMode::BeginOneWorldInterior(const FMwTravelTarget& Destination)
+{
+	if (!IsOneWorldEnabled() || !bSceneReady || (!bOneWorldInterior && Target.Kind != EMwCellKind::Exterior))
+	{
+		return false;
+	}
+	UWorld* World = GetWorld();
+	APlayerController* PC = World->GetFirstPlayerController();
+	UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
+	UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
+	UMwGameInstance* Game = World->GetGameInstance<UMwGameInstance>();
+	if (!PC || !PC->GetPawn() || !Ui || !Loader || !Game)
+	{
+		return false;
+	}
+
+	bool bCached = false;
+	TOptional<FVector> Offset;
+	if (Destination.Kind == EMwCellKind::Exterior)
+	{
+		const AMwCell* Cell = Loader->FindCell(Destination.Grid);
+		if (!bOneWorldInterior || !Destination.PosMw.IsSet() || !Cell || !Cell->IsSolid())
+		{
+			return false;
+		}
+	}
+	else if (Destination.Kind == EMwCellKind::Interior && !Destination.File.IsEmpty())
+	{
+		TrimOneWorldInteriorCacheForPressure();
+		const AMwCell* Cell = Loader->FindInterior(Destination.File);
+		bCached = Cell && Cell->IsSolid();
+		if (!bCached)
+		{
+			Offset = FreeOneWorldInteriorOffset();
+			if (!Offset.IsSet())
+			{
+				return false;
+			}
+		}
+	}
+	else
+	{
+		return false;
+	}
+
+	OneWorldEntry = Destination;
+	bOneWorldBuildPending = Offset.IsSet();
+	Game->DoorTiming.bCached = bCached;
+	bSceneReady = false;
+	PC->SetIgnoreMoveInput(true);
+	PC->SetIgnoreLookInput(true);
+	if (UPawnMovementComponent* Move = PC->GetPawn()->GetMovementComponent())
+	{
+		Move->StopMovementImmediately();
+	}
+	World->GetSubsystem<UMwCellStreamer>()->SetFollowPawn(false);
+	if (bOneWorldBuildPending)
+	{
+		Loader->SetStartupMode(true);
+		Ui->ShowLoading(FString::Printf(TEXT("Loading %s"), *Destination.Name));
+		Loader->RequestInterior(Destination.File, Offset.GetValue());
+	}
+	else
+	{
+		Game->DoorTBuilt = Game->DoorT0;
+		if (PC->PlayerCameraManager)
+		{
+			PC->PlayerCameraManager->SetManualCameraFade(1.f, FLinearColor::Black, false);
+		}
+	}
+	SetActorTickEnabled(true);
+	return true;
+}
+
+void AMwGameMode::SuspendExteriorEnvironment()
+{
+	UWorld* World = GetWorld();
+	// The sun and the fog of the exterior are snapshotted before the interior takes them over.
+	TActorIterator<ADirectionalLight> SunIt(World);
+	if (SunIt)
+	{
+		if (ULightComponent* Light = SunIt->GetLightComponent())
+		{
+			ExteriorSunShadows = Light->CastShadows;
+		}
+	}
+	TActorIterator<AExponentialHeightFog> FogIt(World);
+	if (FogIt)
+	{
+		UExponentialHeightFogComponent* FogC = FogIt->GetComponent();
+		ExteriorFogEnd = FogC->EndDistance;
+		ExteriorVolumetricFog = FogC->bEnableVolumetricFog;
+	}
+	SuspendExteriorActors<AMwSky>(World, SuspendedExteriorActors);
+	SuspendExteriorActors<AMwClouds>(World, SuspendedExteriorActors);
+	SuspendExteriorActors<AMwWeatherEffects>(World, SuspendedExteriorActors);
+	SuspendExteriorActors<AMwDistantLand>(World, SuspendedExteriorActors);
+	SuspendExteriorActors<AWaterBodyOcean>(World, SuspendedExteriorActors);
+	SuspendExteriorActors<AWaterZone>(World, SuspendedExteriorActors);
+	for (TActorIterator<APostProcessVolume> It(World); It; ++It)
+	{
+		SuspendedExteriorVolumes.Emplace(TWeakObjectPtr<APostProcessVolume>(*It), It->bEnabled != 0);
+		It->bEnabled = false;
+	}
+}
+
+void AMwGameMode::RestoreExteriorEnvironment()
+{
+	UWorld* World = GetWorld();
+	MwInteriorEnvironment::Clear(World);
+	for (FMwSuspendedActor& Snapshot : SuspendedExteriorActors)
+	{
+		Snapshot.Restore();
+	}
+	SuspendedExteriorActors.Reset();
+	for (const TPair<TWeakObjectPtr<APostProcessVolume>, bool>& Entry : SuspendedExteriorVolumes)
+	{
+		if (APostProcessVolume* Volume = Entry.Key.Get())
+		{
+			Volume->bEnabled = Entry.Value;
+		}
+	}
+	SuspendedExteriorVolumes.Reset();
+	TActorIterator<ADirectionalLight> SunIt(World);
+	if (SunIt && ExteriorSunShadows.IsSet())
+	{
+		if (ULightComponent* Light = SunIt->GetLightComponent())
+		{
+			Light->SetCastShadows(ExteriorSunShadows.GetValue());
+		}
+	}
+	ExteriorSunShadows.Reset();
+	TActorIterator<AExponentialHeightFog> FogIt(World);
+	if (FogIt)
+	{
+		UExponentialHeightFogComponent* FogC = FogIt->GetComponent();
+		if (ExteriorFogEnd.IsSet())
+		{
+			FogC->SetEndDistance(ExteriorFogEnd.GetValue());
+		}
+		if (ExteriorVolumetricFog.IsSet())
+		{
+			FogC->SetVolumetricFog(ExteriorVolumetricFog.GetValue());
+		}
+	}
+	ExteriorFogEnd.Reset();
+	ExteriorVolumetricFog.Reset();
+	if (AMwDistantLand* DistantLand = AMwDistantLand::Find(World))
+	{
+		DistantLand->SetInInterior(false);
+	}
+	MwSetMegaLights(false, TEXT("exterior"));
+	// The resumed sky and weather actor ticks supply the current in-game weather.
+}
+
+void AMwGameMode::TickOneWorldEntry()
+{
+	UWorld* World = GetWorld();
+	UMwGameInstance* Game = World->GetGameInstance<UMwGameInstance>();
+	UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
+	APlayerController* PC = World->GetFirstPlayerController();
+	UMwCellStreamer* Streamer = World->GetSubsystem<UMwCellStreamer>();
+	if (OneWorldEntry.IsSet())
+	{
+		UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
+		const bool bToInterior = OneWorldEntry->Kind == EMwCellKind::Interior;
+		const AMwCell* Cell = bToInterior ? Loader->FindInterior(OneWorldEntry->File) : Loader->FindCell(OneWorldEntry->Grid);
+		if (bOneWorldBuildPending)
+		{
+			Ui->SetLoadingProgress(Cell && Cell->IsSolid() ? 1.0f : 0.0f);
+		}
+		if (bToInterior && !Loader->IsIdle())
+		{
+			return;
+		}
+		const bool bWasBuilding = bOneWorldBuildPending;
+		bOneWorldBuildPending = false;
+		if (bWasBuilding)
+		{
+			Loader->SetStartupMode(false);
+		}
+		FMwTravelTarget Destination = MoveTemp(OneWorldEntry.GetValue());
+		OneWorldEntry.Reset();
+		if (!Cell || !Cell->IsSolid())
+		{
+			if (bWasBuilding)
+			{
+				Loader->DiscardInterior(Destination.File);
+			}
+			Game->bDoorTimingActive = false;
+			Ui->HideLoading(false);
+			Ui->ShowMessage(FString::Printf(TEXT("Unable to enter %s"), *Destination.Name));
+			Streamer->SetFollowPawn(!bOneWorldInterior);
+			if (PC)
+			{
+				if (PC->PlayerCameraManager)
+				{
+					PC->PlayerCameraManager->StopCameraFade();
+				}
+				PC->SetIgnoreMoveInput(false);
+				PC->SetIgnoreLookInput(false);
+			}
+			bSceneReady = true;
+			SetActorTickEnabled(WaterZ.IsSet());
+			return;
+		}
+
+		if (bToInterior && !bOneWorldInterior)
+		{
+			SuspendExteriorEnvironment();
+		}
+		else if (bToInterior)
+		{
+			MwInteriorEnvironment::Clear(World);
+		}
+		WaterZ.Reset();
+		bUnderwater = false;
+		Target = MoveTemp(Destination);
+		bOneWorldInterior = bToInterior;
+		Loader->SetOneWorldInterior(bToInterior ? Target.File : FString());
+		if (bToInterior)
+		{
+			FinishInterior();
+			RememberOneWorldInterior(Target.File);
+		}
+		else
+		{
+			PlaceAtTargetPosition();
+			RestoreExteriorEnvironment();
+			if (AMwWalkPawn* Walk = PC ? Cast<AMwWalkPawn>(PC->GetPawn()) : nullptr)
+			{
+				Walk->SetWaterLevelZ(MwWaterLevelZ(false, {}));
+				Walk->ResetMovementAfterTravel();
+			}
+		}
+		TrimOneWorldInteriorCacheForPressure();
+		bSceneReady = false;
+		OneWorldRevealAt = FPlatformTime::Seconds() + OneWorldRevealSeconds;
+		if (PC && PC->PlayerCameraManager)
+		{
+			PC->PlayerCameraManager->StartCameraFade(1.0f, 0.0f, OneWorldRevealSeconds, FLinearColor::Black, false, false);
+		}
+		Ui->HideLoading(false);
+		SetActorTickEnabled(true);
+		return;
+	}
+	if (FPlatformTime::Seconds() < OneWorldRevealAt)
+	{
+		return;
+	}
+	OneWorldRevealAt = 0.0;
+	Game->DoorTimingShown();
+	Streamer->SetFollowPawn(!bOneWorldInterior);
+	if (PC)
+	{
+		PC->SetIgnoreMoveInput(false);
+		PC->SetIgnoreLookInput(false);
+	}
+	bSceneReady = true;
+	SetActorTickEnabled(WaterZ.IsSet());
+}
+
 void AMwGameMode::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (IsEnteringOneWorldInterior())
+	{
+		TickOneWorldEntry();
+		return;
+	}
 	// The loader is idle only when every requested cell is ready or failed.
 	if (bWaiting || HoldFramesLeft > 0)
 	{
@@ -428,13 +726,13 @@ void AMwGameMode::PlacePawn(const FVector& Location, double Yaw)
 	}
 }
 
-bool AMwGameMode::PlaceAtTargetPosition()
+bool AMwGameMode::PlaceAtTargetPosition(FVector WorldOffset)
 {
 	if (!Target.PosMw.IsSet())
 	{
 		return false;
 	}
-	PlacePawn(MwPawnAt(Target.PosMw.GetValue()), MwCoords::PlayerYaw(Target.RotDeg.Get(FVector::ZeroVector).Z));
+	PlacePawn(MwPawnAt(Target.PosMw.GetValue()) + WorldOffset, MwCoords::PlayerYaw(Target.RotDeg.Get(FVector::ZeroVector).Z));
 	return true;
 }
 
@@ -547,7 +845,7 @@ void AMwGameMode::FinishInterior()
 		Env.Name = Target.Name;
 	}
 	const FBox Bounds = Cell->GetComponentsBoundingBox(true);
-	MwInteriorEnvironment::Apply(GetWorld(), Env, Bounds);
+	MwInteriorEnvironment::Apply(GetWorld(), Env, Bounds, Cell->PlacementOffset.Z);
 	// The distant land is the island seen from outside: an interior has no view of it. A run does go from the
 	// exterior into an interior and back through a door, so the actor is not destroyed but flagged as inside;
 	// FinishExterior clears the flag when the exterior is entered again.
@@ -557,10 +855,10 @@ void AMwGameMode::FinishInterior()
 	}
 	if (Env.WaterHeight.IsSet())
 	{
-		WaterZ = MwCoords::ToUePosition(FVector(0.0, 0.0, Env.WaterHeight.GetValue())).Z;
+		WaterZ = MwCoords::ToUePosition(FVector(0.0, 0.0, Env.WaterHeight.GetValue())).Z + Cell->PlacementOffset.Z;
 	}
 	bSceneReady = true;
-	if (!PlaceAtTargetPosition())
+	if (!PlaceAtTargetPosition(Cell->PlacementOffset))
 	{
 		PlacePawn(MwPawnStartInterior(Bounds), MwCoords::PlayerYaw(0.0));
 	}
@@ -569,8 +867,11 @@ void AMwGameMode::FinishInterior()
 	{
 		if (AMwWalkPawn* Walk = Cast<AMwWalkPawn>(PC->GetPawn()))
 		{
-			TOptional<double> Z = MwWaterLevelZ(true, WaterZ);
-			Walk->SetWaterLevelZ(Z);
+			Walk->SetWaterLevelZ(MwWaterLevelZ(true, WaterZ));
+			if (bOneWorldInterior)
+			{
+				Walk->ResetMovementAfterTravel();
+			}
 		}
 	}
 	if (AMwHUD* H = Hud())

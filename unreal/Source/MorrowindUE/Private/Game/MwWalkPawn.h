@@ -25,6 +25,7 @@ public:
 	virtual void PawnClientRestart() override;
 
 	void SetWaterLevelZ(TOptional<double> Z);
+	void ResetMovementAfterTravel();
 	TOptional<double> GetWaterLevelZ() const { return WaterLevelZ; }
 	// The eye above the capsule centre, cm (MwWalkRules eye height minus capsule half height).
 	static double EyeAboveCentreCm();

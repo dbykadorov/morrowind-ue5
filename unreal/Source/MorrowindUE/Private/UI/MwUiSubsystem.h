@@ -124,7 +124,7 @@ public:
 	// The loading screen (spec 4): the splash and the progress, over everything until HideLoading.
 	void ShowLoading(const FString& Text);
 	void SetLoadingProgress(float Fraction);
-	void HideLoading();
+	void HideLoading(bool bFinishDoorTiming = true);
 	bool bLoadingVisible() const { return Loading.IsValid(); }
 
 	/* A modal MessageBox: the text and 1..n buttons, the answer (the index of the button pressed) goes to

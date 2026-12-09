@@ -426,6 +426,7 @@ public:
 	TSet<FString> ActiveCells;
 	FVector PlayerPos = FVector::ZeroVector;
 	FString PlayerCell;
+	TOptional<FString> PlayerCellName;
 	// sounds: the lower-cased reference id -> the ids of the loop sounds playing on it.
 	TMap<FString, TSet<FString>> Sounds;
 	// The SCPT records: the source, the locals, and the tree parsed once (ScriptManager::compile).
@@ -514,6 +515,7 @@ public:
 	double FrameDuration() const override { return FrameSecs; }
 	bool MenuMode() const override { return bMenuMode; }
 	bool CellChanged() const override { return bCellChanged; }
+	const TOptional<FString>& GetPCCellName() const override { return PlayerCellName; }
 
 	void ActiveRefs(TArray<MwScriptFrame::FFrameRef*>& OutRefs) override
 	{

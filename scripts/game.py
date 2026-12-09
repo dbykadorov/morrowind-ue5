@@ -566,6 +566,8 @@ def run(paths, commands: list[str], frames: int | None, level: str | None, start
         # -logpso logs every PSO the run binds and saves them to <stage>/MorrowindUE/Saved/CollectedPSOs on a clean
         # exit (game.py pso-merge turns those files into the bundled cache).
         cmd.append("-logpso")
+    if vram_limit_mb > 0:
+        cmd.append(f"-MWVramLimitMb={vram_limit_mb}")
     for extra in engine_args or []:
         # An engine argument of its own, not an exec command: an ini override such as
         # -ini:Engine:[/Script/Engine.RendererSettings]:r.RayTracing=False reaches the renderer settings of the run
@@ -606,7 +608,7 @@ def _read_json(path: Path) -> dict:
 
 
 def quests(paths, set_path: Path, part: int, retries: int, from_logs: Path | None, mem_limit_mb: int = 4000,
-           save_midway: bool = False) -> int:
+           save_midway: bool = False, *, res: str = "1280x720", engine_args: list[str] | None = None) -> int:
     """Runs the quest batch of a set in parts and writes the table of every quest of the survey.
 
     Each part is a text file of ids (the format mw.quest_batch reads) under runtime/cache/reports/game/quests/parts,
@@ -647,7 +649,8 @@ def quests(paths, set_path: Path, part: int, retries: int, from_logs: Path | Non
                 # slot qmid after step floor(N/2) of every route and loads it back in the same process. The cvar is
                 # set by the console before the batch starts.
                 commands = (["mw.quest.savemidway 1"] if save_midway else []) + [f"mw.quest_batch {part_file.as_posix()} quit"]
-                code = run(paths, commands, None, None, mem_limit_mb=mem_limit_mb, preset="classic")
+                code = run(paths, commands, None, None, mem_limit_mb=mem_limit_mb, preset="classic",
+                           res=res, engine_args=engine_args)
                 log = LOG_DIR / "run.log"
                 text = log.read_text(encoding="utf-8", errors="replace") if log.is_file() else ""
                 if log.is_file():
@@ -793,6 +796,9 @@ def main() -> int:
     quests_parser.add_argument("--part", type=int, default=30, help="quests per batch run (30)")
     quests_parser.add_argument("--retries", type=int, default=1, help="extra tries of a part that failed (1)")
     quests_parser.add_argument("--from-logs", type=Path, help="build the report from the part logs of DIR, no game")
+    quests_parser.add_argument("--res", default="1280x720", help="resolution of the Classic batch runs, WxH")
+    quests_parser.add_argument("--engine-arg", action="append", default=[],
+                               help="extra engine argument for each Classic batch, repeatable; use --engine-arg=-graphicsadapter=1")
     quests_parser.add_argument("--save-midway", action="store_true",
                                help="each quest saves qmid after step floor(N/2) of its route and loads it back (stage 9 S4)")
     quests_parser.add_argument("--mem-limit-mb", type=int, default=4000,
@@ -814,7 +820,8 @@ def main() -> int:
     if args.command == "package":
         return package(paths)
     if args.command == "quests":
-        return quests(paths, args.set, args.part, args.retries, args.from_logs, args.mem_limit_mb, args.save_midway)
+        return quests(paths, args.set, args.part, args.retries, args.from_logs, args.mem_limit_mb, args.save_midway,
+                      res=args.res, engine_args=args.engine_arg)
     if args.command == "materials":
         return materials(paths, args.learned, args.mem_limit_mb, args.preset)
     if args.command == "pso-merge":

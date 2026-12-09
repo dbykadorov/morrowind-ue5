@@ -89,6 +89,7 @@ namespace MwScriptFrame
 		virtual bool MenuMode() const = 0;
 		// CellChanged: the player changed cell during this frame (World::hasCellChanged).
 		virtual bool CellChanged() const = 0;
+		virtual const TOptional<FString>& GetPCCellName() const = 0;
 
 		// -- the references
 

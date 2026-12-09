@@ -5,6 +5,7 @@
 #include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Data/MwCoords.h"
+#include "Game/MwGameMode.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/Engine.h"
 #include "Engine/ExponentialHeightFog.h"
@@ -65,6 +66,7 @@ namespace
 	const TCHAR* WaterMaterialPath = TEXT("/Game/World/Materials/M_InteriorWater.M_InteriorWater");
 	// The volume of the look of an interior, apart from the map's underwater volume.
 	const FName LookTag(TEXT("MwInteriorLook"));
+	const FName OneWorldUnderwaterTag(TEXT("MwOneWorldUnderwater"));
 	// Tag for water plane spawned by Apply.
 	const FName WaterTag(TEXT("MwInteriorWater"));
 	// Tag for the shadowless fill light of the "unreal" look (fill 2).
@@ -168,12 +170,12 @@ double MwInteriorEnvironment::FogOpacity(const FMwFogSettings& Settings, double 
 	return 1.0 - FMath::Exp2(-Settings.Density / 1000.0 * UE_LN2 * Length);
 }
 
-void MwInteriorEnvironment::Apply(UWorld* World, const FMwInteriorEnv& Env, const FBox& CellBounds)
+void MwInteriorEnvironment::Clear(UWorld* World, bool bPreserveUnderwater)
 {
 	// Remove previous interior environment actors to keep Apply idempotent.
 	for (TActorIterator<APostProcessVolume> It(World); It; ++It)
 	{
-		if (It->Tags.Contains(LookTag))
+		if (It->Tags.Contains(LookTag) || (!bPreserveUnderwater && It->Tags.Contains(OneWorldUnderwaterTag)))
 		{
 			It->Destroy();
 		}
@@ -192,6 +194,11 @@ void MwInteriorEnvironment::Apply(UWorld* World, const FMwInteriorEnv& Env, cons
 			It->Destroy();
 		}
 	}
+}
+
+void MwInteriorEnvironment::Apply(UWorld* World, const FMwInteriorEnv& Env, const FBox& CellBounds, double PlacementZ)
+{
+	Clear(World, true);
 	RegisterLookCallbacks();
 	const int32 Look = CVarLook.GetValueOnGameThread();
 	// MegaLights in interiors only: the "unreal" look shadows every light of the cell with it, the island keeps the
@@ -236,6 +243,10 @@ void MwInteriorEnvironment::Apply(UWorld* World, const FMwInteriorEnv& Env, cons
 		UExponentialHeightFogComponent* FogC = FogActor->GetComponent();
 		FogC->SetFogInscatteringColor(Env.FogColor);
 		FogC->SetFogHeightFalloff(0.f);
+		if (PlacementZ != 0.0)
+		{
+			FogC->SetVolumetricFog(false);
+		}
 		FogC->SetFogMaxOpacity(1.f);
 		FogC->SetStartDistance(FogSettings.StartCm);
 		FogC->SetEndDistance(FogSettings.EndCm);
@@ -339,12 +350,35 @@ void MwInteriorEnvironment::Apply(UWorld* World, const FMwInteriorEnv& Env, cons
 	FString WaterText = TEXT("none");
 	if (Env.WaterHeight.IsSet())
 	{
+		if (PlacementZ != 0.0)
+		{
+			APostProcessVolume* Underwater = nullptr;
+			for (TActorIterator<APostProcessVolume> It(World); It; ++It)
+			{
+				if (It->Tags.Contains(OneWorldUnderwaterTag))
+				{
+					Underwater = *It;
+					break;
+				}
+			}
+			if (!Underwater)
+			{
+				Underwater = World->SpawnActor<APostProcessVolume>();
+				Underwater->Tags.Add(OneWorldUnderwaterTag);
+				Underwater->bUnbound = true;
+				Underwater->Priority = 2.0f;
+				// Match the UnderwaterPostProcess volume authored in Interior.umap.
+				Underwater->Settings.bOverride_SceneColorTint = true;
+				Underwater->Settings.SceneColorTint = FLinearColor(0.6666667f, 1.0f, 0.88888896f, 1.0f);
+				Underwater->bEnabled = false;
+			}
+		}
 		UStaticMesh* Plane = LoadObject<UStaticMesh>(nullptr, PlanePath);
 		UMaterialInterface* Material = LoadObject<UMaterialInterface>(nullptr, WaterMaterialPath);
 		if (Plane && Material)
 		{
 			const FVector Centre = CellBounds.GetCenter();
-			const double Z = MwCoords::ToUePosition(FVector(0.0, 0.0, Env.WaterHeight.GetValue())).Z;
+			const double Z = MwCoords::ToUePosition(FVector(0.0, 0.0, Env.WaterHeight.GetValue())).Z + PlacementZ;
 			FActorSpawnParameters Params;
 			Params.Name = MakeUniqueObjectName(World, AStaticMeshActor::StaticClass(), TEXT("MwInteriorWater"));
 			AStaticMeshActor* Water = World->SpawnActor<AStaticMeshActor>(FVector(Centre.X, Centre.Y, Z), FRotator::ZeroRotator, Params);
@@ -384,9 +418,10 @@ void MwInteriorEnvironment::Reapply(UWorld* World)
 	// The interior of the interior map: Apply is idempotent, so this only re-reads the cvars.
 	for (TActorIterator<AMwCell> It(World); It; ++It)
 	{
-		if (!It->InteriorFile.IsEmpty() && It->Environment.IsSet())
+		// Hidden cells are cached rooms, not the active interior.
+		if (!It->IsHidden() && !It->InteriorFile.IsEmpty() && It->Environment.IsSet())
 		{
-			Apply(World, It->Environment.GetValue(), It->GetComponentsBoundingBox(true));
+			Apply(World, It->Environment.GetValue(), It->GetComponentsBoundingBox(true), It->PlacementOffset.Z);
 			return;
 		}
 	}
@@ -399,10 +434,12 @@ void MwInteriorEnvironment::SetUnderwater(UWorld* World, bool bUnderwater)
 	// SetUnderwater is called only when the camera crosses the surface (MwGameMode.cpp:328-334), so this is already
 	// "on change"; the weight is 0 above the water and 1 under it.
 	UMaterialInterface* Distort = MwGfx::Current().bWater ? MwUnderwaterDistortInstance() : nullptr;
+	const AMwGameMode* Mode = World->GetAuthGameMode<AMwGameMode>();
+	const bool bOneWorldInterior = Mode && Mode->IsOneWorldInterior();
 	int32 Volumes = 0;
 	for (TActorIterator<APostProcessVolume> It(World); It; ++It)
 	{
-		if (!It->Tags.Contains(LookTag))
+		if (bOneWorldInterior ? It->Tags.Contains(OneWorldUnderwaterTag) : !It->Tags.Contains(LookTag))
 		{
 			It->bEnabled = bUnderwater;
 			if (Distort)

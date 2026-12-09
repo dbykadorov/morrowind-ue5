@@ -49,6 +49,8 @@
 #include "UObject/GarbageCollection.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Misc/Parse.h"
+#include "Misc/CommandLine.h"
 #include "HAL/FileManager.h"
 #include "PhysicsEngine/BodySetup.h"
 #include "RHI.h"
@@ -163,7 +165,28 @@ FString UMwWorldSubsystem::DialogueCellName(const FString& CellKey) const
 	/* The one place the file of an interior is turned into the name of its cell record: the table the scene index
 	   filled (SetInteriorNames) is the only source of that pair, and both callers of a conversation - the real
 	   activate of the game and the quest runner - ask this one function (runtime step 28 portion 8). */
-	return FMwDialogueSession::CellNameOf(Content.IsValid() ? *Content : FMwContent(), CellKey, InteriorNames);
+	static const FMwContent EmptyContent;
+	return FMwDialogueSession::CellNameOf(Content.IsValid() ? *Content : EmptyContent, CellKey, InteriorNames);
+}
+
+TOptional<FString> UMwWorldSubsystem::OneWorldDialoguePlayerCell() const
+{
+	if (!bOneWorldCellsManaged)
+	{
+		return {};
+	}
+	if (!ActiveOneWorldInterior.IsEmpty())
+	{
+		return DialogueCellName(ActiveOneWorldInterior);
+	}
+	const APlayerController* Controller = GetWorld()->GetFirstPlayerController();
+	const APawn* Pawn = Controller ? Controller->GetPawn() : nullptr;
+	if (!Pawn)
+	{
+		return {};
+	}
+	const FIntPoint Grid = MwCoords::GridOf(MwCoords::ToMwPosition(Pawn->GetActorLocation()));
+	return DialogueCellName(GridKey(Grid));
 }
 
 void UMwWorldSubsystem::RequestCell(FIntPoint Grid)
@@ -182,7 +205,7 @@ void UMwWorldSubsystem::RequestCell(FIntPoint Grid)
 	AddJob(Grid, FString(), Paths.CellPath(Grid));
 }
 
-void UMwWorldSubsystem::RequestInterior(const FString& Interior)
+void UMwWorldSubsystem::RequestInterior(const FString& Interior, FVector WorldOffset)
 {
 	if (!bConfigured || Interiors.Contains(Interior))
 	{
@@ -195,7 +218,109 @@ void UMwWorldSubsystem::RequestInterior(const FString& Interior)
 			return;
 		}
 	}
-	AddJob(FIntPoint::ZeroValue, Interior, Paths.InteriorPath(Interior));
+	AddJob(FIntPoint::ZeroValue, Interior, Paths.InteriorPath(Interior), WorldOffset);
+}
+
+void UMwWorldSubsystem::SetOneWorldInterior(const FString& ActiveFile)
+{
+	bOneWorldCellsManaged = true;
+	ActiveOneWorldInterior = ActiveFile;
+	bExteriorSuspended = !ActiveFile.IsEmpty();
+
+	// One lambda: suspend a cell (snapshot it) or restore a previously suspended cell and forget the snapshot.
+	auto SuspendOrRestore = [&](AMwCell* Cell, bool bSuspend) -> bool
+	{
+		if (!Cell)
+		{
+			return false;
+		}
+		if (bSuspend)
+		{
+			SuspendedCells.FindOrAdd(Cell).Suspend(*Cell);
+			return false;
+		}
+		FMwSuspendedActor* Snapshot = SuspendedCells.Find(Cell);
+		if (!Snapshot)
+		{
+			return false;
+		}
+		Snapshot->Restore();
+		SuspendedCells.Remove(Cell);
+		return true;
+	};
+
+	const bool bExteriorSuspendedNow = !ActiveFile.IsEmpty();
+	int32 RestoredExterior = 0;
+	for (const TPair<FIntPoint, TObjectPtr<AMwCell>>& Pair : Cells)
+	{
+		AMwCell* Cell = Pair.Value;
+		if (!Cell)
+		{
+			continue;
+		}
+		if (bExteriorSuspendedNow)
+		{
+			SuspendOrRestore(Cell, true);
+		}
+		else if (SuspendOrRestore(Cell, false))
+		{
+			++RestoredExterior;
+		}
+	}
+	for (const TPair<FString, TObjectPtr<AMwCell>>& Pair : Interiors)
+	{
+		AMwCell* Cell = Pair.Value;
+		if (!Cell)
+		{
+			continue;
+		}
+		const bool bIsActive = !ActiveFile.IsEmpty() && Pair.Key.Equals(ActiveFile, ESearchCase::IgnoreCase);
+		SuspendOrRestore(Cell, !bIsActive);
+	}
+	if (bExteriorSuspendedNow)
+	{
+		// The C2 line: the exterior cells and their NPC/creature components, as they are on entry.
+		int32 SuspendedCellsCount = 0;
+		int32 ActorComponents = 0;
+		int32 TickingActors = 0;
+		for (const TPair<FIntPoint, TObjectPtr<AMwCell>>& Pair : Cells)
+		{
+			AMwCell* Cell = Pair.Value;
+			if (!Cell)
+			{
+				continue;
+			}
+			++SuspendedCellsCount;
+			for (UActorComponent* Component : Cell->GetComponents())
+			{
+				if (Component->IsA<UMwNpcComponent>() || Component->IsA<UMwCreatureComponent>())
+				{
+					++ActorComponents;
+					TickingActors += Component->IsComponentTickEnabled() ? 1 : 0;
+				}
+			}
+		}
+		UE_LOG(LogMw, Display, TEXT("one world: exterior suspended cells=%d npc_creature_components=%d still_ticking=%d"),
+			SuspendedCellsCount, ActorComponents, TickingActors);
+	}
+	else
+	{
+		UE_LOG(LogMw, Display, TEXT("one world: exterior resumed cells=%d"), RestoredExterior);
+	}
+	bShadowsDirty = true;
+}
+
+void UMwWorldSubsystem::DiscardInterior(const FString& File)
+{
+	if (File.IsEmpty() || File.Equals(ActiveOneWorldInterior, ESearchCase::IgnoreCase))
+	{
+		return;
+	}
+	if (AMwCell* Cell = FindInterior(File))
+	{
+		// The ordinary cleanup: AMwCell::EndPlay / ForgetCell take the cell out of the maps and the caches.
+		Cell->Destroy();
+	}
 }
 
 AMwCell* UMwWorldSubsystem::FindInterior(const FString& Interior) const
@@ -219,15 +344,17 @@ void UMwWorldSubsystem::SetDataFiles(TSharedPtr<const FMwDataFiles> InDataFiles)
 	}
 }
 
-void UMwWorldSubsystem::AddJob(FIntPoint Grid, const FString& Interior, const FString& File)
+void UMwWorldSubsystem::AddJob(FIntPoint Grid, const FString& Interior, const FString& File, FVector WorldOffset)
 {
 	if (CellJobs.Num() == 0 && MeshTasks.Num() == 0 && TextureTasks.Num() == 0)
 	{
 		FirstRequestTime = FPlatformTime::Seconds();
+		FirstRequestGameThreadMs = Stats.GameThreadMs;
 	}
 	TUniquePtr<FCellJob> Job = MakeUnique<FCellJob>();
 	Job->Grid = Grid;
 	Job->Interior = Interior;
+	Job->WorldOffset = WorldOffset;
 	const TSet<FString> Skip = SkipKeys;
 	const TSet<FString> NoCollision = NoCollisionKeys;
 	// The content is const and shared: the task only reads it.
@@ -236,7 +363,7 @@ void UMwWorldSubsystem::AddJob(FIntPoint Grid, const FString& Interior, const FS
 	// Cells come from the load order unless -MWCellSource=cache says otherwise; the content may be open either way,
 	// because the people of a cache document are described by its NPC_ records (runtime step 14).
 	const bool bFromContent = ContentPtr.IsValid() && Paths.bCellsFromEsm;
-	Job->PlanTask = UE::Tasks::Launch(UE_SOURCE_LOCATION, [File, Grid, Interior, InteriorName, Skip, NoCollision, ContentPtr, bFromContent]() -> TSharedPtr<FMwCellPlan>
+	Job->PlanTask = UE::Tasks::Launch(UE_SOURCE_LOCATION, [File, Grid, Interior, InteriorName, Skip, NoCollision, ContentPtr, bFromContent, WorldOffset]() -> TSharedPtr<FMwCellPlan>
 	{
 		FMwCellDoc Doc;
 		bool bOk = false;
@@ -278,7 +405,7 @@ void UMwWorldSubsystem::AddJob(FIntPoint Grid, const FString& Interior, const FS
 				UE_LOG(LogMw, Warning, TEXT("cell %s: the cache document has no creatures: build the cache again (tools/pipeline.py extract) or start without -MWCellSource=cache"), *File);
 			}
 		}
-		return MakeShared<FMwCellPlan>(MwPlanCell(Doc, Skip, NoCollision, ContentPtr.Get()));
+		return MakeShared<FMwCellPlan>(MwPlanCell(Doc, Skip, NoCollision, ContentPtr.Get(), WorldOffset));
 	});
 	CellJobs.Add(MoveTemp(Job));
 }
@@ -1191,6 +1318,7 @@ bool UMwWorldSubsystem::StepCell()
 			{
 				Spawned->Grid = Job.Grid;
 				Spawned->InteriorFile = Job.Interior;
+				Spawned->PlacementOffset = Job.WorldOffset;
 				Spawned->Environment = Job.Plan->Interior;
 				// A cell built outside the shadow distance rule starts with its meshes not casting: they are never built
 				// with CastShadow on, so the rule does not rebuild the render state of every component of it on the
@@ -1626,6 +1754,11 @@ void UMwWorldSubsystem::Pump(double BudgetMs)
 			Stats.SolidCellsLoaded += Pair.Value && Pair.Value->IsSolid();
 		}
 		UE_LOG(LogMw, Display, TEXT("load summary: %s"), *Stats.ToString());
+		// Runtime step 44: the end of the build of a door transition.
+		if (UMwGameInstance* DoorGame = GetWorld() ? Cast<UMwGameInstance>(GetWorld()->GetGameInstance()) : nullptr)
+		{
+			DoorGame->DoorTimingBuilt(Stats.WallMs, Stats.GameThreadMs - FirstRequestGameThreadMs);
+		}
 		// What the caches and the object hash hold at that moment: the counters of the memory leak of the dressed
 		// people, next to the memory of the process (runtime step 19, portion 6).
 		UE_LOG(LogMw, Display, TEXT("load summary mem: %s %s"), *LiveString(), *MemLineString());
@@ -1660,7 +1793,8 @@ void UMwWorldSubsystem::Tick(float DeltaTime)
 	const UMwGameInstance* GameInstance = Cast<UMwGameInstance>(GetWorld()->GetGameInstance());
 	/* Roadmap stage 9 portion S3, spec 6.2 point 3: a load holds them while the cells of the cell it saved are
 	 built. Portion S5, spec 6.4: the main menu of the game holds them too, for as long as it is open. */
-	if (GameInstance == nullptr || !GameInstance->WorldStanding())
+	const AMwGameMode* Mode = GetWorld()->GetAuthGameMode<AMwGameMode>();
+	if ((!Mode || !Mode->IsEnteringOneWorldInterior()) && (GameInstance == nullptr || !GameInstance->WorldStanding()))
 	{
 		RunScripts(DeltaTime);
 	}
@@ -2175,6 +2309,17 @@ void UMwWorldSubsystem::GroundActors()
 
 bool UMwWorldSubsystem::IsSolidAt(const FVector& Location) const
 {
+	if (bOneWorldCellsManaged)
+	{
+		// One world, one interior: only the active interior is asked, never the other cached rooms.
+		if (AMwCell* ActiveInterior = FindInterior(ActiveOneWorldInterior))
+		{
+			return ActiveInterior->IsSolid();
+		}
+		// No active interior: the exterior cell of the grid under Location.
+		const AMwCell* Cell = FindCell(MwCoords::GridOf(MwCoords::ToMwPosition(Location)));
+		return Cell && Cell->IsSolid();
+	}
 	for (const TPair<FString, TObjectPtr<AMwCell>>& Pair : Interiors)
 	{
 		if (Pair.Value)
@@ -2336,8 +2481,9 @@ uint64 UMwWorldSubsystem::ScriptRefsCellStamp() const
 	/* What cells are loaded, and how many components each of them has built. The cached list of the references
 	   that name a script is made again when this changes - a cell came or went, or a cell built a door, a person
 	   or a collider - and not every frame. */
-	uint64 Stamp = static_cast<uint64>(Cells.Num()) * 1000003ull
-		+ static_cast<uint64>(Interiors.Num()) * 7919ull;
+	uint64 Stamp = (bExteriorSuspended ? 53ull : 0ull) + static_cast<uint64>(Cells.Num()) * 1000003ull
+		+ static_cast<uint64>(Interiors.Num()) * 7919ull
+		+ (bOneWorldCellsManaged ? 101ull + uint64(GetTypeHash(ActiveOneWorldInterior)) : 0ull);
 	for (const TPair<FIntPoint, TObjectPtr<AMwCell>>& Pair : Cells)
 	{
 		const uint64 CellStamp = Pair.Value
@@ -2383,7 +2529,12 @@ const TArray<FMwScriptRefDesc>& UMwWorldSubsystem::CollectScriptRefs() const
 	   GetAngle are asked about. The place the record wrote is kept apart for GetStartingPos / GetStartingAngle. */
 	auto FromCell = [&](AMwCell* Cell)
 	{
-		if (Cell == nullptr)
+		if (Cell == nullptr || (bExteriorSuspended && Cell->InteriorFile.IsEmpty()))
+		{
+			return;
+		}
+		if (bOneWorldCellsManaged && !Cell->InteriorFile.IsEmpty()
+			&& !Cell->InteriorFile.Equals(ActiveOneWorldInterior, ESearchCase::IgnoreCase))
 		{
 			return;
 		}
@@ -2581,7 +2732,7 @@ bool UMwWorldSubsystem::LookTargetOfBase(const FString& BaseId, FMwLookTarget& O
 	Out = FMwLookTarget();
 	auto FromCell = [&](AMwCell* Cell)
 	{
-		if (Cell == nullptr)
+		if (Cell == nullptr || (bOneWorldCellsManaged && Cell->IsHidden()))
 		{
 			return false;
 		}
@@ -2754,8 +2905,19 @@ void UMwWorldSubsystem::RunScripts(float DeltaTime)
 	FString CellKey;
 	if (Pawn != nullptr)
 	{
-		Clock.PlayerPosMw = MwCoords::ToMwPosition(Pawn->GetActorLocation());
-		if (!Interiors.IsEmpty())
+		const AMwCell* ActiveInterior = bOneWorldCellsManaged ? FindInterior(ActiveOneWorldInterior) : nullptr;
+		FVector PlayerPosition = Pawn->GetActorLocation();
+		if (ActiveInterior != nullptr)
+		{
+			PlayerPosition -= ActiveInterior->PlacementOffset;
+		}
+		Clock.PlayerPosMw = MwCoords::ToMwPosition(PlayerPosition);
+		if (ActiveInterior != nullptr)
+		{
+			CellKey = MwScriptCellKey(ActiveInterior);
+			Clock.ActiveCells.Add(CellKey);
+		}
+		else if (!bOneWorldCellsManaged && !Interiors.IsEmpty())
 		{
 			/* An interior is active on its own: OpenMW's scene switches to the interior cell and leaves the
 			   island out of the active set (the set World::isCellActive answers, mwworld_worldimp.cpp:595-598). */
@@ -2783,6 +2945,12 @@ void UMwWorldSubsystem::RunScripts(float DeltaTime)
 		}
 	}
 	Clock.PlayerCell = CellKey;
+	const AMwGameMode* Mode = GetWorld()->GetAuthGameMode<AMwGameMode>();
+	if (Mode && Mode->IsOneWorldEnabled())
+	{
+		// The pawn's startup position belongs to no playable cell until the scene is ready.
+		Clock.PlayerCellName = !Mode->IsSceneReady() || CellKey.IsEmpty() ? FString() : DialogueCellName(CellKey);
+	}
 	// World::hasCellChanged (mwworld_worldimp.cpp:630-633): the flag of the frame the cell changed in.
 	Clock.bCellChanged = CellKey != ScriptCellKey;
 	ScriptCellKey = CellKey;
@@ -2804,6 +2972,19 @@ void UMwWorldSubsystem::RunScripts(float DeltaTime)
 
 	const uint64 T0 = FPlatformTime::Cycles64();
 	const MwScriptFrame::FFrameReport Report = World->RunFrame();
+	static const bool bTraceCell = FParse::Param(FCommandLine::Get(), TEXT("MWOneWorldContextTrace"));
+	if (bTraceCell && Clock.PlayerCellName.IsSet() && !Clock.PlayerCellName->IsEmpty() && Clock.bCellChanged)
+	{
+		TArray<MwScriptFrame::FFrameRef*> ActiveRefs;
+		static_cast<MwScriptFrame::IFrameWorld&>(*World).ActiveRefs(ActiveRefs);
+		int32 InactiveRefs = 0;
+		for (const MwScriptFrame::FFrameRef* Ref : ActiveRefs)
+		{
+			InactiveRefs += !Clock.ActiveCells.Contains(Ref->Cell.ToLower());
+		}
+		UE_LOG(LogMw, Display, TEXT("one world script context: key=%s name=%s active_cells=%d local_runs=%d inactive_refs=%d CellChanged=1"),
+			*Clock.PlayerCell, **Clock.PlayerCellName, Clock.ActiveCells.Num(), Report.Local.Num(), InactiveRefs);
+	}
 	// ToMilliseconds64 turns the cycles of the counter into ms; ToMilliseconds would take the number as the 32 bit
 	// counter of Cycles() and a difference of seconds read as cycles is nothing.
 	ScriptFrameMs = FPlatformTime::ToMilliseconds64(FPlatformTime::Cycles64() - T0);
@@ -2972,6 +3153,7 @@ void UMwWorldSubsystem::UnloadCell(FIntPoint Grid)
 
 void UMwWorldSubsystem::ForgetCell(const AMwCell* Cell)
 {
+	SuspendedCells.Remove(Cell);
 	for (auto It = Cells.CreateIterator(); It; ++It)
 	{
 		if (It.Value() == Cell)
@@ -2992,7 +3174,7 @@ void UMwWorldSubsystem::ForgetCell(const AMwCell* Cell)
 		{
 			CellMeshKeys.Remove(It.Key());
 			ForgetNpcs(It.Key());
-			ScriptRefs.Remove(It.Key());
+			ScriptRefs.Remove(MwScriptCellKey(Cell));
 			It.RemoveCurrent();
 			bShadowsDirty = true;
 			++Stats.CellsUnloaded;
@@ -3182,6 +3364,28 @@ namespace
 			OutBudgetMb = (double)Mem.BudgetLocal / (1024.0 * 1024.0);
 		}
 	}
+}
+
+bool UMwWorldSubsystem::IsInteriorCacheNearVramBudget() const
+{
+	double VramUsedMb = -1.0, VramBudgetMb = -1.0, RhiTexMb = -1.0;
+	MwVideoMemoryStats(VramUsedMb, VramBudgetMb, RhiTexMb);
+	float LaunchLimitMb = 0.0f;
+	FParse::Value(FCommandLine::Get(), TEXT("MWVramLimitMb="), LaunchLimitMb);
+	double CapMb = -1.0;
+	if (VramBudgetMb > 0.0 && LaunchLimitMb > 0.0f)
+	{
+		CapMb = FMath::Min(VramBudgetMb, (double)LaunchLimitMb);
+	}
+	else if (VramBudgetMb > 0.0)
+	{
+		CapMb = VramBudgetMb;
+	}
+	else if (LaunchLimitMb > 0.0f)
+	{
+		CapMb = (double)LaunchLimitMb;
+	}
+	return VramUsedMb > 0.0 && CapMb > 0.0 && VramUsedMb >= 0.9 * CapMb;
 }
 
 FString UMwWorldSubsystem::MemLineString() const

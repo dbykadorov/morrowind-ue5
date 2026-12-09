@@ -8,6 +8,7 @@
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "Game/MwGameInstance.h"
+#include "Game/MwGameMode.h"
 #include "Game/MwWalkPawn.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/WorldSettings.h"
@@ -35,7 +36,8 @@ namespace
 
 	bool SoundOnIsland(const UWorld* World)
 	{
-		return World && World->GetOutermost()->GetName() == MwExteriorMap;
+		const AMwGameMode* Mode = World ? World->GetAuthGameMode<AMwGameMode>() : nullptr;
+		return World && World->GetOutermost()->GetName() == MwExteriorMap && (!Mode || !Mode->IsOneWorldInterior());
 	}
 }
 
@@ -439,6 +441,15 @@ void UMwSoundSubsystem::UpdatePlaying(const FVector& Listener, bool bUnderwater,
 	}
 }
 
+void UMwSoundSubsystem::PlayExteriorSound(const FString& Id)
+{
+	ExteriorSounds.RemoveAll([this](int32 Handle) { return !IsPlaying(Handle); });
+	if (const int32 Handle = Play(Id))
+	{
+		ExteriorSounds.Add(Handle);
+	}
+}
+
 void UMwSoundSubsystem::TickRegion(float DeltaSeconds)
 {
 	UMwGameInstance* Instance = Cast<UMwGameInstance>(GetGameInstance());
@@ -463,7 +474,7 @@ void UMwSoundSubsystem::TickRegion(float DeltaSeconds)
 	if (!Id.IsEmpty())
 	{
 		UE_LOG(LogMw, Display, TEXT("sound region=%s id=%s next_s=%.2f"), *Env.Region, *Id, RegionTimer.TimeToNext);
-		Play(Id);
+		PlayExteriorSound(Id);
 	}
 }
 
@@ -524,7 +535,7 @@ void UMwSoundSubsystem::TickWeather(float DeltaSeconds)
 			UE_LOG(LogMw, Display, TEXT("sound thunder id=%s flash=%.2f"), Sound ? **Sound : TEXT("none"), Thunder.Flash);
 			if (Sound)
 			{
-				Play(Sound->TrimStartAndEnd());
+				PlayExteriorSound(Sound->TrimStartAndEnd());
 			}
 		}
 	}
@@ -738,7 +749,12 @@ void UMwSoundSubsystem::Tick(float DeltaSeconds)
 		}
 		else
 		{
-			// Indoors the weather is not heard and does not flash.
+			// A region sound or a thunder clap already playing on the same map must stop at the door.
+			for (const int32 Handle : ExteriorSounds)
+			{
+				Stop(Handle);
+			}
+			ExteriorSounds.Reset();
 			Stop(WeatherLoop);
 			WeatherLoop = 0;
 			WeatherLoopId.Reset();

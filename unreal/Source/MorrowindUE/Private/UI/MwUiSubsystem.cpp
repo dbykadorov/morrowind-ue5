@@ -374,7 +374,7 @@ void UMwUiSubsystem::SetLoadingProgress(float Fraction)
 	}
 }
 
-void UMwUiSubsystem::HideLoading()
+void UMwUiSubsystem::HideLoading(bool bFinishDoorTiming)
 {
 	if (!Loading.IsValid())
 	{
@@ -386,6 +386,11 @@ void UMwUiSubsystem::HideLoading()
 	}
 	Loading.Reset();
 	UE_LOG(LogMw, Display, TEXT("ui: loading screen off"));
+	// Runtime step 44: the end of a door transition.
+	if (UMwGameInstance* DoorGame = Cast<UMwGameInstance>(GetGameInstance()); bFinishDoorTiming && DoorGame)
+	{
+		DoorGame->DoorTimingShown();
+	}
 }
 
 TSharedPtr<SMwWindow> UMwUiSubsystem::ShowMessageBox(const FText& Text, const TArray<FString>& Buttons,

@@ -6,6 +6,7 @@
 #include "Data/MwContent.h"
 #include "Data/MwDataFiles.h"
 #include "Data/MwEnvironment.h"
+#include "Data/MwOneWorld.h"
 #include "Data/MwScene.h"
 #include "Engine/GameInstance.h"
 #include "UObject/ObjectKey.h"
@@ -148,7 +149,7 @@ public:
 	FString ContentError;
 
 	// Stores the target and opens its map; a target of Kind None is ignored.
-	void Travel(UWorld* World, const FMwTravelTarget& Target);
+	void Travel(UWorld* World, const FMwTravelTarget& Target, bool bThroughDoor = false);
 	// Build content on first use; returns true if built or already built.
 	bool EnsureContent(const TArray<FString>& Files);
 	// Data Files and their archives, indexed once per process (textures from Data Files, runtime step 7).
@@ -196,8 +197,22 @@ public:
 	FString EnvironmentError;
 	bool EnsureEnvironment(const FString& FallbackFile, const FString& DataDir);
 
+	/* Runtime step 44: the time of a transition through a door, by phase (Data/MwOneWorld.h). Travel starts it, the
+	   map that opens marks the end of OpenLevel, the first load summary of the new scene the end of the build, and
+	   the loading screen going off the end of the transition; then one "door timing" line is logged and the run is
+	   kept for mw.door_timing. */
+	FMwDoorTiming DoorTiming;
+	bool bDoorTimingActive = false;
+	double DoorT0 = 0.0;
+	double DoorTMap = 0.0;
+	double DoorTBuilt = 0.0;
+	TArray<FMwDoorTiming> DoorRuns;
+	void DoorTimingBuilt(double WallMs, double GameThreadMs);
+	void DoorTimingShown();
+
 private:
 	FDelegateHandle PreLoadMapHandle;
+	FDelegateHandle PostLoadMapHandle;
 	FTSTicker::FDelegateHandle EnvironmentTicker;
 	bool bLoadPause = false;
 	FObjectKey LoadPauseWorld;

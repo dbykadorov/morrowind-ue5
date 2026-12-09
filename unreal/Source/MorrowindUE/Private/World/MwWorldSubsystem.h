@@ -15,6 +15,7 @@
 #include "Subsystems/WorldSubsystem.h"
 #include "Tasks/Task.h"
 #include "World/MwScriptWorld.h"
+#include "World/MwSuspendedActor.h"
 #include "MwWorldSubsystem.generated.h"
 
 class AMwCell;
@@ -109,6 +110,7 @@ public:
 	   conversation has to be opened with the name this table gives for that file. Only the dialogue context uses it:
 	   FindActor, the activatables and the script locals keep the key. */
 	FString DialogueCellName(const FString& CellKey) const;
+	TOptional<FString> OneWorldDialoguePlayerCell() const;
 	// Textures from Data Files instead of the cache PNGs (shared, read only). The people of the cells are built from
 	// the NIFs of the same files, so this is also what lets the NPC builder work.
 	void SetDataFiles(TSharedPtr<const FMwDataFiles> InDataFiles);
@@ -122,7 +124,9 @@ public:
 	void RequestCell(FIntPoint Grid);
 	// An interior by its index file (relative to cells/). Not part of the ring: LoadedOrPending and UnloadCell
 	// do not see it; destroying its actor forgets it.
-	void RequestInterior(const FString& File);
+	void RequestInterior(const FString& File, FVector WorldOffset = FVector::ZeroVector);
+	void SetOneWorldInterior(const FString& ActiveFile);
+	void DiscardInterior(const FString& File);
 	AMwCell* FindInterior(const FString& File) const;
 	bool IsIdle() const;
 	// 0..1: the share of the cells asked for whose actor is solid (the bar of the loading screen).
@@ -253,6 +257,11 @@ public:
 	// components, static meshes and textures the object hash keeps (kept + not freed garbage). The line of the memory
 	// leak hunt (runtime step 19, portion 6; the vram numbers of portion 7).
 	FString MemLineString() const;
+	// Whether the interior cache is near the video memory budget: the used local video memory of the adapter the RHI
+	// draws with against the effective cap (the smaller of the positive RHI budget and the positive
+	// -MWVramLimitMb= launch limit, or the available positive one). True only when usage and cap are known
+	// positive and used >= 0.9 * cap.
+	bool IsInteriorCacheNearVramBudget() const;
 
 	FOnMwCellReady OnCellReady;
 
@@ -267,6 +276,7 @@ private:
 	{
 		FIntPoint Grid;
 		FString Interior; // the index file of an interior; empty for an island cell
+		FVector WorldOffset = FVector::ZeroVector;
 		UE::Tasks::TTask<TSharedPtr<FMwCellPlan>> PlanTask;
 		TSharedPtr<FMwCellPlan> Plan;
 		// One component to add: instances [Start, Start + Count) of the plan group Key, built from the mesh
@@ -388,7 +398,8 @@ private:
 		TSharedPtr<const FMwParticleModel> Particles;
 	};
 
-	void AddJob(FIntPoint Grid, const FString& Interior, const FString& File);
+	void AddJob(FIntPoint Grid, const FString& Interior, const FString& File,
+		FVector WorldOffset = FVector::ZeroVector);
 	void LaunchMesh(const FString& Key);
 	// The mesh key a colliding use of Key needs: Key itself, or Key + CollisionSuffix when Key is already built
 	// without the CPU copy of its triangles (a body cannot be cooked from it).
@@ -436,7 +447,12 @@ private:
 	TSharedPtr<const FMwDataFiles> DataFiles;
 	bool bConfigured = false;
 	bool bStartupMode = false;
+	bool bExteriorSuspended = false;
+	bool bOneWorldCellsManaged = false;
+	FString ActiveOneWorldInterior;
+	TMap<const AMwCell*, FMwSuspendedActor> SuspendedCells;
 	double FirstRequestTime = 0.0;
+	double FirstRequestGameThreadMs = 0.0;
 
 	TArray<TUniquePtr<FCellJob>> CellJobs;
 	TMap<FString, UE::Tasks::TTask<TSharedPtr<FMeshData>>> MeshTasks;

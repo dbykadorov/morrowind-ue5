@@ -61,6 +61,7 @@ public:
 	FIntPoint Grid = FIntPoint::ZeroValue;
 	// The index file of an interior; empty for an island cell.
 	FString InteriorFile;
+	FVector PlacementOffset = FVector::ZeroVector;
 	// The environment of an interior from its document; unset for an island cell.
 	TOptional<FMwInteriorEnv> Environment;
 	// "x,y" for an island cell, the file for an interior.

@@ -43,7 +43,10 @@ namespace MwInteriorEnvironment
 	// and density; with a water height, a water plane over the cell's bounds plus 2000 cm; an unbound post process
 	// volume of the look (see Look()) and its fill of the cell ambient. With the "unreal" look and
 	// mw.Light.InteriorMegaLights 1 it also turns MegaLights on for the cell (MwSetMegaLights); the island turns it off.
-	void Apply(UWorld* World, const FMwInteriorEnv& Env, const FBox& CellBounds);
+	// Destroys the interior environment actors of the world (the look volume, the underwater volume, the water plane
+	// and the fill light). Called at the start of Apply.
+	void Clear(UWorld* World, bool bPreserveUnderwater = false);
+	void Apply(UWorld* World, const FMwInteriorEnv& Env, const FBox& CellBounds, double PlacementZ = 0.0);
 	// Applies the look of the interior of the world again (a mw.Light.Look cvar changed while the cell stands).
 	void Reapply(UWorld* World);
 	// The post process volume of the interior map is the underwater look (the look volume of Apply stays on).

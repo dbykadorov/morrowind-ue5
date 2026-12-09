@@ -21,6 +21,7 @@
 #include "UI/MwUiSubsystem.h"
 #include "World/MwCell.h"
 #include "World/MwQuestRun.h"
+#include "World/MwWorldSubsystem.h"
 #include "World/MwWorldState.h"
 
 namespace MwSaveGame
@@ -184,23 +185,41 @@ MwSave::FPlayerSection PlayerSection(UWorld* World)
 	{
 		return Player;
 	}
-	const FVector At = MwCoords::ToMwPosition(Pawn->GetActorLocation());
-	Player.Pos = At;
-	Player.Rot = MwCoords::ToMwRotation(Pawn->GetActorRotation().Quaternion());
-	bool bInterior = false;
-	for (TActorIterator<AMwCell> It(World); It; ++It)
+	const AMwGameMode* Mode = World->GetAuthGameMode<AMwGameMode>();
+	const FMwTravelTarget* Target = Mode ? &Mode->CellTarget() : nullptr;
+	const AMwCell* Interior = nullptr;
+	if (Target && Target->Kind == EMwCellKind::Interior)
 	{
-		if (!It->InteriorFile.IsEmpty())
+		const UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
+		Interior = Loader ? Loader->FindInterior(Target->File) : nullptr;
+	}
+	else if (!Target || Target->Kind == EMwCellKind::None)
+	{
+		for (TActorIterator<AMwCell> It(World); It; ++It)
 		{
-			/* The key the state of the world knows an interior by is the name of its cell record, not its index
-			   file (MwLeveled::CellKey, the same rule as MwScriptCellKey in World/MwWorldSubsystem.cpp): a taken
-			   reference and an opened container are keyed by it. */
-			Player.CellKey = It->Environment.IsSet() ? MwLeveled::CellKey(It->Environment->Name) : It->CellKey();
-			bInterior = true;
-			break;
+			if (!It->InteriorFile.IsEmpty())
+			{
+				Interior = *It;
+				break;
+			}
 		}
 	}
-	if (!bInterior)
+
+	// Save game-space coordinates. A retained exterior has no placement offset.
+	const FVector Offset = Interior ? Interior->PlacementOffset : FVector::ZeroVector;
+	const FVector At = MwCoords::ToMwPosition(Pawn->GetActorLocation() - Offset);
+	Player.Pos = At;
+	Player.Rot = MwCoords::ToMwRotation(Pawn->GetActorRotation().Quaternion());
+	if (Interior)
+	{
+		Player.CellKey = Interior->Environment.IsSet()
+			? MwLeveled::CellKey(Interior->Environment->Name) : Interior->CellKey();
+	}
+	else if (Target && Target->Kind == EMwCellKind::Interior)
+	{
+		Player.CellKey = MwLeveled::CellKey(Target->Name);
+	}
+	else
 	{
 		const FIntPoint Grid = MwCoords::GridOf(At);
 		Player.CellKey = FString::Printf(TEXT("%d,%d"), Grid.X, Grid.Y);

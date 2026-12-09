@@ -145,6 +145,13 @@ void UMwGameInstance::Init()
 	{
 		FlushRenderingCommands();
 	});
+	PostLoadMapHandle = FCoreUObjectDelegates::PostLoadMapWithWorld.AddLambda([this](UWorld*)
+	{
+		if (bDoorTimingActive && DoorTMap == 0.0)
+		{
+			DoorTMap = FPlatformTime::Seconds();
+		}
+	});
 	EnvironmentTicker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateUObject(this, &UMwGameInstance::TickEnvironment));
 }
 
@@ -272,7 +279,8 @@ bool UMwGameInstance::TickEnvironment(float DeltaSeconds)
 	// The region of the island cell the player is in; an interior keeps the weather it was entered in.
 	FString Region;
 	const UWorld* World = GetWorld();
-	if (World && World->GetOutermost()->GetName() == MwExteriorMap)
+	const AMwGameMode* Mode = World ? World->GetAuthGameMode<AMwGameMode>() : nullptr;
+	if (World && World->GetOutermost()->GetName() == MwExteriorMap && (!Mode || !Mode->IsOneWorldInterior()))
 	{
 		const APlayerController* PC = World->GetFirstPlayerController();
 		if (const APawn* Pawn = PC ? PC->GetPawn() : nullptr)
@@ -301,10 +309,11 @@ void UMwGameInstance::Shutdown()
 {
 	FTSTicker::GetCoreTicker().RemoveTicker(EnvironmentTicker);
 	FCoreUObjectDelegates::PreLoadMap.Remove(PreLoadMapHandle);
+	FCoreUObjectDelegates::PostLoadMapWithWorld.Remove(PostLoadMapHandle);
 	Super::Shutdown();
 }
 
-void UMwGameInstance::Travel(UWorld* World, const FMwTravelTarget& Target)
+void UMwGameInstance::Travel(UWorld* World, const FMwTravelTarget& Target, bool bThroughDoor)
 {
 	const FString Map = MwTravelMap(Target);
 	if (Map.IsEmpty() || !World)
@@ -313,6 +322,24 @@ void UMwGameInstance::Travel(UWorld* World, const FMwTravelTarget& Target)
 	}
 	UE_LOG(LogMw, Display, TEXT("travel to %s (%s)"),
 		Target.Kind == EMwCellKind::Interior ? *Target.Name : *FString::Printf(TEXT("%s %d,%d"), *Target.Name, Target.Grid.X, Target.Grid.Y), *Map);
+	// Runtime step 44: the door timing of this transition.
+	DoorTiming = FMwDoorTiming();
+	AMwGameMode* Mode = World->GetAuthGameMode<AMwGameMode>();
+	if (Mode)
+	{
+		const FMwTravelTarget& From = Mode->CellTarget();
+		DoorTiming.From = From.Kind == EMwCellKind::Interior ? From.Name : FString::Printf(TEXT("%d,%d"), From.Grid.X, From.Grid.Y);
+	}
+	DoorTiming.To = Target.Kind == EMwCellKind::Interior ? Target.Name : FString::Printf(TEXT("%d,%d"), Target.Grid.X, Target.Grid.Y);
+	bDoorTimingActive = true;
+	DoorT0 = FPlatformTime::Seconds();
+	DoorTMap = 0.0;
+	DoorTBuilt = 0.0;
+	if (bThroughDoor && Mode && Mode->BeginOneWorldInterior(Target))
+	{
+		DoorTiming.bOneWorld = true;
+		return;
+	}
 	Pending = Target;
 	UGameplayStatics::OpenLevel(World, FName(*Map));
 	/* Runtime step 39 S4b: the map that just went leaves its materials, textures and meshes unreachable. The engine
@@ -406,4 +433,32 @@ bool UMwGameInstance::EnsureScene(const FString& SceneFile)
 		Built->Cells.Num(), Built->Index.InteriorFiles.Num(), Built->Index.InteriorEntries.Num());
 	SceneData = Built;
 	return true;
+}
+
+void UMwGameInstance::DoorTimingBuilt(double WallMs, double GameThreadMs)
+{
+	if (!bDoorTimingActive || DoorTBuilt != 0.0)
+	{
+		return;
+	}
+	DoorTBuilt = FPlatformTime::Seconds();
+	DoorTiming.WaitMs = FMath::Max(0.0, WallMs - GameThreadMs);
+}
+
+void UMwGameInstance::DoorTimingShown()
+{
+	if (!bDoorTimingActive)
+	{
+		return;
+	}
+	const double Now = FPlatformTime::Seconds();
+	const double Map = DoorTMap != 0.0 ? DoorTMap : DoorT0;
+	const double Built = DoorTBuilt != 0.0 ? DoorTBuilt : Now;
+	DoorTiming.OpenLevelMs = (Map - DoorT0) * 1000.0;
+	DoorTiming.BuildMs = (Built - Map) * 1000.0;
+	DoorTiming.HoldMs = (Now - Built) * 1000.0;
+	DoorTiming.TotalMs = (Now - DoorT0) * 1000.0;
+	bDoorTimingActive = false;
+	UE_LOG(LogMw, Display, TEXT("%s"), *MwOneWorld::TimingLine(DoorTiming));
+	DoorRuns.Add(DoorTiming);
 }

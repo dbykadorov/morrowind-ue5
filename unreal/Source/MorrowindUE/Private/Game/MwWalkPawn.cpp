@@ -599,6 +599,18 @@ void AMwWalkPawn::SetWaterLevelZ(TOptional<double> Z)
 	WaterLevelZ = Z;
 }
 
+void AMwWalkPawn::ResetMovementAfterTravel()
+{
+	// A same-map teleport keeps this pawn. The old floor is no longer a valid recovery position.
+	LastStableLocation = GetActorLocation();
+	bStepLocationSet = false;
+	if (UCharacterMovementComponent* Move = GetCharacterMovement())
+	{
+		Move->StopMovementImmediately();
+		Move->SetMovementMode(MOVE_Falling);
+	}
+}
+
 double AMwWalkPawn::EyeAboveCentreCm()
 {
 	const MwWalkRules::PlayerResultsCm R = MwWalkRules::DefaultPlayerCm(MwWalkRules::Gmsts{}, MwWalkRules::PlayerInputs{});

@@ -136,6 +136,7 @@ private:
 
 	int32 StartSound(AActor* Owner, const FVector* Location, const FString& Id, double Volume, bool bLoop, double StartShare, bool bNoEnv, double Pitch);
 	void UpdatePlaying(const FVector& Listener, bool bUnderwater, double Now);
+	void PlayExteriorSound(const FString& Id);
 	void TickRegion(float DeltaSeconds);
 	void TickWeather(float DeltaSeconds);
 	void TickMusic();
@@ -167,6 +168,7 @@ private:
 	bool bSeeded = false;
 
 	MwSoundRules::FRegionTimer RegionTimer;
+	TArray<int32> ExteriorSounds;
 	int32 WeatherLoop = 0;
 	FString WeatherLoopId;
 	int32 UnderwaterLoop = 0;

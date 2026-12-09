@@ -76,8 +76,14 @@ int32 MwActivatablesToBuild(const FMwCellPlan& Plan, TFunctionRef<bool(const FMw
 }
 
 FMwCellPlan MwPlanCell(const FMwCellDoc& Doc, const TSet<FString>& SkipKeys, const TSet<FString>& NoCollisionKeys,
-					   const FMwContent* Content)
+					   const FMwContent* Content, FVector WorldOffset)
 {
+	auto Place = [WorldOffset](const FVector& Pos, const FVector& Rot, double Scale)
+	{
+		FTransform Transform = MwCoords::RefTransform(Pos, Rot, Scale);
+		Transform.AddToTranslation(WorldOffset);
+		return Transform;
+	};
 	FMwCellPlan Plan;
 	Plan.Grid = Doc.Grid.Get(FIntPoint::ZeroValue);
 	Plan.Interior = Doc.Interior;
@@ -104,7 +110,7 @@ FMwCellPlan MwPlanCell(const FMwCellDoc& Doc, const TSet<FString>& SkipKeys, con
 			}
 			continue;
 		}
-		const FTransform Transform = MwCoords::RefTransform(Ref.Pos, Ref.RotDeg, Ref.Scale);
+		const FTransform Transform = Place(Ref.Pos, Ref.RotDeg, Ref.Scale);
 		bool bLightModel = false;
 		if (Ref.Light.IsSet() && !(Ref.Light->Flags & MwLight::OffByDefault))
 		{
@@ -170,19 +176,19 @@ FMwCellPlan MwPlanCell(const FMwCellDoc& Doc, const TSet<FString>& SkipKeys, con
 	if (Doc.bHasLand && Doc.Grid.IsSet())
 	{
 		Plan.TerrainKey = MwTerrainKey(*Doc.Grid);
-		Plan.TerrainTransform = FTransform(MwCoords::CellOrigin(*Doc.Grid));
+		Plan.TerrainTransform = FTransform(MwCoords::CellOrigin(*Doc.Grid) + WorldOffset);
 	}
 	// The people of the cell, in the order of the document. A reference of a NPC_ record is in Refs too (it is what
 	// says where the person stands), and it is not placed as geometry: it becomes an actor.
 	for (const FMwNpcRef& Npc : Doc.Npcs)
 	{
-		Plan.Npcs.Add({Npc.Id, Npc.BaseId.ToLower(), MwCoords::RefTransform(Npc.Pos, Npc.RotDeg, 1.0), Npc.Scale});
+		Plan.Npcs.Add({Npc.Id, Npc.BaseId.ToLower(), Place(Npc.Pos, Npc.RotDeg, 1.0), Npc.Scale});
 	}
 	// The creatures of the cell, in the order of the document: what stands there is known only when the records are
 	// read, and for a leveled list only when the reference has drawn (Data/MwLeveled.h).
 	for (const FMwCreatureRef& Creature : Doc.Creatures)
 	{
-		Plan.Creatures.Add({Creature.Id, Creature.BaseId.ToLower(), MwCoords::RefTransform(Creature.Pos, Creature.RotDeg, 1.0), Creature.Scale});
+		Plan.Creatures.Add({Creature.Id, Creature.BaseId.ToLower(), Place(Creature.Pos, Creature.RotDeg, 1.0), Creature.Scale});
 	}
 	return Plan;
 }

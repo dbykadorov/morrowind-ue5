@@ -186,7 +186,11 @@ bool FMwDialogueSession::StartWithSpeaker(const FString& ActorRefId, const MwDia
 		Speaker_.Id = ActorRefId;
 	}
 	Player_ = Context.Player;
-	Player_.Cell = CellName;
+	Player_.Cell = Context.PlayerCellOverride.Get(CellName);
+	if (Context.PlayerCellOverride.IsSet())
+	{
+		UE_LOG(LogMw, Display, TEXT("one world dialogue context: speaker_cell=%s player_cell=%s"), *Speaker_.Cell, *Player_.Cell);
+	}
 	State_ = Context.State;
 	State_.Choice = -1;
 	State_.bTalkedToPc = Context.bTalkedToPc;

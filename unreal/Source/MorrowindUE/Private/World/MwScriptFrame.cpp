@@ -31,7 +31,7 @@ namespace MwScriptFrame
 		{
 			static const TSet<FString> Names = {
 				TEXT("menumode"), TEXT("onactivate"), TEXT("getdistance"), TEXT("getsecondspassed"),
-				TEXT("getdisabled"), TEXT("cellchanged"), TEXT("scriptrunning"), TEXT("random"),
+				TEXT("getdisabled"), TEXT("cellchanged"), TEXT("getpccell"), TEXT("scriptrunning"), TEXT("random"),
 				TEXT("unlock"), TEXT("getstandingpc"), TEXT("getangle"), TEXT("getstartingangle"),
 				TEXT("saydone"), TEXT("getsoundplaying"),
 			};
@@ -538,6 +538,22 @@ namespace MwScriptRunner
 		{
 			// World::hasCellChanged (mwworld_worldimp.cpp:630-633): the flag of this frame.
 			OutValue = FValue(static_cast<int64>(FrameWorld->CellChanged() ? 1 : 0));
+			return true;
+		}
+		if (Name == TEXT("getpccell"))
+		{
+			const TOptional<FString>& CellName = FrameWorld->GetPCCellName();
+			if (!CellName.IsSet())
+			{
+				return false;
+			}
+			bool bMatch = false;
+			if (!CellName->IsEmpty() && !Args.IsEmpty())
+			{
+				const FString Prefix = Args[0].AsText();
+				bMatch = Prefix.IsEmpty() || CellName->StartsWith(Prefix, ESearchCase::IgnoreCase);
+			}
+			OutValue = FValue(static_cast<int64>(bMatch));
 			return true;
 		}
 		if (Name == TEXT("getsecondspassed"))

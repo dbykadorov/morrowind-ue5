@@ -96,6 +96,7 @@ void FMwScriptWorld::BeginFrame(const FMwFrameClock& Clock, const TArray<FMwScri
 	bCellChanged = Clock.bCellChanged;
 	PlayerPosMw = Clock.PlayerPosMw;
 	PlayerCell = Clock.PlayerCell;
+	PlayerCellName = Clock.PlayerCellName;
 	ActiveCells = Clock.ActiveCells;
 	// The action log of the frame world is for the frame; the state of the world keeps what matters.
 	Log.Reset();
