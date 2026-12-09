@@ -10,6 +10,9 @@
 class UCameraComponent;
 class UInputAction;
 class UInputMappingContext;
+class UMwDoorComponent;
+class AMwGameMode;
+class APlayerController;
 
 UCLASS()
 class AMwWalkPawn : public ACharacter
@@ -26,6 +29,10 @@ public:
 
 	void SetWaterLevelZ(TOptional<double> Z);
 	void ResetMovementAfterTravel();
+	/* A door arrival: after one tick of MOVE_None the restored collision can be queried. Stops movement and
+	   attempts a bounded grounding on the floor below the capsule; true when the pawn was put on a valid
+	   walkable floor and set to MOVE_Walking. */
+	bool GroundAfterDoorArrival();
 	TOptional<double> GetWaterLevelZ() const { return WaterLevelZ; }
 	// The eye above the capsule centre, cm (MwWalkRules eye height minus capsule half height).
 	static double EyeAboveCentreCm();
@@ -37,6 +44,9 @@ public:
 
 	// ACharacter: a jump started - one use of Acrobatics and the fatigue of a jump (runtime step 42).
 	virtual void OnJumped_Implementation() override;
+	/* -MWDoorHold (opt-in): the walking capsule was blocked by a door. Records that door and the engine frame of
+	   the contact when the pawn walks into it (not a swing door, not from the side); TickDoorHold counts the hold. */
+	virtual void MoveBlockedBy(const FHitResult& Hit) override;
 	/* mw.run (runtime step 42): the pawn runs forward for Seconds as if W and Shift were held, and jumps Jumps times
 	   spread over the run; then it logs the fatigue and the progress of Athletics and Acrobatics. */
 	void StartScriptRun(float Seconds, int32 Jumps);
@@ -129,6 +139,17 @@ private:
 
 	int32 Recoveries = 0;
 	FVector LastStableLocation;
+
+	// -MWDoorHold (opt-in): the door the walking capsule last touched, the frame of that contact and of the last
+	// forward Move action, the FPlatformTime::Seconds of the first eligible frame (-1 when no hold runs), and the
+	// latch that keeps a completed hold from restarting until W is released.
+	void TickDoorHold(APlayerController* PC, const AMwGameMode* Mode);
+	void ClearDoorHold();
+	TWeakObjectPtr<UMwDoorComponent> DoorHoldDoor;
+	uint64 DoorHoldContactFrame = 0;
+	uint64 DoorHoldMoveFrame = 0;
+	double DoorHoldStart = -1.0;
+	bool bDoorHoldLatched = false;
 
 	// Runtime step 42: the growth of the player every frame (Data/MwGrowth.h TickPlayer) and the speeds from it.
 	void TickGrowth(float DeltaSeconds, class UCharacterMovementComponent* MoveComp);

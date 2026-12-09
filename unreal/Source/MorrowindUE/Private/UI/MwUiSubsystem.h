@@ -121,6 +121,11 @@ public:
 	// What the HUD shows under the crosshair (the door test reads it back).
 	FString LookLabel() const;
 
+	/* The door hold ring (spec 4): the progress of holding a door, 0..1, drawn as an arc around the crosshair.
+	   The fraction is clamped; DoorHoldProgress reads back what the HUD holds. */
+	void SetDoorHoldProgress(float Fraction);
+	float DoorHoldProgress() const;
+
 	// The loading screen (spec 4): the splash and the progress, over everything until HideLoading.
 	void ShowLoading(const FString& Text);
 	void SetLoadingProgress(float Fraction);

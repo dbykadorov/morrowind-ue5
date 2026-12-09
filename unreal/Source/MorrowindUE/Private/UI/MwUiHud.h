@@ -56,6 +56,8 @@ public:
 	void Construct(const FArguments& InArgs);
 
 	void SetLookLabel(const FString& Text, bool bOwned = false);
+	void SetDoorHoldProgress(float Fraction);
+	float DoorHoldProgress() const { return DoorHold; }
 	void AddMessage(const FString& Text);
 	void ClearMessages();
 	int32 MessageCount() const { return Messages.Count(); }
@@ -87,6 +89,9 @@ private:
 	bool bLookOwned = false;
 	TSharedPtr<SVerticalBox> MessageRows;
 	FMwUiMessages Messages;
+	// The door hold ring around the crosshair, and the fraction it shows.
+	TSharedPtr<class SMwDoorHoldRing> DoorRing;
+	float DoorHold = 0.0f;
 	// The number of lines the rows show: when it changes the rows are rebuilt.
 	int32 BuiltRows = -1;
 

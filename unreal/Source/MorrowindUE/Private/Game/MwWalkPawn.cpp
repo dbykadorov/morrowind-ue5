@@ -24,9 +24,19 @@
 #include "Data/MwGrowth.h"
 #include "Game/MwGameInstance.h"
 #include "World/MwWorldState.h"
+#include "World/MwDoorComponent.h"
+#include "HAL/PlatformTime.h"
 
 namespace
 {
+	constexpr double DoorHoldSeconds = 0.325;
+
+	bool DoorHoldEnabled()
+	{
+		static const bool bEnabled = FParse::Param(FCommandLine::Get(), TEXT("MWDoorHold"));
+		return bEnabled;
+	}
+
 	void MapWalkMove(UInputMappingContext* Mapping, UInputAction* Action, FKey Key, int32 Axis, bool bNegate)
 	{
 		FEnhancedActionKeyMapping& M = Mapping->MapKey(Action, Key);
@@ -189,6 +199,104 @@ void AMwWalkPawn::Tick(float DeltaSeconds)
 		Target = MwTraceActivatable(GetWorld(), From, Dir, this);
 	}
 	MwUpdateLook(DoorState, Target, Mode, PC);
+	if (DoorHoldEnabled())
+	{
+		TickDoorHold(PC, Mode);
+	}
+}
+
+void AMwWalkPawn::MoveBlockedBy(const FHitResult& Hit)
+{
+	Super::MoveBlockedBy(Hit);
+	if (!DoorHoldEnabled())
+	{
+		return;
+	}
+	// -MWDoorHold: only a door the pawn walks into counts - not a swing door, not a side or back touch.
+	UMwDoorComponent* Door = Hit.GetComponent() ? Cast<UMwDoorComponent>(Hit.GetComponent()) : nullptr;
+	if (!Door || Door->bSwing)
+	{
+		return;
+	}
+	FVector Into(-Hit.Normal.X, -Hit.Normal.Y, 0.0);
+	if (Into.IsNearlyZero())
+	{
+		return;
+	}
+	Into.Normalize();
+	const FVector Forward = FRotator(0.0, GetControlRotation().Yaw, 0.0).Vector();
+	if (FVector::DotProduct(Forward, Into) < 0.65)
+	{
+		return;
+	}
+	DoorHoldDoor = Door;
+	DoorHoldContactFrame = GFrameCounter;
+}
+
+void AMwWalkPawn::ClearDoorHold()
+{
+	DoorHoldStart = -1.0;
+	if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
+	{
+		Ui->SetDoorHoldProgress(0.f);
+	}
+}
+
+void AMwWalkPawn::TickDoorHold(APlayerController* PC, const AMwGameMode* Mode)
+{
+	UCharacterMovementComponent* MoveComp = GetCharacterMovement();
+	// The raw key state, read every frame, unlocks the latch after a real release - also after a same-map travel.
+	const bool bWDown = PC && PC->IsInputKeyDown(EKeys::W);
+	if (bDoorHoldLatched)
+	{
+		if (!bWDown)
+		{
+			bDoorHoldLatched = false;
+		}
+		return;
+	}
+	// A contact or a forward Move action older than the frame before this one is stale; a loss of ground, aim,
+	// UI input or ignored move input resets the hold instead of accumulating it.
+	const bool bEligible =
+		DoorHoldDoor.IsValid() && !DoorHoldDoor->bSwing &&
+		DoorState.Target.Door == DoorHoldDoor &&
+		Mode && Mode->IsSceneReady() &&
+		MoveComp && MoveComp->IsMovingOnGround() &&
+		!MwUiBlocksGameInput(GetWorld()) &&
+		!IsMoveInputIgnored() &&
+		bWDown &&
+		GFrameCounter - DoorHoldContactFrame <= 1 &&
+		GFrameCounter - DoorHoldMoveFrame <= 1;
+	if (!bEligible)
+	{
+		if (DoorHoldStart >= 0.0)
+		{
+			ClearDoorHold();
+		}
+		return;
+	}
+	const double Now = FPlatformTime::Seconds();
+	if (DoorHoldStart < 0.0)
+	{
+		DoorHoldStart = Now;
+	}
+	const double Elapsed = Now - DoorHoldStart;
+	if (Elapsed >= DoorHoldSeconds)
+	{
+		// Latched until W is released; Activate() runs the same player and script rules as Space.
+		bDoorHoldLatched = true;
+		ClearDoorHold();
+		if (FParse::Param(FCommandLine::Get(), TEXT("MWDoorHoldProbe")))
+		{
+			UE_LOG(LogMw, Display, TEXT("door hold activated elapsed=%.3f"), Elapsed);
+		}
+		Activate();
+		return;
+	}
+	if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
+	{
+		Ui->SetDoorHoldProgress(static_cast<float>(FMath::Clamp(Elapsed / DoorHoldSeconds, 0.0, 1.0)));
+	}
 }
 
 void AMwWalkPawn::OnJumped_Implementation()
@@ -392,6 +500,11 @@ void AMwWalkPawn::Move(const FInputActionValue& Value)
 		return;
 	}
 	const FVector2D V = Value.Get<FVector2D>();
+	// -MWDoorHold: the frame of the last forward Move action, for diagonal movement and repeat safety.
+	if (DoorHoldEnabled())
+	{
+		DoorHoldMoveFrame = V.X > 0.5 ? GFrameCounter : 0;
+	}
 	FRotator Rot = GetControlRotation();
 	// Swimming goes where the camera looks, up and down too, as in the original; walking stays on the ground.
 	const UCharacterMovementComponent* MoveComp = GetCharacterMovement();
@@ -466,6 +579,12 @@ void AMwWalkPawn::SwimDownInput()
 
 void AMwWalkPawn::Activate()
 {
+	// Space cancels any in-flight auto hold; while W is down the latch keeps a new one from starting.
+	if (DoorHoldEnabled())
+	{
+		bDoorHoldLatched = true;
+		ClearDoorHold();
+	}
 	// Space activates what the pawn looks at: an item, a container, an activator, a door (Game/MwActivate.h).
 	FString Message;
 	MwActivate(GetWorld(), DoorState.Target, Message);
@@ -604,11 +723,64 @@ void AMwWalkPawn::ResetMovementAfterTravel()
 	// A same-map teleport keeps this pawn. The old floor is no longer a valid recovery position.
 	LastStableLocation = GetActorLocation();
 	bStepLocationSet = false;
+	DoorHoldDoor.Reset();
+	DoorHoldContactFrame = 0;
+	DoorHoldMoveFrame = 0;
+	if (DoorHoldEnabled())
+	{
+		ClearDoorHold();
+	}
 	if (UCharacterMovementComponent* Move = GetCharacterMovement())
 	{
 		Move->StopMovementImmediately();
 		Move->SetMovementMode(MOVE_Falling);
 	}
+}
+
+bool AMwWalkPawn::GroundAfterDoorArrival()
+{
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	if (!Move)
+	{
+		return false;
+	}
+	Move->StopMovementImmediately();
+	Move->SetMovementMode(MOVE_Falling);
+	const FVector Start = GetActorLocation();
+	const float Radius = GetCapsuleComponent()->GetScaledCapsuleRadius();
+	// The restored collision is queried with a world-down sweep of 200 cm at the actual capsule radius.
+	FFindFloorResult Floor;
+	Move->ComputeFloorDist(Start, 200.0f, 200.0f, Floor, Radius);
+	if (!Floor.IsWalkableFloor() || Floor.HitResult.bStartPenetrating)
+	{
+		return false;
+	}
+	const double Gap = Floor.GetDistanceToFloor();
+	if (!FMath::IsFinite(Gap) || Gap < 0.0)
+	{
+		return false;
+	}
+	// The correction must not shift the pawn into swimming water (MwWalkRules, the actual capsule height).
+	const double NewZ = Start.Z - (Gap - 2.15);
+	if (WaterLevelZ.IsSet() && MwWalkRules::StartsSwimming(NewZ, WaterLevelZ.GetValue(), CapsuleHalfHeightCm))
+	{
+		return false;
+	}
+	// Move the capsule vertically, preserving XY, with a sweep; the result is checked with a fresh FindFloor.
+	FHitResult Hit;
+	SetActorLocation(FVector(Start.X, Start.Y, NewZ), true, &Hit, ETeleportType::TeleportPhysics);
+	FFindFloorResult Fresh;
+	Move->FindFloor(GetActorLocation(), Fresh, false);
+	if (!Fresh.IsWalkableFloor() || Fresh.HitResult.bStartPenetrating)
+	{
+		// Rejected: the destination position stays unchanged.
+		SetActorLocation(Start, false, nullptr, ETeleportType::TeleportPhysics);
+		return false;
+	}
+	Move->SetMovementMode(MOVE_Walking);
+	LastStableLocation = GetActorLocation();
+	bStepLocationSet = false;
+	return true;
 }
 
 double AMwWalkPawn::EyeAboveCentreCm()

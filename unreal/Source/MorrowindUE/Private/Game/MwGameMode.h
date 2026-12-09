@@ -9,6 +9,7 @@
 #include "MwGameMode.generated.h"
 
 class AMwHUD;
+class AMwWalkPawn;
 class APostProcessVolume;
 
 // One game mode for both maps. Reads the scene of the cache and picks the start: the travel target of the game
@@ -30,7 +31,7 @@ public:
 	bool IsSceneReady() const { return bSceneReady; }
 	bool IsOneWorldEnabled() const;
 	bool BeginOneWorldInterior(const FMwTravelTarget& Destination);
-	bool IsEnteringOneWorldInterior() const { return OneWorldEntry.IsSet() || OneWorldRevealAt > 0.0; }
+	bool IsEnteringOneWorldInterior() const { return OneWorldEntry.IsSet() || OneWorldRevealAt > 0.0 || bOneWorldLanding; }
 	bool IsOneWorldInterior() const { return bOneWorldInterior; }
 	// False until StartPlay has read the scene; GetScene() is empty until then.
 	bool HasScene() const { return Scene.Cells.Num() > 0; }
@@ -54,6 +55,9 @@ private:
 	void PlacePawn(const FVector& Location, double Yaw);
 	// The pawn at the target's position and rotation (a travel through a door, the scene start); false without one.
 	bool PlaceAtTargetPosition(FVector WorldOffset = FVector::ZeroVector);
+	/* Runtime step 44: the grounding of a door arrival with its diagnostics. Grounds the walking pawn (the pawn's
+	   own bounded rules) and, with -MWDoorGroundProbe on, logs the floor before and after under ProbeLabel. */
+	void GroundDoorArrival(const TCHAR* ProbeLabel, AMwWalkPawn* Walk);
 	void Fail(const FString& Text);
 	AMwHUD* Hud() const;
 
@@ -61,6 +65,8 @@ private:
 	FMwTravelTarget Target;
 	TOptional<FMwTravelTarget> OneWorldEntry;
 	double OneWorldRevealAt = 0.0;
+	// A OneWorld interior or exterior placement waits one tick of MOVE_None before the grounding.
+	bool bOneWorldLanding = false;
 	bool bOneWorldInterior = false;
 	void TickOneWorldEntry();
 	bool bOneWorldBuildPending = false;

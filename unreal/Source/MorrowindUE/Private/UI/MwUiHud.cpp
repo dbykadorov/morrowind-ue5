@@ -13,6 +13,7 @@
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/SOverlay.h"
+#include "Widgets/SLeafWidget.h"
 #include "Engine/Texture2D.h"
 #include "Data/MwDataFiles.h"
 #include "MwLog.h"
@@ -89,7 +90,84 @@ namespace
 		// The texture belongs to UMwUiAssets, which is rooted; the weak pointer keeps the paint safe anyway.
 		TWeakObjectPtr<UTexture2D> Texture;
 	};
+
 }
+
+/* The door hold ring: a 38x38 widget centred on the crosshair (the 32 px target leaves 3 px of margin on
+	   every side). A muted dark ring shows the whole circle; a warm gold arc of about 2 px draws the progress,
+	   starting at 12 o'clock and growing clockwise. The fraction is clamped to 0..1; at 0 nothing is drawn and
+	   the widget is collapsed by its owner. */
+	class SMwDoorHoldRing : public SLeafWidget
+	{
+	public:
+		SLATE_BEGIN_ARGS(SMwDoorHoldRing) {}
+		SLATE_END_ARGS()
+
+		void Construct(const FArguments&)
+		{
+			// The ring is over the crosshair and the label; it must never take the mouse.
+			SetVisibility(EVisibility::SelfHitTestInvisible);
+		}
+
+		void SetProgress(float Fraction)
+		{
+			const float Clamped = FMath::Clamp(Fraction, 0.0f, 1.0f);
+			if (!FMath::IsNearlyEqual(Clamped, Progress))
+			{
+				Progress = Clamped;
+				// The arc changed: repaint the ring.
+				Invalidate(EInvalidateWidgetReason::Paint);
+			}
+		}
+
+		float GetProgress() const { return Progress; }
+
+		virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(38.0, 38.0); }
+
+		virtual int32 OnPaint(const FPaintArgs&, const FGeometry& AllottedGeometry, const FSlateRect&,
+			FSlateWindowElementList& OutDrawElements, int32 LayerId, const FWidgetStyle&, bool) const override
+		{
+			if (Progress <= 0.0f)
+			{
+				return LayerId;
+			}
+			const FVector2f Size = AllottedGeometry.GetLocalSize();
+			const FVector2f Center(Size.X * 0.5f, Size.Y * 0.5f);
+			const float Radius = FMath::Min(Size.X, Size.Y) * 0.5f - 1.0f;
+			if (Radius <= 0.0f)
+			{
+				return LayerId;
+			}
+
+			// The muted dark ring of the whole circle, about 2 px wide.
+			TArray<FVector2f> Circle;
+			Circle.Reserve(49);
+			for (int32 I = 0; I <= 48; ++I)
+			{
+				const float Angle = static_cast<float>(I) / 48.0f * 2.0f * PI;
+				Circle.Add(FVector2f(Center.X + FMath::Cos(Angle) * Radius, Center.Y + FMath::Sin(Angle) * Radius));
+			}
+			FSlateDrawElement::MakeLines(OutDrawElements, LayerId, AllottedGeometry.ToPaintGeometry(),
+				Circle, ESlateDrawEffect::None, FLinearColor(0.12f, 0.1f, 0.08f, 0.75f), true, 2.0f);
+
+			// The warm gold arc of the progress: from 12 o'clock (angle -90 degrees) clockwise, the way the
+			// screen's y axis grows down.
+			const int32 Steps = FMath::Max(2, static_cast<int32>(FMath::RoundToInt(Progress * 48.0f)));
+			TArray<FVector2f> Arc;
+			Arc.Reserve(Steps + 1);
+			for (int32 I = 0; I <= Steps; ++I)
+			{
+				const float Angle = -PI * 0.5f + static_cast<float>(I) / 48.0f * 2.0f * PI;
+				Arc.Add(FVector2f(Center.X + FMath::Cos(Angle) * Radius, Center.Y + FMath::Sin(Angle) * Radius));
+			}
+			FSlateDrawElement::MakeLines(OutDrawElements, LayerId + 1, AllottedGeometry.ToPaintGeometry(),
+				Arc, ESlateDrawEffect::None, FLinearColor(0.85f, 0.68f, 0.3f), true, 2.0f);
+			return LayerId + 2;
+		}
+
+	private:
+		float Progress = 0.0f;
+	};
 
 double MwMessageLifetimeSeconds() { return 4.0; }
 double MwMessageFadeSeconds() { return 1.0; }
@@ -155,6 +233,15 @@ void SMwHudLayer::Construct(const FArguments& InArgs)
 				const FSlateBrush* Brush = Shared.IsValid() ? Shared->Image(TEXT("target")) : nullptr;
 				return FMwUiTheme::Drawable(Brush) ? Brush : nullptr;
 			})
+		]
+		/* The door hold ring, centred on the crosshair: it is over the 32 px target and under the windows, and
+		   it is collapsed while the fraction is 0. */
+		+ SOverlay::Slot()
+			.HAlign(HAlign_Center)
+			.VAlign(VAlign_Center)
+		[
+			SAssignNew(DoorRing, SMwDoorHoldRing)
+			.Visibility(EVisibility::Collapsed)
 		]
 		// The label of what the player looks at, under the crosshair, in the font of the game.
 		+ SOverlay::Slot()
@@ -248,6 +335,23 @@ void SMwHudLayer::SetLookLabel(const FString& Text, bool bOwned)
 	}
 	LookLabel->SetAlignment(EMwTextAlign::Center);
 	LookBox->SetContent(LookLabel.ToSharedRef());
+}
+
+void SMwHudLayer::SetDoorHoldProgress(float Fraction)
+{
+	const float Clamped = FMath::Clamp(Fraction, 0.0f, 1.0f);
+	if (FMath::IsNearlyEqual(Clamped, DoorHold))
+	{
+		return;
+	}
+	DoorHold = Clamped;
+	if (!DoorRing.IsValid())
+	{
+		return;
+	}
+	DoorRing->SetProgress(DoorHold);
+	// The ring is collapsed at zero and drawn over the crosshair while the hold runs.
+	DoorRing->SetVisibility(DoorHold > 0.0f ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed);
 }
 
 void SMwHudLayer::AddMessage(const FString& Text)

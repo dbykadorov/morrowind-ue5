@@ -10,6 +10,7 @@
 #include "Components/LightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
 #include "EngineUtils.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PawnMovementComponent.h"
 #include "WaterBodyOceanActor.h"
 #include "WaterZoneActor.h"
@@ -524,6 +525,25 @@ void AMwGameMode::TickOneWorldEntry()
 	UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
 	APlayerController* PC = World->GetFirstPlayerController();
 	UMwCellStreamer* Streamer = World->GetSubsystem<UMwCellStreamer>();
+	if (bOneWorldLanding)
+	{
+		/* The tick after the placement: the restored collision can be queried. Ground the pawn before the fade and
+		   the loading dismissal; an absent, inaccessible or underwater floor keeps the existing Falling/swimming
+		   behaviour. */
+		bOneWorldLanding = false;
+		if (AMwWalkPawn* Walk = PC ? Cast<AMwWalkPawn>(PC->GetPawn()) : nullptr)
+		{
+			GroundDoorArrival(Target.Kind == EMwCellKind::Interior ? TEXT("interior door ground probe") : TEXT("door ground probe"), Walk);
+		}
+		OneWorldRevealAt = FPlatformTime::Seconds() + OneWorldRevealSeconds;
+		if (PC && PC->PlayerCameraManager)
+		{
+			PC->PlayerCameraManager->StartCameraFade(1.0f, 0.0f, OneWorldRevealSeconds, FLinearColor::Black, false, false);
+		}
+		Ui->HideLoading(false);
+		SetActorTickEnabled(true);
+		return;
+	}
 	if (OneWorldEntry.IsSet())
 	{
 		UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
@@ -599,6 +619,27 @@ void AMwGameMode::TickOneWorldEntry()
 		}
 		TrimOneWorldInteriorCacheForPressure();
 		bSceneReady = false;
+		/* The common landing point: a walking pawn placed at a target position waits one tick of MOVE_None before
+		   the grounding - the restored collision is not queryable in the tick of the placement. The loading screen
+		   stays up and the input stays ignored until the next tick grounds the pawn before the fade. A start
+		   without a position is not grounded. */
+		if (AMwWalkPawn* Walk = PC ? Cast<AMwWalkPawn>(PC->GetPawn()) : nullptr)
+		{
+			if (Target.PosMw.IsSet())
+			{
+				if (UCharacterMovementComponent* Move = Walk->GetCharacterMovement())
+				{
+					Move->SetMovementMode(MOVE_None);
+				}
+				bOneWorldLanding = true;
+			}
+		}
+		if (bOneWorldLanding)
+		{
+			// The landing tick: the loading screen stays up; TickOneWorldEntry grounds the pawn on the next tick.
+			SetActorTickEnabled(true);
+			return;
+		}
 		OneWorldRevealAt = FPlatformTime::Seconds() + OneWorldRevealSeconds;
 		if (PC && PC->PlayerCameraManager)
 		{
@@ -736,6 +777,40 @@ bool AMwGameMode::PlaceAtTargetPosition(FVector WorldOffset)
 	return true;
 }
 
+/* Runtime step 44: the grounding of a door arrival with its diagnostics. The floor is measured before and after
+   the grounding when -MWDoorGroundProbe is on; the grounding itself keeps the pawn's own rules (bounded sweep,
+   water check, fresh FindFloor). */
+void AMwGameMode::GroundDoorArrival(const TCHAR* ProbeLabel, AMwWalkPawn* Walk)
+{
+	if (!Walk)
+	{
+		return;
+	}
+	const bool bProbe = FParse::Param(FCommandLine::Get(), TEXT("MWDoorGroundProbe"));
+	UCharacterMovementComponent* Move = Walk->GetCharacterMovement();
+	const float Radius = Walk->GetCapsuleComponent()->GetScaledCapsuleRadius();
+	const double StartZ = Walk->GetActorLocation().Z;
+	bool bInitialFloor = false;
+	double InitialGap = 0.0;
+	if (bProbe && Move)
+	{
+		FFindFloorResult Initial;
+		Move->ComputeFloorDist(Walk->GetActorLocation(), 200.0f, 200.0f, Initial, Radius);
+		bInitialFloor = Initial.IsWalkableFloor();
+		InitialGap = Initial.GetDistanceToFloor();
+	}
+	Walk->GroundAfterDoorArrival();
+	if (bProbe && Move)
+	{
+		// The final gap is measured from the adjusted actual position.
+		FFindFloorResult Floor;
+		Move->ComputeFloorDist(Walk->GetActorLocation(), 200.0f, 200.0f, Floor, Radius);
+		UE_LOG(LogMw, Display, TEXT("%s: floor=%d gap_cm=%.2f falling=%d start_z_cm=%.2f end_z_cm=%.2f initial_floor=%d initial_gap_cm=%.2f"),
+			ProbeLabel, Floor.IsWalkableFloor(), Floor.GetDistanceToFloor(), Move->IsFalling(), StartZ,
+			Walk->GetActorLocation().Z, bInitialFloor, InitialGap);
+	}
+}
+
 void AMwGameMode::FinishExterior()
 {
 	// The island: the nearest mw.Light.MaxShadowed lights shadow, as before runtime step 16. An interior of the
@@ -809,12 +884,21 @@ void AMwGameMode::FinishExterior()
 		PlacePawn(MwPawnStartExterior(Target.Grid, LandTop), MwCoords::PlayerYaw(0.0));
 	}
 	// Set water level for walking pawn
+	// Runtime step 44: on a door arrival the pawn is grounded immediately - the collision of the built cells is
+	// queryable at this point. The transient marker is consumed once; the grounding helper keeps its own
+	// no-floor/water fallback.
+	const bool bDoorArrival = Target.bDoorArrival;
+	Target.bDoorArrival = false;
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
 	{
 		if (AMwWalkPawn* Walk = Cast<AMwWalkPawn>(PC->GetPawn()))
 		{
 			TOptional<double> Z = MwWaterLevelZ(false, TOptional<double>());
 			Walk->SetWaterLevelZ(Z);
+			if (bDoorArrival)
+			{
+				GroundDoorArrival(TEXT("map door ground probe"), Walk);
+			}
 		}
 	}
 	GetWorld()->GetSubsystem<UMwCellStreamer>()->SetFollowPawn(true);
@@ -863,6 +947,11 @@ void AMwGameMode::FinishInterior()
 		PlacePawn(MwPawnStartInterior(Bounds), MwCoords::PlayerYaw(0.0));
 	}
 	// Set water level for walking pawn
+	// Runtime step 44: on a door arrival the pawn is grounded immediately - the collision of the built cell is
+	// queryable at this point. The transient marker is consumed once; the grounding helper keeps its own
+	// no-floor/water fallback. A OneWorld interior entry is not an OpenLevel arrival: it grounds on the next tick.
+	const bool bDoorArrival = Target.bDoorArrival;
+	Target.bDoorArrival = false;
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
 	{
 		if (AMwWalkPawn* Walk = Cast<AMwWalkPawn>(PC->GetPawn()))
@@ -871,6 +960,10 @@ void AMwGameMode::FinishInterior()
 			if (bOneWorldInterior)
 			{
 				Walk->ResetMovementAfterTravel();
+			}
+			if (bDoorArrival)
+			{
+				GroundDoorArrival(TEXT("interior door ground probe"), Walk);
 			}
 		}
 	}

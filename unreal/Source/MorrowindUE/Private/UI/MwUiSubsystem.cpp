@@ -346,6 +346,20 @@ FString UMwUiSubsystem::LookLabel() const
 	return Hud.IsValid() ? Hud->LookText() : FString();
 }
 
+void UMwUiSubsystem::SetDoorHoldProgress(float Fraction)
+{
+	if (!Hud.IsValid())
+	{
+		return;
+	}
+	Hud->SetDoorHoldProgress(Fraction);
+}
+
+float UMwUiSubsystem::DoorHoldProgress() const
+{
+	return Hud.IsValid() ? Hud->DoorHoldProgress() : 0.0f;
+}
+
 void UMwUiSubsystem::ShowLoading(const FString& Text)
 {
 	if (!EnsureRoot() || Loading.IsValid())

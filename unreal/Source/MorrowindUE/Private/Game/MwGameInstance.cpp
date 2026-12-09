@@ -341,6 +341,8 @@ void UMwGameInstance::Travel(UWorld* World, const FMwTravelTarget& Target, bool 
 		return;
 	}
 	Pending = Target;
+	// Runtime step 44: overwrite the flag on every ordinary travel, so a copied target cannot carry it by accident.
+	Pending->bDoorArrival = bThroughDoor && Target.PosMw.IsSet();
 	UGameplayStatics::OpenLevel(World, FName(*Map));
 	/* Runtime step 39 S4b: the map that just went leaves its materials, textures and meshes unreachable. The engine
    only runs a reachability pass every GTimeBetweenPurgingPendingKillObjects seconds (60.0 in UE 5.8,

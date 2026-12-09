@@ -11341,3 +11341,105 @@ static FAutoConsoleCommandWithWorldAndArgs GMwDoorTiming(
 			}));
 		}, TEXT("mw.door_timing"), 1800, MwAfterArg(Args));
 	}));
+
+
+static FAutoConsoleCommandWithWorldAndArgs GMwDoorHoldProbe(
+	TEXT("mw.door_hold_probe"),
+	TEXT("mw.door_hold_probe [space|release|hold] [quit]: test the walking input at Arrille's back door"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		const FString Probe = Args.IsEmpty() ? TEXT("hold") : Args[0];
+		const bool bQuit = Args.Contains(TEXT("quit"));
+		MwWhenWorldReady([Probe, bQuit](UWorld* InitialWorld)
+		{
+			struct FState
+			{
+				int32 Frames = 0;
+				double Pressed = 0.0;
+				double Contact = 0.0;
+				double Released = 0.0;
+				double StartX = 0.0;
+				bool bSawProgress = false;
+				bool bShot = false;
+			};
+			const TSharedRef<FState> State = MakeShared<FState>();
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([State, Probe, bQuit](float)
+			{
+				UWorld* World = GameWorld();
+				AMwGameMode* Mode = World ? World->GetAuthGameMode<AMwGameMode>() : nullptr;
+				APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+				AMwWalkPawn* Pawn = PC ? Cast<AMwWalkPawn>(PC->GetPawn()) : nullptr;
+				auto Finish = [&](const TCHAR* Error)
+				{
+					TalkInputKey(EKeys::W, false);
+					TalkInputKey(EKeys::SpaceBar, false);
+					if (Error) { UE_LOG(LogMw, Error, TEXT("door_hold_probe: FAIL %s"), Error); }
+					else { UE_LOG(LogMw, Display, TEXT("door_hold_probe: PASS %s"), *Probe); }
+					if (bQuit) { FPlatformMisc::RequestExitWithStatus(Error != nullptr, Error ? 1 : 0); }
+					return false;
+				};
+				FState& S = *State;
+				if (++S.Frames > 480) { return Finish(TEXT("timeout")); }
+				if (!Mode || !Pawn || !Mode->IsSceneReady()) { return true; }
+				const double Now = FPlatformTime::Seconds();
+				const UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
+				const float Progress = Ui ? Ui->DoorHoldProgress() : 0.0f;
+				S.bSawProgress |= Progress > 0.0f;
+				if (S.Frames == 1)
+				{
+					// The back door's exterior return point, east of its leaf. Coordinates are from its DODT.
+					FVector At = MwCoords::ToUePosition(FVector(-11670.0, -70101.546875, 316.3467));
+					At.Z += Pawn->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 2.0;
+					Pawn->SetActorLocation(At, false, nullptr, ETeleportType::TeleportPhysics);
+					PC->SetControlRotation(FRotator(0.0, 180.0, 0.0));
+					S.StartX = At.X;
+					return true;
+				}
+				if (S.Frames < 15) { return true; }
+				if (!S.Pressed)
+				{
+					const UMwDoorComponent* Door = MwTraceDoor(World, Pawn->GetPawnViewLocation(), -FVector::ForwardVector, Pawn);
+					if (!Door || Door->bSwing || !Door->Door.Cell.Contains(TEXT("Tradehouse"))) { return Finish(TEXT("wrong starting aim")); }
+					TalkInputKey(Probe == TEXT("space") ? EKeys::SpaceBar : EKeys::W, true);
+					S.Pressed = Now;
+					return true;
+				}
+				if (Probe == TEXT("space")) { TalkInputKey(EKeys::SpaceBar, false); }
+				if (Mode->CellTarget().Kind == EMwCellKind::Interior)
+				{
+					if (!Mode->CellTarget().Name.Contains(TEXT("Tradehouse"))) { return Finish(TEXT("wrong destination")); }
+					if (Probe == TEXT("release")) { return Finish(TEXT("transition after release")); }
+					if (Probe == TEXT("hold") && (!S.Contact || Now - S.Contact < 0.25 || !S.bSawProgress)) { return Finish(TEXT("early transition or no ring")); }
+					if (Progress > 0.0f) { return Finish(TEXT("ring survived transition")); }
+					return Finish(nullptr);
+				}
+				if (!S.Contact && S.StartX - Pawn->GetActorLocation().X > 15.0 && Pawn->GetVelocity().Size2D() < 4.0)
+				{
+					S.Contact = Now;
+					UE_LOG(LogMw, Display, TEXT("door_hold_probe: contact"));
+				}
+				if (Probe == TEXT("release") && !S.Released && Progress >= 0.30f)
+				{
+					TalkInputKey(EKeys::W, false);
+					S.Released = Now;
+				}
+				if (Probe == TEXT("hold") && !S.bShot && Progress >= 0.40f)
+				{
+					const FString Folder = FMwCachePaths::FromCommandLine(FCommandLine::Get()).Root / TEXT("reports/door-hold");
+					IFileManager::Get().MakeDirectory(*Folder, true);
+					if (!FParse::Param(FCommandLine::Get(), TEXT("MWDoorHoldProbeNoShot")))
+					{
+						FScreenshotRequest::RequestScreenshot(Folder / TEXT("hold-ring.png"), true, false);
+					}
+					S.bShot = true;
+					UE_LOG(LogMw, Display, TEXT("door_hold_probe: ring progress=%.3f"), Progress);
+				}
+				if (S.Released && Now - S.Released >= 0.7)
+				{
+					return Finish(S.bSawProgress && Progress == 0.0f ? nullptr : TEXT("ring did not show and clear on release"));
+				}
+				if (Now - S.Pressed >= 4.0) { return Finish(TEXT("no expected transition")); }
+				return true;
+			}));
+		}, TEXT("mw.door_hold_probe"), 1800, 10);
+	}));

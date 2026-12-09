@@ -25,6 +25,9 @@ struct FMwTravelTarget
 	FIntPoint Grid = FIntPoint::ZeroValue;
 	TOptional<FVector> PosMw;
 	TOptional<FVector> RotDeg;
+	// Runtime step 44: transient flag, set by UMwGameInstance::Travel for a travel through a door to a target with a
+	// position; never saved or configured, overwritten on every ordinary travel.
+	bool bDoorArrival = false;
 };
 
 // A target by name or grid ("x,y", "x y"); Kind None if the scene has no such cell.
