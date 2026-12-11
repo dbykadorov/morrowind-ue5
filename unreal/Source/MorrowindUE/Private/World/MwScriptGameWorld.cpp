@@ -8,9 +8,15 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "GameFramework/Actor.h"
 #include "MwLog.h"
+#include "World/MwCell.h"
 #include "World/MwScriptProfile.h"
 #include "World/MwSound.h"
 #include "World/MwWorldState.h"
+#include "Engine/GameInstance.h"
+#include "Engine/World.h"
+#include "Misc/Parse.h"
+#include "Misc/CommandLine.h"
+#include "World/MwWorldSubsystem.h"
 
 /* The frame world of step 25 portion 3: MwScriptFrame::IFrameWorld over the game. The clock, the menu mode
    and the active cells come from UMwWorldSubsystem, which reads them from the pawn, the ring of cells and the
@@ -153,6 +159,19 @@ void FMwScriptWorld::BeginFrame(const FMwFrameClock& Clock, const TArray<FMwScri
 		Ref->StartPos = Desc.bHasStart ? Desc.StartPosMw : Desc.PosMw;
 		Ref->StartRot = Desc.bHasStart ? Desc.StartRotMw : Desc.RotMw;
 		Ref->bDisabled = State.IsDisabled(Desc.BaseId);
+		/* The combat death of the reference (runtime combat): UMwWorldState::ConsumeActorCombatDeath keys its
+		   pending notification by the cell key, the reference number and the base id. The cell key is the one the
+		   colliders and the state use - the interior file inside (AMwCell::CellKey), "x,y" outside - which is not
+		   always the interior name the frame index uses, so the owner cell is asked when it is one. */
+		Ref->CombatRefNum = Desc.RefNum;
+		if (const AMwCell* Cell = Cast<AMwCell>(Desc.Owner.Get()))
+		{
+			Ref->CombatCellKey = Cell->CellKey();
+		}
+		else
+		{
+			Ref->CombatCellKey = Desc.CellKey;
+		}
 		// RefData::mLocals: the locals the SCPT declares, and the values that reference wrote before
 		// (UMwWorldState keeps them per reference id since step 23).
 		Ref->Instance = MakeInstance(Desc.BaseId, DeclaredFor(Desc.Script), Desc.Script);
@@ -223,6 +242,63 @@ MwScriptFrame::FFrameReport FMwScriptWorld::RunFrame(int32 MaxSteps)
 	return Report;
 }
 
+void FMwScriptWorld::RunPlayerEquipmentScripts(MwScriptFrame::FFrameReport& Report)
+{
+	/* The equipment scripts of the gear the player owns (runtime step 45, -MWCombatPilot). OpenMW runs the
+	   `onpcequip` of an item script when the item enters or leaves the inventory; the equip and unequip itself
+	   sets the script local (UMwWorldState::SetOnPcEquip), and this runs the script body over the player so the
+	   gear's own effects happen. The ids are not hardcoded: the snapshot is the player's store, the script is
+	   the SCPT the load order maps the item id to (FMwContent::Scripts), and the slice is limited to the scripts
+	   that declare `onpcequip`.
+
+	   The snapshot matters: a script of one item may take or drop another (RemoveItem, AddItem), and the run of
+	   a script must not walk a store it is writing. An id a previous script of this loop removed is skipped. */
+	TArray<FString> Possessed;
+	for (const UMwWorldState::FSlot& Slot : State.Slots())
+	{
+		if (Slot.Count > 0)
+		{
+			Possessed.Add(Slot.Id);
+		}
+	}
+	for (const FString& Id : Possessed)
+	{
+		// Still possessed: a script earlier in this loop may have taken the last stack.
+		if (State.Count(Id) <= 0)
+		{
+			continue;
+		}
+		const FString* ScriptName = Content.Scripts.Find(Id.ToLower());
+		if (ScriptName == nullptr)
+		{
+			continue;
+		}
+		const TMap<FString, TCHAR>* Declared = DeclaredFor(*ScriptName);
+		if (Declared == nullptr || !Declared->Contains(TEXT("onpcequip")))
+		{
+			// Not a gear script: this slice runs the equipment scripts only.
+			continue;
+		}
+		/* The instance keeps the locals the state already holds for that id - the `onpcequip` value the equip
+		   wrote, and anything the script left before - exactly as MakeInstance does for a reference. The run is
+		   on this live frame world, so MenuMode and the player attributes answer as they do in a frame. */
+		MwScriptRunner::FScriptInstance Instance = MakeInstance(Id, Declared, *ScriptName);
+		const MwScriptFrame::FScriptRun Run = MwScriptFrame::RunScript(*this, *ScriptName, Instance, Id);
+		CommitLocals(Id, Instance, true);
+		// The run joins the report of the frame the way the frame loop merges its own runs.
+		Report.Local.Add(Run);
+		Report.Steps += Run.Steps;
+		for (const TPair<FString, int32>& Pair : Run.Unsupported)
+		{
+			Report.Unsupported.FindOrAdd(Pair.Key) += Pair.Value;
+		}
+		for (const FString& Cause : Run.Errors)
+		{
+			Report.Errors.Add(Cause);
+		}
+	}
+}
+
 void FMwScriptWorld::AddStartup()
 {
 	/* GlobalScripts::addStartup (mwscript_globalscripts.cpp:200-215): `main` always, then every SSCR record of
@@ -281,6 +357,41 @@ bool FMwScriptWorld::ActivateByScript(const FString& RefName)
 	return Ref == nullptr ? false : Ref->ActivateByScript();
 }
 
+bool FMwScriptWorld::ConsumeActorDeath(const MwScriptFrame::FFrameRef& Ref)
+{
+	// OpOnDeath (mwscript_statsextensions.cpp): the pending combat death of the reference, read and cleared -
+	// true exactly once per killing hit, false afterwards. The state holds the notification per cell key, the
+	// reference number and the base id.
+	return State.ConsumeActorCombatDeath(Ref.CombatCellKey, Ref.CombatRefNum, Ref.BaseId);
+}
+
+bool FMwScriptWorld::ConsumeActorHit(const MwScriptFrame::FFrameRef& Ref, const FString& WeaponId)
+{
+	// OpHitOnMe (mwscript_statsextensions.cpp): the last-hit item of the reference, read and cleared - true
+	// exactly once per hit of the weapon, false afterwards. The state holds the item per cell key, the
+	// reference number and the base id.
+	return State.ConsumeActorCombatHit(Ref.CombatCellKey, Ref.CombatRefNum, Ref.BaseId, WeaponId);
+}
+
+bool FMwScriptWorld::PlacedActorStat(const MwScriptFrame::FFrameRef& Ref, const FString& Stat, EMwStatOp Op,
+									 float Input, float& Out)
+{
+	// Runtime combat: the stat of one placed reference, over the stats UMwWorldState::ScriptPlacedActorStat
+	// keeps per cell key, reference number and base id - the very numbers the combat hit wrote, so a local
+	// script of a hit actor (health, protection) observes the real hit.
+	return State.ScriptPlacedActorStat(Content, Ref.CombatCellKey, Ref.CombatRefNum, Ref.BaseId, Stat, Op,
+										Input, Out);
+}
+
+bool FMwScriptWorld::PlayActorGroup(const FString& Ref, const FString& Group)
+{
+	static const bool bPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	UGameInstance* Instance = State.GetGameInstance();
+	UWorld* World = Instance ? Instance->GetWorld() : nullptr;
+	const UMwWorldSubsystem* Loader = World ? World->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+	return bPilot && Loader && Loader->PlayScriptActorGroup(Ref, Group);
+}
+
 void FMwScriptWorld::ActivateRequested(const FString& Ref)
 {
 	/* The `Activate` of a script (OpActivate, mwscript_miscextensions.cpp:276-288). OpenMW runs the action of
@@ -288,6 +399,37 @@ void FMwScriptWorld::ActivateRequested(const FString& Ref)
 	   it after the frame, because the action of Game/MwActivate.cpp destroys components and opens windows, which
 	   must not happen while the interpreter walks the body. */
 	PendingActivate.Add(Ref.ToLower());
+}
+
+void FMwScriptWorld::ForceGreetingRequested(const FString& Ref)
+{
+	/* `ForceGreeting` (OpForceGreeting, mwscript_aiextensions.cpp): OpenMW's greeting runs inside the
+	   interpreter; the game opens it after the frame, through the same dialogue the player's activation opens,
+	   because a conversation window must not open while the interpreter walks the body. */
+	const FString Key = Ref.ToLower();
+	if (!Key.IsEmpty())
+	{
+		PendingForceGreetings.AddUnique(Key);
+	}
+}
+
+TArray<FString> FMwScriptWorld::TakePendingForceGreetings()
+{
+	TArray<FString> Out = MoveTemp(PendingForceGreetings);
+	PendingForceGreetings.Reset();
+	return Out;
+}
+
+void FMwScriptWorld::RequeueForceGreetings(const TArray<FString>& Refs)
+{
+	for (const FString& Ref : Refs)
+	{
+		const FString Key = Ref.ToLower();
+		if (!Key.IsEmpty())
+		{
+			PendingForceGreetings.AddUnique(Key);
+		}
+	}
 }
 
 TArray<FString> FMwScriptWorld::TakePendingActivations()
@@ -359,12 +501,13 @@ bool FMwScriptWorld::SlotOf(const FString& Name, int32& OutSlot) const
 	return false;
 }
 
-bool FMwScriptWorld::DistanceFrom(const FString& Ref, const FString& Other, double& OutDistance) const
+bool FMwScriptWorld::DistanceFrom(const FString& Ref, const FString& Other, double& OutDistance, const MwScriptFrame::FFrameRef* PlacedRef) const
 {
 	/* OpGetDistance: OpenMW subtracts the half extents of the two collision boxes; the model has none, so this
 	   is the plain distance of the two positions, in Morrowind units ("player" is the player). */
-	FVector Here, There;
-	if (!PositionOf(Ref, Here) || !PositionOf(Other, There))
+	FVector Here = PlacedRef ? PlacedRef->Pos : FVector::ZeroVector;
+	FVector There;
+	if ((!PlacedRef && !PositionOf(Ref, Here)) || !PositionOf(Other, There))
 	{
 		return false;
 	}

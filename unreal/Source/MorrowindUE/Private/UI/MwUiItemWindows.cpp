@@ -7,6 +7,8 @@
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "Game/MwGameInstance.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "MwLog.h"
 #include "UI/MwUiSubsystem.h"
 #include "UI/MwUiTheme.h"
@@ -416,6 +418,33 @@ void FMwUiItemWindows::OnInventoryCellClicked(const FString& Id)
 		if (Owner && Owner->OpenBookWindow(Id, nullptr))
 		{
 			return;
+		}
+		// Runtime step 45: -MWCombatPilot only, an inventory click equips or unequips the item; the book above
+		// and the container and barter paths keep their own behavior.
+		static const bool bCombatPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+		if (bCombatPilot)
+		{
+			const FMwContent* C = Content();
+			if (C != nullptr && State->TogglePlayerEquipment(*C, Id))
+			{
+				// The name of the record for the message, its id when no record names it.
+				MwTooltip::FRecord Record;
+				FString Name = Id;
+				if (MwTooltip::RecordFor(Id, *C, Record))
+				{
+					Name = MwTooltip::NameOf(Record);
+				}
+				const bool bNowEquipped = State->IsPlayerItemEquipped(Id);
+				UE_LOG(LogMw, Display, TEXT("mw inventory: %s '%s'"),
+					bNowEquipped ? TEXT("Equipped") : TEXT("Unequipped"), *Id);
+				if (Owner)
+				{
+					Owner->ShowMessage(FString::Printf(TEXT("%s: %s"),
+						bNowEquipped ? TEXT("Equipped") : TEXT("Unequipped"), *Name));
+				}
+				Refresh();
+				return;
+			}
 		}
 		// There is nothing to move it to: no equipment yet (spec 2 of the step 22 design) and no discard.
 		UE_LOG(LogMw, Display, TEXT("mw inventory: '%s' clicked with no container open"), *Id);

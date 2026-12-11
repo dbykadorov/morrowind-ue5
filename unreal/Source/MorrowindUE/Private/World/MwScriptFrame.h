@@ -50,6 +50,12 @@ namespace MwScriptFrame
 		bool bActivationBuffered = false;
 		// The locals of its script (RefData::mLocals), made once and kept between the frames.
 		MwScriptRunner::FScriptInstance Instance;
+		/* The combat death of the reference (runtime combat): the number the loader gave the reference in its
+		   cell and the key of that cell, which UMwWorldState::ConsumeActorCombatDeath keys its pending death
+		   notification by. The cell key is the interior file inside (AMwCell::CellKey), not the interior name:
+		   the colliders and the state record are keyed by the file. */
+		uint32 CombatRefNum = 0;
+		FString CombatCellKey;
 
 		// RefData::activate (266-277): with suppression on the activation goes to the script.
 		bool Activate();
@@ -107,7 +113,7 @@ namespace MwScriptFrame
 		virtual void ApplySetAngle(FFrameRef& Ref, int32 Axis, double Angle) { Ref.Rot[Axis] = Angle; }
 		/* The distance of two references, the player for "player" (OpGetDistance). False when the world does
 		   not know one of them - the caller writes `unknown_reference`. */
-		virtual bool DistanceFrom(const FString& Ref, const FString& Other, double& OutDistance) const = 0;
+		virtual bool DistanceFrom(const FString& Ref, const FString& Other, double& OutDistance, const FFrameRef* PlacedRef) const = 0;
 
 		// -- the sounds of a reference (step 12's system, seen from a script)
 
@@ -134,6 +140,30 @@ namespace MwScriptFrame
 		   world that can really open the door or take the item overrides this and runs the action of its own
 		   activation code. The frame tests and the model of portion 2 leave it empty. */
 		virtual void ActivateRequested(const FString& Ref) {}
+
+		/* `ForceGreeting` (OpForceGreeting, mwscript_aiextensions.cpp): the actor the script runs on greets the
+		   player. The model has no AI packages and no greeting of its own, so the default does nothing; the game
+		   world queues the reference and the loader opens the greeting after the frame. */
+		virtual void ForceGreetingRequested(const FString& Ref) {}
+
+		/* `OnDeath` (OpOnDeath, mwscript_statsextensions.cpp): the pending combat death of the reference, read
+		   and cleared - true exactly once per killing hit, false afterwards. The game world forwards this to
+		   UMwWorldState::ConsumeActorCombatDeath; a world without combat deaths leaves it false. */
+		virtual bool ConsumeActorDeath(const FFrameRef& Ref) { return false; }
+		virtual bool PlayActorGroup(const FString& Ref, const FString& Group) { return false; }
+
+		/* `HitOnMe` (OpHitOnMe, mwscript_statsextensions.cpp): true exactly once per hit of the weapon named in
+		   the argument - the last-hit item of the reference, read and cleared. The game world forwards this to
+		   UMwWorldState::ConsumeActorCombatHit; a world without combat leaves it false. */
+		virtual bool ConsumeActorHit(const FFrameRef& Ref, const FString& WeaponId) { return false; }
+
+		/* The stat of one placed reference (runtime combat): GetHealth, SetStrength, ModCurrentFatigue... over
+		   the stats the combat of the game keeps for that very reference - the cell key, the reference number
+		   and the base id of `Ref` - so a local script of a hit actor reads and changes what the hit changed.
+		   The game world forwards this to UMwWorldState::ScriptPlacedActorStat; a world without per-reference
+		   stats answers false and the interpreter falls back to the World-level GetActorStat / ChangeActorStat. */
+		virtual bool PlacedActorStat(const FFrameRef& Ref, const FString& Stat, EMwStatOp Op, float Input,
+									 float& Out) { return false; }
 
 		// -- the global scripts (MWScript::GlobalScripts)
 
@@ -195,8 +225,12 @@ namespace MwScriptFrame
 	/* One instance for one frame: from the start of the body to its end or to `return`. `Instance` is the
 	   locals of the reference or of the global script; it is filled in when it has not been made yet, and the
 	   values the script wrote stay in it. */
+	/* `SelfFrameRef` is the frame reference the script runs on, when the run is a local script of a reference:
+	   `OnDeath` reads the pending combat death of that very reference, not of whatever name resolves to. Null
+	   for a global script and for the result-script runs, which have no frame reference. */
 	FScriptRun RunScript(IFrameWorld& World, const FString& Name, MwScriptRunner::FScriptInstance& Instance,
-						 const FString& SelfRef, int32 MaxSteps = MwScriptRunner::DefaultMaxSteps);
+						 const FString& SelfRef, int32 MaxSteps = MwScriptRunner::DefaultMaxSteps,
+						 const FFrameRef* SelfFrameRef = nullptr);
 
 	/* The scripts of one frame: the global scripts in the order of OpenMW's map, then the local scripts of
 	   the references of the active cells. A global script whose run fails is not run again - ScriptManager::run

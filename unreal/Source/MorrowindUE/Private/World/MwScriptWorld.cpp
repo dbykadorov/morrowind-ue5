@@ -2,14 +2,25 @@
 
 #include "World/MwScriptWorld.h"
 
+#include "Containers/Ticker.h"
+#include "Game/MwGameMode.h"
 #include "MwLog.h"
 #include "Data/MwContent.h"
+#include "Data/MwLeveled.h"
 #include "Data/MwTooltip.h"
 #include "World/MwCell.h"
 #include "World/MwScriptProfile.h"
 #include "World/MwWorldState.h"
 #include "World/MwWorldSubsystem.h"
 #include "UI/MwUiSubsystem.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Data/MwCoords.h"
+#include "Engine/GameInstance.h"
+#include "Engine/World.h"
+#include "Game/MwDoorLook.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "World/MwActorColliderComponent.h"
 
 /* The instructions of OpenMW over the state of the game: mwscript_containerextensions.cpp,
    mwscript_dialogueextensions.cpp and mwscript_statsextensions.cpp, each named where its rule is used. The
@@ -270,6 +281,334 @@ bool FMwScriptWorld::GetActorStat(const FString& Ref, const FString& Stat, EMwSt
 	return MwStats::ScriptStat(Content, Stats, Stat, Op, 0.f, Out);
 }
 
+bool FMwScriptWorld::BeginPlayerFollow(const FString& Ref, const FString& Destination, const FVector& PositionMw)
+{
+	static const bool bCombatPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	UGameInstance* Instance = State.GetGameInstance();
+	UWorld* World = Instance ? Instance->GetWorld() : nullptr;
+	const UMwWorldSubsystem* Loader = World ? World->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+	FMwLookTarget Look;
+	if (!bCombatPilot || !Loader || !Loader->LookTargetOfBase(Ref, Look))
+	{
+		return false;
+	}
+	const UMwActorColliderComponent* Actor = Look.Actor.Get();
+	const AMwCell* Cell = Actor ? Cast<AMwCell>(Actor->GetOwner()) : nullptr;
+	const USkeletalMeshComponent* Visual = Actor ? Actor->Visual.Get() : nullptr;
+	if (!Actor || Actor->bCreature || !Cell || !Visual || !Content.Npcs.Contains(Actor->BaseId))
+	{
+		return false;
+	}
+	FMwActorFollow Follow;
+	Follow.OriginCell = Actor->CellKey;
+	Follow.CurrentCell = Actor->CellKey;
+	Follow.BaseId = Actor->BaseId;
+	Follow.RefNum = Actor->RefNum;
+	Follow.CurrentPosMw = MwCoords::ToMwPosition(Visual->GetComponentLocation() - Cell->PlacementOffset);
+	Follow.CurrentYawMw = MwCoords::ToMwRotation(Visual->GetComponentQuat()).Z;
+	Follow.DestinationCell = Destination;
+	Follow.DestinationPosMw = PositionMw;
+	for (const FMwActorFollow& Existing : State.ActorFollowRecords())
+	{
+		if (Existing.RefNum == Follow.RefNum && Existing.BaseId == Follow.BaseId
+			&& Existing.CurrentCell.Equals(Follow.CurrentCell, ESearchCase::IgnoreCase))
+		{
+			Follow.OriginCell = Existing.OriginCell;
+			Follow.RefScale = Existing.RefScale;
+			break;
+		}
+	}
+	return State.SetActorFollow(Follow);
+}
+
+bool FMwScriptWorld::PositionReferenceInCell(const FString& Ref, const FString& Cell, const FVector& PositionMw,
+											 double YawMw)
+{
+	static const bool bCombatPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	if (!bCombatPilot)
+	{
+		return false;
+	}
+	if (!FMath::IsFinite(PositionMw.X) || !FMath::IsFinite(PositionMw.Y) || !FMath::IsFinite(PositionMw.Z)
+		|| !FMath::IsFinite(YawMw))
+	{
+		return false;
+	}
+	UMwGameInstance* Instance = Cast<UMwGameInstance>(State.GetGameInstance());
+	UWorld* World = Instance ? Instance->GetWorld() : nullptr;
+	AMwGameMode* Mode = World ? Cast<AMwGameMode>(World->GetAuthGameMode()) : nullptr;
+	if (!Instance || !World || !Mode || !Mode->HasScene())
+	{
+		return false;
+	}
+	if (Cell.IsEmpty())
+	{
+		return false;
+	}
+	FMwTravelTarget Target = MwTravelTargetFor(Mode->GetScene().Index, Cell);
+	if (Target.Kind == EMwCellKind::None)
+	{
+		return false;
+	}
+	if (IsPlayer(Ref))
+	{
+		Target.PosMw = PositionMw;
+		Target.RotDeg = FVector(0.0, 0.0, YawMw);
+
+		/* Coalesce: a second PositionCell for the same world while one is pending overwrites the target, and
+		   the one ticker already scheduled carries the last command. A different world (or one that already
+		   fired) gets a travel of its own. */
+		if (PendingPositionCell.IsValid() && !PendingPositionCell->bFired
+			&& PendingPositionCell->World.Get() == World)
+		{
+			PendingPositionCell->Target = MoveTemp(Target);
+			return true;
+		}
+		TSharedPtr<FPendingPositionCell> Pending = MakeShared<FPendingPositionCell>();
+		Pending->Target = MoveTemp(Target);
+		Pending->World = World;
+		PendingPositionCell = Pending;
+		const TWeakObjectPtr<UMwGameInstance> WeakInstance(Instance);
+		const TWeakObjectPtr<UWorld> WeakWorld(World);
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+			[WeakInstance, WeakWorld, Pending](float)
+			{
+				Pending->bFired = true;
+				UMwGameInstance* GameInstance = WeakInstance.Get();
+				UWorld* GameWorld = WeakWorld.Get();
+				if (!GameInstance || !GameWorld || GameInstance->GetWorld() != GameWorld)
+				{
+					// The world or the instance is gone or has changed: the travel is skipped, not retried.
+					return false;
+				}
+				// A normal travel, not a door one: no physical door claim, the pawn is placed at the target.
+				GameInstance->Travel(GameWorld, Pending->Target, false);
+				return false;
+			}));
+		return true;
+	}
+
+	/* The physical key of the target: the interior file inside, the "x,y" grid key of the island cell outside.
+	   An empty key (a cell the scene does not know) is refused before anything else. */
+	const UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
+	const FString PhysicalKey = Target.Kind == EMwCellKind::Interior
+		? Target.File
+		: MwLeveled::CellKey(Target.Grid);
+	if (PhysicalKey.IsEmpty())
+	{
+		return false;
+	}
+
+	/* The reference resolves to a built collider the same way BeginPlayerFollow and CommandActorCombat walk it
+	   (UMwWorldSubsystem::LookTargetOfBase over the loaded cells). An actor that stands in the target cell is
+	   the same-cell case below; an actor in another cell, or no actor at all, is the cross-cell case. */
+	FMwLookTarget Look;
+	UMwActorColliderComponent* Actor = nullptr;
+	if (Loader != nullptr && Loader->LookTargetOfBase(Ref, Look))
+	{
+		Actor = Look.Actor.Get();
+	}
+
+	/* An already-loaded actor (person or creature) standing in the target cell, placed in place: the collider
+	   must carry its Visual and its owning cell, and the physical key of the target has to equal the CellKey
+	   the collider carries, case insensitively. This is the direct existing move. */
+	if (Actor != nullptr && PhysicalKey.Equals(Actor->CellKey, ESearchCase::IgnoreCase))
+	{
+		USkeletalMeshComponent* Visual = Actor->Visual.Get();
+		const AMwCell* CellActor = Cast<AMwCell>(Actor->GetOwner());
+		if (!Visual || !CellActor)
+		{
+			return false;
+		}
+
+		/* Persist the position before moving: the follow record of the actor, upserted by its origin cell and
+		   reference number. The origin cell comes from an existing matching relocation record when there is one,
+		   and from the physical cell key otherwise; the destination is the cell the script named and the
+		   position it asked for. bFollowing is false - the actor is placed, not sent on a travel. */
+		FMwActorFollow Follow;
+		Follow.OriginCell = PhysicalKey;
+		Follow.CurrentCell = Actor->CellKey;
+		Follow.BaseId = Actor->BaseId;
+		Follow.RefNum = Actor->RefNum;
+		const FVector OldVisualLoc = Visual->GetComponentLocation();
+		Follow.CurrentPosMw = PositionMw;
+		Follow.CurrentYawMw = YawMw;
+		Follow.DestinationCell = Cell;
+		Follow.DestinationPosMw = PositionMw;
+		Follow.bFollowing = false;
+		for (const FMwActorFollow& Existing : State.ActorFollowRecords())
+		{
+			if (Existing.RefNum == Follow.RefNum && Existing.BaseId == Follow.BaseId
+				&& Existing.CurrentCell.Equals(Follow.CurrentCell, ESearchCase::IgnoreCase))
+			{
+				Follow.OriginCell = Existing.OriginCell;
+				Follow.RefScale = Existing.RefScale;
+				break;
+			}
+		}
+		if (!State.SetActorFollow(Follow))
+		{
+			return false;
+		}
+
+		/* Move: the Visual to the Morrowind position turned into the cell's space, the collider translated by
+		   the same world delta so the box keeps its size and orientation. No sweep - the script sets the exact
+		   position - and TeleportPhysics so the movement does not push anything out of the way. */
+		const FVector NewVisualLoc = MwCoords::ToUePosition(PositionMw) + CellActor->PlacementOffset;
+		Visual->SetWorldLocationAndRotation(NewVisualLoc, MwCoords::ToUeRotation(FVector(0.0, 0.0, YawMw)),
+			false, nullptr, ETeleportType::TeleportPhysics);
+		Actor->AddWorldOffset(NewVisualLoc - OldVisualLoc, false, nullptr, ETeleportType::TeleportPhysics);
+
+		UE_LOG(LogMw, Display,
+			TEXT("script: positioncell placed %s %u of %s at %s (%.0f, %.0f, %.0f) yaw %.1f"),
+			Actor->bCreature ? TEXT("creature") : TEXT("npc"), Actor->RefNum, *Actor->BaseId, *Cell,
+			PositionMw.X, PositionMw.Y, PositionMw.Z, YawMw);
+		return true;
+	}
+
+	/* Cross-cell or not loaded yet: only a person the load order knows (Content.Npcs) can be moved this way -
+	   a creature or an unknown reference stays where it stands. */
+	const FString RefKey = Ref.ToLower();
+	if (!Content.Npcs.Contains(RefKey))
+	{
+		return false;
+	}
+
+	/* The stable origin of the follow record, resolved in order:
+	   (a) the loaded actor of this reference standing in another cell - its own CellKey/RefNum/BaseId, the
+	       origin cell and scale of an existing exact relocation (CurrentCell+RefNum+BaseId) when there is one,
+	       and the original scale of the cell document (MwContentRefOf) otherwise;
+	   (b) no body, but exactly one follow record already names this base id - that stable identity;
+	   (c) no body and no record - the unique non-deleted reference of this base id in the load order, with its
+	       physical cell key, FRMR number and scale. An ambiguous or missing original is refused, never the
+	       first arbitrary duplicate. */
+	FMwActorFollow Follow;
+	Follow.BaseId = RefKey;
+	if (Actor != nullptr)
+	{
+		// (a) the loaded actor stands in another cell.
+		Follow.OriginCell = Actor->CellKey;
+		Follow.RefNum = Actor->RefNum;
+		bool bFromRecord = false;
+		for (const FMwActorFollow& Existing : State.ActorFollowRecords())
+		{
+			if (Existing.RefNum == Actor->RefNum && Existing.BaseId.Equals(Actor->BaseId, ESearchCase::IgnoreCase)
+				&& Existing.CurrentCell.Equals(Actor->CellKey, ESearchCase::IgnoreCase))
+			{
+				Follow.OriginCell = Existing.OriginCell;
+				Follow.RefScale = Existing.RefScale;
+				bFromRecord = true;
+				break;
+			}
+		}
+		if (!bFromRecord)
+		{
+			if (const FMwEsmRef* Original = MwContentRefOf(Content, Actor->CellKey, Actor->RefNum))
+			{
+				Follow.RefScale = static_cast<float>(Original->Scale);
+			}
+		}
+	}
+	else
+	{
+		// (b) exactly one follow record names this base id.
+		const FMwActorFollow* Match = nullptr;
+		int32 Matches = 0;
+		for (const FMwActorFollow& Existing : State.ActorFollowRecords())
+		{
+			if (Existing.BaseId.Equals(RefKey, ESearchCase::IgnoreCase))
+			{
+				++Matches;
+				Match = &Existing;
+			}
+		}
+		if (Matches > 1)
+		{
+			// Ambiguous: more than one record names this base id, none is the stable origin.
+			return false;
+		}
+		if (Matches == 1)
+		{
+			Follow.OriginCell = Match->OriginCell;
+			Follow.RefNum = Match->RefNum;
+			Follow.RefScale = Match->RefScale;
+		}
+		else
+		{
+			// (c) the unique non-deleted reference of this base id in the load order.
+			const FMwContentRef* Found = nullptr;
+			FString OriginPhysical;
+			int32 ContentMatches = 0;
+			for (const TPair<FString, FMwContentCell>& Pair : Content.Interiors)
+			{
+				for (const FMwContentRef& Entry : Pair.Value.Refs)
+				{
+					if (!Entry.Ref.bDeleted && Entry.Ref.BaseId.Equals(RefKey, ESearchCase::IgnoreCase))
+					{
+						++ContentMatches;
+						Found = &Entry;
+						OriginPhysical = Mode->GetScene().Index.InteriorFiles.FindRef(Pair.Key);
+					}
+				}
+			}
+			for (const TPair<FIntPoint, FMwContentCell>& Pair : Content.Exteriors)
+			{
+				for (const FMwContentRef& Entry : Pair.Value.Refs)
+				{
+					if (!Entry.Ref.bDeleted && Entry.Ref.BaseId.Equals(RefKey, ESearchCase::IgnoreCase))
+					{
+						++ContentMatches;
+						Found = &Entry;
+						OriginPhysical = MwLeveled::CellKey(Pair.Key);
+					}
+				}
+			}
+			if (ContentMatches != 1 || Found == nullptr || OriginPhysical.IsEmpty())
+			{
+				// No original, or the same base id stands in more than one cell: refused.
+				return false;
+			}
+			Follow.OriginCell = OriginPhysical;
+			Follow.RefNum = Found->RefNum;
+			Follow.RefScale = static_cast<float>(Found->Ref.Scale);
+		}
+	}
+
+	/* Commit the relocation: the record stands in the target's physical key now, at the position the script
+	   asked for, facing the yaw it asked for; the destination is the cell the script named and the same
+	   position. bFollowing is false - the actor is placed, not sent on a travel - and the reference scale is
+	   the one the origin resolution kept. */
+	Follow.CurrentCell = PhysicalKey;
+	Follow.CurrentPosMw = PositionMw;
+	Follow.CurrentYawMw = YawMw;
+	Follow.DestinationCell = Cell;
+	Follow.DestinationPosMw = PositionMw;
+	Follow.bFollowing = false;
+	if (!State.SetActorFollow(Follow))
+	{
+		return false;
+	}
+
+	/* The old paired body goes with the record when this exact source was loaded: the skeletal visual and the
+	   collider box of this reference, and nothing else - the same technique the door travel uses, and only
+	   after the state upsert. The cell loader suppresses the old source and the destination builds the
+	   relocated bFollowing=false NPC. */
+	if (Actor != nullptr)
+	{
+		if (USkeletalMeshComponent* OldVisual = Actor->Visual.Get())
+		{
+			OldVisual->DestroyComponent();
+		}
+		Actor->DestroyComponent();
+	}
+
+	UE_LOG(LogMw, Display,
+		TEXT("script: positioncell moved npc %u of %s from %s to %s (%.0f, %.0f, %.0f) yaw %.1f"),
+		Follow.RefNum, *Follow.BaseId, *Follow.OriginCell, *PhysicalKey,
+		PositionMw.X, PositionMw.Y, PositionMw.Z, YawMw);
+	return true;
+}
+
 bool FMwScriptWorld::ShowRestMenu()
 {
 	UGameInstance* Instance = State.GetGameInstance();
@@ -279,6 +618,20 @@ bool FMwScriptWorld::ShowRestMenu()
 		return false;
 	}
 	Ui->OpenRestWindow(true);
+	return true;
+}
+
+bool FMwScriptWorld::SetPlayerControlsLocked(bool bLocked)
+{
+	/* Runtime step 45: DisablePlayerControls / EnablePlayerControls lock the real player input, gated on
+	   -MWCombatPilot like the rest of the runtime combat; the game instance carries the lock itself. */
+	static const bool bCombatPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	UMwGameInstance* Instance = bCombatPilot ? Cast<UMwGameInstance>(State.GetGameInstance()) : nullptr;
+	if (Instance == nullptr)
+	{
+		return false;
+	}
+	Instance->SetScriptPlayerControlsLocked(bLocked);
 	return true;
 }
 
@@ -312,6 +665,273 @@ bool FMwScriptWorld::ChangeActorStat(const FString& Ref, const FString& Stat, EM
 	Note(TEXT("stat"), { MwScriptRunner::Field(TEXT("ref"), Ref.ToLower()), MwScriptRunner::Field(TEXT("stat"), Stat),
 		MwScriptRunner::Field(TEXT("value"), MwScriptRunner::FValue(static_cast<double>(Value))) });
 	return true;
+}
+
+// ------------------------------------------------------------------ the known spells (runtime step 45)
+
+void FMwScriptWorld::BaseSpells(const FString& Ref, TArray<FString>& Out) const
+{
+	const FString Key = Ref.ToLower();
+	if (IsPlayer(Ref))
+	{
+		const FMwPlayer& Character = State.Player();
+		if (const FMwEsmRace* Race = Content.Races.Find(Character.Race.ToLower()))
+		{
+			Out.Append(Race->Spells);
+		}
+		if (const FMwEsmBirthsign* Sign = Content.Birthsigns.Find(Character.Birthsign.ToLower()))
+		{
+			Out.Append(Sign->Spells);
+		}
+		return;
+	}
+	if (const FMwEsmNpc* Npc = Content.Npcs.Find(Key))
+	{
+		if (const FMwEsmRace* Race = Content.Races.Find(Npc->Race.ToLower()))
+		{
+			Out.Append(Race->Spells);
+		}
+		Out.Append(Npc->Spells);
+		return;
+	}
+	if (const FMwEsmCreature* Creature = Content.Creatures.Find(Key))
+	{
+		Out.Append(Creature->Spells);
+	}
+}
+
+bool FMwScriptWorld::ChangeKnownSpell(const FString& Ref, const FString& SpellId, bool bAdd)
+{
+	const FString Key = SpellId.ToLower();
+	if (Key.IsEmpty() || !Content.Spells.Contains(Key))
+	{
+		// The membership rule of OpenMW: only a SPEL record of the load order can be granted or removed.
+		return false;
+	}
+	if (IsPlayer(Ref))
+	{
+		FMwActorStats& Stats = State.MutablePlayerStats(&Content);
+		if (bAdd)
+		{
+			Stats.RemovedSpells.RemoveSingle(Key);
+			Stats.GrantedSpells.AddUnique(Key);
+		}
+		else
+		{
+			Stats.GrantedSpells.RemoveSingle(Key);
+			Stats.RemovedSpells.AddUnique(Key);
+		}
+	}
+	else
+	{
+		FMwActorStats Stats;
+		if (!State.ActorStats(Content, Ref, Stats))
+		{
+			return false;
+		}
+		if (bAdd)
+		{
+			Stats.RemovedSpells.RemoveSingle(Key);
+			Stats.GrantedSpells.AddUnique(Key);
+		}
+		else
+		{
+			Stats.GrantedSpells.RemoveSingle(Key);
+			Stats.RemovedSpells.AddUnique(Key);
+		}
+		State.SetActorStats(Ref, Stats);
+	}
+	return true;
+}
+
+bool FMwScriptWorld::CommandActorCombat(const FString& Ref, const FString& Op, int32 Amount)
+{
+	/* Runtime combat: the script slice of the generic runtime combat, gated on -MWCombatPilot like the
+	   follow and travel commands. The reference is resolved to the loaded component the same way
+	   BeginPlayerFollow resolves it - UMwWorldSubsystem::LookTargetOfBase over the loaded cells - so an
+	   unknown or unloaded reference (or the player, which has no placed component) leaves the name
+	   unsupported. SetFight clamps the percentage to 0..100; ModFight adds to the current override, which
+	   is the per-ref ScriptFight when a script set one and the AIDT Fight of the NPC_ or CREATURE_ record
+	   while it is still -1; StartCombat and StopCombat write the int8 combat override 1 and -1. */
+	static const bool bCombatPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	if (!bCombatPilot)
+	{
+		return false;
+	}
+	UGameInstance* Instance = State.GetGameInstance();
+	UWorld* World = Instance ? Instance->GetWorld() : nullptr;
+	const UMwWorldSubsystem* Loader = World ? World->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+	FMwLookTarget Look;
+	if (!Loader || !Loader->LookTargetOfBase(Ref, Look))
+	{
+		return false;
+	}
+	const UMwActorColliderComponent* Actor = Look.Actor.Get();
+	if (!Actor || Actor->RefNum == 0 || Actor->BaseId.IsEmpty())
+	{
+		return false;
+	}
+	TOptional<int8> Fight;
+	TOptional<int8> Combat;
+	if (Op == TEXT("setfight"))
+	{
+		Fight = static_cast<int8>(FMath::Clamp<int32>(Amount, 0, 100));
+	}
+	else if (Op == TEXT("modfight"))
+	{
+		FMwActorStats Stats;
+		if (!State.ActorCombatStats(Content, Actor->CellKey, Actor->RefNum, Actor->BaseId, Stats))
+		{
+			return false;
+		}
+		int32 Current = Stats.ScriptFight;
+		if (Current == -1)
+		{
+			// No script override yet: the natural fight value of the base record (AIDT mFight).
+			const FString Key = Actor->BaseId.ToLower();
+			if (const FMwEsmNpc* Npc = Content.Npcs.Find(Key))
+			{
+				Current = Npc->Fight;
+			}
+			else if (const FMwEsmCreature* Creature = Content.Creatures.Find(Key))
+			{
+				Current = Creature->Fight;
+			}
+			else
+			{
+				return false;
+			}
+		}
+		Fight = static_cast<int8>(FMath::Clamp<int32>(Current + Amount, 0, 100));
+	}
+	else if (Op == TEXT("startcombat"))
+	{
+		Combat = 1;
+	}
+	else if (Op == TEXT("stopcombat"))
+	{
+		Combat = -1;
+	}
+	else
+	{
+		return false;
+	}
+	return State.SetPlacedActorCombatAi(Content, Actor->CellKey, Actor->RefNum, Actor->BaseId, Fight, Combat);
+}
+
+bool FMwScriptWorld::GetKnownSpell(const FString& Ref, const FString& SpellId, bool& bOut) const
+{
+	const FString Key = SpellId.ToLower();
+	bOut = false;
+	if (Key.IsEmpty() || !Content.Spells.Contains(Key))
+	{
+		// An empty or unknown spell id is known to nobody; the real world answers 0 for it.
+		return true;
+	}
+	/* The runtime lists first: removed wins, then granted. The player reads the cache only when it is built -
+	   GetKnownSpell never forces a rebuild of the player stats - and a person or a creature reads the changed
+	   stats of the state, which is the only place the two lists live outside the records. */
+	const FMwActorStats* Stats = nullptr;
+	if (IsPlayer(Ref))
+	{
+		if (State.HasPlayerStats())
+		{
+			Stats = &State.CachedStats();
+		}
+	}
+	else if (const FMwActorStats* Changed = State.ChangedActorStats().Find(Ref.ToLower()))
+	{
+		Stats = Changed;
+	}
+	if (Stats != nullptr)
+	{
+		for (const FString& Id : Stats->RemovedSpells)
+		{
+			if (Id.ToLower() == Key)
+			{
+				return true;
+			}
+		}
+		for (const FString& Id : Stats->GrantedSpells)
+		{
+			if (Id.ToLower() == Key)
+			{
+				bOut = true;
+				return true;
+			}
+		}
+	}
+	// The base lists of the records: a legacy save without the runtime lists still sees them.
+	TArray<FString> Base;
+	BaseSpells(Ref, Base);
+	for (const FString& Id : Base)
+	{
+		if (Id.ToLower() == Key)
+		{
+			bOut = true;
+			return true;
+		}
+	}
+	return true;
+}
+
+void FMwScriptWorld::FillPlayerDiseases(MwDialogue::FPlayer& Out) const
+{
+	/* The effective known spell list of the player: the base spells of the records (race and birthsign),
+	   then the cached GrantedSpells of the runtime lists. RemovedSpells are not walked here - every id goes
+	   through GetKnownSpell, which lets a removal win over a grant and a base spell. */
+	TArray<FString> Spells;
+	BaseSpells(TEXT("player"), Spells);
+	if (State.HasPlayerStats())
+	{
+		for (const FString& Id : State.CachedStats().GrantedSpells)
+		{
+			Spells.Add(Id);
+		}
+	}
+	bool bCommon = false;
+	bool bBlight = false;
+	bool bCorprus = false;
+	for (const FString& Id : Spells)
+	{
+		bool bKnown = false;
+		GetKnownSpell(TEXT("player"), Id, bKnown);
+		if (!bKnown)
+		{
+			continue;
+		}
+		// Only a SPEL record of the load order counts; an id no record defines is nobody's disease.
+		const FMwEsmSpell* Spell = Content.Spells.Find(Id.ToLower());
+		if (Spell == nullptr)
+		{
+			continue;
+		}
+		// ESM::Spells::SpellType: 1 ST_Ability, 2 ST_Blight, 3 ST_Disease, 4 ST_Curse.
+		if (Spell->Type == 3)
+		{
+			bCommon = true;
+		}
+		if (Spell->Type == 2)
+		{
+			bBlight = true;
+		}
+		// Corprus (ESM::MagicEffect::Corprus, 132) in a constant spell of one of the four passive types:
+		// the disease the Temple quests ask about, no active timed or cast spell mechanics yet.
+		if (Spell->Type >= 1 && Spell->Type <= 4)
+		{
+			for (const FMwEsmEffect& Effect : Spell->Effects)
+			{
+				if (Effect.Effect == 132)
+				{
+					bCorprus = true;
+					break;
+				}
+			}
+		}
+	}
+	Out.bCommonDisease = bCommon;
+	Out.bBlightDisease = bBlight;
+	Out.bCorprus = bCorprus;
 }
 
 int32 FMwScriptWorld::GetDisposition(const FString& Ref) const

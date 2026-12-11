@@ -12,6 +12,7 @@
 #include "Data/MwLeveled.h"
 #include "Data/MwPlayer.h"
 #include "Data/MwSaveFormat.h"
+#include "Data/MwScript.h"
 #include "Dom/JsonObject.h"
 #include "Engine/GameInstance.h"
 #include "Misc/AutomationTest.h"
@@ -890,5 +891,362 @@ bool FMwSaveTradeTest::RunTest(const FString& Parameters)
 	}
 	TestEqual(TEXT("format 3 has no merchants"), Old.World.Merchants.Num(), 0);
 	TestEqual(TEXT("an unknown merchant has the record gold"), Loaded->MerchantGold(Content, TEXT("nobody")), 0);
+	return true;
+}
+
+// ------------------------------------------------------------------ the combat health of one reference
+
+/* The first slice of the generic runtime combat: the damage of one placed reference, kept per reference under the
+   reserved "combat|" key of the changed stats table, and the death count of the base id it bumps. The per-ref
+   record is the only thing written: the base record of SetActorStats keeps its health, and a copy of the same
+   record that combat never touched still reads the base health. The save of roadmap stage 9 writes the changed
+   stats table verbatim, so the per-ref records and the death count come back through Capture/FromJson/Apply. */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMwSaveActorCombatTest, "MorrowindUE.Save.ActorCombat", MW_TEST_FLAGS)
+bool FMwSaveActorCombatTest::RunTest(const FString& Parameters)
+{
+	UGameInstance* Instance = NewObject<UGameInstance>(GetTransientPackage());
+	UMwWorldState* State = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	UMwWorldState* Loaded = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	if (!TestNotNull(TEXT("the world state"), State) || !TestNotNull(TEXT("the second world state"), Loaded))
+	{
+		return false;
+	}
+	MwDialogue::FStore Store = MwSaveTest::MakeStore();
+	FMwContent Content;
+	Content.Files = { TEXT("Morrowind.esm") };
+	FMwEnvironment Environment;
+	FMwScriptWorld FrameWorld(*State, Content, &Store);
+
+	// A new weapon replaces the occupied hand and leaves the old weapon in the pack.
+	FMwEsmItem FirstWeapon;
+	FirstWeapon.Id = TEXT("test_weapon_a");
+	FirstWeapon.Record = TEXT("WEAP");
+	Content.Items.Add(FirstWeapon.Id, FirstWeapon);
+	FMwEsmItem SecondWeapon = FirstWeapon;
+	SecondWeapon.Id = TEXT("test_weapon_b");
+	Content.Items.Add(SecondWeapon.Id, SecondWeapon);
+	State->Give(FirstWeapon.Id, 1);
+	State->Give(SecondWeapon.Id, 1);
+	TestTrue(TEXT("equip first weapon"), State->TogglePlayerEquipment(Content, FirstWeapon.Id));
+	TestTrue(TEXT("replace the first weapon"), State->TogglePlayerEquipment(Content, SecondWeapon.Id));
+	TestFalse(TEXT("displaced weapon is unequipped"), State->IsPlayerItemEquipped(FirstWeapon.Id));
+	TestTrue(TEXT("replacement weapon is equipped"), State->IsPlayerItemEquipped(SecondWeapon.Id));
+	TestEqual(TEXT("displaced weapon remains in the pack"), State->Count(FirstWeapon.Id), 1);
+
+	// The synthetic base record of "target": 30 of 30 health.
+	FMwActorStats Base;
+	Base.Health.Base = 30.f;
+	Base.Health.Current = 30.f;
+	State->SetActorStats(TEXT("target"), Base);
+
+	// The synthetic item record and the NPCO line of the base record: the loot a dead reference keeps.
+	FMwEsmItem Loot;
+	Loot.Record = TEXT("MISC");
+	Loot.Kind = TEXT("misc");
+	Loot.Id = TEXT("test_loot");
+	Loot.Name = TEXT("Test Loot");
+	Content.Items.Add(TEXT("test_loot"), Loot);
+	FMwEsmNpc TargetNpc;
+	TargetNpc.Id = TEXT("target");
+	FMwEsmNpcItem LootLine;
+	LootLine.Id = TEXT("test_loot");
+	LootLine.Count = 2;
+	TargetNpc.Inventory.Add(LootLine);
+	Content.Npcs.Add(TEXT("target"), TargetNpc);
+
+	// A hit of 12 on reference 11 of cell "test": 18 left, not killed.
+	float Health = 0.f;
+	bool bKilled = false;
+	if (!TestTrue(TEXT("the hit on reference 11 is a real hit"),
+				  State->ApplyActorCombatDamage(Content, TEXT("test"), 11, TEXT("target"), 12.f, Health, bKilled)))
+	{
+		return false;
+	}
+	TestEqual(TEXT("the health after the hit"), Health, 18.f);
+	TestFalse(TEXT("the hit did not kill"), bKilled);
+
+	// Reference 12 of the same record: combat never touched it, so it still reads the base health.
+	FMwActorStats Untouched;
+	if (TestTrue(TEXT("reference 12 builds its stats"),
+				 State->ActorCombatStats(Content, TEXT("test"), 12, TEXT("target"), Untouched)))
+	{
+		TestEqual(TEXT("reference 12 keeps the base health"), Untouched.Health.Current, 30.f);
+	}
+
+	// Not real hits: zero and negative damage, and reference number zero.
+	TestFalse(TEXT("zero damage is refused"),
+			  State->ApplyActorCombatDamage(Content, TEXT("test"), 11, TEXT("target"), 0.f, Health, bKilled));
+	TestFalse(TEXT("negative damage is refused"),
+			  State->ApplyActorCombatDamage(Content, TEXT("test"), 11, TEXT("target"), -5.f, Health, bKilled));
+	TestFalse(TEXT("reference zero is refused"),
+			  State->ApplyActorCombatDamage(Content, TEXT("test"), 0, TEXT("target"), 12.f, Health, bKilled));
+
+	// A hit of 20 on reference 11 takes it from 18 to zero: killed, and the death count of the base id is 1.
+	if (!TestTrue(TEXT("the killing hit is a real hit"),
+				  State->ApplyActorCombatDamage(Content, TEXT("test"), 11, TEXT("target"), 20.f, Health, bKilled, TEXT("test_weapon"))))
+	{
+		return false;
+	}
+	TestEqual(TEXT("the health after the killing hit"), Health, 0.f);
+	TestTrue(TEXT("the killing hit killed"), bKilled);
+	TestEqual(TEXT("the death count of the base id"), State->NpcDeadCount(TEXT("target")), 1);
+
+	// A strike on the dead reference is not a real hit and does not bump the count.
+	TestFalse(TEXT("a hit on a corpse is refused"),
+			  State->ApplyActorCombatDamage(Content, TEXT("test"), 11, TEXT("target"), 12.f, Health, bKilled));
+	TestEqual(TEXT("the death count did not bump"), State->NpcDeadCount(TEXT("target")), 1);
+
+	// The corpse of the dead reference keeps its loot; the living reference 12 has no corpse.
+	TestFalse(TEXT("the living reference has no corpse loot"),
+			  State->OpenActorCorpse(TEXT("test"), 12, TEXT("target"), Content));
+	if (TestTrue(TEXT("the dead reference opens its corpse"),
+				 State->OpenActorCorpse(TEXT("test"), 11, TEXT("target"), Content)))
+	{
+		if (const MwItems::FContents* Corpse = State->ContainerContents(TEXT("test"), 11))
+		{
+			int32 Remaining = 0;
+			for (const MwLeveled::FInventoryEntry& Entry : Corpse->Items)
+			{
+				if (Entry.Id.Equals(TEXT("test_loot"), ESearchCase::IgnoreCase))
+				{
+					Remaining += Entry.Count;
+				}
+			}
+			TestEqual(TEXT("the corpse holds the two loot"), Remaining, 2);
+		}
+		TestTrue(TEXT("one loot goes to the player"), State->TakeFrom(TEXT("test"), 11, TEXT("test_loot"), 1));
+		if (const MwItems::FContents* Corpse = State->ContainerContents(TEXT("test"), 11))
+		{
+			int32 Remaining = 0;
+			for (const MwLeveled::FInventoryEntry& Entry : Corpse->Items)
+			{
+				if (Entry.Id.Equals(TEXT("test_loot"), ESearchCase::IgnoreCase))
+				{
+					Remaining += Entry.Count;
+				}
+			}
+			TestEqual(TEXT("the corpse keeps the other loot"), Remaining, 1);
+		}
+		TestEqual(TEXT("the player carries the loot"), State->Count(TEXT("test_loot")), 1);
+	}
+
+	// The save writes the changed stats table and the dead references verbatim: both come back.
+	const FString Text = MwSave::ToJson(MwSave::Capture(*State, Environment, &Content, &FrameWorld,
+														MwSaveTest::TestPlayer(), TEXT("s")));
+	MwSave::FSnapshot Parsed;
+	FString Error;
+	TArray<FString> Warnings;
+	if (!TestTrue(TEXT("the file reads"), MwSave::FromJson(Text, Parsed, Error, Warnings)))
+	{
+		AddError(Error);
+		return false;
+	}
+	FMwScriptWorld LoadedFrame(*Loaded, Content, &Store);
+	FMwEnvironment LoadedEnvironment;
+	if (!TestTrue(TEXT("the file applies"), MwSave::Apply(Parsed, *Loaded, LoadedEnvironment, &Store, &LoadedFrame, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	FMwActorStats Back;
+	if (TestTrue(TEXT("the loaded reference 11 builds its stats"),
+				 Loaded->ActorCombatStats(Content, TEXT("test"), 11, TEXT("target"), Back)))
+	{
+		TestEqual(TEXT("the loaded reference 11 is dead"), Back.Health.Current, 0.f);
+	}
+	if (TestTrue(TEXT("the loaded reference 12 builds its stats"),
+				 Loaded->ActorCombatStats(Content, TEXT("test"), 12, TEXT("target"), Back)))
+	{
+		TestEqual(TEXT("the loaded reference 12 keeps the base health"), Back.Health.Current, 30.f);
+	}
+	// The corpse comes back with what is left of it: the reopened corpse is the saved one, not a new roll.
+	if (TestTrue(TEXT("the loaded corpse opens again"),
+				 Loaded->OpenActorCorpse(TEXT("test"), 11, TEXT("target"), Content)))
+	{
+		if (const MwItems::FContents* Corpse = Loaded->ContainerContents(TEXT("test"), 11))
+		{
+			int32 Remaining = 0;
+			for (const MwLeveled::FInventoryEntry& Entry : Corpse->Items)
+			{
+				if (Entry.Id.Equals(TEXT("test_loot"), ESearchCase::IgnoreCase))
+				{
+					Remaining += Entry.Count;
+				}
+			}
+			TestEqual(TEXT("the reopened corpse keeps the other loot"), Remaining, 1);
+		}
+	}
+	TestEqual(TEXT("the player keeps the loot after the load"), Loaded->Count(TEXT("test_loot")), 1);
+	TestEqual(TEXT("the loaded base record keeps its health"), Loaded->ChangedActorStats().FindRef(TEXT("target")).Health.Current, 30.f);
+	TestEqual(TEXT("the loaded death count is the same 1"), Loaded->NpcDeadCount(TEXT("target")), 1);
+	TestFalse(TEXT("another reference has no pending death"), Loaded->ConsumeActorCombatDeath(TEXT("test"), 12, TEXT("target")));
+	/* The last-hit item survives the save: reference 12 was never hit, a wrong weapon does not match, and the
+	   stored "test_weapon" is consumed exactly once, case-insensitively. */
+	TestFalse(TEXT("the untouched reference has no hit item"),
+			  Loaded->ConsumeActorCombatHit(TEXT("test"), 12, TEXT("target"), TEXT("test_weapon")));
+	TestFalse(TEXT("a wrong weapon cannot consume the hit"),
+			  Loaded->ConsumeActorCombatHit(TEXT("test"), 11, TEXT("target"), TEXT("other_weapon")));
+	TestTrue(TEXT("the stored weapon is consumed case-insensitively"),
+			  Loaded->ConsumeActorCombatHit(TEXT("test"), 11, TEXT("target"), TEXT("TEST_WEAPON")));
+	TestFalse(TEXT("the consumed hit is gone"),
+			  Loaded->ConsumeActorCombatHit(TEXT("test"), 11, TEXT("target"), TEXT("test_weapon")));
+	/* The pending death survives the save and the real interpreter reads it: the result script of the
+	   reference runs twice over the same frame reference, and the local reads 1 then 0. */
+	{
+		MwScriptFrame::FFrameRef TargetRef;
+		TargetRef.BaseId = TEXT("target");
+		TargetRef.CombatRefNum = 11;
+		TargetRef.CombatCellKey = TEXT("test");
+		const MwScript::FContext Context;
+		const MwScript::FParseResult DeathScript = MwScript::Parse(TEXT("short fired\nset fired to OnDeath\n"),
+																  TEXT("death_test"), Context, false, nullptr);
+		if (TestTrue(TEXT("the result script parses"), DeathScript.Ok()))
+		{
+			MwScriptRunner::FScriptInstance DeathLocals(TEXT("death_test"));
+			DeathLocals.Declare(TCHAR('s'), TEXT("fired"));
+			MwScriptRunner::FInterpreter First(LoadedFrame, TEXT("target"), DeathLocals);
+			First.SetFrameWorld(&LoadedFrame, &TargetRef);
+			const MwScriptRunner::FReport FirstReport = First.Run(DeathScript.Body);
+			TestTrue(TEXT("the first run completes"), FirstReport.bCompleted);
+			TestEqual(TEXT("no name is unsupported in the first run"), FirstReport.Unsupported.Num(), 0);
+			TestEqual(TEXT("the first run reads the pending death"), DeathLocals.Get(TEXT("fired")).AsInt(), int64{1});
+			MwScriptRunner::FInterpreter Second(LoadedFrame, TEXT("target"), DeathLocals);
+			Second.SetFrameWorld(&LoadedFrame, &TargetRef);
+			const MwScriptRunner::FReport SecondReport = Second.Run(DeathScript.Body);
+			TestTrue(TEXT("the second run completes"), SecondReport.bCompleted);
+			TestEqual(TEXT("no name is unsupported in the second run"), SecondReport.Unsupported.Num(), 0);
+			TestEqual(TEXT("the second run reads no death"), DeathLocals.Get(TEXT("fired")).AsInt(), int64{0});
+		}
+	}
+	TestEqual(TEXT("reading the event keeps the death count"), Loaded->NpcDeadCount(TEXT("target")), 1);
+	return true;
+}
+
+// ------------------------------------------------------------------ the known spells of the player
+
+/* Runtime step 45: the real interpreter grants a SPEL record with AddSpell and reads it back with GetSpell;
+   the save writes the granted list of the player stats, and RemoveSpell over the loaded world takes it back. */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMwSaveScriptSpellbookTest, "MorrowindUE.Save.ScriptSpellbook", MW_TEST_FLAGS)
+bool FMwSaveScriptSpellbookTest::RunTest(const FString& Parameters)
+{
+	UGameInstance* Instance = NewObject<UGameInstance>(GetTransientPackage());
+	UMwWorldState* State = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	UMwWorldState* Loaded = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	if (!TestNotNull(TEXT("the world state"), State) || !TestNotNull(TEXT("the second world state"), Loaded))
+	{
+		return false;
+	}
+	MwDialogue::FStore Store = MwSaveTest::MakeStore();
+	FMwContent Content;
+	Content.Files = { TEXT("Morrowind.esm") };
+	// The synthetic SPEL record the script can grant: only a record of the load order is grantable.
+	FMwEsmSpell Spell;
+	Spell.Id = TEXT("demo_spell");
+	Spell.Name = TEXT("Demo Spell");
+	// A blight (ST_Blight) carrying Corprus (MGEF 132): the disease the Temple quests ask about.
+	Spell.Type = 2;
+	Spell.Effects.AddDefaulted_GetRef().Effect = 132;
+	Content.Spells.Add(TEXT("demo_spell"), Spell);
+	State->SetPlayerStats(FMwActorStats());
+	FMwEnvironment Environment;
+	FMwScriptWorld FrameWorld(*State, Content, &Store);
+
+	// The real parser and the real interpreter: the player grants the spell and reads it back as 1.
+	const MwScript::FContext Context;
+	const MwScript::FParseResult GrantScript = MwScript::Parse(
+		TEXT("short known\nplayer->AddSpell demo_spell\nset known to player->GetSpell demo_spell\n"),
+		TEXT("spell_test"), Context, false, nullptr);
+	if (!TestTrue(TEXT("the spell script parses"), GrantScript.Ok()))
+	{
+		return false;
+	}
+	MwScriptRunner::FScriptInstance Locals(TEXT("spell_test"));
+	Locals.Declare(TCHAR('s'), TEXT("known"));
+	MwScriptRunner::FInterpreter Grant(FrameWorld, TEXT("player"), Locals);
+	const MwScriptRunner::FReport GrantReport = Grant.Run(GrantScript.Body);
+	TestTrue(TEXT("the grant script completes"), GrantReport.bCompleted);
+	TestEqual(TEXT("no name is unsupported in the grant script"), GrantReport.Unsupported.Num(), 0);
+	TestEqual(TEXT("the player reads the spell back"), Locals.Get(TEXT("known")).AsInt(), int64{1});
+
+	// The save writes the granted list of the player stats: the loaded world knows the spell too.
+	const FString Text = MwSave::ToJson(MwSave::Capture(*State, Environment, &Content, &FrameWorld,
+														MwSaveTest::TestPlayer(), TEXT("s")));
+	MwSave::FSnapshot Parsed;
+	FString Error;
+	TArray<FString> Warnings;
+	if (!TestTrue(TEXT("the file reads"), MwSave::FromJson(Text, Parsed, Error, Warnings)))
+	{
+		AddError(Error);
+		return false;
+	}
+	TestEqual(TEXT("no warnings"), Warnings.Num(), 0);
+	FMwScriptWorld LoadedFrame(*Loaded, Content, &Store);
+	FMwEnvironment LoadedEnvironment;
+	if (!TestTrue(TEXT("the file applies"), MwSave::Apply(Parsed, *Loaded, LoadedEnvironment, &Store, &LoadedFrame, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	bool bKnown = true;
+	if (!TestTrue(TEXT("the loaded world answers the spell question"),
+				  LoadedFrame.GetKnownSpell(TEXT("player"), TEXT("DEMO_SPELL"), bKnown)))
+	{
+		return false;
+	}
+	TestTrue(TEXT("the loaded player knows the spell"), bKnown);
+
+	// The loaded world fills the disease view of the dialogue from the known spells: a blight with Corprus.
+	MwDialogue::FPlayer Diseases;
+	LoadedFrame.FillPlayerDiseases(Diseases);
+	TestTrue(TEXT("the blight membership is set"), Diseases.bBlightDisease.IsSet());
+	TestTrue(TEXT("the player carries the blight"), Diseases.bBlightDisease.GetValue());
+	TestTrue(TEXT("the corprus membership is set"), Diseases.bCorprus.IsSet());
+	TestTrue(TEXT("the player carries corprus"), Diseases.bCorprus.GetValue());
+	TestTrue(TEXT("the common disease membership is set"), Diseases.bCommonDisease.IsSet());
+	TestFalse(TEXT("the player carries no common disease"), Diseases.bCommonDisease.GetValue());
+
+	// The real filter answers Function_PcCorprus == 1 from that filled view.
+	MwDialogue::FCondition Corprus;
+	Corprus.Function = TEXT("Function_PcCorprus");
+	Corprus.Compare = TEXT("==");
+	Corprus.Value = 1.0;
+	const MwDialogue::FSpeaker Nobody;
+	const MwDialogue::FState DialogueState;
+	FString Why;
+	TestTrue(TEXT("the filter sees the corprus"),
+			 MwDialogue::TestCondition(Corprus, Nobody, Diseases, DialogueState, true, Why));
+
+	// The real RemoveSpell opcode over the loaded world takes the spell back.
+	const MwScript::FParseResult RemoveScript = MwScript::Parse(TEXT("RemoveSpell demo_spell\n"),
+																TEXT("spell_remove"), Context, false, nullptr);
+	if (!TestTrue(TEXT("the remove script parses"), RemoveScript.Ok()))
+	{
+		return false;
+	}
+	MwScriptRunner::FScriptInstance RemoveLocals(TEXT("spell_remove"));
+	MwScriptRunner::FInterpreter Remove(LoadedFrame, TEXT("player"), RemoveLocals);
+	const MwScriptRunner::FReport RemoveReport = Remove.Run(RemoveScript.Body);
+	TestTrue(TEXT("the remove script completes"), RemoveReport.bCompleted);
+	TestEqual(TEXT("no name is unsupported in the remove script"), RemoveReport.Unsupported.Num(), 0);
+	bKnown = true;
+	if (!TestTrue(TEXT("the loaded world still answers the spell question"),
+				  LoadedFrame.GetKnownSpell(TEXT("player"), TEXT("demo_spell"), bKnown)))
+	{
+		return false;
+	}
+	TestFalse(TEXT("the loaded player no longer knows the spell"), bKnown);
+
+	// The disease view recomputes without the spell: no blight, no corprus, no common disease.
+	MwDialogue::FPlayer RemovedDiseases;
+	LoadedFrame.FillPlayerDiseases(RemovedDiseases);
+	TestTrue(TEXT("the blight membership is still set"), RemovedDiseases.bBlightDisease.IsSet());
+	TestFalse(TEXT("the player carries no blight anymore"), RemovedDiseases.bBlightDisease.GetValue());
+	TestTrue(TEXT("the corprus membership is still set"), RemovedDiseases.bCorprus.IsSet());
+	TestFalse(TEXT("the player carries no corprus anymore"), RemovedDiseases.bCorprus.GetValue());
+	TestTrue(TEXT("the common disease membership is still set"), RemovedDiseases.bCommonDisease.IsSet());
+	TestFalse(TEXT("the player carries no common disease anymore"), RemovedDiseases.bCommonDisease.GetValue());
+	Why.Empty();
+	TestFalse(TEXT("the filter no longer sees the corprus"),
+			  MwDialogue::TestCondition(Corprus, Nobody, RemovedDiseases, DialogueState, true, Why));
 	return true;
 }

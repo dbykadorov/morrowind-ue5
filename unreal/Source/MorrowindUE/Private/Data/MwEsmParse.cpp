@@ -862,6 +862,7 @@ FMwEsmNpc MwEsmNpcOf(const FMwEsmRecord& Rec)
 		}
 		else if (Sub.Type == TEXT("AIDT") && Sub.Size >= 12)
 		{
+			Out.Fight = Rec.Data[Sub.Offset + 2];
 			Out.Services = ReadInt32(Rec.Data, Sub.Offset + 8);
 		}
 		else if (Sub.Type == TEXT("DODT") && Sub.Size >= 24)
@@ -966,6 +967,7 @@ FMwEsmCreature MwEsmCreatureOf(const FMwEsmRecord& Rec)
 		}
 		else if (Sub.Type == TEXT("AIDT") && Sub.Size >= 12)
 		{
+			Out.Fight = Rec.Data[Sub.Offset + 2];
 			Out.Services = ReadInt32(Rec.Data, Sub.Offset + 8);
 		}
 		else if (Sub.Type == TEXT("DODT") && Sub.Size >= 24)
@@ -992,6 +994,22 @@ FMwEsmCreature MwEsmCreatureOf(const FMwEsmRecord& Rec)
 			Out.bFlies = (Out.Flags & 0x0020) != 0;
 			Out.bWalks = (Out.Flags & 0x0040) != 0;
 			Out.bEssential = (Out.Flags & 0x0080) != 0;
+		}
+		else if (Sub.Type == TEXT("NPCO"))
+		{
+			// The same NPCO subrecord a NPC_ record has (loadcont.hpp reads it for containers too): an int32
+			// count and the id of the item or list, copied from the MwEsmNpcOf branch.
+			if (Sub.Size >= 8)
+			{
+				FMwEsmNpcItem Item;
+				Item.Count = ReadInt32(Rec.Data, Sub.Offset);
+				FMwEsmSub Id;
+				Id.Type = Sub.Type;
+				Id.Offset = Sub.Offset + 4;
+				Id.Size = Sub.Size - 4;
+				Item.Id = MwEsmString(Rec.Data, Id).TrimStartAndEnd();
+				Out.Inventory.Add(MoveTemp(Item));
+			}
 		}
 	}
 	return Out;

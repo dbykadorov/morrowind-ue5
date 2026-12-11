@@ -2,8 +2,10 @@
 
 #include "CoreMinimal.h"
 #include "Containers/Ticker.h"
+#include "Data/MwActorFollow.h"
 #include "Data/MwContent.h"
 #include "Data/MwDialogue.h"
+#include "Data/MwEquipment.h"
 #include "Data/MwGameTime.h"
 #include "Data/MwGrowth.h"
 #include "Data/MwHypertext.h"
@@ -73,6 +75,12 @@ public:
 	   the base id. */
 	const MwItems::FContents* OpenContainer(const FString& CellKey, uint32 RefNum, const FString& BaseId,
 											const FMwContent& Content);
+	/* The loot of a defeated actor reference (-MWCombatPilot): the NPCO inventory of its NPC_ or CREA record,
+	   rolled by the leveled item rule at the level of the player and kept under the same Containers map key as a
+	   container, so the contents and the transfers survive a save/load with no new format. An actor with no
+	   inventory record still opens, with empty contents. False when the reference is not a dead actor: a zero
+	   reference number, an empty cell key or base id, stats that do not build, or health above zero. */
+	bool OpenActorCorpse(const FString& CellKey, uint32 RefNum, const FString& BaseId, const FMwContent& Content);
 	// The contents of a container that has been opened, or null while it has not.
 	const MwItems::FContents* ContainerContents(const FString& CellKey, uint32 RefNum) const;
 	bool IsOpened(const FString& CellKey, uint32 RefNum) const { return Containers.Contains(Key(CellKey, RefNum)); }
@@ -99,6 +107,33 @@ public:
 	// The weight of the inventory (ContainerStore::getWeight over the stacks of the player).
 	double TotalWeight(const FMwContent& Content) const;
 
+	// ------------------------------------------------------------------ the equipment of the player
+	/* Runtime step 45: what the player wears and carries, the foundation of the weapon attacks and of the
+	   equipment-driven scripts. One row per (slot, item): a weapon goes to MwEquipment::SlotCarriedRight, a
+	   wearable to the first free slot of MwEquipment::ItemSlots (a ring names two slots and takes both). The
+	   inventory is the source of truth: equipping needs a positive stack, and Remove clears the rows of a
+	   stack that runs out. No serialization, UI or gameplay reads this yet. */
+	struct FPlayerEquipSlot
+	{
+		FString Slot;
+		FString ItemId;
+	};
+	// Every equipment row, in the order it was added.
+	const TArray<FPlayerEquipSlot>& PlayerEquipSlots() const { return PlayerEquipment; }
+	// The item id in a slot, or empty when the slot is free.
+	FString EquippedPlayerItem(const FString& Slot) const;
+	// Whether any row holds that item id (case-insensitive).
+	bool IsPlayerItemEquipped(const FString& ItemId) const;
+	/* Equip or unequip `ItemId`: true when the equipment state changed. Equipping needs a positive stack
+	   (Has) and a record in the content - a WEAP item to CarriedRight, a CLOT or ARMO to its first free
+	   ItemSlots slot, or its first slot when all are taken; anything else cannot be equipped. When the item
+	   is already equipped, its rows are removed (the stack stays). */
+	bool TogglePlayerEquipment(const FMwContent& Content, const FString& ItemId);
+	/* Put one equipment row back, for the serializer of a later step: the slot must be a canonical name of
+	   MwEquipment::SlotOrder or CarriedRight (case-insensitive), the id must be nonempty and owned by the
+	   inventory, and the slot must be free. */
+	bool RestorePlayerEquipSlot(const FString& Slot, const FString& Id);
+
 	// ------------------------------------------------------------------ the log
 
 	// One line per change, oldest first.
@@ -124,8 +159,89 @@ public:
 	   id in the lower case), then MwStats::ForNpc and MwStats::ForCreature. False when neither builds. */
 	bool ActorStats(const FMwContent& Content, const FString& ActorId, FMwActorStats& Out);
 	void SetActorStats(const FString& ActorId, const FMwActorStats& Stats);
+
+	/* ------------------------------------------------------------------ the combat stats of one placed reference
+	   (the first slice of the generic runtime combat)
+
+	   The damage and the death of one placed reference, kept per reference and not per base id: two placed
+	   copies of the same creature do not share their health. The record lives in the same table the save of
+	   roadmap stage 9 writes verbatim (ChangedActorStats below), under a reserved key prefix that no script
+	   id can collide with: "combat|" + the lower-cased cell key + "|" + the reference number + "|" + the
+	   lower-cased base id. The prefix is reserved for these records alone; the base-id records of
+	   SetActorStats keep their plain lower-cased id keys. */
+	// The stats of one placed reference: its per-ref record when combat has touched it, else the base record
+	// stats ActorStats builds (the normal base id stats). False when neither builds.
+	bool ActorCombatStats(const FMwContent& Content, const FString& CellKey, uint32 RefNum, const FString& BaseId,
+		FMwActorStats& Out);
+	/* Take `Damage` off the current health of one placed reference and keep the result in its per-ref record.
+	   False when the call is not a real hit: an empty base id, a zero reference number, a nonfinite or
+	   nonpositive damage, or a reference already dead (Health.Current of its stats is 0 or less). On success
+	   OutHealth is the new current health, clamped to zero, and bOutKilled is true exactly when the hit took
+	   the reference from above zero to zero - the one transition that also bumps the dead count of the base id
+	   (SetNpcDead, Function_Dead of the dialogue filter). The per-ref record is the only thing written: the
+	   base record stats of SetActorStats are left alone. Another worker can query the dead state by asking
+	   ActorCombatStats and testing Health.Current. WeaponId is the lower-cased id of the item that struck
+	   (empty for an unarmed hit); it is kept in the record as CombatLastHitItem, the runtime half of
+	   OpenMW HitOnMe. */
+	bool ApplyActorCombatDamage(const FMwContent& Content, const FString& CellKey, uint32 RefNum,
+		const FString& BaseId, float Damage, float& OutHealth, bool& bOutKilled,
+		const FString& WeaponId = FString());
+	/* Take back the pending death notification of one placed reference (the second slice of the generic runtime
+	   combat). True exactly once per killing hit: the per-ref record's bCombatDeathPending is set by the hit that
+	   takes the reference from above zero health to zero, saved with the record, and cleared here when the
+	   notification is taken. False when no record or no pending notification. The base record stats are neither
+	   queried nor created here. */
+	bool ConsumeActorCombatDeath(const FString& CellKey, uint32 RefNum, const FString& BaseId);
+	/* Take back the last-hit item of one placed reference (the runtime half of OpenMW HitOnMe). True exactly
+	   once per matching hit: the per-ref record's CombatLastHitItem is set by ApplyActorCombatDamage and
+	   cleared here when WeaponId is nonempty and matches it case-insensitively. An empty WeaponId matches
+	   nothing. False when no record, no stored item or no match; the record is left untouched on every
+	   mismatch. */
+	bool ConsumeActorCombatHit(const FString& CellKey, uint32 RefNum, const FString& BaseId, const FString& WeaponId);
+	/* The script combat overrides of one placed reference (OpenMW mFight/mCombat), kept in the per-ref combat
+	   record: Fight is the fight percentage a script set (-1 means the natural value, 0..100 the percentage),
+	   Combat the combat override (0 natural, 1 forced toward the player, -1 stop). The stats come from
+	   ActorCombatStats - the per-ref record when combat has touched the reference, else the base record stats -
+	   the rest of the record is preserved exactly, and only the supplied values are changed before the record
+	   is written back under the same per-ref combat key ApplyActorCombatDamage writes. False when the identity
+	   is not a real one (a zero reference number or an empty base id), when a supplied value is out of range
+	   (Fight outside -1 or 0..100, Combat outside -1..1), when the stats do not build, or when neither value
+	   is supplied. Pursuit does not read the overrides yet: nothing changes behavior until a later task. */
+	bool SetPlacedActorCombatAi(const FMwContent& Content, const FString& CellKey, uint32 RefNum,
+		const FString& BaseId, TOptional<int8> Fight, TOptional<int8> Combat);
+	/* The script stat reads and writes of one placed reference (GetHealth, SetHealth, ModCurrentHealth and the
+	   same for every attribute, skill and level): the stats come from ActorCombatStats - the per-ref combat
+	   record when combat has touched the reference, else the base record stats - and the change goes through
+	   MwStats::ScriptStat. Get and GetRatio write nothing. A mutation saves the changed stats under the same
+	   per-ref combat key ApplyActorCombatDamage writes, and a real transition of the health from above zero to
+	   zero or below sets the same pending death notification and bumps the dead count of the base id exactly
+	   once, the way a killing hit does; a scripted change is not a weapon hit, so no last-hit item is stored.
+	   False when the identity is not a real one (a zero reference number or an empty base id), when the stats
+	   do not build, or when the stat name or the op is not one the scripts have. */
+	bool ScriptPlacedActorStat(const FMwContent& Content, const FString& CellKey, uint32 RefNum, const FString& BaseId,
+		const FString& Stat, EMwStatOp Op, float Input, float& Out);
 	// The changed values, for the save of roadmap stage 9 (T5).
 	const TMap<FString, FMwActorStats>& ChangedActorStats() const { return ChangedActorStatsTable; }
+
+	/* ------------------------------------------------------------------ the actors that follow the player
+	   (runtime step 45, part 1)
+
+	   The in-memory follow records of the actors that travel with the player across cells
+	   (Data/MwActorFollow.h). The identity of a record is its origin cell and its reference number, never its
+	   current cell: an actor keeps its record when it moves, and CurrentCell only says where it stands now.
+	   There is no runtime AI here and no save serializer yet - the movement owner on the game thread reads the
+	   records and writes them back through the mutable accessor. */
+	// Every follow record, in the order the actors were first registered.
+	const TArray<FMwActorFollow>& ActorFollowRecords() const { return ActorFollows; }
+	/* The records for the single game-thread movement owner, which moves the actors and updates their cells and
+	   positions in place. */
+	TArray<FMwActorFollow>& MutableActorFollowRecords() { return ActorFollows; }
+	/* Register or update the follow record of one actor. False when the record is not a real one: an empty
+	   origin cell, base id or current cell, an empty destination cell, a zero reference number, or a placement
+	   that is not finite (the current or destination position, the scale or the yaw). On success the base id is
+	   stored lower-cased and the record is upserted by the case-insensitive origin cell and the reference
+	   number: an existing record is updated in place, a new one is appended. */
+	bool SetActorFollow(const FMwActorFollow& Follow);
 	// The save (T5): whether the stats of the player were built, the stats as they are, the progress, and the
 	// stats a loaded slot puts back (marked built, so they are not rebuilt from the character).
 	bool HasPlayerStats() const { return bPlayerStatsBuilt; }
@@ -391,6 +507,11 @@ public:
 
 private:
 	static FString Key(const FString& CellKey, uint32 RefNum);
+	// The reserved per-ref combat key: "combat|<cell>|<refnum>|<baseid>", cell and base id lower-cased.
+	FString CombatRefKey(const FString& CellKey, uint32 RefNum, const FString& BaseId) const;
+	// The one death transition both ApplyActorCombatDamage and ScriptPlacedActorStat commit: the pending
+	// notification in the record and the exactly-once bump of the dead count of the base id.
+	void CommitActorDeath(FMwActorStats& Stats, const FString& BaseId);
 
 	// The stack of an id, or null. The inventory is ordered by the first add of each id.
 	FSlot* Find(const FString& Id);
@@ -407,11 +528,16 @@ private:
 	FMwMoveCounters MoveCounters;
 	TSet<FString> ReadBooks;
 	TMap<FString, FMwActorStats> ChangedActorStatsTable;
+	// Runtime step 45 part 1: the actors that follow the player across cells, keyed by nothing - the identity
+	// is the origin cell and the reference number inside each record.
+	TArray<FMwActorFollow> ActorFollows;
 
 	TArray<FTaken> Taken;
 	// "<cell>|<refnum>" to the contents rolled at the first opening.
 	TMap<FString, MwItems::FContents> Containers;
 	TArray<FSlot> Inventory;
+	// Runtime step 45: the equipment rows of the player (FPlayerEquipSlot above).
+	TArray<FPlayerEquipSlot> PlayerEquipment;
 	TArray<FString> Log;
 
 	// Runtime step 23: the character of the player, the topics it knows, the disposition of the people it has

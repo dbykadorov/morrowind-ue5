@@ -1,4 +1,6 @@
 #include "Data/MwStats.h"
+#include "World/MwScriptWorld.h"
+#include "Data/MwScript.h"
 #include "Data/MwGrowth.h"
 #include "Data/MwWalkRules.h"
 #include "Camera/CameraActor.h"
@@ -30,6 +32,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
+#include "InputKeyEventArgs.h"
 #include "HAL/IConsoleManager.h"
 #include "HAL/FileManager.h"
 #include "Misc/CommandLine.h"
@@ -1906,6 +1909,110 @@ static FAutoConsoleCommandWithWorldAndArgs GMwTalk(
 		}, TEXT("mw.talk"), 1800, MwAfterArg(Args));
 	}));
 
+static FAutoConsoleCommandWithWorldAndArgs GMwMainQuestOpeningTest(
+	TEXT("mw.main_quest_opening_test"),
+	TEXT("Walks the opening of the main quest on a fresh seeded start: opens the conversation with Caius Cosades, "
+		"asks 'Report to Caius Cosades', takes the package (choice 1), hears the spymaster's answer (choice 3) and "
+		"asks 'Orders', checking the package, the journal and the gold at every step; logs PASS or FAIL and, with "
+		"'quit', exits (code 1 on a failure). Diagnostic only: it never seeds state and never writes game data"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		const bool bQuit = Args.Contains(TEXT("quit"));
+		MwWhenWorldReady([bQuit](UWorld* World)
+		{
+			auto Finish = [bQuit](bool bPass, const TCHAR* Reason)
+			{
+				if (bPass)
+				{
+					UE_LOG(LogMw, Display, TEXT("main_quest_opening_test: PASS"));
+				}
+				else
+				{
+					UE_LOG(LogMw, Warning, TEXT("main_quest_opening_test: FAIL %s"), Reason);
+				}
+				if (bQuit)
+				{
+					FPlatformMisc::RequestExitWithStatus(false, bPass ? 0 : 1);
+				}
+			};
+			UMwWorldState* State = UMwWorldState::Get(World);
+			if (!State)
+			{
+				Finish(false, TEXT("no world state"));
+				return;
+			}
+			const int32 Gold0 = State->Count(TEXT("gold_001"));
+			if (State->Count(TEXT("bk_a1_1_caiuspackage")) != 1 || State->JournalIndex(TEXT("A1_1_FindSpymaster")) != 1)
+			{
+				Finish(false, TEXT("not a fresh seeded start (package 1, journal 1)"));
+				return;
+			}
+			FMwLookTarget Target;
+			for (TObjectIterator<UMwActorColliderComponent> It; It; ++It)
+			{
+				if (It->GetWorld() == World && It->BaseId.Equals(TEXT("caius cosades"), ESearchCase::IgnoreCase))
+				{
+					Target.Actor = *It;
+					break;
+				}
+			}
+			if (Target.IsEmpty())
+			{
+				Finish(false, TEXT("no caius cosades in the loaded cells"));
+				return;
+			}
+			FString Message;
+			if (!MwActivate(World, Target, Message))
+			{
+				Finish(false, TEXT("the conversation did not open"));
+				return;
+			}
+			UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
+			const TSharedPtr<FMwUiDialogueWindow> Window = Ui ? Ui->DialogueWindow() : nullptr;
+			if (!Window.IsValid() || !Window->ControllerRef().IsValid())
+			{
+				Finish(false, TEXT("no dialogue window after the activation"));
+				return;
+			}
+			const TSharedPtr<IMwDialogueController> Controller = Window->ControllerRef();
+			Controller->AskTopic(TEXT("Report to Caius Cosades"));
+			if (!Controller->View().Choices.ContainsByPredicate([](const FMwDialogueChoice& Choice) { return Choice.Number == 1; }))
+			{
+				Finish(false, TEXT("no choice 1 after 'Report to Caius Cosades'"));
+				return;
+			}
+			Controller->Choose(1);
+			if (State->Count(TEXT("bk_a1_1_caiuspackage")) != 0)
+			{
+				Finish(false, TEXT("the package is still in the inventory after choice 1"));
+				return;
+			}
+			if (!Controller->View().Choices.ContainsByPredicate([](const FMwDialogueChoice& Choice) { return Choice.Number == 3; }))
+			{
+				Finish(false, TEXT("no choice 3 after the package"));
+				return;
+			}
+			Controller->Choose(3);
+			if (State->JournalIndex(TEXT("A1_1_FindSpymaster")) != 14)
+			{
+				Finish(false, TEXT("the journal is not 14 after choice 3"));
+				return;
+			}
+			Controller->AskTopic(TEXT("Orders"));
+			if (State->JournalIndex(TEXT("A1_1_FindSpymaster")) != 18)
+			{
+				Finish(false, TEXT("the journal is not 18 after 'Orders'"));
+				return;
+			}
+			if (State->Count(TEXT("gold_001")) != Gold0 + 200)
+			{
+				Finish(false, TEXT("the gold is not the initial + 200 after 'Orders'"));
+				return;
+			}
+			Finish(true, nullptr);
+		}, TEXT("mw.main_quest_opening_test"), 1800);
+	}));
+
 static FAutoConsoleCommandWithWorldAndArgs GMwGoto(
 	TEXT("mw.goto"),
 	TEXT("Moves the pawn to the ground under a reference and turns the camera onto it: mw.goto ref=<cellkey>:<refnum>"),
@@ -2857,47 +2964,354 @@ namespace
 
 	/* The player walks up to a person and looks at it: the pawn stands on the ground one of the offsets, the
 	   camera turns to the middle of its box, and the look ray of the pawn is asked whether it really stopped at
-	   that collider - the same ray AMwWalkPawn::Tick runs every frame before Space does anything. */
-	bool TalkInputFace(UWorld* World, const UMwActorColliderComponent* Actor)
+	   that collider - the same ray AMwWalkPawn::Tick runs every frame before Space does anything. A candidate is
+	   only taken when the real capsule of the pawn fits there: the ground trace must hit a walkable floor that
+	   is not the target itself, and the collision capsule must not overlap any blocking shape (the pawn profile,
+	   only the pawn ignored, a 2 cm skin above the floor so the capsule does not rest inside the ground).
+	   Without that check the pawn teleports into a wall, AMwWalkPawn::MwLookedAt stays empty on every genuine
+	   movement tick and Space never reaches the conversation.
+	   The optional bExpandedProbe is for targets whose cell holds many meshes around a large collider (the
+	   heart of Akulakhan): the candidate ring becomes 16 angles at physical radii 110..1950 cm plus a few in
+	   between (the generated components are divided by DistanceScale first so the later multiply yields the
+	   actual physical radii), the floor probe walks down from the target centre Z+1400 to Z-2000 in up to
+	   10 layers instead of one trace, and a candidate only counts when a real straight 180 cm visibility
+	   trace from the camera stops at the target collider - the same reach AMwWalkPawn::StrikeInput uses -
+	   not merely the 300 cm Activatable trace. A 2300 cm visibility trace toward the exact hull runs for
+	   every capsule-fitting candidate purely for diagnostics: the nearest visible stance and its distance
+	   are logged on failure, and a stance beyond 180 cm is never reported as a pass. */
+	bool TalkInputFace(UWorld* World, const UMwActorColliderComponent* Actor, double DistanceScale = 1.0,
+		bool bExpandedProbe = false)
 	{
 		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
-		APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+		AMwWalkPawn* Pawn = PC ? Cast<AMwWalkPawn>(PC->GetPawn()) : nullptr;
 		if (PC == nullptr || Pawn == nullptr || Actor == nullptr)
 		{
 			return false;
 		}
 		const FVector To = Actor->Bounds.Origin;
-		const FVector Offsets[] = {
+		TArray<FVector> Offsets = {
 			FVector(0.0, -150.0, 0.0), FVector(150.0, 0.0, 0.0), FVector(0.0, 150.0, 0.0),
 			FVector(-150.0, 0.0, 0.0), FVector(106.0, -106.0, 0.0), FVector(-106.0, -106.0, 0.0),
 			FVector(106.0, 106.0, 0.0), FVector(-106.0, 106.0, 0.0),
+			// A second, closer ring and a wider one: the first ring can sit inside a wall or a prop of the cell.
+			FVector(0.0, -115.0, 0.0), FVector(115.0, 0.0, 0.0), FVector(0.0, 115.0, 0.0),
+			FVector(-115.0, 0.0, 0.0), FVector(81.0, -81.0, 0.0), FVector(-81.0, -81.0, 0.0),
+			FVector(81.0, 81.0, 0.0), FVector(-81.0, 81.0, 0.0),
+			FVector(0.0, -190.0, 0.0), FVector(190.0, 0.0, 0.0), FVector(0.0, 190.0, 0.0),
+			FVector(-190.0, 0.0, 0.0), FVector(134.0, -134.0, 0.0), FVector(-134.0, -134.0, 0.0),
+			FVector(134.0, 134.0, 0.0), FVector(-134.0, 134.0, 0.0),
 		};
-		const float HalfHeight = static_cast<float>(AMwWalkPawn::CapsuleHalfHeightCmDefault());
-		for (const FVector& Off : Offsets)
+		if (bExpandedProbe)
 		{
-			const FVector Stand = To + Off;
-			FVector GroundZ = Stand;
-			FHitResult Ground;
-			FCollisionQueryParams Params(SCENE_QUERY_STAT(MwTalkInput), false, Pawn);
-			if (World->LineTraceSingleByChannel(Ground, Stand + FVector(0.0, 0.0, 200.0), Stand - FVector(0.0, 0.0, 400.0),
-				ECC_Visibility, Params))
+			// The expanded ring: 16 angles at physical radii 110..1950 cm, plus a few in between - the
+			// 8 half-step angles at three of the radii. The components are divided by DistanceScale first so
+			// the later Off * DistanceScale multiply produces the actual physical radii.
+			const float Radii[] = {110.0f, 140.0f, 165.0f, 190.0f, 220.0f, 245.0f, 275.0f, 315.0f,
+				375.0f, 450.0f, 560.0f, 700.0f, 900.0f, 1200.0f, 1500.0f, 1950.0f};
+			const double InvScale = DistanceScale > 0.0 ? 1.0 / DistanceScale : 1.0;
+			for (int32 Angle = 0; Angle < 16; ++Angle)
 			{
-				GroundZ = Ground.Location;
+				const float Rad = FMath::DegreesToRadians(Angle * 22.5f);
+				for (const float RadiusCm : Radii)
+				{
+					Offsets.Add(FVector(FMath::Cos(Rad) * RadiusCm * InvScale,
+						FMath::Sin(Rad) * RadiusCm * InvScale, 0.0));
+				}
 			}
-			const FVector Feet = GroundZ + FVector(0.0, 0.0, HalfHeight);
-			Pawn->SetActorLocation(Feet, false, nullptr, ETeleportType::TeleportPhysics);
-			// The ray starts at the eye, not at the feet (the comment of mw.goto says why).
-			const FVector Eye = Feet + FVector(0.0, 0.0, static_cast<float>(AMwWalkPawn::EyeAboveCentreCm()));
-			const FVector Dir = (To - Eye).GetSafeNormal();
-			PC->SetControlRotation(Dir.Rotation());
-			if (MwTraceActivatable(World, Eye, Dir, Pawn).Actor.Get() == Actor)
+			for (int32 Angle = 0; Angle < 8; ++Angle)
 			{
-				UE_LOG(LogMw, Display, TEXT("talk_input_test: the pawn stands at %s and looks at %s"),
-					*Feet.ToString(), *Actor->Describe());
-				return true;
+				const float Rad = FMath::DegreesToRadians(11.25f + Angle * 22.5f);
+				for (const float RadiusCm : {140.0f, 190.0f, 245.0f})
+				{
+					Offsets.Add(FVector(FMath::Cos(Rad) * RadiusCm * InvScale,
+						FMath::Sin(Rad) * RadiusCm * InvScale, 0.0));
+				}
 			}
 		}
+		// The real capsule of the pawn, not the default: MwWalkPawn resizes it from the walk rules.
+		UCapsuleComponent* Capsule = Pawn->GetCapsuleComponent();
+		UCameraComponent* Camera = Pawn->FindComponentByClass<UCameraComponent>();
+		if (Capsule == nullptr || Camera == nullptr)
+		{
+			return false;
+		}
+		const float Radius = Capsule->GetScaledCapsuleRadius();
+		const float HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
+		const FName CapsuleProfile = Capsule->GetCollisionProfileName();
+		const float Skin = 2.0f;
+		FString LastReason;
+		int32 WalkableFloorCount = 0;
+		int32 FitCount = 0;
+		int32 ReachFailCount = 0;
+		// Diagnostics for the expanded probe: the nearest candidate whose 2300 cm visibility trace toward the
+		// exact hull stops at the target, and how far its capsule centre sits from the target.
+		bool bNearestVisibleFound = false;
+		float NearestVisibleDistance = TNumericLimits<float>::Max();
+		FString NearestVisibleCentre;
+		for (const FVector& Off : Offsets)
+		{
+			const FVector Stand = To + Off * DistanceScale;
+			FHitResult Ground;
+			bool bGroundFound = false;
+			// Only the target and the pawn are ever left out of a trace: the cell holds many meshes and
+			// ignoring it whole would hide the very floors and walls the probe must judge.
+			if (bExpandedProbe)
+			{
+				// The expanded floor probe: from the candidate XY at the target centre Z+1400 down to
+				// Z-2000. When the first blocking hit is not walkable, a new trace starts a few cm below
+				// its impact, up to 10 layers deep.
+				FCollisionQueryParams FloorParams(SCENE_QUERY_STAT(MwTalkInputFloor), false, Pawn);
+				FloorParams.AddIgnoredComponent(Actor);
+				FVector ProbeTop(Stand.X, Stand.Y, To.Z + 1400.0);
+				const FVector ProbeBottom(Stand.X, Stand.Y, To.Z - 2000.0);
+				for (int32 Layer = 0; Layer < 10; ++Layer)
+				{
+					FHitResult Hit;
+					if (!World->LineTraceSingleByChannel(Hit, ProbeTop, ProbeBottom, ECC_Visibility, FloorParams))
+					{
+						break;
+					}
+					if (Hit.GetComponent() == Actor)
+					{
+						LastReason = FString::Printf(TEXT("offset %s: the floor probe hit the target itself"),
+							*Off.ToString());
+						break;
+					}
+					Ground = Hit;
+					bGroundFound = true;
+					if (Pawn->GetCharacterMovement() != nullptr
+						&& Pawn->GetCharacterMovement()->IsWalkable(Hit))
+					{
+						break;
+					}
+					ProbeTop = Hit.Location - FVector(0.0, 0.0, 5.0);
+					if (ProbeTop.Z < ProbeBottom.Z)
+					{
+						break;
+					}
+				}
+			}
+			else
+			{
+				FCollisionQueryParams Params(SCENE_QUERY_STAT(MwTalkInput), false, Pawn);
+				Params.AddIgnoredComponent(Actor);
+				if (!World->LineTraceSingleByChannel(Ground, Stand + FVector(0.0, 0.0, 200.0), Stand - FVector(0.0, 0.0, 400.0),
+					ECC_Visibility, Params))
+				{
+					LastReason = FString::Printf(TEXT("offset %s: no ground under the spot"), *Off.ToString());
+					continue;
+				}
+				if (Ground.GetComponent() == Actor)
+				{
+					LastReason = FString::Printf(TEXT("offset %s: the ground trace hit the target itself"), *Off.ToString());
+					continue;
+				}
+				bGroundFound = true;
+			}
+			if (!bGroundFound)
+			{
+				LastReason = FString::Printf(TEXT("offset %s: no ground under the spot"), *Off.ToString());
+				continue;
+			}
+			// The floor must be walkable for the real movement component, or at least not a wall.
+			if (Pawn->GetCharacterMovement() != nullptr
+				&& !Pawn->GetCharacterMovement()->IsWalkable(Ground))
+			{
+				LastReason = FString::Printf(TEXT("offset %s: the floor is not walkable"), *Off.ToString());
+				continue;
+			}
+			if (Ground.Normal.Z < 0.6)
+			{
+				LastReason = FString::Printf(TEXT("offset %s: the floor normal is too steep"), *Off.ToString());
+				continue;
+			}
+			++WalkableFloorCount;
+			const FVector Centre = Ground.Location + FVector(0.0, 0.0, HalfHeight + Skin);
+			// The capsule must fit: no blocking shape of the pawn profile may overlap it, only the pawn ignored.
+			FCollisionQueryParams OverlapParams(SCENE_QUERY_STAT(MwTalkInputFit), false, Pawn);
+			if (World->OverlapBlockingTestByProfile(Centre, FQuat::Identity, CapsuleProfile,
+				FCollisionShape::MakeCapsule(Radius, HalfHeight), OverlapParams))
+			{
+				LastReason = FString::Printf(TEXT("offset %s: the capsule at %s overlaps a blocking shape"),
+					*Off.ToString(), *Centre.ToString());
+				continue;
+			}
+			++FitCount;
+			if (bExpandedProbe)
+			{
+				// One 2300 cm visibility trace toward the exact hull for diagnostics only: it tracks the
+				// nearest capsule centre whose trace stops at the target, even beyond melee reach. It never
+				// decides the outcome - the 180 cm reach trace below still does.
+				const FVector ToHull = (To - Centre).GetSafeNormal();
+				if (!ToHull.IsNearlyZero())
+				{
+					FHitResult HullHit;
+					FCollisionQueryParams HullParams(SCENE_QUERY_STAT(MwTalkInputHull), false, Pawn);
+					if (World->LineTraceSingleByChannel(HullHit, Centre, Centre + ToHull * 2300.0,
+						ECC_Visibility, HullParams) && HullHit.GetComponent() == Actor)
+					{
+						const float Dist = FVector::Dist(Centre, To);
+						if (Dist < NearestVisibleDistance)
+						{
+							NearestVisibleDistance = Dist;
+							NearestVisibleCentre = Centre.ToString();
+							bNearestVisibleFound = true;
+						}
+					}
+				}
+			}
+			Pawn->SetActorLocation(Centre, false, nullptr, ETeleportType::TeleportPhysics);
+			const FVector Eye = Camera->GetComponentLocation();
+			const FVector Direction = (To - Eye).GetSafeNormal();
+			PC->SetControlRotation(Direction.Rotation());
+			// The ray starts where the real camera is after the move and the turn, not at a computed eye height.
+			const bool bLookOk = MwTraceActivatable(World, Eye, Direction, Pawn).Actor.Get() == Actor;
+			bool bReachOk = true;
+			if (bExpandedProbe)
+			{
+				// The 300 cm Activatable trace alone is not enough for the expanded runs: the strike of
+				// AMwWalkPawn::StrikeInput reaches only 180 cm along the view, so a real straight
+				// visibility trace with that same reach must stop at the target collider itself.
+				FHitResult Reach;
+				FCollisionQueryParams ReachParams(SCENE_QUERY_STAT(MwTalkInputReach), false, Pawn);
+				bReachOk = World->LineTraceSingleByChannel(Reach, Eye, Eye + Direction * 180.0, ECC_Visibility, ReachParams)
+					&& Reach.GetComponent() == Actor;
+				if (!bReachOk)
+				{
+					++ReachFailCount;
+				}
+			}
+			if (bLookOk && bReachOk)
+			{
+				UE_LOG(LogMw, Display, TEXT("talk_input_test: the pawn stands at %s and looks at %s"),
+					*Centre.ToString(), *Actor->Describe());
+				return true;
+			}
+			LastReason = bExpandedProbe && !bReachOk
+				? FString::Printf(TEXT("offset %s: the 180 cm reach trace from %s did not stop at %s"),
+					*Off.ToString(), *Eye.ToString(), *Actor->Describe())
+				: FString::Printf(TEXT("offset %s: the look ray from %s did not stop at %s"),
+					*Off.ToString(), *Eye.ToString(), *Actor->Describe());
+		}
+		if (bExpandedProbe)
+		{
+			UE_LOG(LogMw, Warning, TEXT("talk_input_test: expanded probe found no spot for %s - %d candidate(s) had a walkable floor, %d fit the capsule, %d failed the 180 cm reach; nearest visible stance %s; target at %s, physical bounds origin %s extent %s - %s"),
+				*Actor->Describe(), WalkableFloorCount, FitCount, ReachFailCount,
+				bNearestVisibleFound
+					? *FString::Printf(TEXT("at %s, %.1f cm from the target centre (beyond the 180 cm melee reach, not a pass)"),
+						*NearestVisibleCentre, NearestVisibleDistance)
+					: TEXT("none: no capsule-fitting candidate's 2300 cm trace stopped at the target"),
+				*To.ToString(), *Actor->Bounds.Origin.ToString(), *Actor->Bounds.BoxExtent.ToString(), *LastReason);
+		}
+		UE_LOG(LogMw, Warning, TEXT("talk_input_test: no standing spot fits %s - %s"),
+			*Actor->Describe(), *LastReason);
 		return false;
+	}
+
+	/* mw.combat_input_test: the left mouse button of the player strikes what the look ray stops at, through the
+	   real input path (APlayerController::InputKey with the exact event the OS window sends), never through
+	   ApplyActorCombatDamage directly. The pawn stands in front of the target with TalkInputFace, the health of
+	   the reference is read with ActorCombatStats before and after the strike, and the test passes when the
+	   current health went down. */
+	void CombatInputFinish(const FString& Id, bool bQuit, bool bPass, const TCHAR* Reason)
+	{
+		if (bPass)
+		{
+			UE_LOG(LogMw, Display, TEXT("combat_input_test: PASS %s struck"), *Id);
+		}
+		else
+		{
+			UE_LOG(LogMw, Error, TEXT("combat_input_test: FAIL %s - %s"), *Id, Reason);
+		}
+		if (bQuit)
+		{
+			FPlatformMisc::RequestExitWithStatus(false, bPass ? 0 : 1);
+		}
+	}
+
+	void CombatInputStart(const FString& Id, bool bQuit, int32 Args0)
+	{
+		MwWhenWorldReady([Id, bQuit](UWorld* World)
+		{
+			auto Fail = [Id, bQuit](const TCHAR* Reason) { CombatInputFinish(Id, bQuit, false, Reason); };
+			if (!FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot")))
+			{
+				Fail(TEXT("run with -MWCombatPilot: without the flag the left mouse button is not mapped"));
+				return;
+			}
+			UMwWorldSubsystem* Loader = World ? World->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+			UMwWorldState* State = UMwWorldState::Get(World);
+			UMwGameInstance* Instance = World ? World->GetGameInstance<UMwGameInstance>() : nullptr;
+			FMwLookTarget Target;
+			if (!Loader || !State || !Instance || !Instance->Content.IsValid() || !Loader->LookTargetOfBase(Id, Target))
+			{
+				Fail(TEXT("no world state, content or look target for the id"));
+				return;
+			}
+			UMwActorColliderComponent* Actor = Target.Actor.Get();
+			if (Actor == nullptr || !TalkInputFace(World, Actor, 0.8))
+			{
+				Fail(TEXT("the pawn could not stand in front of the target"));
+				return;
+			}
+			FMwActorStats Stats;
+			if (!State->ActorCombatStats(*Instance->Content, Actor->CellKey, Actor->RefNum, Actor->BaseId, Stats)
+				|| Stats.Health.Current <= 0.f)
+			{
+				Fail(TEXT("no combat stats or the target starts dead"));
+				return;
+			}
+			const float Health0 = Stats.Health.Current;
+			TWeakObjectPtr<UWorld> WeakWorld(World);
+			TWeakObjectPtr<UMwActorColliderComponent> WeakActor(Actor);
+			int32 Tick = 0;
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+				[Id, bQuit, Health0, WeakWorld, WeakActor, Tick](float) mutable -> bool
+			{
+				UWorld* W = WeakWorld.Get();
+				UMwActorColliderComponent* Actor = WeakActor.Get();
+				if (++Tick == 5)
+				{
+					APlayerController* PC = W ? W->GetFirstPlayerController() : nullptr;
+					AMwWalkPawn* Pawn = PC ? Cast<AMwWalkPawn>(PC->GetPawn()) : nullptr;
+					if (PC == nullptr || Pawn == nullptr || Actor == nullptr
+						|| Pawn->MwLookedAt().Actor.Get() != Actor)
+					{
+						CombatInputFinish(Id, bQuit, false, TEXT("the look ray no longer stops at the target"));
+						return false;
+					}
+					PC->InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, EKeys::LeftMouseButton,
+						IE_Pressed, 1.0f, false, FPlatformTime::Cycles64()));
+					return true;
+				}
+				if (Tick == 8)
+				{
+					if (APlayerController* PC = W ? W->GetFirstPlayerController() : nullptr)
+					{
+						PC->InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, EKeys::LeftMouseButton,
+							IE_Released, 0.0f, false, FPlatformTime::Cycles64()));
+					}
+					return true;
+				}
+				if (Tick < 11)
+				{
+					return true;
+				}
+				UMwWorldState* State = UMwWorldState::Get(W);
+				UMwGameInstance* Instance = W ? W->GetGameInstance<UMwGameInstance>() : nullptr;
+				FMwActorStats Stats;
+				if (State == nullptr || Instance == nullptr || !Instance->Content.IsValid() || Actor == nullptr
+					|| !State->ActorCombatStats(*Instance->Content, Actor->CellKey, Actor->RefNum, Actor->BaseId,
+						Stats))
+				{
+					CombatInputFinish(Id, bQuit, false, TEXT("the combat stats are gone after the strike"));
+					return false;
+				}
+				CombatInputFinish(Id, bQuit, Stats.Health.Current < Health0,
+					*FString::Printf(TEXT("health %.1f -> %.1f"), Health0, Stats.Health.Current));
+				return false;
+			}));
+		}, TEXT("mw.combat_input_test"), 1800, Args0);
 	}
 
 	UMwActorColliderComponent* TalkInputFindActor(UWorld* World, const TCHAR* Id)
@@ -3230,6 +3644,654 @@ static FAutoConsoleCommandWithWorldAndArgs GMwTalkInputTest(
 		return TalkInputStep(Test);
 	}));
 }));
+
+static FAutoConsoleCommandWithWorldAndArgs GMwCombatInputTest(
+	TEXT("mw.combat_input_test"),
+	TEXT("Puts the pawn in front of the reference <actor id> and strikes it with the left mouse button of the "
+		"player through the real input path; logs combat_input_test: PASS when the current health went down, "
+		"FAIL otherwise, and 'quit' exits afterwards (code 1 on a failure); needs -MWCombatPilot"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+{
+		if (Args.Num() < 1)
+		{
+			UE_LOG(LogMw, Error, TEXT("combat_input_test: usage mw.combat_input_test <actor id> [quit]"));
+			return;
+		}
+		CombatInputStart(Args[0].Replace(TEXT("~"), TEXT(" ")), Args.Contains(TEXT("quit")), MwAfterArg(Args));
+	}));
+
+namespace
+{
+	/* The state of one mw.main_quest_heart_test run: weak handles only, the heart is reacquired through
+	   TalkInputFindActor when the weak pointer is gone. */
+	struct FMwHeartStrikeTest
+	{
+		TWeakObjectPtr<UWorld> World;
+		TWeakObjectPtr<UMwActorColliderComponent> Heart;
+		int32 Presses = 0;
+		int32 Settle = 5;
+		bool bHeld = false;
+		double LastPress = -1e9;
+		double Start = 0.0;
+	};
+}
+
+	/* mw.main_quest_heart_test: a targeted fixture for the main quest heart. It must be launched with
+	   --start="Akulakhan's Chamber" - no journal or quest-state edits - gives Sunder, Keening and Wraithguard only when
+	   the pack holds none of them, equips Wraithguard and Sunder through the real equipment API
+	   (TogglePlayerEquipment) unless already equipped, and strikes the loaded "heart_akulakhan" with the real
+	   left mouse button through APlayerController::InputKey: one Sunder press, then Keening presses at least
+	   0.8 wall seconds apart (StrikeInput cools down 0.6 s on FPlatformTime::Seconds). At most 10 presses and
+	   a 20 s timeout; nothing sets globals and nothing calls damage directly. PASS only when the world's own
+	   global "heartdestroyed" reaches >= 1 from the heart's local script; a failure logs the count and why. */
+	static FAutoConsoleCommandWithWorldAndArgs GMwMainQuestHeartTest(
+		TEXT("mw.main_quest_heart_test"),
+		TEXT("Strikes the heart of Akulakhan with Sunder and Keening through real input; launch with "
+			TEXT("--start=\"Akulakhan's Chamber\": mw.main_quest_heart_test [quit]")),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+		{
+			const bool bQuit = Args.Contains(TEXT("quit"));
+			auto Finish = [bQuit](bool bPass, const TCHAR* Reason)
+			{
+				UE_LOG(LogMw, Display, TEXT("main_quest_heart_test: %s %s"), bPass ? TEXT("PASS") : TEXT("FAIL"), Reason);
+				if (bQuit)
+				{
+					FPlatformMisc::RequestExitWithStatus(false, bPass ? 0 : 1);
+				}
+			};
+			if (!FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot")))
+			{
+				Finish(false, TEXT("run with -MWCombatPilot: without the flag the left mouse button is not mapped"));
+				return;
+			}
+			MwWhenWorldReady([Finish](UWorld* World)
+			{
+				UMwGameInstance* Instance = World ? World->GetGameInstance<UMwGameInstance>() : nullptr;
+				if (!Instance || !Instance->Content.IsValid())
+				{
+					Finish(false, TEXT("no game instance or content"));
+					return;
+				}
+				UMwWorldState* State = UMwWorldState::Get(World);
+				if (State == nullptr)
+				{
+					Finish(false, TEXT("no world state"));
+					return;
+				}
+				// The fixture is launched with --start="Akulakhan's Chamber": the exact heart actor proves the world.
+				UMwActorColliderComponent* Heart = TalkInputFindActor(World, TEXT("heart_akulakhan"));
+				if (Heart == nullptr)
+				{
+					Finish(false, TEXT("no heart_akulakhan actor: launch with --start=\"Akulakhan's Chamber\""));
+					return;
+				}
+				for (const TCHAR* Id : {TEXT("sunder"), TEXT("keening"), TEXT("wraithguard")})
+				{
+					if (State->Count(Id) == 0)
+					{
+						State->Give(Id);
+					}
+				}
+				for (const TCHAR* Id : {TEXT("wraithguard"), TEXT("sunder")})
+				{
+					if (!State->IsPlayerItemEquipped(Id))
+					{
+						State->TogglePlayerEquipment(*Instance->Content, Id);
+					}
+				}
+				if (!TalkInputFace(World, Heart, 0.8, true))
+				{
+					Finish(false, TEXT("the pawn could not stand in front of the heart"));
+					return;
+				}
+				TSharedRef<FMwHeartStrikeTest> Test = MakeShared<FMwHeartStrikeTest>();
+				Test->World = World;
+				Test->Heart = Heart;
+				Test->Start = FPlatformTime::Seconds();
+				FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+					[Finish, Test](float) mutable -> bool
+				{
+					UWorld* W = Test->World.Get();
+					UMwWorldState* State = UMwWorldState::Get(W);
+					UMwGameInstance* Instance = W ? W->GetGameInstance<UMwGameInstance>() : nullptr;
+					const double Now = FPlatformTime::Seconds();
+					const double Destroyed = State != nullptr ? State->GlobalValues().FindRef(TEXT("heartdestroyed")) : 0.0;
+					if (Destroyed >= 1.0)
+					{
+						Finish(true, TEXT("the heart's own script set heartdestroyed"));
+						return false;
+					}
+					if (Now - Test->Start > 20.0)
+					{
+						Finish(false, *FString::Printf(TEXT("20 s passed with %d press(es); heartdestroyed = %.0f"),
+							Test->Presses, Destroyed));
+						return false;
+					}
+					if (Test->Presses >= 10)
+					{
+						Finish(false, *FString::Printf(TEXT("10 presses spent; heartdestroyed = %.0f"), Destroyed));
+						return false;
+					}
+					UMwActorColliderComponent* Heart = Test->Heart.Get();
+					if (Heart == nullptr)
+					{
+						Heart = TalkInputFindActor(W, TEXT("heart_akulakhan"));
+						Test->Heart = Heart;
+						if (Heart == nullptr)
+						{
+							Finish(false, TEXT("the heart actor is gone mid-test"));
+							return false;
+						}
+					}
+					APlayerController* PC = W ? W->GetFirstPlayerController() : nullptr;
+					if (PC == nullptr)
+					{
+						Finish(false, TEXT("no player controller mid-test"));
+						return false;
+					}
+					if (Test->bHeld)
+					{
+						PC->InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, EKeys::LeftMouseButton,
+							IE_Released, 0.0f, false, FPlatformTime::Cycles64()));
+						Test->bHeld = false;
+						Test->LastPress = Now;
+						// The Sunder press is done: the next presses strike with Keening.
+						if (Test->Presses == 1 && State != nullptr && Instance != nullptr && Instance->Content.IsValid()
+							&& !State->IsPlayerItemEquipped(TEXT("keening")))
+						{
+							State->TogglePlayerEquipment(*Instance->Content, TEXT("keening"));
+						}
+						return true;
+					}
+					if (Test->Settle > 0)
+					{
+						--Test->Settle;
+						return true;
+					}
+					if (Now - Test->LastPress < 0.8)
+					{
+						return true;
+					}
+					AMwWalkPawn* Pawn = Cast<AMwWalkPawn>(PC->GetPawn());
+					if (Pawn == nullptr || Pawn->MwLookedAt().Actor.Get() != Heart)
+					{
+						if (!TalkInputFace(W, Heart, 0.8, true))
+						{
+							Finish(false, TEXT("the pawn could not face the heart again"));
+							return false;
+						}
+					}
+					PC->InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, EKeys::LeftMouseButton,
+						IE_Pressed, 1.0f, false, FPlatformTime::Cycles64()));
+					Test->bHeld = true;
+					++Test->Presses;
+					return true;
+				}));
+			}, TEXT("mw.main_quest_heart_test"), 1800, MwAfterArg(Args));
+		}));
+
+static FAutoConsoleCommandWithWorldAndArgs GMwMainQuestEndingTest(
+	TEXT("mw.main_quest_ending_test"),
+	TEXT("Start in Dagoth Ur, Facility Cavern and check the original heart and ending scripts: mw.main_quest_ending_test [quit]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		const bool bQuit = Args.Contains(TEXT("quit"));
+		const double Deadline = FPlatformTime::Seconds() + 75.0;
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+			[bQuit, Deadline, Step = -2, bSawLock = false](float) mutable -> bool
+		{
+			UWorld* World = GameWorld();
+			const AMwGameMode* Mode = World ? World->GetAuthGameMode<AMwGameMode>() : nullptr;
+			UMwWorldSubsystem* Loader = World ? World->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+			UMwGameInstance* Game = World ? World->GetGameInstance<UMwGameInstance>() : nullptr;
+			UMwWorldState* State = UMwWorldState::Get(World);
+			const int32 Journal = State ? State->JournalIndex(TEXT("C3_DestroyDagoth")) : 0;
+			auto Finish = [&](bool bPass) -> bool
+			{
+				UE_LOG(LogMw, Display, TEXT("main_quest_ending_test: %s step=%d journal=%d lock=%d"),
+					bPass ? TEXT("PASS") : TEXT("FAIL"), Step, Journal, bSawLock ? 1 : 0);
+				if (bQuit)
+				{
+					FPlatformMisc::RequestExitWithStatus(false, bPass ? 0 : 1);
+				}
+				return false;
+			};
+			if (FPlatformTime::Seconds() >= Deadline)
+			{
+				return Finish(false);
+			}
+			if (!Mode || !Mode->IsSceneReady() || !Loader || !Loader->IsIdle() || !Game || !State)
+			{
+				return true;
+			}
+			APlayerController* Controller = World->GetFirstPlayerController();
+			APawn* Pawn = Controller ? Controller->GetPawn() : nullptr;
+			AMwCell* Cell = Loader->FindInterior(Mode->CellTarget().File);
+			if (!Pawn || !Cell)
+			{
+				return true;
+			}
+			if (Step == -2)
+			{
+				if (Mode->CellTarget().Name.Equals(TEXT("Dagoth Ur, Facility Cavern"), ESearchCase::IgnoreCase)
+					&& State->IsDisabled(TEXT("azura spirit")))
+				{
+					TArray<UMwDoorComponent*> Doors;
+					Cell->GetComponents(Doors);
+					for (const UMwDoorComponent* Door : Doors)
+					{
+						if (Door && Door->Door.Cell.Equals(TEXT("Akulakhan's Chamber"), ESearchCase::IgnoreCase)
+							&& MwUseDoor(World, Door))
+						{
+							Step = -1;
+							break;
+						}
+					}
+				}
+				return true;
+			}
+			if (Step == -1)
+			{
+				if (TalkInputFindActor(World, TEXT("heart_akulakhan")) != nullptr)
+				{
+					IConsoleManager::Get().ProcessUserConsoleInput(TEXT("mw.main_quest_heart_test"), *GLog, World);
+					Step = 0;
+				}
+				return true;
+			}
+			auto Approach = [&](uint32 RefNum) -> bool
+			{
+				const FMwScriptRefDesc* Ref = Loader->CollectScriptRefs().FindByPredicate(
+					[RefNum, Cell](const FMwScriptRefDesc& Candidate)
+					{ return Candidate.RefNum == RefNum && Candidate.Owner.Get() == Cell; });
+				if (Ref == nullptr)
+				{
+					return false;
+				}
+				const FVector Near = MwCoords::ToUePosition(Ref->PosMw) + Cell->PlacementOffset + FVector(100, 0, 100);
+				Pawn->SetActorLocation(Near, false, nullptr, ETeleportType::TeleportPhysics);
+				return true;
+			};
+			if (Step == 0 && State->GlobalValues().FindRef(TEXT("heartdestroyed")) >= 1.0 && Approach(262016))
+			{
+				Step = 1;
+			}
+			if (Step == 1 && Journal == 20)
+			{
+				TArray<UMwDoorComponent*> Doors;
+				Cell->GetComponents(Doors);
+				for (const UMwDoorComponent* Door : Doors)
+				{
+					if (Door && Door->Door.Cell.Equals(TEXT("Dagoth Ur, Facility Cavern"), ESearchCase::IgnoreCase)
+						&& MwUseDoor(World, Door))
+					{
+						UE_LOG(LogMw, Display, TEXT("main_quest_ending_test: journal=20, used the chamber exit"));
+						Step = 2;
+						return true;
+					}
+				}
+			}
+			if (Step == 2 && Mode->CellTarget().Name.Equals(TEXT("Dagoth Ur, Facility Cavern"), ESearchCase::IgnoreCase)
+				&& Approach(425529))
+			{
+				Step = 3;
+			}
+			if (Step == 3)
+			{
+				bSawLock |= Game->ScriptPlayerControlsLocked();
+				if (Journal == 50 && !Game->ScriptPlayerControlsLocked())
+				{
+					return Finish(bSawLock);
+				}
+			}
+			return true;
+		}));
+	}));
+
+static FAutoConsoleCommandWithWorldAndArgs GMwMainQuestCorprusTest(
+	TEXT("mw.main_quest_corprus_test"),
+	TEXT("Check the original Dagoth Gares death script from Ilunibi, Soul's Rattle: mw.main_quest_corprus_test [quit]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		const bool bQuit = Args.Contains(TEXT("quit"));
+		auto Finish = [bQuit](bool bPass, const TCHAR* Reason) -> bool
+		{
+			UE_LOG(LogMw, Display, TEXT("main_quest_corprus_test: %s %s"), bPass ? TEXT("PASS") : TEXT("FAIL"), Reason);
+			if (bQuit)
+			{
+				FPlatformMisc::RequestExitWithStatus(false, bPass ? 0 : 1);
+			}
+			return false;
+		};
+		MwWhenWorldReady([Finish](UWorld* World)
+		{
+			UMwWorldState* State = UMwWorldState::Get(World);
+			UMwGameInstance* Game = World->GetGameInstance<UMwGameInstance>();
+			UMwActorColliderComponent* Actor = TalkInputFindActor(World, TEXT("dagoth gares"));
+			if (!State || !Game || !Game->Content.IsValid() || !Actor)
+			{
+				Finish(false, TEXT("start in Ilunibi, Soul's Rattle with Dagoth Gares alive"));
+				return;
+			}
+			float Health = 0.f;
+			bool bKilled = false;
+			if (!State->ApplyActorCombatDamage(*Game->Content, Actor->CellKey, Actor->RefNum, Actor->BaseId,
+				10000.f, Health, bKilled) || !bKilled)
+			{
+				Finish(false, TEXT("ordinary combat damage did not kill the placed Gares"));
+				return;
+			}
+			const TWeakObjectPtr<UWorld> WeakWorld(World);
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+				[Finish, WeakWorld, Deadline = FPlatformTime::Seconds() + 8.0](float) -> bool
+			{
+				UWorld* Active = WeakWorld.Get();
+				UMwWorldState* Current = Active ? UMwWorldState::Get(Active) : nullptr;
+				FMwScriptWorld* Script = Current ? Current->GetScriptFrameWorld() : nullptr;
+				UMwUiSubsystem* Ui = Active ? UMwUiSubsystem::Get(Active) : nullptr;
+				bool bHasCorprus = false;
+				if (Script && Script->GetKnownSpell(TEXT("player"), TEXT("corprus"), bHasCorprus)
+					&& bHasCorprus && Current->JournalIndex(TEXT("A2_2_6thHouse")) == 50
+					&& Ui && Ui->MessageBoxButtonCount() == 1)
+				{
+					return Finish(Ui->AnswerMessageBox(TEXT("Ok")) && Ui->MessageBoxButtonCount() == 0,
+						TEXT("the original death script granted Corprus, set journal 50, and showed the dismissible modal"));
+				}
+				if (FPlatformTime::Seconds() >= Deadline)
+				{
+					return Finish(false, *FString::Printf(TEXT("disease=%d journal=%d buttons=%d"), bHasCorprus ? 1 : 0,
+						Current ? Current->JournalIndex(TEXT("A2_2_6thHouse")) : 0, Ui ? Ui->MessageBoxButtonCount() : 0));
+				}
+				return true;
+			}));
+		}, TEXT("mw.main_quest_corprus_test"), 1800, MwAfterArg(Args));
+	}));
+
+static FAutoConsoleCommandWithWorldAndArgs GMwActorFollowWaterTest(
+	TEXT("mw.actor_follow_water_test"),
+	TEXT("Swim with one follower across the sea cell west of Seyda Neen: mw.actor_follow_water_test [quit]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		const bool bQuit = Args.Contains(TEXT("quit"));
+		auto Finish = [bQuit](bool bPass, const TCHAR* Reason) -> bool
+		{
+			UE_LOG(LogMw, Display, TEXT("actor_follow_water_test: %s %s"), bPass ? TEXT("PASS") : TEXT("FAIL"), Reason);
+			if (bQuit)
+			{
+				FPlatformMisc::RequestExitWithStatus(false, bPass ? 0 : 1);
+			}
+			return false;
+		};
+		MwWhenWorldReady([Finish](UWorld* World)
+		{
+			UMwWorldState* State = UMwWorldState::Get(World);
+			FMwScriptWorld* Script = State ? State->GetScriptFrameWorld() : nullptr;
+			UMwActorColliderComponent* Actor = TalkInputFindActor(World, TEXT("fargoth"));
+			USkeletalMeshComponent* Model = Actor ? Actor->Visual.Get() : nullptr;
+			if (!Script || !Model || Actor->CellKey != TEXT("-2,-9"))
+			{
+				Finish(false, TEXT("start outside in Seyda Neen with Fargoth's usual reference loaded"));
+				return;
+			}
+			const FVector Start = MwCoords::ToUePosition(FVector(-15300, -72300, 0)) - FVector(0, 0, 65);
+			const FVector Offset = Start - Model->GetComponentLocation();
+			Actor->AddWorldOffset(Offset);
+			Model->AddWorldOffset(Offset);
+			if (!Script->BeginPlayerFollow(Actor->BaseId, TEXT("probe only"), FVector::ZeroVector))
+			{
+				Finish(false, TEXT("could not start the follower in the sea"));
+				return;
+			}
+			const TWeakObjectPtr<UWorld> WeakWorld(World);
+			const uint32 RefNum = Actor->RefNum;
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+				[Finish, WeakWorld, RefNum, Deadline = FPlatformTime::Seconds() + 40.0](float) -> bool
+			{
+				UWorld* Active = WeakWorld.Get();
+				UMwWorldState* Current = Active ? UMwWorldState::Get(Active) : nullptr;
+				APlayerController* Controller = Active ? Active->GetFirstPlayerController() : nullptr;
+				APawn* Pawn = Controller ? Controller->GetPawn() : nullptr;
+				UMwWorldSubsystem* Loader = Active ? Active->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+				const FMwActorFollow* Follow = Current ? Current->ActorFollowRecords().FindByPredicate(
+					[RefNum](const FMwActorFollow& Row) { return Row.RefNum == RefNum && Row.BaseId == TEXT("fargoth"); }) : nullptr;
+				if (!Follow || !Pawn || !Loader)
+				{
+					return Finish(false, TEXT("lost the original exterior follower or player"));
+				}
+				const double TargetX = FMath::Max(-16950.0, Follow->CurrentPosMw.X - 650.0);
+				Pawn->SetActorLocation(MwCoords::ToUePosition(FVector(TargetX, -72300, -40)),
+					false, nullptr, ETeleportType::TeleportPhysics);
+				FMwLookTarget Look;
+				if (Follow->CurrentCell == TEXT("-3,-9") && Follow->OriginCell == TEXT("-2,-9")
+					&& Follow->CurrentPosMw.X < -16420 && Follow->CurrentPosMw.Z < 0
+					&& Loader->LookTargetOfBase(TEXT("fargoth"), Look) && Look.Actor.IsValid()
+					&& Look.Actor->RefNum == RefNum && Look.Actor->CellKey == Follow->CurrentCell)
+				{
+					return Finish(true, TEXT("the original follower swam from -2,-9 into -3,-9 and rebuilt with the same identity"));
+				}
+				if (FPlatformTime::Seconds() >= Deadline)
+				{
+					return Finish(false, *FString::Printf(TEXT("stalled in %s at %s"), *Follow->CurrentCell,
+						*Follow->CurrentPosMw.ToString()));
+				}
+				return true;
+			}));
+		}, TEXT("mw.actor_follow_water_test"), 2400);
+	}));
+
+static FAutoConsoleCommandWithWorldAndArgs GMwActorFollowTest(
+	TEXT("mw.actor_follow_test"), TEXT("Runs one real follow script and one door travel: mw.actor_follow_test <npc id> [quit]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		const bool bQuit = Args.Contains(TEXT("quit"));
+		const FString Id = Args.IsEmpty() ? FString() : Args[0].Replace(TEXT("~"), TEXT(" "));
+		auto Finish = [bQuit](bool bPass, const TCHAR* Reason)
+		{
+			UE_LOG(LogMw, Display, TEXT("actor_follow_test: %s %s"), bPass ? TEXT("PASS") : TEXT("FAIL"), Reason);
+			if (bQuit)
+			{
+				FPlatformMisc::RequestExitWithStatus(false, bPass ? 0 : 1);
+			}
+		};
+		MwWhenWorldReady([Id, Finish](UWorld* World)
+		{
+			UMwWorldState* State = UMwWorldState::Get(World);
+			UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
+			const AMwGameMode* Mode = World->GetAuthGameMode<AMwGameMode>();
+			FMwLookTarget Look;
+			if (!State || !Loader || !Mode || !Loader->LookTargetOfBase(Id, Look) || !Look.Actor.IsValid())
+			{
+				Finish(false, TEXT("no actor or world"));
+				return;
+			}
+			UMwActorColliderComponent* Actor = Look.Actor.Get();
+			AMwCell* Cell = Cast<AMwCell>(Actor->GetOwner());
+			FMwScriptWorld* ScriptWorld = State->GetScriptFrameWorld();
+			if (!Cell || !ScriptWorld || !TalkInputFace(World, Actor))
+			{
+				Finish(false, TEXT("no actor placement or script world"));
+				return;
+			}
+			TArray<UMwDoorComponent*> Doors;
+			Cell->GetComponents(Doors);
+			UMwDoorComponent* ExitDoor = nullptr;
+			for (UMwDoorComponent* Door : Doors)
+			{
+				if (Door && !Door->bSwing && MwTravelFromDoor(Door->Door, Mode->GetScene().Index).PosMw.IsSet())
+				{
+					ExitDoor = Door;
+					break;
+				}
+			}
+			const FString Origin = Actor->CellKey;
+			const uint32 RefNum = Actor->RefNum;
+			const MwScript::FContext Context;
+			const MwScript::FParseResult Parsed = MwScript::Parse(TEXT("AiFollowCell player \"probe destination\" 0 0 0 0\n"),
+				TEXT("follow_test"), Context, false, nullptr);
+			MwScriptRunner::FScriptInstance Locals(TEXT("follow_test"));
+			MwScriptRunner::FInterpreter Interpreter(*ScriptWorld, Id, Locals);
+			if (!Parsed.Ok() || !ExitDoor)
+			{
+				Finish(false, TEXT("no valid follow statement or exit door"));
+				return;
+			}
+			const MwScriptRunner::FReport Result = Interpreter.Run(Parsed.Body);
+			if (!Result.bCompleted || !Result.Unsupported.IsEmpty() || !MwUseDoor(World, ExitDoor))
+			{
+				Finish(false, TEXT("the follow script or exit failed"));
+				return;
+			}
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Id, Origin, RefNum, Finish, Left = 1200](float) mutable
+			{
+				UWorld* Active = GameWorld();
+				UMwWorldSubsystem* Arrivals = Active ? Active->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+				FMwLookTarget Arrived;
+				if (Arrivals && Arrivals->IsIdle() && Arrivals->LookTargetOfBase(Id, Arrived) && Arrived.Actor.IsValid()
+					&& Arrived.Actor->RefNum == RefNum && !Arrived.Actor->CellKey.Equals(Origin, ESearchCase::IgnoreCase))
+				{
+					Finish(true, TEXT("the same actor is built in the destination"));
+					return false;
+				}
+				if (--Left <= 0)
+				{
+					Finish(false, TEXT("the follower did not reach the new cell"));
+					return false;
+				}
+				return true;
+			}));
+		}, TEXT("mw.actor_follow_test"), 1800, MwAfterArg(Args));
+	}));
+
+/* mw.main_quest_relocation_test [quit]: the narrowed fixture for the original prison relocation of the main
+   quest opening. The fixture starts anywhere outside Vivec; the original line moves Mehra Milo into the
+   Ministry of Truth holding cells (the Caius house side of the opening). The statement runs through the real
+   parser and runner twice: first with SelfRef "mehra milo" while that actor is NOT loaded (LookTargetOfBase
+   false), which must complete with nothing unsupported and leave exactly one FMwActorFollow record for the
+   base - its CurrentCell changed from the origin, bFollowing false; then the same statement with SelfRef
+   "player" through the actual interpreter, which carries the player into the destination. The ticker then
+   polls GameWorld() for up to 1000 frames for the real physical actor of the record - the exact RefNum in
+   the new physical cell - with the origins unchanged. This diagnostic never modifies quest state and never
+   touches code outside this command. */
+static FAutoConsoleCommandWithWorldAndArgs GMwMainQuestRelocationTest(
+	TEXT("mw.main_quest_relocation_test"),
+	TEXT("Runs the original prison relocation line of the main quest opening: mw.main_quest_relocation_test [quit]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		const bool bQuit = Args.Contains(TEXT("quit"));
+		auto Finish = [bQuit](bool bPass, const TCHAR* Reason)
+		{
+			UE_LOG(LogMw, Display, TEXT("main_quest_relocation_test: %s %s"), bPass ? TEXT("PASS") : TEXT("FAIL"), Reason);
+			if (bQuit)
+			{
+				FPlatformMisc::RequestExitWithStatus(false, bPass ? 0 : 1);
+			}
+		};
+		MwWhenWorldReady([Finish](UWorld* World)
+		{
+			UMwWorldState* State = UMwWorldState::Get(World);
+			UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
+			FMwScriptWorld* ScriptWorld = State ? State->GetScriptFrameWorld() : nullptr;
+			if (!State || !Loader || !ScriptWorld)
+			{
+				Finish(false, TEXT("no world state or script world"));
+				return;
+			}
+			// The fixture: Mehra Milo must not be loaded yet - the relocation resolves through the load order.
+			FMwLookTarget Loaded;
+			if (Loader->LookTargetOfBase(TEXT("mehra milo"), Loaded))
+			{
+				Finish(false, TEXT("mehra milo is already loaded"));
+				return;
+			}
+			// The original parameters, without an explicit id prefix: SelfRef carries the reference, so the
+			// parser needs no id context.
+			const FString Statement = TEXT("PositionCell -680 -363 88 270 \"Ministry of Truth, Holding Cells\"");
+			const MwScript::FContext Context;
+			const MwScript::FParseResult Parsed = MwScript::Parse(Statement, TEXT("relocation_test"), Context, false, nullptr);
+			if (!Parsed.Ok())
+			{
+				Finish(false, TEXT("the relocation statement does not parse"));
+				return;
+			}
+			// First pass: the real runner with SelfRef "mehra milo" over the unloaded actor.
+			{
+				MwScriptRunner::FScriptInstance Locals(TEXT("relocation_test"));
+				MwScriptRunner::FInterpreter Interpreter(*ScriptWorld, TEXT("mehra milo"), Locals);
+				const MwScriptRunner::FReport Result = Interpreter.Run(Parsed.Body);
+				if (!Result.bCompleted || !Result.Unsupported.IsEmpty())
+				{
+					Finish(false, TEXT("the mehra milo relocation did not complete"));
+					return;
+				}
+				const FMwActorFollow* Match = nullptr;
+				int32 Matches = 0;
+				for (const FMwActorFollow& Follow : State->ActorFollowRecords())
+				{
+					if (Follow.BaseId.Equals(TEXT("mehra milo"), ESearchCase::IgnoreCase))
+					{
+						++Matches;
+						Match = &Follow;
+					}
+				}
+				if (Matches != 1 || Match->RefNum == 0 || Match->bFollowing
+					|| Match->CurrentCell.Equals(Match->OriginCell, ESearchCase::IgnoreCase))
+				{
+					Finish(false, TEXT("the follow record of mehra milo is not the relocated one"));
+					return;
+				}
+				const FString Origin = Match->OriginCell;
+				const FString Destination = Match->CurrentCell;
+				const uint32 RefNum = Match->RefNum;
+				// Second pass: the same statement with SelfRef "player" through the actual interpreter.
+				MwScriptRunner::FScriptInstance PlayerLocals(TEXT("relocation_test"));
+				MwScriptRunner::FInterpreter PlayerInterpreter(*ScriptWorld, TEXT("player"), PlayerLocals);
+				const MwScriptRunner::FReport PlayerResult = PlayerInterpreter.Run(Parsed.Body);
+				if (!PlayerResult.bCompleted || !PlayerResult.Unsupported.IsEmpty())
+				{
+					Finish(false, TEXT("the player relocation did not complete"));
+					return;
+				}
+				// Poll GameWorld() for the real physical actor of the record in the new cell.
+				FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+					[Origin, Destination, RefNum, Finish, Left = 1000](float) mutable -> bool
+				{
+					UWorld* Active = GameWorld();
+					UMwWorldState* ActiveState = Active ? UMwWorldState::Get(Active) : nullptr;
+					UMwWorldSubsystem* Arrivals = Active ? Active->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+					FMwLookTarget Arrived;
+					if (Arrivals && ActiveState && Arrivals->IsIdle() && Arrivals->LookTargetOfBase(TEXT("mehra milo"), Arrived)
+						&& Arrived.Actor.IsValid() && Arrived.Actor->RefNum == RefNum
+						&& Arrived.Actor->CellKey.Equals(Destination, ESearchCase::IgnoreCase))
+					{
+						const FMwActorFollow* Record = nullptr;
+						for (const FMwActorFollow& Follow : ActiveState->ActorFollowRecords())
+						{
+							if (Follow.BaseId.Equals(TEXT("mehra milo"), ESearchCase::IgnoreCase)
+								&& Follow.RefNum == RefNum)
+							{
+								Record = &Follow;
+								break;
+							}
+						}
+						if (Record && Record->OriginCell.Equals(Origin, ESearchCase::IgnoreCase)
+							&& Record->CurrentCell.Equals(Destination, ESearchCase::IgnoreCase) && !Record->bFollowing)
+						{
+							Finish(true, TEXT("the same actor stands in the destination with the origins unchanged"));
+							return false;
+						}
+						Finish(false, TEXT("the record or the origins changed on arrival"));
+						return false;
+					}
+					if (--Left <= 0)
+					{
+						Finish(false, TEXT("mehra milo did not reach the destination"));
+						return false;
+					}
+					return true;
+				}));
+			}
+		}, TEXT("mw.main_quest_relocation_test"), 1800, MwAfterArg(Args));
+	}));
 
 static FAutoConsoleCommandWithWorldAndArgs GMwRingTest(
 	TEXT("mw.ring_test"),

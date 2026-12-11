@@ -117,6 +117,48 @@ const MwItems::FContents* UMwWorldState::OpenContainer(const FString& CellKey, u
 	return Containers.Find(MapKey);
 }
 
+bool UMwWorldState::OpenActorCorpse(const FString& CellKey, uint32 RefNum, const FString& BaseId,
+									const FMwContent& Content)
+{
+	if (RefNum == 0 || CellKey.IsEmpty() || BaseId.IsEmpty())
+	{
+		return false;
+	}
+	FMwActorStats Stats;
+	if (!ActorCombatStats(Content, CellKey, RefNum, BaseId, Stats) || Stats.Health.Current > 0.f)
+	{
+		// Not a dead actor: no static dead loot without the combat having killed this reference.
+		return false;
+	}
+	const FString MapKey = Key(CellKey, RefNum);
+	if (Containers.Contains(MapKey))
+	{
+		// Already opened (or restored from a save): the corpse is open, whatever moved since.
+		return true;
+	}
+	/* The inventory of the base record, rolled by the container rule: the NPCO lines of the NPC_ or CREA record
+	   through a temporary FMwEsmContainer, the way OpenContainer rolls a CONT record. The base record is never
+	   written; an actor with no inventory record opens with empty contents. */
+	FMwEsmContainer Temporary;
+	const FString Lower = BaseId.ToLower();
+	if (const FMwEsmNpc* Npc = Content.Npcs.Find(Lower))
+	{
+		Temporary.Contents = Npc->Inventory;
+	}
+	else if (const FMwEsmCreature* Creature = Content.Creatures.Find(Lower))
+	{
+		Temporary.Contents = Creature->Inventory;
+	}
+	MwLeveled::FItemStore ItemStore;
+	ItemStore.Content = &Content;
+	const int32 Level = PlayerCharacter.Level > 0 ? PlayerCharacter.Level : MwLeveled::PlayerLevelNewGame;
+	MwItems::FContents Contents = MwItems::ResolveContainer(CellKey, RefNum, Temporary, ItemStore, Level);
+	LogChange(FString::Printf(TEXT("open corpse %s ref %u (%s): %d items, seed %llu"), *CellKey, RefNum, *BaseId,
+							  Contents.Items.Num(), Contents.Seed));
+	Containers.Add(MapKey, MoveTemp(Contents));
+	return true;
+}
+
 const MwItems::FContents* UMwWorldState::ContainerContents(const FString& CellKey, uint32 RefNum) const
 {
 	return Containers.Find(Key(CellKey, RefNum));
@@ -222,8 +264,10 @@ bool UMwWorldState::Remove(const FString& Id, int32 Count)
 	if (Inventory[Index].Count == 0)
 	{
 		// The stack is gone; the order of the others does not change, and a later add of the same id starts a
-		// new stack at the end.
+		// new stack at the end. The equipment rows of the id go with it (runtime step 45).
 		Inventory.RemoveAt(Index);
+		PlayerEquipment.RemoveAll(
+			[&](const FPlayerEquipSlot& Row) { return Row.ItemId.Equals(Id, ESearchCase::IgnoreCase); });
 	}
 	LogChange(FString::Printf(TEXT("remove %s x%d"), *Id, Count));
 	return true;
@@ -250,11 +294,151 @@ double UMwWorldState::TotalWeight(const FMwContent& Content) const
 	return MwItems::WeightOf(Bag, Content);
 }
 
+FString UMwWorldState::EquippedPlayerItem(const FString& Slot) const
+{
+	for (const FPlayerEquipSlot& Row : PlayerEquipment)
+	{
+		if (Row.Slot.Equals(Slot, ESearchCase::IgnoreCase))
+		{
+			return Row.ItemId;
+		}
+	}
+	return FString();
+}
+
+bool UMwWorldState::IsPlayerItemEquipped(const FString& ItemId) const
+{
+	return PlayerEquipment.ContainsByPredicate(
+		[&](const FPlayerEquipSlot& Row) { return Row.ItemId.Equals(ItemId, ESearchCase::IgnoreCase); });
+}
+
+bool UMwWorldState::TogglePlayerEquipment(const FMwContent& Content, const FString& ItemId)
+{
+	if (ItemId.IsEmpty())
+	{
+		return false;
+	}
+	// OnPCEquip is the script variable the engine's own equip/unequip sets; only items that actually carry a
+	// script get locals, so an unowned object never gains one here.
+	auto SetOnPcEquip = [this, &Content](const FString& Id, double Value)
+	{
+		const FString LowerId = Id.ToLower();
+		if (!Content.Scripts.Contains(LowerId))
+		{
+			return;
+		}
+		MutableScriptLocals(LowerId)->Add(TEXT("onpcequip"), Value);
+	};
+	// Already equipped: unequip - the rows go, the stack stays.
+	if (IsPlayerItemEquipped(ItemId))
+	{
+		PlayerEquipment.RemoveAll(
+			[&](const FPlayerEquipSlot& Row) { return Row.ItemId.Equals(ItemId, ESearchCase::IgnoreCase); });
+		SetOnPcEquip(ItemId, 0.0);
+		LogChange(FString::Printf(TEXT("unequip %s"), *ItemId));
+		return true;
+	}
+	// Equip: the inventory is the source of truth, so a positive stack is required.
+	if (!Has(ItemId))
+	{
+		return false;
+	}
+	const FString Lower = ItemId.ToLower();
+	TArray<FString> Slots;
+	if (const FMwEsmItem* Item = Content.Items.Find(Lower))
+	{
+		// FMwEsmItem::Record is "WEAP" for a weapon (MwEsmRecordKind names it "weapon"); a weapon is carried
+		// in the right hand.
+		if (Item->Record.Equals(TEXT("WEAP"), ESearchCase::IgnoreCase))
+		{
+			Slots.Add(FString(MwEquipment::SlotCarriedRight));
+		}
+	}
+	else if (const FMwEsmWearable* Wearable = Content.Wearables.Find(Lower))
+	{
+		Slots = MwEquipment::ItemSlots(*Wearable);
+	}
+	if (Slots.IsEmpty())
+	{
+		return false;
+	}
+	// The first free slot of the item's slots, or its first slot when all are taken.
+	FString Slot;
+	for (const FString& Candidate : Slots)
+	{
+		if (EquippedPlayerItem(Candidate).IsEmpty())
+		{
+			Slot = Candidate;
+			break;
+		}
+	}
+	if (Slot.IsEmpty())
+	{
+		Slot = Slots[0];
+	}
+	// A taken slot displaces its item without removing it from inventory.
+	PlayerEquipment.RemoveAll([&](const FPlayerEquipSlot& Equipped)
+	{
+		if (!Equipped.Slot.Equals(Slot, ESearchCase::IgnoreCase))
+		{
+			return false;
+		}
+		SetOnPcEquip(Equipped.ItemId, 0.0);
+		return true;
+	});
+	FPlayerEquipSlot Row;
+	Row.Slot = Slot;
+	Row.ItemId = ItemId;
+	PlayerEquipment.Add(MoveTemp(Row));
+	SetOnPcEquip(ItemId, 1.0);
+	LogChange(FString::Printf(TEXT("equip %s in %s"), *ItemId, *Slot));
+	return true;
+}
+
+bool UMwWorldState::RestorePlayerEquipSlot(const FString& Slot, const FString& Id)
+{
+	if (Slot.IsEmpty() || Id.IsEmpty() || !Has(Id))
+	{
+		return false;
+	}
+	// Only the canonical names of MwEquipment::SlotOrder and CarriedRight, case-insensitively.
+	FString Canonical;
+	if (Slot.Equals(MwEquipment::SlotCarriedRight, ESearchCase::IgnoreCase))
+	{
+		Canonical = FString(MwEquipment::SlotCarriedRight);
+	}
+	else
+	{
+		for (const FString& Name : MwEquipment::SlotOrder())
+		{
+			if (Slot.Equals(Name, ESearchCase::IgnoreCase))
+			{
+				Canonical = Name;
+				break;
+			}
+		}
+	}
+	if (Canonical.IsEmpty())
+	{
+		return false;
+	}
+	if (!EquippedPlayerItem(Canonical).IsEmpty())
+	{
+		return false;
+	}
+	FPlayerEquipSlot Row;
+	Row.Slot = Canonical;
+	Row.ItemId = Id;
+	PlayerEquipment.Add(MoveTemp(Row));
+	return true;
+}
+
 void UMwWorldState::Clear()
 {
 	Taken.Empty();
 	Containers.Empty();
 	Inventory.Empty();
+	PlayerEquipment.Empty();
 	Log.Empty();
 	// Runtime step 23: what a conversation leaves behind. The dialogue store is content and stays.
 	KnownTopicsSet.Empty();
@@ -279,6 +463,8 @@ void UMwWorldState::Clear()
 	bPlayerStatsBuilt = false;
 	PlayerProgressTable = FMwLevelProgress();
 	ChangedActorStatsTable.Empty();
+	// Runtime step 45 part 1: the actors that follow the player across cells travel no further than a new game.
+	ActorFollows.Empty();
 	// Runtime step 42: the growth counters and the books read.
 	MoveCounters = FMwMoveCounters();
 	ReadBooks.Empty();
@@ -408,6 +594,225 @@ bool UMwWorldState::ActorStats(const FMwContent& Content, const FString& ActorId
 void UMwWorldState::SetActorStats(const FString& ActorId, const FMwActorStats& Stats)
 {
 	ChangedActorStatsTable.Add(ActorId.ToLower(), Stats);
+}
+
+FString UMwWorldState::CombatRefKey(const FString& CellKey, uint32 RefNum, const FString& BaseId) const
+{
+	// A travelled follower keeps the same combat identity even after a legitimate door move: the
+	// record is keyed by the origin cell, not by the cell the actor currently stands in.
+	const FMwActorFollow* Follow = ActorFollows.FindByPredicate([&CellKey, RefNum, &BaseId](const FMwActorFollow& Other)
+		{ return Other.RefNum == RefNum && Other.BaseId.Equals(BaseId, ESearchCase::IgnoreCase)
+			&& Other.CurrentCell.Equals(CellKey, ESearchCase::IgnoreCase); });
+	const FString& CombatCellKey = Follow != nullptr ? Follow->OriginCell : CellKey;
+	return FString::Printf(TEXT("combat|%s|%u|%s"), *CombatCellKey.ToLower(), RefNum, *BaseId.ToLower());
+}
+
+bool UMwWorldState::ActorCombatStats(const FMwContent& Content, const FString& CellKey, uint32 RefNum,
+	const FString& BaseId, FMwActorStats& Out)
+{
+	if (RefNum != 0 && !BaseId.IsEmpty())
+	{
+		if (const FMwActorStats* Found = ChangedActorStatsTable.Find(CombatRefKey(CellKey, RefNum, BaseId)))
+		{
+			Out = *Found;
+			return true;
+		}
+	}
+	// No per-ref record: the stats of the base record, the same fallback ActorStats already has.
+	return ActorStats(Content, BaseId, Out);
+}
+
+bool UMwWorldState::ApplyActorCombatDamage(const FMwContent& Content, const FString& CellKey, uint32 RefNum,
+	const FString& BaseId, float Damage, float& OutHealth, bool& bOutKilled, const FString& WeaponId)
+{
+	OutHealth = 0.f;
+	bOutKilled = false;
+	if (RefNum == 0 || BaseId.IsEmpty() || !FMath::IsFinite(Damage) || Damage <= 0.f)
+	{
+		return false;
+	}
+	FMwActorStats Stats;
+	if (!ActorCombatStats(Content, CellKey, RefNum, BaseId, Stats))
+	{
+		return false;
+	}
+	const float Before = Stats.Health.Current;
+	if (Before <= 0.f)
+	{
+		// Already dead: a hit on a corpse is not a real transition.
+		return false;
+	}
+	Stats.Health.Current = FMath::Max(0.f, Before - Damage);
+	// The runtime half of OpenMW HitOnMe: remember the item that struck, lower-cased, empty for an unarmed hit.
+	Stats.CombatLastHitItem = WeaponId.ToLower();
+	if (Stats.Health.Current > 0.f)
+	{
+		// A living actor actually hit by the player may retaliate: the combat override of the record says
+		// "forced toward the player" until a script or the pursuit rules change it. Pursuit does not read
+		// the override yet, so no behavior changes here.
+		Stats.ScriptCombat = 1;
+	}
+	// Only the per-ref record is written; the base record stats stay as they are.
+	if (Stats.Health.Current <= 0.f)
+	{
+		CommitActorDeath(Stats, BaseId);
+	}
+	ChangedActorStatsTable.Add(CombatRefKey(CellKey, RefNum, BaseId), Stats);
+	OutHealth = Stats.Health.Current;
+	if (Stats.Health.Current <= 0.f)
+	{
+		bOutKilled = true;
+	}
+	return true;
+}
+
+void UMwWorldState::CommitActorDeath(FMwActorStats& Stats, const FString& BaseId)
+{
+	// The one transition that kills: keep the death notification pending in the record until
+	// ConsumeActorCombatDeath takes it, so it survives a save/load, and bump the dead count of the
+	// base id exactly once (Function_Dead of the dialogue filter).
+	Stats.bCombatDeathPending = true;
+	const int32 Count = NpcDeadCount(BaseId);
+	if (Count < TNumericLimits<int32>::Max())
+	{
+		SetNpcDead(BaseId, Count + 1);
+	}
+}
+
+bool UMwWorldState::ScriptPlacedActorStat(const FMwContent& Content, const FString& CellKey, uint32 RefNum,
+	const FString& BaseId, const FString& Stat, EMwStatOp Op, float Input, float& Out)
+{
+	Out = 0.f;
+	if (RefNum == 0 || BaseId.IsEmpty())
+	{
+		return false;
+	}
+	FMwActorStats Stats;
+	if (!ActorCombatStats(Content, CellKey, RefNum, BaseId, Stats))
+	{
+		return false;
+	}
+	const bool bHealth = Stat.Equals(TEXT("health"), ESearchCase::IgnoreCase);
+	const float Before = Stats.Health.Current;
+	if (!MwStats::ScriptStat(Content, Stats, Stat, Op, Input, Out))
+	{
+		return false;
+	}
+	// Get and GetRatio answer; they write nothing.
+	if (Op == EMwStatOp::Get || Op == EMwStatOp::GetRatio)
+	{
+		return true;
+	}
+	// A mutation: save the changed stats under the same per-ref combat key a hit writes.
+	if (bHealth && Before > 0.f && Stats.Health.Current <= 0.f)
+	{
+		// The same one death transition a killing hit commits: the pending notification and the
+		// exactly-once bump of the dead count. A scripted change is not a weapon hit, so no
+		// last-hit item is stored.
+		CommitActorDeath(Stats, BaseId);
+	}
+	ChangedActorStatsTable.Add(CombatRefKey(CellKey, RefNum, BaseId), Stats);
+	return true;
+}
+
+bool UMwWorldState::SetPlacedActorCombatAi(const FMwContent& Content, const FString& CellKey, uint32 RefNum,
+	const FString& BaseId, TOptional<int8> Fight, TOptional<int8> Combat)
+{
+	if (RefNum == 0 || BaseId.IsEmpty())
+	{
+		return false;
+	}
+	if (Fight.IsSet() && Fight.GetValue() != -1 && (Fight.GetValue() < 0 || Fight.GetValue() > 100))
+	{
+		return false;
+	}
+	if (Combat.IsSet() && (Combat.GetValue() < -1 || Combat.GetValue() > 1))
+	{
+		return false;
+	}
+	if (!Fight.IsSet() && !Combat.IsSet())
+	{
+		return false;
+	}
+	FMwActorStats Stats;
+	if (!ActorCombatStats(Content, CellKey, RefNum, BaseId, Stats))
+	{
+		return false;
+	}
+	// The rest of the record is preserved exactly; only the supplied overrides change.
+	if (Fight.IsSet())
+	{
+		Stats.ScriptFight = Fight.GetValue();
+	}
+	if (Combat.IsSet())
+	{
+		Stats.ScriptCombat = Combat.GetValue();
+	}
+	ChangedActorStatsTable.Add(CombatRefKey(CellKey, RefNum, BaseId), Stats);
+	return true;
+}
+
+bool UMwWorldState::ConsumeActorCombatDeath(const FString& CellKey, uint32 RefNum, const FString& BaseId)
+{
+	// Only the stored per-ref record is looked at; no base stats are queried or created here.
+	FMwActorStats* Found = ChangedActorStatsTable.Find(CombatRefKey(CellKey, RefNum, BaseId));
+	if (Found != nullptr && Found->bCombatDeathPending)
+	{
+		Found->bCombatDeathPending = false;
+		return true;
+	}
+	return false;
+}
+
+bool UMwWorldState::ConsumeActorCombatHit(const FString& CellKey, uint32 RefNum, const FString& BaseId,
+	const FString& WeaponId)
+{
+	// Only the stored per-ref record is looked at; no base stats are queried or created here, and a
+	// mismatch leaves the record untouched.
+	if (WeaponId.IsEmpty())
+	{
+		return false;
+	}
+	FMwActorStats* Found = ChangedActorStatsTable.Find(CombatRefKey(CellKey, RefNum, BaseId));
+	if (Found != nullptr && !Found->CombatLastHitItem.IsEmpty()
+		&& Found->CombatLastHitItem.Equals(WeaponId.ToLower(), ESearchCase::IgnoreCase))
+	{
+		Found->CombatLastHitItem.Empty();
+		return true;
+	}
+	return false;
+}
+
+/* Runtime step 45 part 1: register or update the follow record of one actor. The identity is the origin cell
+   and the reference number - never the current cell, which only says where the actor stands now - so the
+   upsert matches on the case-insensitive origin cell and the reference number, and the base id is stored
+   lower-cased like every other id of the state. */
+bool UMwWorldState::SetActorFollow(const FMwActorFollow& Follow)
+{
+	if (Follow.OriginCell.IsEmpty() || Follow.BaseId.IsEmpty() || Follow.CurrentCell.IsEmpty()
+		|| Follow.DestinationCell.IsEmpty() || Follow.RefNum == 0)
+	{
+		return false;
+	}
+	if (!FMath::IsFinite(Follow.CurrentPosMw.X) || !FMath::IsFinite(Follow.CurrentPosMw.Y)
+		|| !FMath::IsFinite(Follow.CurrentPosMw.Z) || !FMath::IsFinite(Follow.DestinationPosMw.X)
+		|| !FMath::IsFinite(Follow.DestinationPosMw.Y) || !FMath::IsFinite(Follow.DestinationPosMw.Z)
+		|| !FMath::IsFinite(Follow.RefScale) || Follow.RefScale <= 0.f || !FMath::IsFinite(Follow.CurrentYawMw))
+	{
+		return false;
+	}
+	FMwActorFollow Record = Follow;
+	Record.BaseId = Record.BaseId.ToLower();
+	FMwActorFollow* Found = ActorFollows.FindByPredicate([&Record](const FMwActorFollow& Other)
+		{ return Other.OriginCell.Equals(Record.OriginCell, ESearchCase::IgnoreCase)
+			&& Other.RefNum == Record.RefNum; });
+	if (Found != nullptr)
+	{
+		*Found = MoveTemp(Record);
+		return true;
+	}
+	ActorFollows.Add(MoveTemp(Record));
+	return true;
 }
 
 bool UMwWorldState::KnowsTopic(const FString& Topic) const

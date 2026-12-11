@@ -231,6 +231,14 @@ namespace MwDialogue
 		TMap<int32, int32> Attributes;
 		TMap<int32, int32> Skills;
 
+		/* The scripted disease membership of Function_PcCommonDisease, Function_PcBlightDisease and
+		   Function_PcCorprus (filter.cpp:129-141), which the world fills from the known spells of the player
+		   (FMwScriptWorld::FillPlayerDiseases). Unset keeps the old handling: the three conditions stay
+		   unsupported and strict mode rejects them, so a run without a world answers exactly as before. */
+		TOptional<bool> bCommonDisease;
+		TOptional<bool> bBlightDisease;
+		TOptional<bool> bCorprus;
+
 		// getFactionRank: the rank of the player in a faction, -1 when it is in none.
 		int32 RankIn(const FString& Faction) const;
 		// ContainerStore::count of Function_Item.

@@ -1,4 +1,5 @@
 #include "Game/MwGameInstance.h"
+#include "Game/MwActorFollowTravel.h"
 #include "Data/MwCoords.h"
 #include "Data/MwContent.h"
 #include "Data/MwSceneSource.h"
@@ -235,6 +236,8 @@ bool UMwGameInstance::EnsureEnvironment(const FString& FallbackFile, const FStri
 void UMwGameInstance::BeginLoadPause(UWorld* World)
 {
 	bLoadPause = true;
+	// A cinematic input lock never survives a load: the pawn takes its input back with the saved game.
+	bScriptPlayerControlsLocked = false;
 	LoadPauseWorld = World ? FObjectKey(World) : FObjectKey();
 	UE_LOG(LogMw, Display, TEXT("load: the time and the scripts stand until the cells of the saved cell are built"));
 }
@@ -319,6 +322,13 @@ void UMwGameInstance::Travel(UWorld* World, const FMwTravelTarget& Target, bool 
 	if (Map.IsEmpty() || !World)
 	{
 		return;
+	}
+	/* Runtime step 45, part 2: the generic companion door departure. A travel through a door moves the
+	   followers that stand with the player before the map change; fast travel and save loads (bThroughDoor
+	   false) never rewrite them. */
+	if (bThroughDoor)
+	{
+		MwMoveActorFollowsThroughDoor(World, Target);
 	}
 	UE_LOG(LogMw, Display, TEXT("travel to %s (%s)"),
 		Target.Kind == EMwCellKind::Interior ? *Target.Name : *FString::Printf(TEXT("%s %d,%d"), *Target.Name, Target.Grid.X, Target.Grid.Y), *Map);

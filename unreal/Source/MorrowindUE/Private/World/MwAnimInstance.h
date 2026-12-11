@@ -51,10 +51,12 @@ class UMwAnimInstance : public UAnimInstance
 
 public:
 	// The group to play and the phase of its loop to start at; FreezeTime at or above 0 holds the actor at that
-	// time of the group instead of playing (the frames of a cycle are taken that way). False when the KF has no
-	// such group.
+	// time of the group instead of playing (the frames of a cycle are taken that way). bLoopGroup (the default,
+	// the way of runtime steps 17-18) repeats the group between its loop keys; false plays it once, from its
+	// "name: start" key to its "name: stop" key, and holds the last pose there. False when the KF has no such
+	// group.
 	bool Play(const TSharedPtr<FMwAnimSource>& InSource, const FMwAnimBinding& InBinding, const FString& InGroup,
-		float InPhase, float FreezeTime = -1.0f);
+		float InPhase, float FreezeTime = -1.0f, bool bLoopGroup = true);
 
 	virtual FAnimInstanceProxy* CreateAnimInstanceProxy() override { return new FMwAnimInstanceProxy(); }
 	virtual void NativeUpdateAnimation(float DeltaSeconds) override;
@@ -81,12 +83,16 @@ private:
 	float Time = 0.0f;
 	bool bPlaying = false;
 	bool bFrozen = false;
+	// False: the group plays once (start to stop) and holds its last pose instead of repeating between the loop
+	// keys.
+	bool bLoopPlayback = true;
 };
 
 // The animation of a component of the world: the KF of its model, the group, and the phase seeded by the reference.
 // Null when the model has no KF, the KF has no such group, or the component cannot take an anim instance.
 UMwAnimInstance* MwAnimPlay(USkeletalMeshComponent* Component, const TSharedPtr<FMwAnimSource>& Source,
-	const FMwAnimBinding& Binding, const FString& Group, float Phase, float FreezeTime = -1.0f);
+	const FMwAnimBinding& Binding, const FString& Group, float Phase, float FreezeTime = -1.0f,
+	bool bLoopGroup = true);
 
 // mw.Anim.Idle: 1 (the default) makes every actor of every cell play its idle (runtime step 18; 0 leaves them in
 // the reference pose). The group it plays, and the seconds of the game a second of the idle advances by.

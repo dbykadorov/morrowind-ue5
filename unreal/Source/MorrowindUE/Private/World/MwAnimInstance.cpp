@@ -129,20 +129,34 @@ void FMwAnimNode_KfPose::Evaluate_AnyThread(FPoseContext& Output)
 }
 
 bool UMwAnimInstance::Play(const TSharedPtr<FMwAnimSource>& InSource, const FMwAnimBinding& InBinding,
-	const FString& InGroup, float InPhase, float FreezeTime)
+	const FString& InGroup, float InPhase, float FreezeTime, bool bLoopGroup)
 {
+	// The group is looked up before anything is written, so a failed play leaves whatever the instance played
+	// before (an idle, say) untouched.
+	MwAnim::FGroup Found;
+	int32 FoundLayer = INDEX_NONE;
+	const bool bFound = Source_.IsValid() && InSource.IsValid() && InSource->Group(InGroup.ToLower(), Found, FoundLayer);
+	if (!bFound)
+	{
+		return false;
+	}
 	Source_ = InSource;
 	Binding_ = InBinding;
 	Group = InGroup.ToLower();
-	bPlaying = Source_.IsValid() && Source_->Group(Group, Loop, LayerIndex);
-	if (!bPlaying)
+	Loop = Found;
+	LayerIndex = FoundLayer;
+	bPlaying = true;
+	bLoopPlayback = bLoopGroup;
+	if (!bLoopGroup)
 	{
-		Time = 0.0f;
-		LayerIndex = INDEX_NONE;
-		bFrozen = false;
-		return false;
+		// Once, not between the loop keys: the group starts at its "name: start" key (the phase seeds nothing
+		// here - a one-shot has no loop to be a part of).
+		Time = Loop.Start;
 	}
-	Time = MwAnimSource::LoopTime(Loop, InPhase);
+	else
+	{
+		Time = MwAnimSource::LoopTime(Loop, InPhase);
+	}
 	bFrozen = FreezeTime >= 0.0f;
 	if (bFrozen)
 	{
@@ -157,6 +171,13 @@ void UMwAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	{
 		return;
 	}
+	if (!bLoopPlayback)
+	{
+		// Once through the group: elapsed time advances to the "name: stop" key and no further, and the pose of
+		// that last frame is held there (the node keeps evaluating it; nothing is reset and HasAnim stays true).
+		Time = FMath::Min(Time + DeltaSeconds, Loop.Stop);
+		return;
+	}
 	// The group repeats between its loop keys; the phase the actor started at is what seeds its idle. With the update
 	// rate optimisation of runtime step 18 this is not called every frame, and DeltaSeconds is then the whole time of
 	// the frames the engine skipped (USkeletalMeshComponent::TickPose adds the parameters' TimeAdjustment), so the
@@ -165,7 +186,7 @@ void UMwAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 }
 
 UMwAnimInstance* MwAnimPlay(USkeletalMeshComponent* Component, const TSharedPtr<FMwAnimSource>& Source,
-	const FMwAnimBinding& Binding, const FString& Group, float Phase, float FreezeTime)
+	const FMwAnimBinding& Binding, const FString& Group, float Phase, float FreezeTime, bool bLoopGroup)
 {
 	if (!Component || !Source.IsValid())
 	{
@@ -185,7 +206,7 @@ UMwAnimInstance* MwAnimPlay(USkeletalMeshComponent* Component, const TSharedPtr<
 		UE_LOG(LogMw, Warning, TEXT("anim %s: the component takes no anim instance"), *Files);
 		return nullptr;
 	}
-	if (!Instance->Play(Source, Binding, Group, Phase, FreezeTime))
+	if (!Instance->Play(Source, Binding, Group, Phase, FreezeTime, bLoopGroup))
 	{
 		// A group none of the layers has (xbase_anim_female.kf has idle4 and idle5, no idle, and the idle of a
 		// woman comes from xbase_anim.kf): say it once per model and group, not once per actor.

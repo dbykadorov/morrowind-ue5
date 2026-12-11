@@ -1,5 +1,6 @@
 #include "Game/MwWalkPawn.h"
 #include "Data/MwCoords.h"
+#include "Data/MwEquipment.h"
 #include "Data/MwSoundRules.h"
 #include "World/MwSound.h"
 #include "Game/MwDoorLook.h"
@@ -25,6 +26,7 @@
 #include "Game/MwGameInstance.h"
 #include "World/MwWorldState.h"
 #include "World/MwDoorComponent.h"
+#include "World/MwActorColliderComponent.h"
 #include "HAL/PlatformTime.h"
 
 namespace
@@ -34,6 +36,18 @@ namespace
 	bool DoorHoldEnabled()
 	{
 		static const bool bEnabled = FParse::Param(FCommandLine::Get(), TEXT("MWDoorHold"));
+		return bEnabled;
+	}
+
+	// -MWCombatPilot (opt-in): the narrow player strike probe. Fixed constants: the reach from the view to the
+	// collider bounds, the cooldown after an attempted valid strike, and the modest damage of the prototype.
+	constexpr float CombatStrikeRangeCm = 180.f;
+	constexpr double CombatStrikeCooldownSeconds = 0.6;
+	constexpr float CombatStrikeDamage = 12.f;
+
+	bool CombatPilotEnabled()
+	{
+		static const bool bEnabled = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
 		return bEnabled;
 	}
 
@@ -242,6 +256,12 @@ void AMwWalkPawn::ClearDoorHold()
 	}
 }
 
+bool AMwWalkPawn::ScriptControlsLocked() const
+{
+	const UMwGameInstance* Instance = GetGameInstance<UMwGameInstance>();
+	return Instance != nullptr && Instance->ScriptPlayerControlsLocked();
+}
+
 void AMwWalkPawn::TickDoorHold(APlayerController* PC, const AMwGameMode* Mode)
 {
 	UCharacterMovementComponent* MoveComp = GetCharacterMovement();
@@ -264,6 +284,7 @@ void AMwWalkPawn::TickDoorHold(APlayerController* PC, const AMwGameMode* Mode)
 		MoveComp && MoveComp->IsMovingOnGround() &&
 		!MwUiBlocksGameInput(GetWorld()) &&
 		!IsMoveInputIgnored() &&
+		!ScriptControlsLocked() &&
 		bWDown &&
 		GFrameCounter - DoorHoldContactFrame <= 1 &&
 		GFrameCounter - DoorHoldMoveFrame <= 1;
@@ -423,6 +444,8 @@ void AMwWalkPawn::SetupPlayerInputComponent(UInputComponent* Input)
 	SwimDownAction->ValueType = EInputActionValueType::Boolean;
 	ActivateAction = NewObject<UInputAction>(this);
 	ActivateAction->ValueType = EInputActionValueType::Boolean;
+	StrikeAction = NewObject<UInputAction>(this);
+	StrikeAction->ValueType = EInputActionValueType::Boolean;
 	CellListAction = NewObject<UInputAction>(this);
 	CellListAction->ValueType = EInputActionValueType::Boolean;
 	InventoryAction = NewObject<UInputAction>(this);
@@ -457,6 +480,11 @@ void AMwWalkPawn::SetupPlayerInputComponent(UInputComponent* Input)
 	Mapping->MapKey(JumpAction, EKeys::E);
 	Mapping->MapKey(SwimDownAction, EKeys::C);
 	Mapping->MapKey(ActivateAction, EKeys::SpaceBar);
+	// -MWCombatPilot (opt-in): the left mouse button strikes; without the flag the key is not mapped at all.
+	if (CombatPilotEnabled())
+	{
+		Mapping->MapKey(StrikeAction, EKeys::LeftMouseButton);
+	}
 	Mapping->MapKey(CellListAction, EKeys::F2);
 	Mapping->MapKey(InventoryAction, EKeys::Tab);
 	// The journal book of apps/gui/journalwindow.cpp, bound to J as in the original (runtime step 27).
@@ -480,6 +508,7 @@ void AMwWalkPawn::SetupPlayerInputComponent(UInputComponent* Input)
 	Enhanced->BindAction(JumpAction, ETriggerEvent::Triggered, this, &AMwWalkPawn::SwimUpInput);
 	Enhanced->BindAction(SwimDownAction, ETriggerEvent::Triggered, this, &AMwWalkPawn::SwimDownInput);
 	Enhanced->BindAction(ActivateAction, ETriggerEvent::Started, this, &AMwWalkPawn::Activate);
+	Enhanced->BindAction(StrikeAction, ETriggerEvent::Started, this, &AMwWalkPawn::StrikeInput);
 	Enhanced->BindAction(CellListAction, ETriggerEvent::Started, this, &AMwWalkPawn::ToggleCellList);
 	Enhanced->BindAction(InventoryAction, ETriggerEvent::Started, this, &AMwWalkPawn::ToggleInventory);
 	Enhanced->BindAction(JournalAction, ETriggerEvent::Started, this, &AMwWalkPawn::ToggleJournal);
@@ -495,7 +524,7 @@ void AMwWalkPawn::SetupPlayerInputComponent(UInputComponent* Input)
 void AMwWalkPawn::Move(const FInputActionValue& Value)
 {
 	// A window of the interface holds the input: the pawn stands (UI/MwUiSubsystem).
-	if (MwUiBlocksGameInput(GetWorld()))
+	if (MwUiBlocksGameInput(GetWorld()) || ScriptControlsLocked())
 	{
 		return;
 	}
@@ -517,7 +546,7 @@ void AMwWalkPawn::Move(const FInputActionValue& Value)
 
 void AMwWalkPawn::Look(const FInputActionValue& Value)
 {
-	if (MwUiBlocksGameInput(GetWorld()))
+	if (MwUiBlocksGameInput(GetWorld()) || ScriptControlsLocked())
 	{
 		return;
 	}
@@ -528,7 +557,7 @@ void AMwWalkPawn::Look(const FInputActionValue& Value)
 
 void AMwWalkPawn::JumpInput()
 {
-	if (MwUiBlocksGameInput(GetWorld()))
+	if (MwUiBlocksGameInput(GetWorld()) || ScriptControlsLocked())
 	{
 		return;
 	}
@@ -549,7 +578,7 @@ void AMwWalkPawn::PawnClientRestart()
 
 void AMwWalkPawn::SwimUpInput()
 {
-	if (MwUiBlocksGameInput(GetWorld()))
+	if (MwUiBlocksGameInput(GetWorld()) || ScriptControlsLocked())
 	{
 		return;
 	}
@@ -564,7 +593,7 @@ void AMwWalkPawn::SwimUpInput()
 
 void AMwWalkPawn::SwimDownInput()
 {
-	if (MwUiBlocksGameInput(GetWorld()))
+	if (MwUiBlocksGameInput(GetWorld()) || ScriptControlsLocked())
 	{
 		return;
 	}
@@ -579,6 +608,11 @@ void AMwWalkPawn::SwimDownInput()
 
 void AMwWalkPawn::Activate()
 {
+	// A cinematic lock ignores Space as well: no activation, and no latch or hold reset either.
+	if (ScriptControlsLocked())
+	{
+		return;
+	}
 	// Space cancels any in-flight auto hold; while W is down the latch keeps a new one from starting.
 	if (DoorHoldEnabled())
 	{
@@ -594,6 +628,101 @@ void AMwWalkPawn::Activate()
 		{
 			Ui->ShowMessage(Message);
 		}
+	}
+}
+
+void AMwWalkPawn::StrikeInput()
+{
+	// -MWCombatPilot only, and never while a window of the interface holds the input or a cinematic lock is set.
+	if (!CombatPilotEnabled() || MwUiBlocksGameInput(GetWorld()) || ScriptControlsLocked())
+	{
+		return;
+	}
+	APlayerController* PC = Cast<APlayerController>(Controller);
+	const AMwGameMode* Mode = GetWorld()->GetAuthGameMode<AMwGameMode>();
+	if (!PC || !Mode || !Mode->IsSceneReady())
+	{
+		return;
+	}
+	const double Now = FPlatformTime::Seconds();
+	if (CombatStrikeLast >= 0.0 && Now - CombatStrikeLast < CombatStrikeCooldownSeconds)
+	{
+		return;
+	}
+	UMwGameInstance* Instance = Cast<UMwGameInstance>(GetGameInstance());
+	UMwWorldState* State = Instance ? Instance->GetSubsystem<UMwWorldState>() : nullptr;
+	if (!State || !Instance->Content.IsValid())
+	{
+		return;
+	}
+	const FMwContent& Content = *Instance->Content;
+
+	/* Runtime step 45: the right-hand weapon decides the damage of the strike. The unarmed default stays the
+	   modest prototype number; an owned WEAP of the melee types 0..8 (ShortBladeOneHand..AxeTwoHand) uses the
+	   midpoint of its chop pair, at least 1, as the deterministic prototype. A non-melee weapon has no ranged
+	   attack in the prototype: the strike says so and the cooldown still applies. */
+	float StrikeDamage = CombatStrikeDamage;
+	FString WeaponName = TEXT("unarmed");
+	// The id kept in the per-ref record as the runtime half of OpenMW HitOnMe: the equipped weapon's id,
+	// empty for an unarmed hit and for a hit whose item has no valid WEAP record.
+	FString WeaponId;
+	const FString EquippedId = State->EquippedPlayerItem(MwEquipment::SlotCarriedRight);
+	if (!EquippedId.IsEmpty())
+	{
+		if (const FMwEsmItem* Item = Content.Items.Find(EquippedId.ToLower()))
+		{
+			if (Item->Record == TEXT("WEAP"))
+			{
+				if (Item->Type >= 0 && Item->Type <= 8)
+				{
+					StrikeDamage = FMath::Max(1.f, static_cast<float>((Item->ChopMin + Item->ChopMax) / 2));
+					WeaponName = Item->Name.IsEmpty() ? EquippedId : Item->Name;
+					WeaponId = EquippedId.ToLower();
+				}
+				else
+				{
+					CombatStrikeLast = Now;
+					UE_LOG(LogMw, Display, TEXT("combat strike: %s is not a melee weapon, ranged attacks are unavailable"),
+						*EquippedId);
+					if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
+					{
+						Ui->ShowMessage(TEXT("Ranged attacks are unavailable."));
+					}
+					return;
+				}
+			}
+		}
+	}
+
+	/* A fresh look trace from the same viewpoint and direction as the MwTraceActivatable of Tick, so occluders
+	   are honored: the strike reaches only to the collider bounds within 180 cm of the view. */
+	const FVector From = Camera->GetComponentLocation();
+	const FVector Dir = GetControlRotation().Vector();
+	FHitResult Hit;
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(MwCombatStrike), false, this);
+	if (!GetWorld()->LineTraceSingleByChannel(Hit, From, From + Dir * CombatStrikeRangeCm, ECC_Visibility, Params))
+	{
+		return;
+	}
+	UMwActorColliderComponent* Actor = Cast<UMwActorColliderComponent>(Hit.GetComponent());
+	if (!Actor)
+	{
+		return;
+	}
+	float Health = 0.f;
+	bool bKilled = false;
+	if (!State->ApplyActorCombatDamage(Content, Actor->CellKey, Actor->RefNum, Actor->BaseId,
+		StrikeDamage, Health, bKilled, WeaponId))
+	{
+		return;
+	}
+	CombatStrikeLast = Now;
+	UE_LOG(LogMw, Display, TEXT("combat strike: %s weapon=%s damage=%.1f health=%.1f killed=%d"),
+		*Actor->BaseId, *WeaponName, StrikeDamage, Health, bKilled ? 1 : 0);
+	if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
+	{
+		Ui->ShowMessage(FString::Printf(TEXT("You strike %s for %d points."), *Actor->BaseId,
+			static_cast<int32>(StrikeDamage)));
 	}
 }
 

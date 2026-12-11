@@ -5,6 +5,7 @@
 #include "Algo/Sort.h"
 #include "Data/MwContent.h"
 #include "Data/MwDialogue.h"
+#include "Data/MwEquipment.h"
 #include "Data/MwItems.h"
 #include "Data/MwLeveled.h"
 #include "Dom/JsonObject.h"
@@ -265,14 +266,47 @@ namespace
 		{
 			return FString::Printf(TEXT("[%s, %s]"), *NumberText(Value.Base), *NumberText(Value.Current));
 		};
-		return Object({ IntField(TEXT("level"), Stats.Level),
+		TArray<FString> Fields = { IntField(TEXT("level"), Stats.Level),
 					   Field(TEXT("attributes"), Pairs(Stats.Attributes, 8)),
 					   Field(TEXT("skills"), Pairs(Stats.Skills, 27)),
 					   Field(TEXT("health"), Dynamic(Stats.Health)),
 					   Field(TEXT("magicka"), Dynamic(Stats.Magicka)),
 					   Field(TEXT("fatigue"), Dynamic(Stats.Fatigue)),
 					   NumField(TEXT("fortify_max_magicka"), Stats.FortifyMaxMagicka),
-					   Field(TEXT("abilities"), StringArray(Stats.Abilities, Depth + 1)) }, Depth + 1);
+					   Field(TEXT("abilities"), StringArray(Stats.Abilities, Depth + 1)) };
+		// The optional pending death notification of a per-ref combat record: written only when true, so the
+		// object of every other record stays as it was and no format version bump is needed.
+		if (Stats.bCombatDeathPending)
+		{
+			Fields.Add(BoolField(TEXT("combat_death_pending"), true));
+		}
+		// The optional script combat overrides of a per-ref record: written only when nondefault, so the
+		// object of every other record stays as it was and no format version bump is needed.
+		if (Stats.ScriptFight != -1)
+		{
+			Fields.Add(IntField(TEXT("script_fight"), Stats.ScriptFight));
+		}
+		if (Stats.ScriptCombat != 0)
+		{
+			Fields.Add(IntField(TEXT("script_combat"), Stats.ScriptCombat));
+		}
+		// The optional spellbook overrides: written only when nonempty, so the object of every other record
+		// stays as it was.
+		if (!Stats.GrantedSpells.IsEmpty())
+		{
+			Fields.Add(Field(TEXT("granted_spells"), StringArray(Stats.GrantedSpells, Depth + 1)));
+		}
+		if (!Stats.RemovedSpells.IsEmpty())
+		{
+			Fields.Add(Field(TEXT("removed_spells"), StringArray(Stats.RemovedSpells, Depth + 1)));
+		}
+		// The optional last-hit item of a per-ref combat record (OpenMW HitOnMe): written only when nonempty,
+		// so the object of every other record stays as it was and no format version bump is needed.
+		if (!Stats.CombatLastHitItem.IsEmpty())
+		{
+			Fields.Add(StrField(TEXT("combat_last_hit_item"), Stats.CombatLastHitItem));
+		}
+		return Object(Fields, Depth + 1);
 	}
 
 	FString ProgressObject(const FMwLevelProgress& Progress, int32 Depth)
@@ -432,6 +466,30 @@ namespace
 								   Field(TEXT("last_restock"), NumberText(Row.LastRestockHours)) }, Depth + 3));
 		}
 		Fields.Add(Field(TEXT("merchants"), Array(Merchants, Depth)));
+		// Format 4 (runtime step 45): the follow records of the actors that follow the player.
+		TArray<FString> ActorFollows;
+		for (const FMwActorFollow& Follow : World.ActorFollows)
+		{
+			ActorFollows.Add(Object({ StrField(TEXT("origin_cell"), Follow.OriginCell),
+									 IntField(TEXT("refnum"), Follow.RefNum),
+									 StrField(TEXT("base_id"), Follow.BaseId),
+									 StrField(TEXT("current_cell"), Follow.CurrentCell),
+									 Field(TEXT("current_pos"), VectorArray(Follow.CurrentPosMw, Depth + 3)),
+									 StrField(TEXT("destination_cell"), Follow.DestinationCell),
+									 Field(TEXT("destination_pos"), VectorArray(Follow.DestinationPosMw, Depth + 3)),
+									 Field(TEXT("scale"), NumberText(Follow.RefScale)),
+									 Field(TEXT("yaw"), NumberText(Follow.CurrentYawMw)),
+									 BoolField(TEXT("following"), Follow.bFollowing) }, Depth + 3));
+		}
+		Fields.Add(Field(TEXT("actor_follows"), Array(ActorFollows, Depth)));
+		// Format 4 (runtime step 45): the equipment rows of the player, always written.
+		TArray<FString> EquipRows;
+		for (const FPlayerEquipRow& Row : World.PlayerEquipment)
+		{
+			EquipRows.Add(Object({ StrField(TEXT("slot"), Row.Slot), StrField(TEXT("item_id"), Row.ItemId) },
+								  Depth + 3));
+		}
+		Fields.Add(Field(TEXT("player_equipment"), Array(EquipRows, Depth)));
 		return Object(Fields, Depth + 1);
 	}
 
@@ -648,7 +706,10 @@ namespace
 	bool ReadStats(const FJsonObject& In, FMwActorStats& Out, const FString& Where, FString& Error, TArray<FString>& Warnings)
 	{
 		NoteUnknown(In, { TEXT("level"), TEXT("attributes"), TEXT("skills"), TEXT("health"), TEXT("magicka"),
-						 TEXT("fatigue"), TEXT("fortify_max_magicka"), TEXT("abilities") }, Where, Warnings);
+						 TEXT("fatigue"), TEXT("fortify_max_magicka"), TEXT("abilities"),
+						 TEXT("combat_death_pending"), TEXT("granted_spells"), TEXT("removed_spells"),
+						 TEXT("combat_last_hit_item"), TEXT("script_fight"), TEXT("script_combat") },
+					Where, Warnings);
 		Out = FMwActorStats();
 		double Fortify = 0.0;
 		if (!ReadInt(In, TEXT("level"), Out.Level, Where, Error, Warnings)
@@ -703,6 +764,78 @@ namespace
 		for (const TSharedPtr<FJsonValue>& Ability : Abilities)
 		{
 			Out.Abilities.Add(Ability->AsString());
+		}
+		// The optional pending death notification: read only when present, so an older save gets no warning.
+		if (In.TryGetField(TEXT("combat_death_pending")).IsValid())
+		{
+			if (!ReadBool(In, TEXT("combat_death_pending"), Out.bCombatDeathPending, Where, Error, Warnings))
+			{
+				return false;
+			}
+		}
+		// The optional spellbook overrides: read only when present, so an older save gets no warning.
+		auto ReadSpellIds = [&](const TCHAR* Key, TArray<FString>& Target)
+		{
+			if (!In.TryGetField(Key).IsValid())
+			{
+				return true;
+			}
+			TArray<TSharedPtr<FJsonValue>> Values;
+			if (!ReadArray(In, Key, Values, Where, Error, Warnings))
+			{
+				return false;
+			}
+			for (const TSharedPtr<FJsonValue>& Value : Values)
+			{
+				if (Value->Type != EJson::String)
+				{
+					Error = FString::Printf(TEXT("%s: every %s is a string"), *Where, Key);
+					return false;
+				}
+				Target.Add(Value->AsString());
+			}
+			return true;
+		};
+		if (!ReadSpellIds(TEXT("granted_spells"), Out.GrantedSpells)
+			|| !ReadSpellIds(TEXT("removed_spells"), Out.RemovedSpells))
+		{
+			return false;
+		}
+		// The optional last-hit item: read only when present, so an older save gets no warning.
+		if (In.TryGetField(TEXT("combat_last_hit_item")).IsValid())
+		{
+			const TSharedPtr<FJsonValue> Value = In.TryGetField(TEXT("combat_last_hit_item"));
+			if (Value->Type != EJson::String)
+			{
+				Error = FString::Printf(TEXT("%s: \"combat_last_hit_item\" is not a string"), *Where);
+				return false;
+			}
+			Out.CombatLastHitItem = Value->AsString();
+		}
+		// The optional script combat overrides: read only when present, so an older save gets no warning.
+		auto ReadScriptInt = [&](const TCHAR* Key, int8& Target, int8 Min, int8 Max)
+		{
+			if (!In.TryGetField(Key).IsValid())
+			{
+				return true;
+			}
+			int64 Value = 0;
+			if (!ReadInt(In, Key, Value, Where, Error, Warnings))
+			{
+				return false;
+			}
+			if (Value < Min || Value > Max)
+			{
+				Error = FString::Printf(TEXT("%s: \"%s\" is out of range"), *Where, Key);
+				return false;
+			}
+			Target = static_cast<int8>(Value);
+			return true;
+		};
+		if (!ReadScriptInt(TEXT("script_fight"), Out.ScriptFight, -1, 100)
+			|| !ReadScriptInt(TEXT("script_combat"), Out.ScriptCombat, -1, 1))
+		{
+			return false;
 		}
 		return true;
 	}
@@ -839,7 +972,7 @@ namespace
 						TEXT("faction_reputation"), TEXT("player_factions_seeded"), TEXT("disabled"), TEXT("journal"),
 						TEXT("clock"), TEXT("npc_inventories"), TEXT("seeded_npcs"), TEXT("globals"), TEXT("locals"),
 						TEXT("player_stats"), TEXT("level_progress"), TEXT("actor_stats"), TEXT("read_books"),
-						TEXT("move_counters"), TEXT("merchants") },
+						TEXT("move_counters"), TEXT("merchants"), TEXT("actor_follows"), TEXT("player_equipment") },
 					TEXT("world"), Warnings);
 
 		TArray<TSharedPtr<FJsonValue>> Rows;
@@ -1299,6 +1432,177 @@ namespace
 				Local.Values.Add(Pair);
 			}
 			World.Locals.Add(Local);
+		}
+
+		// Format 4 (runtime step 45): the follow records. Optional: a file without the key has no follower
+		// and gets no warning for it.
+		if (O.HasField(TEXT("actor_follows")))
+		{
+			Rows.Reset();
+			if (!ReadArray(O, TEXT("actor_follows"), Rows, TEXT("world"), Error, Warnings))
+			{
+				return false;
+			}
+			const FString Where = TEXT("world.actor_follows");
+			for (int32 I = 0; I < Rows.Num(); ++I)
+			{
+				const FJsonObject* Row = nullptr;
+				if (!RowOf(Rows, I, Row, Where, Error))
+				{
+					return false;
+				}
+				FMwActorFollow Follow;
+				int64 RefNum = 0;
+				double Scale = 0.0;
+				if (!ReadString(*Row, TEXT("origin_cell"), Follow.OriginCell, Where, Error, Warnings)
+					|| !ReadInt(*Row, TEXT("refnum"), RefNum, Where, Error, Warnings)
+					|| !ReadString(*Row, TEXT("base_id"), Follow.BaseId, Where, Error, Warnings)
+					|| !ReadString(*Row, TEXT("current_cell"), Follow.CurrentCell, Where, Error, Warnings)
+					|| !ReadString(*Row, TEXT("destination_cell"), Follow.DestinationCell, Where, Error, Warnings)
+					|| !ReadNumber(*Row, TEXT("scale"), Scale, Where, Error, Warnings)
+					|| !ReadNumber(*Row, TEXT("yaw"), Follow.CurrentYawMw, Where, Error, Warnings)
+					|| !ReadBool(*Row, TEXT("following"), Follow.bFollowing, Where, Error, Warnings))
+				{
+					return false;
+				}
+				auto ReadVector = [&](const TCHAR* Key, FVector& Out) -> bool
+				{
+					TArray<TSharedPtr<FJsonValue>> Values;
+					if (!ReadArray(*Row, Key, Values, Where, Error, Warnings))
+					{
+						return false;
+					}
+					if (Values.Num() != 3)
+					{
+						Error = FString::Printf(TEXT("%s: \"%s\" needs three numbers"), *Where, Key);
+						return false;
+					}
+					for (int32 J = 0; J < 3; ++J)
+					{
+						if (Values[J]->Type != EJson::Number)
+						{
+							Error = FString::Printf(TEXT("%s: \"%s\" holds numbers"), *Where, Key);
+							return false;
+						}
+						Out[J] = Values[J]->AsNumber();
+					}
+					return true;
+				};
+				if (!ReadVector(TEXT("current_pos"), Follow.CurrentPosMw)
+					|| !ReadVector(TEXT("destination_pos"), Follow.DestinationPosMw))
+				{
+					return false;
+				}
+				// The identity of a record is the origin cell and the reference number: both are needed, the
+				// reference number is never zero, and the cells and the id are never empty.
+				if (Follow.OriginCell.IsEmpty() || Follow.BaseId.IsEmpty() || Follow.CurrentCell.IsEmpty()
+					|| Follow.DestinationCell.IsEmpty())
+				{
+					Error = FString::Printf(TEXT("%s row %d: the cells and the base id are never empty"), *Where, I);
+					return false;
+				}
+				if (RefNum < 1 || RefNum > static_cast<int64>(MAX_uint32))
+				{
+					Error = FString::Printf(TEXT("%s row %d: the reference number is out of range"), *Where, I);
+					return false;
+				}
+				Follow.RefNum = static_cast<uint32>(RefNum);
+				// The numbers are finite and the scale is positive: a record without them cannot move.
+				if (!FMath::IsFinite(Follow.CurrentPosMw.X) || !FMath::IsFinite(Follow.CurrentPosMw.Y)
+					|| !FMath::IsFinite(Follow.CurrentPosMw.Z) || !FMath::IsFinite(Follow.DestinationPosMw.X)
+					|| !FMath::IsFinite(Follow.DestinationPosMw.Y) || !FMath::IsFinite(Follow.DestinationPosMw.Z)
+					|| !FMath::IsFinite(Follow.CurrentYawMw))
+				{
+					Error = FString::Printf(TEXT("%s row %d: the positions and the yaw are finite numbers"), *Where, I);
+					return false;
+				}
+				if (!FMath::IsFinite(Scale) || Scale <= 0.0)
+				{
+					Error = FString::Printf(TEXT("%s row %d: the scale is a positive number"), *Where, I);
+					return false;
+				}
+				Follow.RefScale = static_cast<float>(Scale);
+				// The identity is unique: two records of one reference in one cell are one record.
+				for (const FMwActorFollow& Other : World.ActorFollows)
+				{
+					if (Other.OriginCell.Equals(Follow.OriginCell, ESearchCase::IgnoreCase)
+						&& Other.RefNum == Follow.RefNum)
+					{
+						Error = FString::Printf(
+							TEXT("%s row %d: the reference %u of the cell \"%s\" has two follow records"), *Where, I,
+							Follow.RefNum, *Follow.OriginCell);
+						return false;
+					}
+				}
+				World.ActorFollows.Add(MoveTemp(Follow));
+			}
+		}
+
+		// Format 4 (runtime step 45): the equipment rows of the player. Optional: a file without the key has
+		// no equipment and gets no warning for it.
+		if (O.HasField(TEXT("player_equipment")))
+		{
+			Rows.Reset();
+			if (!ReadArray(O, TEXT("player_equipment"), Rows, TEXT("world"), Error, Warnings))
+			{
+				return false;
+			}
+			const FString Where = TEXT("world.player_equipment");
+			for (int32 I = 0; I < Rows.Num(); ++I)
+			{
+				const FJsonObject* Row = nullptr;
+				if (!RowOf(Rows, I, Row, Where, Error))
+				{
+					return false;
+				}
+				FPlayerEquipRow Equip;
+				if (!ReadString(*Row, TEXT("slot"), Equip.Slot, Where, Error, Warnings)
+					|| !ReadString(*Row, TEXT("item_id"), Equip.ItemId, Where, Error, Warnings))
+				{
+					return false;
+				}
+				// The slot and the id are never empty, and the slot is a canonical name of
+				// MwEquipment::SlotOrder or CarriedRight (case-insensitive), so the apply cannot fail on it.
+				if (Equip.Slot.IsEmpty() || Equip.ItemId.IsEmpty())
+				{
+					Error = FString::Printf(TEXT("%s row %d: the slot and the item id are never empty"), *Where, I);
+					return false;
+				}
+				bool bCanonical = Equip.Slot.Equals(MwEquipment::SlotCarriedRight, ESearchCase::IgnoreCase);
+				for (const FString& Name : MwEquipment::SlotOrder())
+				{
+					bCanonical = bCanonical || Equip.Slot.Equals(Name, ESearchCase::IgnoreCase);
+				}
+				if (!bCanonical)
+				{
+					Error = FString::Printf(TEXT("%s row %d: \"%s\" is not an equipment slot"), *Where, I, *Equip.Slot);
+					return false;
+				}
+				// The id is owned by the inventory of the file: an item the player does not carry cannot be
+				// equipped when the save is applied.
+				bool bOwned = false;
+				for (const FSlot& Slot : World.Inventory)
+				{
+					bOwned = bOwned || Slot.Id.Equals(Equip.ItemId, ESearchCase::IgnoreCase);
+				}
+				if (!bOwned)
+				{
+					Error = FString::Printf(
+						TEXT("%s row %d: the inventory has no item \"%s\""), *Where, I, *Equip.ItemId);
+					return false;
+				}
+				// The slot is used once: two rows of one slot are one row.
+				for (const FPlayerEquipRow& Other : World.PlayerEquipment)
+				{
+					if (Other.Slot.Equals(Equip.Slot, ESearchCase::IgnoreCase))
+					{
+						Error = FString::Printf(
+							TEXT("%s row %d: the slot \"%s\" has two equipment rows"), *Where, I, *Equip.Slot);
+						return false;
+					}
+				}
+				World.PlayerEquipment.Add(MoveTemp(Equip));
+			}
 		}
 
 		return ParseStats(O, World, Error, Warnings);
@@ -1843,6 +2147,16 @@ FSnapshot Capture(const UMwWorldState& State, const FMwEnvironment& Environment,
 		Snapshot.World.Merchants.Add(MoveTemp(Row));
 	}
 	Snapshot.World.Merchants.Sort([](const FWorldSection::FMerchantRow& A, const FWorldSection::FMerchantRow& B) { return A.Id < B.Id; });
+	// Runtime step 45: the follow records of the actors that follow the player across cells.
+	Snapshot.World.ActorFollows = State.ActorFollowRecords();
+	// Runtime step 45: the equipment rows of the player, in the order the state keeps them.
+	for (const UMwWorldState::FPlayerEquipSlot& Equip : State.PlayerEquipSlots())
+	{
+		FPlayerEquipRow Row;
+		Row.Slot = Equip.Slot;
+		Row.ItemId = Equip.ItemId;
+		Snapshot.World.PlayerEquipment.Add(MoveTemp(Row));
+	}
 	TArray<FString> ChangedIds;
 	State.ChangedActorStats().GetKeys(ChangedIds);
 	ChangedIds.Sort();
@@ -2094,6 +2408,20 @@ bool Apply(const FSnapshot& Snapshot, UMwWorldState& State, FMwEnvironment& Envi
 	}
 	State.SetInventorySlots(Slots);
 
+	/* Runtime step 45: the equipment rows of the player, after the inventory is in place: RestorePlayerEquipSlot
+	   needs the stacks the item ids name. The parser has already checked the slots and the ids, so a row that
+	   is refused here is a corrupted state, not a corrupted file. */
+	for (const FPlayerEquipRow& Row : Snapshot.World.PlayerEquipment)
+	{
+		if (!State.RestorePlayerEquipSlot(Row.Slot, Row.ItemId))
+		{
+			Error = FString::Printf(
+				TEXT("world.player_equipment: the row of the slot \"%s\" and the item \"%s\" is refused"),
+				*Row.Slot, *Row.ItemId);
+			return false;
+		}
+	}
+
 	FMwPlayer Character;
 	Character.Name = Snapshot.World.Player.Name;
 	Character.Race = Snapshot.World.Player.Race;
@@ -2132,6 +2460,16 @@ bool Apply(const FSnapshot& Snapshot, UMwWorldState& State, FMwEnvironment& Envi
 	for (const TPair<FString, FMwActorStats>& Actor : Snapshot.World.ActorStats)
 	{
 		State.SetActorStats(Actor.Key, Actor.Value);
+	}
+	// Runtime step 45: the follow records of the actors that follow the player across cells.
+	for (const FMwActorFollow& Follow : Snapshot.World.ActorFollows)
+	{
+		if (!State.SetActorFollow(Follow))
+		{
+			Error = FString::Printf(TEXT("world.actor_follows: the record of the reference %u of the cell \"%s\" is refused"),
+				Follow.RefNum, *Follow.OriginCell);
+			return false;
+		}
 	}
 
 	for (const FString& Topic : Snapshot.World.KnownTopics)
@@ -2354,7 +2692,9 @@ const TArray<FString>& WorldFieldNames()
 		// Format 3 (runtime step 42).
 		TEXT("read_books"), TEXT("move_counters"),
 		// Format 4 (runtime step 43).
-		TEXT("merchants")
+		TEXT("merchants"),
+		// Format 4 (runtime step 45).
+		TEXT("actor_follows"), TEXT("player_equipment")
 	};
 	return Names;
 }

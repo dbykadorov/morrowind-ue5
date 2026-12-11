@@ -31,6 +31,11 @@ public:
 	FString BaseId;
 	FString RecordType;
 	EMwActivatable Kind = EMwActivatable::None;
+	/* True for a large collision-enabled ACTI (the Rope Bridge and Akulakhan of the final chamber): the reference is
+	   geometry, and its collision is the triangles of its cooked mesh, not the box below - the full mesh AABB of such
+	   a reference walls off walkable architecture. The component waits in the cell's PendingCollision until the
+	   loader cooks the body (MwWorldSubsystem::CookBody, StepCollision), and no box is built for it. */
+	bool bUsesMeshCollision = false;
 
 	UPROPERTY()
 	TObjectPtr<UMwActivatableBoxComponent> Box = nullptr;

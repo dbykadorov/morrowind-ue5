@@ -236,6 +236,7 @@ public:
 	   the first actor of an NPC_ id. A reference the renderer draws as instanced geometry - a nameless activator -
 	   has no component of its own, and the answer is false. */
 	bool LookTargetOfBase(const FString& BaseId, FMwLookTarget& Out) const;
+	bool PlayScriptActorGroup(const FString& BaseId, const FString& Group) const;
 	int32 NumLiveMeshes() const;
 	int32 NumLiveTextures() const;
 	int32 NumLiveInstances() const;
@@ -340,6 +341,12 @@ private:
 		// The cell is an interior: the loading screen waits for every actor of it, so the queue lifts its per-frame
 		// limits for these jobs (Pump); the jobs of island cells keep them.
 		bool bInterior = false;
+		/* Runtime step 45 portion 4: the job carries the saved vertical pose of an exterior follower that stands
+		   below the water level (CurrentPosMw.Z < 0) across a grid ownership transfer. The NPC path of StepNpc
+		   skips QueueGrounding for it, so the preserved surface pose does not snap to the deep seabed while the
+		   body is rebuilt in the new cell. No boating or swimming behavior: a separate helper will set that
+		   initial pose. */
+		bool bKeepSavedVerticalPose = false;
 	};
 
 	// What the last frame spent on the people, on either thread. The streamer names it in the line of a hitch: the
@@ -537,6 +544,43 @@ private:
 	/* Runtime step 25 portion 3: the frame of the scripts (World/MwScriptFrame.h over the game world).
 	   RunScripts is called once per frame after the loader and the actor grounding. */
 	void RunScripts(float DeltaTime);
+	/* -MWCombatPilot (opt-in): the first generic hostile pursuit. Once per frame after RunScripts, inside the
+	   scene-running guard: a scan at 10 Hz steps every visible built actor of the loaded cells whose content
+	   record has AIDT Fight >= 90, is alive, stands within 600 cm of the player (at most 130 cm in Z) and sees
+	   the player's capsule centre, toward the player at 110 cm/s through UMwActorColliderComponent::TryStepOnGround.
+	   The same validated gates also allow a modest melee retaliation: within 145 cm XY and 90 cm in Z, at most
+	   one hit per game second across actors, 5 health off the player's cached stats. At zero health a modal
+	   offers "Load last save" (when a matching-content slot checks Ok) and "Quit". No animation, no cross-cell
+	   transfer, no paths and no quest ids in this slice; nothing changes when the flag is off. */
+	void TickCombatPursuit(float DeltaSeconds);
+	// The accumulator of the 10 Hz scan of TickCombatPursuit, seconds; reset to 0 at each scan.
+	float CombatPursuitElapsed = 0.0f;
+	// The melee retaliation cooldown: one hit per game second across actors, seconds left; decremented each tick
+	// after the base gates, clamped at 0.
+	float CombatAttackCooldown = 0.0f;
+	// True while the defeat modal of TickCombatPursuit is open, so a tick does not open it again; a failed load
+	// leaves it false and the next tick with zero health asks again.
+	bool bDefeatModalOpen = false;
+	// The defeat modal: "Load last save" when the most recent matching-content slot checks Ok, always "Quit".
+	void ShowDefeatModal();
+	/* Runtime step 45 portion 2: the physical same-cell following of the saved FMwActorFollow entries. Once per
+	   frame after TickCombatPursuit, inside the scene-running guard: a 10 Hz tick walks every bFollowing record
+	   whose actor stands in a loaded, visible cell the player shares (the same interior, or the same or an
+	   adjacent exterior) toward the player at 165 cm/s through UMwActorColliderComponent::TryStepOnGround, with a
+	   small left/right detour around an obstruction before waiting. The record's position and yaw follow the
+	   actual visual pose after each successful step; bFollowing ends when the actor itself stands within 256
+	   Morrowind units XY and 96 Z of the destination in the destination's display cell name. Portion 3 wires the
+	   physical destination bodies: a record whose CurrentCell differs from its OriginCell and has no body there
+	   gets a normal FNpcJob for the destination cell from the saved pose (the cell job loop suppresses the
+	   original body of a relocated record and overrides the pose of a same-cell one). Portion 4: an exterior
+	   follower that WALKS across a grid boundary keeps its ownership with the cell it stands in - once the
+	   record's saved pose leaves its grid, the record moves to the new cell key (OriginCell and bFollowing
+	   kept), the exact old collider and visual are destroyed, and the same queue path rebuilds the body there;
+	   a boundary whose next cell is not solid yet keeps the logical old owner and is checked again on later
+	   ticks, stationary ones included. No journal, no travel and no save writes in this slice. */
+	void TickActorFollows(float DeltaTime);
+	// The accumulator of the 10 Hz tick of TickActorFollows, seconds; reset to 0 at each tick.
+	float ActorFollowElapsed = 0.0f;
 	// The clock of the scripts and the summary of their time.
 	int32 ScriptFrameNumber = 0;
 	double ScriptFrameMs = 0.0;
@@ -544,6 +588,7 @@ private:
 	double ScriptMsMax = 0.0;
 	int32 ScriptRunsWindow = 0;
 	int32 ScriptStepsWindow = 0;
+	TArray<TPair<FString, TArray<FString>>> PendingScriptBoxes;
 	int32 ScriptFramesWindow = 0;
 	int32 ScriptErrorsWindow = 0;
 	double ScriptSummaryAt = 0.0;
@@ -567,6 +612,12 @@ private:
 	mutable uint64 ScriptRefsStamp = 0;
 	// The number given to the next reference of a cell (StableId of FMwScriptRefDesc).
 	mutable uint32 ScriptRefIdNext = 0;
+	/* -MWCombatPilot (runtime step 45): the relocated follow identities. Key: OriginCell "|" RefNum; value: the
+	   stable id the destination cell's script reference for that record was given. MovedFollowStableIds holds
+	   those ids so the hot refresh of CollectScriptRefs takes the owner cell's PlacementOffset off a moved
+	   reference without walking the follow records again for an ordinary reference. */
+	mutable TMap<FString, uint32> MovedFollowRefIds;
+	mutable TSet<uint32> MovedFollowStableIds;
 	// What the loaded cells are and how many components each has built: the key of the cached flat array.
 	uint64 ScriptRefsCellStamp() const;
 	// What the last script summary line said (RunScripts).

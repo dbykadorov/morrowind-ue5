@@ -29,6 +29,7 @@ namespace MwScriptFrame
 	// The world of the frame model of step 25 (World/MwScriptFrame.h): the references, the global scripts,
 	// the sounds, the clock and the roll. A result-script run has none of it and leaves the pointer null.
 	class IFrameWorld;
+	struct FFrameRef;
 }
 
 namespace MwScriptRunner
@@ -141,6 +142,30 @@ namespace MwScriptRunner
 		   supported by this world, the name is counted as unsupported. */
 		virtual bool ShowRestMenu() { return false; }
 		virtual bool GetPcSleep(bool& bOut) const { return false; }
+		/* Runtime step 45: DisablePlayerControls / EnablePlayerControls lock the real player input for the
+		   duration of a menu or dialogue. False: not supported by this world, the name is counted as
+		   unsupported, as before. */
+		virtual bool SetPlayerControlsLocked(bool bLocked) { return false; }
+		virtual bool BeginPlayerFollow(const FString& Ref, const FString& Destination, const FVector& PositionMw) { return false; }
+		/* PositionCell: a reference into a cell at a Morrowind position and yaw (the parser's "ffffczz":
+		   x, y, z, yaw, then the cell id). The player travels there as a deferred travel; an already-loaded
+		   actor (person or creature) is placed in place when its own cell is the target. False: not supported
+		   by this world, the name is counted as unsupported, as before. */
+		virtual bool PositionReferenceInCell(const FString& Ref, const FString& Cell, const FVector& PositionMw,
+											 double YawMw) { return false; }
+
+		/* Runtime step 45: AddSpell, RemoveSpell and GetSpell (mwscript_statsextensions.cpp). The defaults
+		   answer false, so a world without spells (a test world) still counts the names as unsupported, as
+		   before. */
+		virtual bool ChangeKnownSpell(const FString& Ref, const FString& SpellId, bool bAdd) { return false; }
+		virtual bool GetKnownSpell(const FString& Ref, const FString& SpellId, bool& bOut) const { return false; }
+
+		/* Runtime combat (the script slice of the generic runtime combat): SetFight, ModFight, StartCombat
+		   and StopCombat over the script combat overrides of one placed reference (OpenMW mFight/mCombat).
+		   `Op` is "setfight", "modfight", "startcombat" or "stopcombat"; `Amount` is the fight percentage
+		   for the first two and unused for the last two. False: not supported by this world (a test world,
+		   no game instance, an unknown or unloaded reference), and the name is counted as unsupported. */
+		virtual bool CommandActorCombat(const FString& Ref, const FString& Op, int32 Amount) { return false; }
 
 		// -- the reputation (NpcStats::mReputation; OpModReputation of mwscript_dialogueextensions.cpp:160-171)
 
@@ -295,7 +320,12 @@ namespace MwScriptRunner
 		   systems the model does not have are written once per world (decision 4), and the action log carries the
 		   frame number. Left null, the runner is exactly the one of step 24: the frame names stay unsupported,
 		   which is what keeps the result-script comparison frozen. */
-		void SetFrameWorld(MwScriptFrame::IFrameWorld* InFrameWorld) { FrameWorld = InFrameWorld; }
+		void SetFrameWorld(MwScriptFrame::IFrameWorld* InFrameWorld,
+						  const MwScriptFrame::FFrameRef* InFrameRef = nullptr)
+		{
+			FrameWorld = InFrameWorld;
+			FrameRef = InFrameRef;
+		}
 
 		/* Run one script body. `Completed` is "no error happened", as in mwinterp.py: an unsupported name
 		   does not stop a script, a division by zero or the step limit does. */
@@ -358,8 +388,20 @@ namespace MwScriptRunner
 		FString NamedRefOf(const TSharedPtr<MwScript::FNode>& Node, const TArray<FArg>& Args,
 						   const FString& Ref) const;
 
+		/* Runtime combat: the stat of one placed reference through the frame world, when there is one. The
+		   implicit reference of the run takes its own frame reference (the local script of a placed actor);
+		   an explicit reference is looked up with FindRef. False - no frame world, no such reference, or the
+		   world has no per-reference stats for it - and the caller keeps the World-level GetActorStat /
+		   ChangeActorStat path, which is also the canonical one for the player. `bExplicit` says whether the
+		   node named a reference of its own (`id->gethealth`), which is what tells the implicit self apart. */
+		bool PlacedStat(const TSharedPtr<MwScript::FNode>& Node, const FString& Ref, bool bExplicit,
+						const FString& Stat, EMwStatOp Op, float Input, float& Out);
+
 		IWorld& World;
 		MwScriptFrame::IFrameWorld* FrameWorld = nullptr;
+		/* The frame reference the script runs on, when the run is a local script of a reference: `OnDeath`
+		   reads the pending combat death of that very reference. Null for a global script. */
+		const MwScriptFrame::FFrameRef* FrameRef = nullptr;
 		FString SelfRef;
 		/* Portion 4: the locals are not copied in and out of every run - the interpreter works on the instance of
 		   the reference or of the global script itself, which is what the run wrote back to it anyway. A frame runs

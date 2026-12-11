@@ -395,6 +395,27 @@ namespace MwScriptRunner
 		return Node->LowerId;
 	}
 
+	/* Runtime combat: the stat of one placed reference through the frame world. The implicit reference of the
+	   run takes its own frame reference - the local script of a placed actor reads and changes the stats of
+	   that very reference, not of whatever name resolves to; an explicit reference is looked up with FindRef.
+	   False - no frame world, no such reference, or the world has no per-reference stats for it - and the
+	   caller keeps the World-level GetActorStat / ChangeActorStat path, which stays the canonical one for the
+	   player. */
+	bool FInterpreter::PlacedStat(const TSharedPtr<MwScript::FNode>& Node, const FString& Ref, bool bExplicit,
+								  const FString& Stat, EMwStatOp Op, float Input, float& Out)
+	{
+		if (FrameWorld == nullptr)
+		{
+			return false;
+		}
+		const MwScriptFrame::FFrameRef* Target = bExplicit ? FrameWorld->FindRef(Ref) : FrameRef;
+		if (Target == nullptr)
+		{
+			return false;
+		}
+		return FrameWorld->PlacedActorStat(*Target, Stat, Op, Input, Out);
+	}
+
 	void FInterpreter::Call(const TSharedPtr<MwScript::FNode>& Node)
 	{
 		MwScriptProfile::FScope Scope(MwScriptProfile::Slot_Call);
@@ -416,6 +437,34 @@ namespace MwScriptRunner
 			// The instructions of decision 5 of the step 25 design, installed only on a frame world.
 			return;
 		}
+		if (Name == TEXT("aifollowcell"))
+		{
+			if (Args.Num() >= 6 && Args[0].AsText().Equals(TEXT("player"), ESearchCase::IgnoreCase)
+				&& Args[2].AsInt() == 0)
+			{
+				const auto ArgNumber = [&Args](int32 Index)
+				{
+					return Args[Index].bText ? FCString::Atod(*Args[Index].Text) : Args[Index].Value.AsFloat();
+				};
+				if (World.BeginPlayerFollow(Ref, Args[1].AsText(), FVector(ArgNumber(3), ArgNumber(4), ArgNumber(5))))
+				{
+					return;
+				}
+			}
+			Unsupported(Node, Name, *Node->Kind);
+			return;
+		}
+		if (Name.Equals(TEXT("disableplayercontrols"), ESearchCase::IgnoreCase)
+			|| Name.Equals(TEXT("enableplayercontrols"), ESearchCase::IgnoreCase))
+		{
+			// Runtime step 45: the real player input lock, as the menus and dialogues of the vanilla scripts use it.
+			const bool bDisable = Name.Equals(TEXT("disableplayercontrols"), ESearchCase::IgnoreCase);
+			if (!World.SetPlayerControlsLocked(bDisable))
+			{
+				Unsupported(Node, Name, *Node->Kind);
+			}
+			return;
+		}
 		if (Name.Equals(TEXT("showrestmenu"), ESearchCase::IgnoreCase))
 		{
 			// Runtime step 42: the bed scripts (Bed_Standard): the rest window, sleeping allowed.
@@ -425,6 +474,41 @@ namespace MwScriptRunner
 			}
 			return;
 		}
+		if (Name.Equals(TEXT("addspell"), ESearchCase::IgnoreCase)
+			|| Name.Equals(TEXT("removespell"), ESearchCase::IgnoreCase))
+		{
+			// Runtime step 45: AddSpell / RemoveSpell over the known spells of the reference.
+			const bool bAdd = Name.Equals(TEXT("addspell"), ESearchCase::IgnoreCase);
+			const FString SpellId = Args.Num() > 0 ? Args[0].AsText() : FString();
+			if (!World.ChangeKnownSpell(Ref, SpellId, bAdd))
+			{
+				Unsupported(Node, Name, *Node->Kind);
+			}
+			return;
+		}
+		if (Name.Equals(TEXT("positioncell"), ESearchCase::IgnoreCase))
+		{
+			/* PositionCell x y z yaw "cell" - the parser's "ffffczz": the four floats, the cell id, and the
+			   two discarded tokens the real files sometimes carry, so five arguments at least. The numbers
+			   are read the way aifollowcell reads them: a text argument as a number, an expression as its
+			   float. The world moves the reference - the player as a deferred travel, an already-loaded actor
+			   in place; a world that cannot (a test world, no game instance) leaves the name unsupported,
+			   as before. */
+			if (Args.Num() >= 5)
+			{
+				const auto ArgNumber = [&Args](int32 Index)
+				{
+					return Args[Index].bText ? FCString::Atod(*Args[Index].Text) : Args[Index].Value.AsFloat();
+				};
+				const FVector PositionMw(ArgNumber(0), ArgNumber(1), ArgNumber(2));
+				if (World.PositionReferenceInCell(Ref, Args[4].AsText(), PositionMw, ArgNumber(3)))
+				{
+					return;
+				}
+			}
+			Unsupported(Node, Name, *Node->Kind);
+			return;
+		}
 		FString Stat;
 		EMwStatOp StatOp = EMwStatOp::Get;
 		if (StatCall(Name, Stat, StatOp) && StatOp != EMwStatOp::Get && StatOp != EMwStatOp::GetRatio)
@@ -432,10 +516,47 @@ namespace MwScriptRunner
 			// Runtime step 41: SetHealth, ModStrength, ModCurrentFatigue... on the actor of the reference.
 			const float Value = Args.Num() > 0 ? static_cast<float>(Args[0].bText ? FCString::Atod(*Args[0].Text)
 																				   : Args[0].Value.AsFloat()) : 0.f;
-			if (!World.ChangeActorStat(Ref, Stat, StatOp, Value))
+			float Unused = 0.f;
+			if (PlacedStat(Node, Ref, Node->Id.IsEmpty(), Stat, StatOp, Value, Unused)
+				|| World.ChangeActorStat(Ref, Stat, StatOp, Value))
 			{
-				Unsupported(Node, Name, *Node->Kind);
+				return;
 			}
+			Unsupported(Node, Name, *Node->Kind);
+			return;
+		}
+		if (Name.Equals(TEXT("setfight"), ESearchCase::IgnoreCase)
+			|| Name.Equals(TEXT("modfight"), ESearchCase::IgnoreCase)
+			|| Name.Equals(TEXT("startcombat"), ESearchCase::IgnoreCase)
+			|| Name.Equals(TEXT("stopcombat"), ESearchCase::IgnoreCase))
+		{
+			/* Runtime combat: SetFight / ModFight take the fight percentage as the first argument
+			   (extensions0.cpp registers them with an 's' argument); StartCombat takes only the literal
+			   "player" - the player-versus-actor start - and StopCombat takes no argument. The world writes
+			   the override of the placed reference; a world that cannot (a test world, no game instance,
+			   an unknown or unloaded reference) leaves the name unsupported, as before. */
+			const FString Lower = Name.ToLower();
+			if (Lower == TEXT("setfight") || Lower == TEXT("modfight"))
+			{
+				const int32 Amount = Args.Num() > 0 ? static_cast<int32>(Args[0].AsInt()) : 0;
+				if (World.CommandActorCombat(Ref, Lower, Amount))
+				{
+					return;
+				}
+			}
+			else if (Lower == TEXT("startcombat"))
+			{
+				if (Args.Num() > 0 && Args[0].AsText().Equals(TEXT("player"), ESearchCase::IgnoreCase)
+					&& World.CommandActorCombat(Ref, Lower, 0))
+				{
+					return;
+				}
+			}
+			else if (Args.IsEmpty() && World.CommandActorCombat(Ref, Lower, 0))
+			{
+				return;
+			}
+			Unsupported(Node, Name, *Node->Kind);
 			return;
 		}
 		if (!SupportedInstructions().Contains(Name))
@@ -643,11 +764,21 @@ namespace MwScriptRunner
 		{
 			return FValue(static_cast<int64>(bSleeping ? 1 : 0));
 		}
+		if (Name.Equals(TEXT("getspell"), ESearchCase::IgnoreCase))
+		{
+			// Runtime step 45: GetSpell answers 1 when the reference knows the spell, 0 when it does not.
+			bool bKnown = false;
+			if (World.GetKnownSpell(Ref, Args.Num() > 0 ? Args[0].AsText() : FString(), bKnown))
+			{
+				return FValue(static_cast<int64>(bKnown ? 1 : 0));
+			}
+		}
 		FString Stat;
 		EMwStatOp StatOp = EMwStatOp::Get;
 		float StatValue = 0.f;
 		if (StatCall(Name, Stat, StatOp) && (StatOp == EMwStatOp::Get || StatOp == EMwStatOp::GetRatio)
-			&& World.GetActorStat(Ref, Stat, StatOp, StatValue))
+			&& (PlacedStat(Node, Ref, Node->Id.IsEmpty(), Stat, StatOp, 0.f, StatValue)
+				|| World.GetActorStat(Ref, Stat, StatOp, StatValue)))
 		{
 			// Runtime step 41: GetHealth, GetStrength, GetHealthGetRatio, GetLevel... are floats in OpenMW.
 			return FValue(static_cast<double>(StatValue));

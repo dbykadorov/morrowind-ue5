@@ -21,7 +21,8 @@ namespace MwScriptFrame
 			static const TSet<FString> Names = {
 				TEXT("activate"), TEXT("unlock"), TEXT("startscript"), TEXT("stopscript"), TEXT("say"),
 				TEXT("rotate"), TEXT("setangle"), TEXT("playsound3d"), TEXT("playsound3dvp"),
-				TEXT("playloopsound3d"), TEXT("playloopsound3dvp"), TEXT("stopsound"),
+				TEXT("playloopsound3d"), TEXT("playloopsound3dvp"), TEXT("stopsound"), TEXT("playgroup"),
+				TEXT("forcegreeting"),
 			};
 			return Names;
 		}
@@ -33,7 +34,7 @@ namespace MwScriptFrame
 				TEXT("menumode"), TEXT("onactivate"), TEXT("getdistance"), TEXT("getsecondspassed"),
 				TEXT("getdisabled"), TEXT("cellchanged"), TEXT("getpccell"), TEXT("scriptrunning"), TEXT("random"),
 				TEXT("unlock"), TEXT("getstandingpc"), TEXT("getangle"), TEXT("getstartingangle"),
-				TEXT("saydone"), TEXT("getsoundplaying"),
+				TEXT("saydone"), TEXT("getsoundplaying"), TEXT("ondeath"), TEXT("hitonme"),
 			};
 			return Names;
 		}
@@ -169,7 +170,7 @@ namespace MwScriptFrame
 	using MwScriptRunner::FInterpreter;
 
 	FScriptRun RunScript(IFrameWorld& World, const FString& Name, MwScriptRunner::FScriptInstance& Instance,
-						 const FString& SelfRef, int32 MaxSteps)
+						 const FString& SelfRef, int32 MaxSteps, const FFrameRef* SelfFrameRef)
 	{
 		MwScriptProfile::FScope Scope(MwScriptProfile::Slot_RunScript);
 		FScriptRun Run;
@@ -193,7 +194,7 @@ namespace MwScriptFrame
 			Instance = World.NewInstance(Name);
 		}
 		FInterpreter Interpreter(World, Run.Self, Instance, MaxSteps);
-		Interpreter.SetFrameWorld(&World);
+		Interpreter.SetFrameWorld(&World, SelfFrameRef);
 		MwScriptRunner::FReport Report;
 		{
 			MwScriptProfile::FScope RunScope(MwScriptProfile::Slot_InterpRun);
@@ -244,7 +245,7 @@ namespace MwScriptFrame
 			{
 				continue;
 			}
-			Report.Local.Add(RunScript(World, Ref->Script, Ref->Instance, Ref->RefId, MaxSteps));
+			Report.Local.Add(RunScript(World, Ref->Script, Ref->Instance, Ref->RefId, MaxSteps, Ref));
 		}
 
 		for (const FScriptRun& Run : Report.Global)
@@ -293,10 +294,10 @@ namespace MwScriptRunner
 		   player controls and the camera (MWScript::Control, :131-174), the controller - plus the two neutral
 		   answers of decision 4 that belong to a system the model does not have. */
 		static const TSet<FString> Names = {
-			TEXT("aiescort"), TEXT("aifollow"), TEXT("aitravel"), TEXT("aiwander"), TEXT("forcegreeting"),
+			TEXT("aiescort"), TEXT("aifollow"), TEXT("aitravel"), TEXT("aiwander"),
 			TEXT("forcesneak"), TEXT("clearforcesneak"), TEXT("getattacked"), TEXT("getcurrentaipackage"),
 			TEXT("getflee"), TEXT("gethello"), TEXT("setfight"), TEXT("setflee"), TEXT("sethello"),
-			TEXT("startcombat"), TEXT("stopcombat"), TEXT("hitonme"), TEXT("hurtstandingactor"),
+			TEXT("startcombat"), TEXT("stopcombat"), TEXT("hurtstandingactor"),
 			TEXT("enablebirthmenu"), TEXT("enableclassmenu"), TEXT("enableinventorymenu"),
 			TEXT("enablemagicmenu"), TEXT("enablemapmenu"), TEXT("enablenamemenu"), TEXT("enableracemenu"),
 			TEXT("enablerest"), TEXT("enablestatreviewmenu"), TEXT("enablestatsmenu"), TEXT("showmap"),
@@ -391,6 +392,23 @@ namespace MwScriptRunner
 			}
 			FrameWorld->Note(TEXT("activate_default"), { MwScriptRunner::Field(TEXT("ref"), Key) });
 			FrameWorld->ActivateRequested(Key);
+			return true;
+		}
+		if (Name == TEXT("forcegreeting"))
+		{
+			/* OpForceGreeting (mwscript_aiextensions.cpp): the actor the script runs on greets the player when
+			   the player comes near. The reference is the one the instruction ran on - OwnRefOf, the same rule as
+			   Rotate and SetAngle - and the world decides what a greeting does; the model and the frame tests
+			   leave it empty. */
+			FrameWorld->ForceGreetingRequested(OwnRefOf(Node, Ref));
+			return true;
+		}
+		if (Name == TEXT("playgroup"))
+		{
+			if (Args.IsEmpty() || !FrameWorld->PlayActorGroup(OwnRefOf(Node, Ref), Args[0].AsText()))
+			{
+				Unsupported(Node, Name, *Node->Kind);
+			}
 			return true;
 		}
 		if (Name == TEXT("unlock"))
@@ -577,6 +595,44 @@ namespace MwScriptRunner
 			OutValue = FValue(static_cast<int64>(Target->ReadOnActivate() ? 1 : 0));
 			return true;
 		}
+		if (Name == TEXT("ondeath"))
+		{
+			/* OpOnDeath (mwscript_statsextensions.cpp): the pending combat death of the reference, read and
+			   cleared - 1 exactly once per killing hit, 0 afterwards. The implicit reference of a local script is
+			   the frame reference the run was given, so the flag is read from that very reference and not from
+			   whatever name resolves to; an explicit target and a global script go through the name lookup. */
+			const FFrameRef* Target = (Node->Id.IsEmpty() && Args.IsEmpty()) ? FrameRef : nullptr;
+			FString Key;
+			if (Target == nullptr)
+			{
+				Key = NamedRefOf(Node, Args, Ref);
+				Target = FrameWorld->FindRef(Key);
+			}
+			if (Target == nullptr)
+			{
+				FrameWorld->Note(TEXT("unknown_reference"), { MwScriptRunner::Field(TEXT("name"), Key),
+					MwScriptRunner::Field(TEXT("line"), static_cast<int64>(Line)) });
+				OutValue = FValue(static_cast<int64>(0));
+				return true;
+			}
+			OutValue = FValue(static_cast<int64>(FrameWorld->ConsumeActorDeath(*Target) ? 1 : 0));
+			return true;
+		}
+		if (Name == TEXT("hitonme"))
+		{
+			/* OpHitOnMe (mwscript_statsextensions.cpp): the last-hit item of the reference, read and cleared -
+			   1 exactly once per hit of the weapon named in the argument, 0 afterwards. The implicit reference
+			   of a local script is the frame reference the run was given; an explicit target goes through the
+			   name lookup of the reference the instruction names. */
+			const FFrameRef* Target = Node->Id.IsEmpty() ? FrameRef : nullptr;
+			if (Target == nullptr)
+			{
+				Target = FrameWorld->FindRef(OwnRefOf(Node, Ref));
+			}
+			OutValue = FValue(static_cast<int64>(Target != nullptr && !Args.IsEmpty()
+				&& FrameWorld->ConsumeActorHit(*Target, Args[0].AsText()) ? 1 : 0));
+			return true;
+		}
 		if (Name == TEXT("getdisabled"))
 		{
 			// OpGetDisabled: !RefData::isEnabled.
@@ -593,7 +649,8 @@ namespace MwScriptRunner
 			   two collision boxes; the model has none. */
 			const FString Target = Args.IsEmpty() ? FString() : Args[0].AsText();
 			double Distance = 0.0;
-			if (!FrameWorld->DistanceFrom(Ref, Target, Distance))
+			const FFrameRef* PlacedRef = Node->Id.IsEmpty() ? FrameRef : nullptr;
+			if (!FrameWorld->DistanceFrom(OwnRefOf(Node, Ref), Target, Distance, PlacedRef))
 			{
 				FrameWorld->Note(TEXT("unknown_reference"), { MwScriptRunner::Field(TEXT("name"), Target),
 					MwScriptRunner::Field(TEXT("line"), static_cast<int64>(Line)) });

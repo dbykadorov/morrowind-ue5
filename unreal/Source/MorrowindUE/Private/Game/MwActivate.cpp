@@ -60,6 +60,38 @@ bool MwActivate(UWorld* World, const FMwLookTarget& Target, FString& OutMessage,
 	const FMwContent* Content = Instance ? Instance->Content.Get() : nullptr;
 	UMwWorldState* State = UMwWorldState::Get(World);
 
+	/* -MWCombatPilot (opt-in): a reference already dead does not talk; its loot opens instead. The check runs
+	   before the script press and before the dispatch, so a defeated reference neither buffers OnActivate nor
+	   opens a conversation. The corpse opens through UMwWorldState::OpenActorCorpse, which keeps the contents
+	   under the Containers map key like a container; the window then rolls through the same cached contents.
+	   Without the flag nothing changes, and a living actor never opens static dead loot. */
+	static const bool bCombatPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	if (bCombatPilot && Source == EMwActivateSource::Player && State != nullptr && Content != nullptr)
+	{
+		if (const UMwActorColliderComponent* Actor = Target.Actor.Get())
+		{
+			FMwActorStats Stats;
+			if (State->ActorCombatStats(*Content, Actor->CellKey, Actor->RefNum, Actor->BaseId, Stats)
+				&& Stats.Health.Current <= 0.f)
+			{
+				const FString Name = NameOfRecord(*Content, Actor->BaseId);
+				if (State->OpenActorCorpse(Actor->CellKey, Actor->RefNum, Actor->BaseId, *Content))
+				{
+					if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World))
+					{
+						Ui->OpenContainer(Actor->CellKey, Actor->RefNum, Actor->BaseId);
+					}
+					UE_LOG(LogMw, Display, TEXT("activate: %s: dead, corpse opened"), *Actor->BaseId.ToLower());
+					return true;
+				}
+				// The dead-actor no-conversation fallback stays: a corpse that does not open only says it is dead.
+				OutMessage = FString::Printf(TEXT("%s is dead."), *Name);
+				UE_LOG(LogMw, Display, TEXT("activate: %s: dead, no conversation"), *Actor->BaseId.ToLower());
+				return false;
+			}
+		}
+	}
+
 	/* Runtime step 25 portion 3, decision 3: the key of the player goes through RefData::activate first
 	   (mwworld_refdata.cpp:266-277). A reference whose script has read OnActivate once has Flag_SuppressActivate,
 	   so activate() sets Flag_OnActivate and Flag_ActivationBuffered and answers false, and World::activate

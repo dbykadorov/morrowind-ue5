@@ -554,12 +554,13 @@ public:
 		return nullptr;
 	}
 
-	bool DistanceFrom(const FString& Ref, const FString& Other, double& OutDistance) const override
+	bool DistanceFrom(const FString& Ref, const FString& Other, double& OutDistance, const MwScriptFrame::FFrameRef* PlacedRef) const override
 	{
 		/* OpGetDistance: OpenMW subtracts the half extents of the two collision boxes; the model has none, so
 		   this is the plain three-dimensional distance of the two positions ("player" is the player). */
-		FVector Here, There;
-		if (!PositionOf(Ref, Here) || !PositionOf(Other, There))
+		FVector Here = PlacedRef ? PlacedRef->Pos : FVector::ZeroVector;
+		FVector There;
+		if ((!PlacedRef && !PositionOf(Ref, Here)) || !PositionOf(Other, There))
 		{
 			return false;
 		}

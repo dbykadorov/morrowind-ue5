@@ -1,4 +1,5 @@
 #include "World/MwWorldSubsystem.h"
+#include "World/MwAnimInstance.h"
 #include "Build/MwMeshBuilder.h"
 #include "Data/MwBc5.h"
 #include "Data/MwNormalCache.h"
@@ -35,6 +36,7 @@
 #include "Game/MwGameMode.h"
 #include "Animation/Skeleton.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SkinnedMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
@@ -1299,8 +1301,27 @@ bool UMwWorldSubsystem::StepCell()
 		{
 			bAllResolved &= MeshResolved(Door.MeshKey);
 		}
-		for (const FMwPlacedActivatable& Placed : Job.Activatables)
+		for (FMwPlacedActivatable& Placed : Job.Activatables)
 		{
+			/* A reference that collides with its cooked mesh (AMwCell::UsesActivatableMeshCollision) stands here
+			   with the plain render mesh: the loader launched it without CPU access, so CookBody has no triangles
+			   to cook. Upgrade the key to the collision variant now that the render mesh is built: the variant is
+			   launched with CPU access and resolved below like any other key. No recursion: the plain mesh has
+			   CPU off, so CollisionMeshKey returns the variant, and a missing or failed mesh stays on the failure
+			   branch below. */
+			if (const FBuiltMesh* Built = Meshes.Find(Placed.MeshKey))
+			{
+				if (AMwCell::UsesActivatableMeshCollision(Built->Mesh, Placed))
+				{
+					const FString CollisionKey = CollisionMeshKey(Placed.MeshKey);
+					if (CollisionKey != Placed.MeshKey)
+					{
+						Placed.MeshKey = CollisionKey;
+						Job.MeshKeys.AddUnique(Placed.MeshKey);
+						LaunchMesh(Placed.MeshKey);
+					}
+				}
+			}
 			bAllResolved &= MeshResolved(Placed.MeshKey);
 		}
 		if (!bAllResolved)
@@ -1456,7 +1477,14 @@ bool UMwWorldSubsystem::StepCell()
 			const FBuiltMesh* Built = Meshes.Find(Placed.MeshKey);
 			if (Built && Built->Mesh)
 			{
-				Cell->AddActivatable(Built->Mesh, Built->Materials, Placed, Job.StateKey);
+				UMwActivatableComponent* BuiltItem = Cell->AddActivatable(Built->Mesh, Built->Materials, Placed, Job.StateKey);
+				if (BuiltItem != nullptr && BuiltItem->bUsesMeshCollision)
+				{
+					/* The collision of a large ACTI is the triangles of its mesh (World/MwActivatableComponent.h):
+					   cook the body through the shared cache; the component waits in the cell's PendingCollision
+					   until StepCollision gives it back. */
+					CookBody(Placed.MeshKey, Built->Mesh);
+				}
 				++Stats.Activatables;
 				++Job.ActivatablesBuilt;
 			}
@@ -1489,20 +1517,74 @@ bool UMwWorldSubsystem::StepCell()
 			// step 19): the same reference draws the same shirt every time the cell loads.
 			const FString Seed = Job.Plan->Interior.IsSet() ? MwLeveled::CellKey(Job.Plan->Interior->Name)
 																	: MwLeveled::CellKey(Job.Grid);
+			/* -MWCombatPilot (runtime step 45 portion 3): a saved follow record whose actor has travelled to
+			   another cell suppresses the original body here - the destination cell queues it from
+			   TickActorFollows - and a record that still stands in this cell builds its job from the saved
+			   Morrowind pose instead of the cell document's, keeping the reference scale the document wrote. */
+			static const bool bFollowBodies = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+			const UMwWorldState* FollowState = bFollowBodies ? UMwWorldState::Get(GetWorld()) : nullptr;
+			enum class EFollowPose : uint8
+			{
+				None,
+				Relocated,
+				SameCell
+			};
+			// The saved follow record of one reference of this cell, looked up by its number and base id:
+			// Relocated when the actor stands in another cell now (no body here), SameCell with the saved
+			// pose in OutTransform when it still stands in this cell, None when no record names the reference.
+			auto FindFollowPose = [&](const FString& Id, const FString& BaseId, FTransform& OutTransform)
+			{
+				const uint64 RefNum = FCString::Strtoui64(*Id, nullptr, 10);
+				for (const FMwActorFollow& Follow : FollowState->ActorFollowRecords())
+				{
+					if (Follow.OriginCell.Equals(Job.Key(), ESearchCase::IgnoreCase)
+						&& Follow.BaseId.Equals(BaseId, ESearchCase::IgnoreCase)
+						&& static_cast<uint64>(Follow.RefNum) == RefNum)
+					{
+						if (!Follow.CurrentCell.Equals(Job.Key(), ESearchCase::IgnoreCase))
+						{
+							return EFollowPose::Relocated;
+						}
+						// Same cell: the saved pose wins over the document's; the reference scale
+						// stays the one the document wrote.
+						OutTransform = MwCoords::RefTransform(Follow.CurrentPosMw,
+							FVector(0.0, 0.0, Follow.CurrentYawMw), 1.0);
+						OutTransform.AddToTranslation(Job.WorldOffset);
+						return EFollowPose::SameCell;
+					}
+				}
+				return EFollowPose::None;
+			};
 			for (const FMwPlacedNpc& Npc : Job.Plan->Npcs)
 			{
+				FMwPlacedNpc Placed = Npc;
+				if (FollowState != nullptr
+					&& FindFollowPose(Npc.Id, Npc.BaseId, Placed.Transform) == EFollowPose::Relocated)
+				{
+					// The actor stands in another cell now: no body here, the destination cell
+					// queues it from TickActorFollows.
+					continue;
+				}
 				FNpcJob Actor;
 				Actor.CellKey = Job.Key();
-				Actor.Placed = Npc;
+				Actor.Placed = MoveTemp(Placed);
 				Actor.Cell = TWeakObjectPtr<AMwCell>(Cell);
 				Actor.SeedKey = Seed;
 				NpcJobs.Add(MoveTemp(Actor));
 			}
 			for (const FMwPlacedCreature& Creature : Job.Plan->Creatures)
 			{
+				FTransform Transform = Creature.Transform;
+				if (FollowState != nullptr
+					&& FindFollowPose(Creature.Id, Creature.BaseId, Transform) == EFollowPose::Relocated)
+				{
+					// Creatures support the same cell only: a record that names another cell is left to
+					// TickActorFollows, and no body is queued here.
+					continue;
+				}
 				FNpcJob Actor;
 				Actor.CellKey = Job.Key();
-				Actor.Placed = {Creature.Id, Creature.BaseId, Creature.Transform, Creature.RefScale};
+				Actor.Placed = {Creature.Id, Creature.BaseId, Transform, Creature.RefScale};
 				Actor.Cell = TWeakObjectPtr<AMwCell>(Cell);
 				Actor.bCreature = true;
 				Actor.BaseId = Creature.BaseId;
@@ -1641,8 +1723,9 @@ void UMwWorldSubsystem::Pump(double BudgetMs)
 		for (FMwPlacedActivatable& Placed : Job.Activatables)
 		{
 			Job.StateKey = StateKey;
-			// The mesh of the reference never gets a collision body (World/MwCell.cpp: the box of the component is
-			// what the pawn walks into), so the plain mesh of the group is the one to use.
+			// The plain mesh of the group is the one to launch: a reference that collides with its cooked mesh
+			// (World/MwCell.cpp: AMwCell::UsesActivatableMeshCollision) is upgraded to its collision variant later,
+			// in StepCell, once the render mesh is built.
 			Job.MeshKeys.AddUnique(Placed.MeshKey);
 			LaunchMesh(Placed.MeshKey);
 		}
@@ -1797,6 +1880,10 @@ void UMwWorldSubsystem::Tick(float DeltaTime)
 	if ((!Mode || !Mode->IsEnteringOneWorldInterior()) && (GameInstance == nullptr || !GameInstance->WorldStanding()))
 	{
 		RunScripts(DeltaTime);
+		// -MWCombatPilot (opt-in): the first generic hostile pursuit, after the scripts of the frame.
+		TickCombatPursuit(DeltaTime);
+		// Runtime step 45 portion 2: the saved follow records walk toward the player in their own cell.
+		TickActorFollows(DeltaTime);
 	}
 	/* Spec 9 point 5: the saves asked for this frame are written here, after the script frame, so no global script
 	   is caught in the middle of a run. A save the game will not take (spec 6.3) is refused here too, with the
@@ -1967,6 +2054,18 @@ bool UMwWorldSubsystem::StepCollision()
 			Cell->PendingCollision.RemoveAtSwap(Pending);
 			if (Body && Body->State == EBody::Ready)
 			{
+				/* A reference a script disabled while its body was cooking must not come back to life: the world
+				   state marks its BaseId, and the component stays without collision (RegisterReferenceComponent
+				   gives QueryAndPhysics back on `Enable`). */
+				if (const UMwActivatableComponent* Activatable = Cast<UMwActivatableComponent>(Component);
+					Activatable != nullptr && Activatable->bUsesMeshCollision)
+				{
+					const UMwWorldState* State = UMwWorldState::Get(GetWorld());
+					if (State != nullptr && State->IsDisabled(Activatable->BaseId))
+					{
+						return true;
+					}
+				}
 				// The body is cooked: creating the physics state does not cook on the game thread. It still creates a
 				// body per instance of a group: groups are cut into parts of mw.Load.CollisionChunk.
 				const double StepStart = FPlatformTime::Seconds();
@@ -2103,9 +2202,13 @@ bool UMwWorldSubsystem::StepNpc()
 																: FVector(Job.Placed.RefScale);
 			UMwCreatureComponent* Creature = Cell->AddCreature({Job.Placed.Id, Job.BaseId, Job.Placed.Transform,
 				Job.Placed.RefScale}, *Model, Scale, Job.ListId, Job.bBuiltAsNpc);
-			// World::adjustPosition leaves a flying or a swimming actor where it is.
+			// World::adjustPosition leaves a flying, swimming, or immobile actor where it is: a creature with no
+			// locomotion keeps its authored transform.
 			const FMwEsmCreature* CreatureRecord = Job.bBuiltAsNpc ? nullptr : Content->Creatures.Find(Job.BaseId);
-			if (Creature && !(CreatureRecord && (CreatureRecord->bFlies || CreatureRecord->bSwims)))
+			const bool bWalksOnGround = CreatureRecord == nullptr
+				|| ((CreatureRecord->bWalks || CreatureRecord->bBipedal) && !CreatureRecord->bFlies
+					&& !CreatureRecord->bSwims);
+			if (Creature && bWalksOnGround)
 			{
 				Cell->QueueGrounding(Creature, Creature->Collider.Get());
 			}
@@ -2121,7 +2224,13 @@ bool UMwWorldSubsystem::StepNpc()
 				Record ? Record->Race : FString(), Record && Record->bFemale);
 			if (Npc)
 			{
-				Cell->QueueGrounding(Npc, Npc->Collider.Get());
+				// Runtime step 45 portion 4: a job that keeps the saved vertical pose of an exterior follower
+				// below the water level is not grounded - the preserved surface pose must not snap to the deep
+				// seabed during a grid ownership transfer.
+				if (!Job.bKeepSavedVerticalPose)
+				{
+					Cell->QueueGrounding(Npc, Npc->Collider.Get());
+				}
 			}
 			Stats.NpcShowMs += (FPlatformTime::Seconds() - Start) * 1000.0;
 			++Stats.NpcsBuilt;
@@ -2500,6 +2609,29 @@ uint64 UMwWorldSubsystem::ScriptRefsCellStamp() const
 			: 0ull;
 		Stamp += CellStamp * (31ull + static_cast<uint64>(GetTypeHash(Pair.Key)));
 	}
+	/* -MWCombatPilot (runtime step 45): a follow record that stands in a cell other than its origin changes the
+	   reference lists of both cells - the origin cell drops the reference, the destination cell adds it back -
+	   so the identity of every moved record and its two cell keys go into the stamp. The position and
+	   bFollowing are left out on purpose: a follower walks every tick, and the list must not be made again
+	   because of a step. */
+	static const bool bFollowStamp = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	if (bFollowStamp)
+	{
+		if (const UMwWorldState* FollowState = UMwWorldState::Get(GetWorld()))
+		{
+			for (const FMwActorFollow& Follow : FollowState->ActorFollowRecords())
+			{
+				if (Follow.CurrentCell.Equals(Follow.OriginCell, ESearchCase::IgnoreCase))
+				{
+					continue;
+				}
+				Stamp += static_cast<uint64>(GetTypeHash(Follow.OriginCell)) * 31ull
+					+ static_cast<uint64>(GetTypeHash(Follow.BaseId)) * 7ull
+					+ static_cast<uint64>(GetTypeHash(Follow.CurrentCell)) * 13ull
+					+ static_cast<uint64>(Follow.RefNum);
+			}
+		}
+	}
 	return Stamp;
 }
 
@@ -2509,6 +2641,24 @@ const TArray<FMwScriptRefDesc>& UMwWorldSubsystem::CollectScriptRefs() const
 	{
 		ScriptRefsFlat.Reset();
 		return ScriptRefsFlat;
+	}
+	/* -MWCombatPilot (runtime step 45): the follow records that stand in a cell other than their origin. The
+	   origin cell drops the reference from the flat list and the destination cell adds it back with the base
+	   script of the record, so the script of a relocated follower keeps running after an AiFollowCell door. */
+	static const bool bFollowPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	TArray<const FMwActorFollow*> MovedFollows;
+	if (bFollowPilot)
+	{
+		if (const UMwWorldState* FollowState = UMwWorldState::Get(GetWorld()))
+		{
+			for (const FMwActorFollow& Follow : FollowState->ActorFollowRecords())
+			{
+				if (!Follow.CurrentCell.Equals(Follow.OriginCell, ESearchCase::IgnoreCase))
+				{
+					MovedFollows.Add(&Follow);
+				}
+			}
+		}
 	}
 	const uint64 Stamp = ScriptRefsCellStamp();
 	if (Stamp != ScriptRefsStamp)
@@ -2670,6 +2820,28 @@ const TArray<FMwScriptRefDesc>& UMwWorldSubsystem::CollectScriptRefs() const
 
 		for (FMwScriptRefDesc& Desc : Cached.Refs)
 		{
+			/* -MWCombatPilot: the origin reference of a follow record that has moved to another cell is not
+			   emitted here - the destination cell emits it with the base script of the record. The match is the
+			   exact one of the record: the origin cell by its physical key, the base id and the reference
+			   number together. */
+			if (bFollowPilot)
+			{
+				bool bRelocated = false;
+				for (const FMwActorFollow* Follow : MovedFollows)
+				{
+					if (Follow->OriginCell.Equals(Cell->CellKey(), ESearchCase::IgnoreCase)
+						&& Follow->BaseId.Equals(Desc.BaseId, ESearchCase::IgnoreCase)
+						&& Follow->RefNum == Desc.RefNum)
+					{
+						bRelocated = true;
+						break;
+					}
+				}
+				if (bRelocated)
+				{
+					continue;
+				}
+			}
 			// The place of a reference whose component is still there comes from that component.
 			if (UPrimitiveComponent* Comp = Desc.Live.Get())
 			{
@@ -2689,6 +2861,74 @@ const TArray<FMwScriptRefDesc>& UMwWorldSubsystem::CollectScriptRefs() const
 			}
 			ScriptRefsFlat.Add(Desc);
 		}
+
+		/* -MWCombatPilot (runtime step 45): the relocated followers that stand in this cell keep their base
+		   script running here. The reference is built from the follow record itself - the SCRI of the base
+		   record, the saved Morrowind pose and yaw, the live visual of the built component whose numeric Id and
+		   base id match the record - under the display key of the destination cell. The saved pose is already
+		   in the cell's local Morrowind units (the placement offset is off it). No dialogue, no journal and no
+		   body is queued here: the body of the destination cell is queued by TickActorFollows. */
+		if (bFollowPilot)
+		{
+			for (const FMwActorFollow* Follow : MovedFollows)
+			{
+				if (!Follow->CurrentCell.Equals(Cell->CellKey(), ESearchCase::IgnoreCase))
+				{
+					continue;
+				}
+				const FString MovedBaseId = Follow->BaseId.ToLower();
+				const FString* MovedScript = Content->Scripts.Find(MovedBaseId);
+				if (MovedScript == nullptr || MovedScript->IsEmpty())
+				{
+					continue;
+				}
+				UMwNpcComponent* MovedNpc = nullptr;
+				TArray<UMwNpcComponent*> MovedNpcs;
+				Cell->GetComponents(MovedNpcs);
+				for (UMwNpcComponent* Candidate : MovedNpcs)
+				{
+					if (Candidate != nullptr
+						&& static_cast<uint32>(FCString::Atoi(*Candidate->Id)) == Follow->RefNum
+						&& Candidate->BaseId.Equals(Follow->BaseId, ESearchCase::IgnoreCase))
+					{
+						MovedNpc = Candidate;
+						break;
+					}
+				}
+				// No script or no live visual: nothing to run the script over, the reference is skipped.
+				if (MovedNpc == nullptr)
+				{
+					continue;
+				}
+				FMwScriptRefDesc MovedDesc;
+				MovedDesc.CellKey = CellKey;
+				MovedDesc.BaseId = MovedBaseId;
+				MovedDesc.RefNum = Follow->RefNum;
+				MovedDesc.Script = *MovedScript;
+				MovedDesc.PosMw = Follow->CurrentPosMw;
+				MovedDesc.RotMw = FVector(0.0, 0.0, Follow->CurrentYawMw);
+				MovedDesc.StartPosMw = MovedDesc.PosMw;
+				MovedDesc.StartRotMw = MovedDesc.RotMw;
+				MovedDesc.bHasStart = true;
+				MovedDesc.Live = MovedNpc;
+				MovedDesc.Owner = Cell;
+				/* The stable id stays the same while the record stays moved, so the frame world keeps its frame
+				   reference under it instead of building a new one every rebuild. */
+				const FString MovedKey = Follow->OriginCell + TEXT("|")
+					+ FString::Printf(TEXT("%u"), Follow->RefNum);
+				if (const uint32* MovedStable = MovedFollowRefIds.Find(MovedKey))
+				{
+					MovedDesc.StableId = *MovedStable;
+				}
+				else
+				{
+					MovedDesc.StableId = ++ScriptRefIdNext;
+					MovedFollowRefIds.Add(MovedKey, MovedDesc.StableId);
+					MovedFollowStableIds.Add(MovedDesc.StableId);
+				}
+				ScriptRefsFlat.Add(MovedDesc);
+			}
+		}
 	};
 
 	for (const TPair<FIntPoint, TObjectPtr<AMwCell>>& Pair : Cells)
@@ -2707,7 +2947,18 @@ const TArray<FMwScriptRefDesc>& UMwWorldSubsystem::CollectScriptRefs() const
 	{
 		if (UPrimitiveComponent* Comp = Desc.Live.Get())
 		{
-			Desc.PosMw = MwCoords::ToMwPosition(Comp->GetComponentLocation());
+			FVector RefreshPos = Comp->GetComponentLocation();
+			/* -MWCombatPilot: a relocated reference sees the cell's local coordinates - the placement offset of
+			   its owner cell is taken off, the way its saved pose was kept. The moved ids are the ones the
+			   rebuild kept in MovedFollowStableIds, so an ordinary reference does not walk the follow records. */
+			if (MovedFollowStableIds.Contains(Desc.StableId))
+			{
+				if (const AMwCell* OwnerCell = Cast<AMwCell>(Desc.Owner.Get()))
+				{
+					RefreshPos -= OwnerCell->PlacementOffset;
+				}
+			}
+			Desc.PosMw = MwCoords::ToMwPosition(RefreshPos);
 			Desc.RotMw = MwCoords::ToMwRotation(Comp->GetComponentQuat());
 		}
 		else if (UInstancedStaticMeshComponent* Group = Desc.Group.Get())
@@ -2783,6 +3034,33 @@ bool UMwWorldSubsystem::LookTargetOfBase(const FString& BaseId, FMwLookTarget& O
 		}
 	}
 	return false;
+}
+
+bool UMwWorldSubsystem::PlayScriptActorGroup(const FString& BaseId, const FString& Group) const
+{
+	FMwLookTarget Target;
+	if (!NpcBuilder || !LookTargetOfBase(BaseId, Target) || !Target.Actor.IsValid())
+	{
+		return false;
+	}
+	USkeletalMeshComponent* Visual = Target.Actor->Visual.Get();
+	const UMwNpcComponent* Npc = Cast<UMwNpcComponent>(Visual);
+	const UMwCreatureComponent* Creature = Cast<UMwCreatureComponent>(Visual);
+	const FMwNpcModel* Model = Npc ? NpcBuilder->Find(Npc->ModelKey)
+		: (Creature ? NpcBuilder->Find(Creature->ModelKey) : nullptr);
+	const FString GroupKey = Group.ToLower();
+	MwAnim::FGroup Range;
+	if (!Model || !Model->Anim.IsValid() || !Model->Anim->Group(GroupKey, Range))
+	{
+		return false;
+	}
+	if (!MwAnimPlay(Visual, Model->Anim, Model->AnimBinding, GroupKey, 0.f, -1.f,
+		GroupKey.StartsWith(TEXT("idle"))))
+	{
+		return false;
+	}
+	UE_LOG(LogMw, Display, TEXT("script: playgroup %s %s"), *BaseId, *GroupKey);
+	return true;
 }
 
 bool UMwWorldSubsystem::ScriptRefPlace(const FString& BaseId, FVector& OutLocation) const
@@ -2971,7 +3249,35 @@ void UMwWorldSubsystem::RunScripts(float DeltaTime)
 	}
 
 	const uint64 T0 = FPlatformTime::Cycles64();
-	const MwScriptFrame::FFrameReport Report = World->RunFrame();
+	MwScriptFrame::FFrameReport Report = World->RunFrame();
+	/* -MWCombatPilot (runtime step 45): the equipment scripts of the player's owned gear run right after the
+	   frame, over the store the frame left; their runs join the report of this frame. */
+	static const bool bEquipScripts = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	if (bEquipScripts)
+	{
+		World->RunPlayerEquipmentScripts(Report);
+		const TArray<TPair<FString, TArray<FString>>> NewBoxes = World->TakeFrameBoxes();
+		if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
+		{
+			for (const TPair<FString, TArray<FString>>& Box : NewBoxes)
+			{
+				if (Box.Value.IsEmpty())
+				{
+					Ui->ShowMessage(Box.Key);
+				}
+				else
+				{
+					PendingScriptBoxes.AddUnique(Box);
+				}
+			}
+			if (!PendingScriptBoxes.IsEmpty() && Ui->WindowCount() == 0)
+			{
+				TPair<FString, TArray<FString>> Box = MoveTemp(PendingScriptBoxes[0]);
+				PendingScriptBoxes.RemoveAt(0);
+				Ui->ShowMessageBox(FText::FromString(Box.Key), Box.Value, [](int32) {});
+			}
+		}
+	}
 	static const bool bTraceCell = FParse::Param(FCommandLine::Get(), TEXT("MWOneWorldContextTrace"));
 	if (bTraceCell && Clock.PlayerCellName.IsSet() && !Clock.PlayerCellName->IsEmpty() && Clock.bCellChanged)
 	{
@@ -3022,6 +3328,62 @@ void UMwWorldSubsystem::RunScripts(float DeltaTime)
 		UE_LOG(LogMw, Display, TEXT("script: activate %s %s"), *Ref, bDone ? TEXT("ran the action") : TEXT("did nothing"));
 	}
 
+	/* `ForceGreeting` (OpForceGreeting, mwscript_aiextensions.cpp): the greeting opens through the same dialogue
+	   the player's activation opens - MwActivate with EMwActivateSource::Script skips the RefData activation
+	   buffering and runs the real conversation. A defeated reference does not greet, and a busy UI - a menu or
+	   another conversation - keeps the request queued for a later frame; one greeting opens per frame at most. */
+	const TArray<FString> ForceGreetings = World->TakePendingForceGreetings();
+	if (!ForceGreetings.IsEmpty())
+	{
+		TArray<FString> Requeued;
+		for (int32 i = 0; i < ForceGreetings.Num(); ++i)
+		{
+			const FString& Ref = ForceGreetings[i];
+			UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld());
+			if (Ui != nullptr && Ui->WindowCount() > 0)
+			{
+				// A menu or another conversation is open: the rest waits for a later frame.
+				Requeued.Append(ForceGreetings.GetData() + i, ForceGreetings.Num() - i);
+				break;
+			}
+			FMwLookTarget Target;
+			if (!LookTargetOfBase(Ref, Target) || !Target.Actor.IsValid())
+			{
+				UE_LOG(LogMw, Verbose, TEXT("script: forcegreeting %s: no built actor of that id"), *Ref);
+				continue;
+			}
+			if (State != nullptr && Content.IsValid())
+			{
+				const UMwActorColliderComponent* Actor = Target.Actor.Get();
+				FMwActorStats TargetStats;
+				if (State->ActorCombatStats(*Content, Actor->CellKey, Actor->RefNum, Actor->BaseId, TargetStats)
+					&& TargetStats.Health.Current <= 0.f)
+				{
+					UE_LOG(LogMw, Verbose, TEXT("script: forcegreeting %s: defeated, no greeting"), *Ref);
+					continue;
+				}
+			}
+			FString Message;
+			const bool bDone = MwActivate(GetWorld(), Target, Message, EMwActivateSource::Script);
+			if (!Message.IsEmpty() && Ui != nullptr)
+			{
+				Ui->ShowMessage(Message);
+			}
+			UE_LOG(LogMw, Display, TEXT("script: forcegreeting %s %s"), *Ref,
+				bDone ? TEXT("greeting open") : TEXT("did nothing"));
+			if (bDone)
+			{
+				// One conversation per frame: the rest waits for a later frame.
+				Requeued.Append(ForceGreetings.GetData() + i + 1, ForceGreetings.Num() - i - 1);
+				break;
+			}
+		}
+		if (!Requeued.IsEmpty())
+		{
+			World->RequeueForceGreetings(Requeued);
+		}
+	}
+
 	// The time of the scripts, every 10 s (decision 6: the frame time of the scripts is in the log).
 	const double Now = FPlatformTime::Seconds();
 	if (ScriptSummaryAt == 0.0)
@@ -3052,6 +3414,581 @@ void UMwWorldSubsystem::RunScripts(float DeltaTime)
 		ScriptMsTotal = 0.0;
 		ScriptMsMax = 0.0;
 		ScriptSummaryAt = Now;
+	}
+}
+
+/* -MWCombatPilot (opt-in): the first generic hostile pursuit. The constants, all in centimetres and seconds:
+   the scan runs at 10 Hz, the step is 110 cm/s, an actor is pursued within 600 cm of the player and at most
+   130 cm in Z, its chase stops within 125 cm (it still hits from there), and only a content record with
+   AIDT Fight >= 90 is hostile, with the per-ref script overrides (mFight/mCombat) applied on top. */
+namespace
+{
+	constexpr float PursuitScanSeconds = 0.1f;
+	constexpr float PursuitSpeedCm = 110.0f;
+	constexpr float PursuitRangeCm = 600.0f;
+	constexpr float PursuitZRangeCm = 130.0f;
+	constexpr float PursuitStopCm = 125.0f;
+	constexpr uint8 PursuitMinFight = 90;
+	// The melee retaliation: within 145 cm XY and 90 cm in Z of the player, one hit per game second across
+	// actors, 5 health each.
+	constexpr float CombatReachXYCm = 145.0f;
+	constexpr float CombatReachZCm = 90.0f;
+	constexpr float CombatHitDamage = 5.0f;
+}
+
+void UMwWorldSubsystem::TickCombatPursuit(float DeltaSeconds)
+{
+	// The flag is the whole gate: without it nothing of this slice runs and every behaviour stays as it was.
+	static const bool bCombatPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	if (!bCombatPilot || !bConfigured || !IsIdle())
+	{
+		return;
+	}
+	const AMwGameMode* Mode = GetWorld()->GetAuthGameMode<AMwGameMode>();
+	if (!Mode || !Mode->IsSceneReady())
+	{
+		return;
+	}
+	UMwWorldState* State = UMwWorldState::Get(GetWorld());
+	/* The recoverable defeat: the player's cached health is zero and no modal is open - a failed load leaves the
+	   health at zero, so the next tick asks again (load last save or quit) instead of letting the world run on. */
+	if (State != nullptr && Content.IsValid() && !bDefeatModalOpen
+		&& State->MutablePlayerStats(Content.Get()).Health.Current <= 0.f)
+	{
+		ShowDefeatModal();
+		return;
+	}
+	// A window of the interface holds the input: the pursuit waits for a later scan.
+	if (MwUiBlocksGameInput(GetWorld()))
+	{
+		return;
+	}
+	const APlayerController* PlayerController = GetWorld()->GetFirstPlayerController();
+	const APawn* Pawn = PlayerController ? PlayerController->GetPawn() : nullptr;
+	const UCapsuleComponent* Capsule = Pawn ? Pawn->FindComponentByClass<UCapsuleComponent>() : nullptr;
+	if (Capsule == nullptr || State == nullptr || !Content.IsValid())
+	{
+		return;
+	}
+	// The melee cooldown counts down with the game, never below zero.
+	CombatAttackCooldown = FMath::Max(0.0f, CombatAttackCooldown - DeltaSeconds);
+
+	// The 10 Hz scan: the accumulator collects the frames, and once 100 ms passed one scan runs with the time
+	// clamped to one scan period, then the accumulator is back to 0.
+	CombatPursuitElapsed += DeltaSeconds;
+	if (CombatPursuitElapsed < PursuitScanSeconds)
+	{
+		return;
+	}
+	const float PursuitStepSeconds = FMath::Min(CombatPursuitElapsed, PursuitScanSeconds);
+	CombatPursuitElapsed = 0.0f;
+
+	const FVector PlayerCentre = Capsule->GetComponentLocation();
+
+	auto PursueInCell = [&](AMwCell* Cell)
+	{
+		if (Cell == nullptr || Cell->IsHidden())
+		{
+			return;
+		}
+		TArray<UMwActorColliderComponent*> Actors;
+		Cell->GetComponents<UMwActorColliderComponent>(Actors);
+		for (UMwActorColliderComponent* Actor : Actors)
+		{
+			/* Only the built actors of the cell that answer queries: a disabled reference carries NoCollision and is
+			   not in the world, while render visibility says nothing about the collision query. */
+			if (Actor == nullptr || !Actor->IsQueryCollisionEnabled())
+			{
+				continue;
+			}
+			const FVector ActorPos = Actor->GetComponentLocation();
+			const FVector ToPlayer = PlayerCentre - ActorPos;
+			const float DistXY = static_cast<float>(FVector::Dist2D(ActorPos, PlayerCentre));
+			// The broad filter: within 600 cm and at most 130 cm in Z. The 125 cm stop ring is no longer a skip
+			// here: an actor inside it is still checked for a hit, and its chase stops through the MoveCm below.
+			if (DistXY > PursuitRangeCm || FMath::Abs(ToPlayer.Z) > PursuitZRangeCm)
+			{
+				continue;
+			}
+			// The content record: a creature asks its CREA first, a person its NPC_ (a leveled reference keeps
+			// the record it drew as its base id).
+			const FMwEsmCreature* CreatureRecord = Content->Creatures.Find(Actor->BaseId);
+			const FMwEsmNpc* NpcRecord = Content->Npcs.Find(Actor->BaseId);
+			// A creature with no locomotion is decorative: it never attacks and is never pursued.
+			if (CreatureRecord && !CreatureRecord->bWalks && !CreatureRecord->bBipedal && !CreatureRecord->bFlies
+				&& !CreatureRecord->bSwims)
+			{
+				continue;
+			}
+			const uint8 NaturalFight = Actor->bCreature
+				? (CreatureRecord ? CreatureRecord->Fight : (NpcRecord ? NpcRecord->Fight : 0))
+				: (NpcRecord ? NpcRecord->Fight : (CreatureRecord ? CreatureRecord->Fight : 0));
+			// Alive: the per-ref combat stats of the state of the world.
+			FMwActorStats TargetStats;
+			if (!State->ActorCombatStats(*Content, Actor->CellKey, Actor->RefNum, Actor->BaseId, TargetStats)
+				|| TargetStats.Health.Current <= 0.f)
+			{
+				continue;
+			}
+			/* The script combat overrides (OpenMW mFight/mCombat): ScriptCombat -1 stops the pursuit, 1 forces
+			   it toward the player whatever the fight value, 0 leaves the natural behaviour. ScriptFight >= 0
+			   replaces the content fight as the effective value. */
+			const int8 ScriptFight = TargetStats.ScriptFight;
+			const int8 ScriptCombat = TargetStats.ScriptCombat;
+			if (ScriptCombat == -1)
+			{
+				continue;
+			}
+			const int32 EffectiveFight = ScriptFight >= 0 ? static_cast<int32>(ScriptFight) : static_cast<int32>(NaturalFight);
+			const bool bForced = ScriptCombat == 1;
+			if (!bForced && EffectiveFight < PursuitMinFight)
+			{
+				continue;
+			}
+			// The line of sight to the player's capsule centre: ECC_Visibility, ignoring only the actor's own
+			// collider - the owning AMwCell is not ignored, so a wall between the two occludes. A hit that is
+			// not the player itself is an occlusion.
+			FHitResult LineOfSight;
+			FCollisionQueryParams LineParams(SCENE_QUERY_STAT(MwCombatPursuit), false);
+			LineParams.AddIgnoredComponent(Actor);
+			const bool bSeen = !GetWorld()->LineTraceSingleByChannel(LineOfSight, ActorPos, PlayerCentre,
+				ECC_Visibility, LineParams)
+				|| LineOfSight.GetActor() == Pawn;
+			// The diagnostic of the hostile retaliation, only with -MWCombatPilotTrace: every candidate within
+			// 330 cm XY reports its id, distance, Z delta, content Fight, the script overrides and the effective
+			// Fight, the line of sight, and what occludes.
+			static const bool bCombatPilotTrace = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilotTrace"));
+			if (bCombatPilotTrace && DistXY <= 330.0f)
+			{
+				UE_LOG(LogMw, Display, TEXT("combat trace: %s DistXY %.0f Z %.0f Fight %d ScriptFight %d ScriptCombat %d "
+					"EffectiveFight %d bSeen %d obstructing %s"),
+					*Actor->Describe(), DistXY, ToPlayer.Z, NaturalFight, ScriptFight, ScriptCombat, EffectiveFight, bSeen,
+					bSeen ? TEXT("none") : *GetNameSafe(LineOfSight.GetComponent()));
+				if (!bForced && EffectiveFight < 90)
+				{
+					UE_LOG(LogMw, Display, TEXT("combat trace: %s effective Fight %d below 90, no retaliation"),
+						*Actor->Describe(), EffectiveFight);
+				}
+			}
+			if (!bSeen)
+			{
+				continue;
+			}
+			/* The melee retaliation: within 145 cm XY and 90 cm in Z, at most one hit per game second across
+			   actors. The damage is the deterministic 5 off the player's cached stats, floored at zero. */
+			if (DistXY <= CombatReachXYCm && FMath::Abs(ToPlayer.Z) <= CombatReachZCm && CombatAttackCooldown <= 0.0f)
+			{
+				FMwActorStats& PlayerStats = State->MutablePlayerStats(Content.Get());
+				PlayerStats.Health.Current = FMath::Max(0.0f, PlayerStats.Health.Current - CombatHitDamage);
+				CombatAttackCooldown = 1.0f;
+				UE_LOG(LogMw, Display, TEXT("combat pursuit: %s hits the player for %d, health %d"),
+					*Actor->Describe(), static_cast<int32>(CombatHitDamage), FMath::FloorToInt(PlayerStats.Health.Current));
+				if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
+				{
+					Ui->ShowMessage(FString::Printf(TEXT("%s hits you for %d"), *Actor->Describe(),
+						static_cast<int32>(CombatHitDamage)));
+				}
+				if (PlayerStats.Health.Current <= 0.0f)
+				{
+					ShowDefeatModal();
+					return;
+				}
+			}
+			// The step: the smaller of the speed for this scan and the distance left over the stop ring, and
+			// horizontal only. TryStepOnGround refuses a blocked corridor, so no chase goes through a wall.
+			const float MoveCm = FMath::Min(PursuitSpeedCm * PursuitStepSeconds, DistXY - PursuitStopCm);
+			if (MoveCm <= 0.0f)
+			{
+				continue;
+			}
+			const FVector HorizontalDelta = FVector(ToPlayer.X, ToPlayer.Y, 0.0).GetSafeNormal() * MoveCm;
+			if (Actor->TryStepOnGround(HorizontalDelta))
+			{
+				UE_LOG(LogMw, Verbose, TEXT("combat pursuit: %s steps %.1f cm toward the player"),
+					*Actor->Describe(), MoveCm);
+			}
+		}
+	};
+
+	for (const TPair<FIntPoint, TObjectPtr<AMwCell>>& Pair : Cells)
+	{
+		PursueInCell(Pair.Value);
+	}
+	for (const TPair<FString, TObjectPtr<AMwCell>>& Pair : Interiors)
+	{
+		PursueInCell(Pair.Value);
+	}
+}
+
+/* Runtime step 45 portion 2: the physical same-cell following. The constants, all in centimetres and seconds
+   unless they say Morrowind units: the tick runs at 10 Hz, the body walks toward the player at 165 cm/s, its
+   chase stops within 175 cm, it does not walk across a Z difference over 145 cm or a distance over 1800 cm, and
+   it has arrived within 256 Morrowind units XY and 96 Z of the destination in the destination's cell. */
+namespace
+{
+	constexpr float FollowTickSeconds = 0.1f;
+	constexpr float FollowSpeedCm = 165.0f;
+	constexpr float FollowStopCm = 175.0f;
+	constexpr float FollowZDiffCm = 145.0f;
+	constexpr float FollowMaxDistCm = 1800.0f;
+	constexpr double FollowArriveXYMw = 256.0;
+	constexpr double FollowArriveZMw = 96.0;
+}
+
+void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
+{
+	// The same opt-in flag as the combat pursuit gates this slice; without it nothing of it runs.
+	static const bool bCombatPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	if (!bCombatPilot || !bConfigured)
+	{
+		return;
+	}
+	UMwWorldState* State = UMwWorldState::Get(GetWorld());
+	// Nothing to do when the state holds no follow record at all.
+	if (State == nullptr || State->MutableActorFollowRecords().IsEmpty())
+	{
+		return;
+	}
+	const AMwGameMode* Mode = GetWorld()->GetAuthGameMode<AMwGameMode>();
+	if (!Mode || !Mode->IsSceneReady() || !IsIdle())
+	{
+		return;
+	}
+	// A window of the interface holds the input: the following waits for a later tick.
+	if (MwUiBlocksGameInput(GetWorld()))
+	{
+		return;
+	}
+	const APlayerController* PlayerController = GetWorld()->GetFirstPlayerController();
+	const APawn* Pawn = PlayerController ? PlayerController->GetPawn() : nullptr;
+	if (Pawn == nullptr || !Content.IsValid())
+	{
+		return;
+	}
+
+	// The 10 Hz tick: the accumulator collects the frames, and once 100 ms passed one tick runs with the time
+	// clamped to one tick period, then the accumulator is back to 0.
+	ActorFollowElapsed += DeltaTime;
+	if (ActorFollowElapsed < FollowTickSeconds)
+	{
+		return;
+	}
+	const float StepSeconds = FMath::Min(ActorFollowElapsed, FollowTickSeconds);
+	ActorFollowElapsed = 0.0f;
+
+	/* The player's cell: the interior the game mode holds - in OneWorld the target is the actual current one -
+	   else the exterior grid under the pawn. */
+	const FVector PawnPos = Pawn->GetActorLocation();
+	FString PlayerInterior;
+	if (Mode->IsOneWorldInterior() || Mode->CellTarget().Kind == EMwCellKind::Interior)
+	{
+		PlayerInterior = Mode->CellTarget().File;
+	}
+	const FIntPoint PlayerGrid = MwCoords::GridOf(MwCoords::ToMwPosition(PawnPos));
+
+	/* Runtime step 45 portion 4: the grid ownership of an exterior follower that WALKS across a grid boundary.
+	   Once the record's saved pose leaves the grid its CurrentCell names, the record moves to the new cell key
+	   (OriginCell and bFollowing kept), the exact old collider and its visual are destroyed, and the existing
+	   queue path of this tick rebuilds the body in the new cell (the same FNpcJob pipeline, with its duplicate
+	   suppression and identity). The new cell must be loaded, visible and solid; while it is not, the logical
+	   owner stays the old cell and the check runs again on later ticks - stationary ones included - so a
+	   follower that stops at the boundary is not lost when the old cell unloads. Logged once per boundary. */
+	auto TryRelocateFollow = [&](FMwActorFollow& Follow, UMwActorColliderComponent* Actor,
+		FIntPoint FollowGrid, bool bExterior) -> bool
+	{
+		if (!bExterior)
+		{
+			return false;
+		}
+		const FIntPoint NewGrid = MwCoords::GridOf(Follow.CurrentPosMw);
+		if (NewGrid == FollowGrid)
+		{
+			return false;
+		}
+		AMwCell* NewCell = FindCell(NewGrid);
+		if (NewCell == nullptr || NewCell->IsHidden() || !NewCell->IsSolid())
+		{
+			// Not solid yet: the logical old owner stays until the boundary is resolved.
+			return false;
+		}
+		Follow.CurrentCell = MwLeveled::CellKey(NewGrid);
+		// The exact old body goes with the old cell: the collider of this reference and its visual, nothing else.
+		if (Actor != nullptr)
+		{
+			USkeletalMeshComponent* Visual = Actor->Visual.Get();
+			Actor->DestroyComponent();
+			if (Visual != nullptr)
+			{
+				Visual->DestroyComponent();
+			}
+		}
+		UE_LOG(LogMw, Display, TEXT("actor follow: %s ref %u crossed the boundary to %s; the body is requeued there"),
+			*Follow.BaseId, Follow.RefNum, *Follow.CurrentCell);
+		return true;
+	};
+
+	for (FMwActorFollow& Follow : State->MutableActorFollowRecords())
+	{
+		// The cell the record stands in by its physical key: an interior by its file first, else an exterior
+		// by its "x,y" grid key.
+		AMwCell* Cell = FindInterior(Follow.CurrentCell);
+		FIntPoint FollowGrid = FIntPoint::ZeroValue;
+		bool bExterior = false;
+		if (Cell == nullptr)
+		{
+			FString X, Y;
+			if (!Follow.CurrentCell.Split(TEXT(","), &X, &Y))
+			{
+				continue;
+			}
+			int32 GX = 0, GY = 0;
+			if (!LexTryParseString(GX, *X) || !LexTryParseString(GY, *Y))
+			{
+				continue;
+			}
+			FollowGrid = FIntPoint(GX, GY);
+			bExterior = true;
+			Cell = FindCell(FollowGrid);
+		}
+		if (Cell == nullptr || Cell->IsHidden())
+		{
+			continue;
+		}
+		// The exact actor of the record: the reference number and the base id together, never the base id
+		// alone - a cell holds several references of one record.
+		UMwActorColliderComponent* Actor = nullptr;
+		TArray<UMwActorColliderComponent*> Actors;
+		Cell->GetComponents<UMwActorColliderComponent>(Actors);
+		for (UMwActorColliderComponent* Candidate : Actors)
+		{
+			if (Candidate != nullptr && Candidate->RefNum == Follow.RefNum
+				&& Candidate->BaseId.Equals(Follow.BaseId, ESearchCase::IgnoreCase))
+			{
+				Actor = Candidate;
+				break;
+			}
+		}
+		/* Runtime step 45 portion 3: the relocated follower without a body here. The record stands in a cell
+		   other than its origin and no component of the exact reference is built in it, so the normal NPC
+		   queue gets a job for the destination cell - the saved Morrowind pose as the place, the reference
+		   scale as it was saved, the origin cell's dialogue name as the seed. The job is skipped when one is
+		   already pending for the cell and reference, so the tick does not queue it twice; a body built by an
+		   earlier job is found by the lookup above. */
+		if (Actor == nullptr && !Follow.CurrentCell.Equals(Follow.OriginCell, ESearchCase::IgnoreCase))
+		{
+			const FString RefId = FString::Printf(TEXT("%u"), Follow.RefNum);
+			bool bPending = false;
+			for (const FNpcJob& Pending : NpcJobs)
+			{
+				if (!Pending.bCreature && Pending.CellKey == Cell->CellKey()
+					&& Pending.Placed.Id == RefId
+					&& Pending.Placed.BaseId.Equals(Follow.BaseId, ESearchCase::IgnoreCase))
+				{
+					bPending = true;
+					break;
+				}
+			}
+			if (!bPending && Content->Npcs.Contains(Follow.BaseId)
+				&& CVarNpcsEnabled.GetValueOnGameThread() != 0)
+			{
+				FNpcJob Job;
+				Job.CellKey = Cell->CellKey();
+				Job.Cell = TWeakObjectPtr<AMwCell>(Cell);
+				Job.bInterior = !Cell->InteriorFile.IsEmpty();
+				Job.Placed.Id = RefId;
+				Job.Placed.BaseId = Follow.BaseId;
+				Job.Placed.RefScale = Follow.RefScale;
+				Job.Placed.Transform = MwCoords::RefTransform(Follow.CurrentPosMw,
+					FVector(0.0, 0.0, Follow.CurrentYawMw), 1.0);
+				Job.Placed.Transform.AddToTranslation(Cell->PlacementOffset);
+				Job.SeedKey = DialogueCellName(Follow.OriginCell);
+				/* Runtime step 45 portion 4: an exterior follower whose saved pose is below the water level keeps
+				   that vertical pose across the transfer - the job skips grounding in StepNpc, so the surface pose
+				   does not snap to the deep seabed while the body is rebuilt. */
+				Job.bKeepSavedVerticalPose = bExterior && Follow.CurrentPosMw.Z < 0.0;
+				NpcJobs.Add(MoveTemp(Job));
+				UE_LOG(LogMw, Display, TEXT("actor follow: queued body for %s ref %u in %s"),
+					*Follow.BaseId, Follow.RefNum, *Cell->CellKey());
+			}
+			continue;
+		}
+		if (!Follow.bFollowing)
+		{
+			continue;
+		}
+		if (Actor == nullptr)
+		{
+			continue;
+		}
+		// Alive: the per-ref stats under the origin identity of the record (the origin cell and the
+		// reference number), the way the combat slice reads them.
+		FMwActorStats FollowStats;
+		if (!State->ActorCombatStats(*Content, Follow.OriginCell, Follow.RefNum, Follow.BaseId, FollowStats)
+			|| FollowStats.Health.Current <= 0.f)
+		{
+			continue;
+		}
+		// The pose: the visual component when it is there, else the collider box; the Morrowind position
+		// takes the cell's placement offset off.
+		const USkeletalMeshComponent* Visual = Actor->Visual.Get();
+		const FVector ActorPos = Visual ? Visual->GetComponentLocation() : Actor->GetComponentLocation();
+		const FVector ActorMw = MwCoords::ToMwPosition(ActorPos - Cell->PlacementOffset);
+		// Arrival: the actor itself within 256 Morrowind units XY and 96 Z of the destination, in the cell
+		// whose display name is the destination the script asked for.
+		if (DialogueCellName(Follow.CurrentCell).Equals(Follow.DestinationCell, ESearchCase::IgnoreCase)
+			&& FVector::Dist2D(ActorMw, Follow.DestinationPosMw) <= FollowArriveXYMw
+			&& FMath::Abs(ActorMw.Z - Follow.DestinationPosMw.Z) <= FollowArriveZMw)
+		{
+			Follow.bFollowing = false;
+			UE_LOG(LogMw, Display, TEXT("actor follow: %s arrived at %s"), *Actor->Describe(),
+				*Follow.DestinationCell);
+			continue;
+		}
+		// The player must share the cell: the same interior, or the same or an adjacent visible exterior.
+		if (!PlayerInterior.IsEmpty())
+		{
+			if (!PlayerInterior.Equals(Follow.CurrentCell, ESearchCase::IgnoreCase))
+			{
+				continue;
+			}
+		}
+		else
+		{
+			if (!bExterior)
+			{
+				continue;
+			}
+			if (FMath::Abs(FollowGrid.X - PlayerGrid.X) > 1 || FMath::Abs(FollowGrid.Y - PlayerGrid.Y) > 1)
+			{
+				continue;
+			}
+			const AMwCell* PlayerCell = FindCell(PlayerGrid);
+			if (PlayerCell == nullptr || PlayerCell->IsHidden())
+			{
+				continue;
+			}
+		}
+		/* The boundary check also runs on a tick that will not step (the stop ring, an obstruction, a blocked
+		   corridor): a record whose saved pose already left its grid is transferred as soon as the new cell is
+		   solid, so a follower that stops at the boundary is not lost when the old cell unloads. */
+		if (TryRelocateFollow(Follow, Actor, FollowGrid, bExterior))
+		{
+			continue;
+		}
+		/* The step toward the player, horizontal only: the smaller of the speed for this tick and the
+		   distance left over the stop ring. The gates are centimetres of the world, measured on the UE poses
+		   (the same cell, so the placement offset cancels): no walking across a Z difference over 145 cm or a
+		   distance over 1800 cm, and no teleport - TryStepOnGround refuses a blocked corridor, so the body
+		   never cuts a wall. */
+		const FVector ToPlayerUe = PawnPos - ActorPos;
+		const float DistXY = static_cast<float>(FVector::Dist2D(ActorPos, PawnPos));
+		if (DistXY <= FollowStopCm || FMath::Abs(ToPlayerUe.Z) > FollowZDiffCm || DistXY > FollowMaxDistCm)
+		{
+			continue;
+		}
+		const float MoveCm = FMath::Min(FollowSpeedCm * StepSeconds, DistXY - FollowStopCm);
+		if (MoveCm <= 0.0f)
+		{
+			continue;
+		}
+		const FVector Direction = FVector(ToPlayerUe.X, ToPlayerUe.Y, 0.0).GetSafeNormal();
+		const FVector Step = Direction * MoveCm;
+		const TOptional<double> WaterZ = bExterior ? TOptional<double>(0.0) : TOptional<double>();
+		if (!Actor->TryStepForFollower(Step, WaterZ))
+		{
+			// An obstruction: a small detour around it - the step turned 45 degrees left, then right, at
+			// half the length - before waiting for the next tick.
+			const FVector DetourLeft =
+				Direction.RotateAngleAxis(45.0f, FVector::UpVector) * (MoveCm * 0.5f);
+			const FVector DetourRight =
+				Direction.RotateAngleAxis(-45.0f, FVector::UpVector) * (MoveCm * 0.5f);
+			if (!Actor->TryStepForFollower(DetourLeft, WaterZ) && !Actor->TryStepForFollower(DetourRight, WaterZ))
+			{
+				continue;
+			}
+		}
+		// The record follows the actual visual pose after the step: the position with the cell's placement
+		// offset taken off, and the yaw of the visual component in Morrowind degrees.
+		const USkeletalMeshComponent* VisualAfter = Actor->Visual.Get();
+		const FVector NewPos = VisualAfter ? VisualAfter->GetComponentLocation() : Actor->GetComponentLocation();
+		Follow.CurrentPosMw = MwCoords::ToMwPosition(NewPos - Cell->PlacementOffset);
+		const FQuat PoseQuat = VisualAfter ? VisualAfter->GetComponentQuat() : Actor->GetComponentQuat();
+		Follow.CurrentYawMw = MwCoords::ToMwRotation(PoseQuat).Z;
+		// The step may have carried the record across a grid boundary: hand the ownership over at once when the
+		// new cell is solid, and let the next tick's queue path rebuild the body there.
+		TryRelocateFollow(Follow, Actor, FollowGrid, bExterior);
+	}
+}
+
+/* The defeat modal of the melee retaliation: "Load last save" when the most recent slot of the folder checks Ok
+   against this game's content, always "Quit". The callback holds a weak world and the slot name only - no actor
+   pointer - and a failed load is shown on the HUD: the health stays at zero and the next tick opens the box
+   again, so the player can try again or quit. */
+void UMwWorldSubsystem::ShowDefeatModal()
+{
+	bDefeatModalOpen = true;
+	UE_LOG(LogMw, Display, TEXT("combat pursuit: the player is down"));
+	UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld());
+	if (Ui == nullptr)
+	{
+		bDefeatModalOpen = false;
+		return;
+	}
+	// The most recent slot whose check is Ok (ListSlots is newest first); none means "Quit" only.
+	FString LastSave;
+	for (const MwSaveGame::FSlotInfo& Info : MwSaveGame::ListSlots())
+	{
+		const MwSaveGame::FSlotCheck Check = MwSaveGame::CheckSlot(GetWorld(), Info.Slot);
+		if (Check.Result == MwSaveGame::ESlotCheck::Ok)
+		{
+			LastSave = Info.Slot;
+			break;
+		}
+	}
+	const TArray<FString> Buttons = LastSave.IsEmpty()
+		? TArray<FString>{ TEXT("Quit") }
+		: TArray<FString>{ TEXT("Load last save"), TEXT("Quit") };
+	TWeakObjectPtr<UWorld> WeakWorld(GetWorld());
+	TWeakObjectPtr<UMwWorldSubsystem> WeakSelf(this);
+	const TSharedPtr<SMwWindow> Box = Ui->ShowMessageBox(
+		FText::FromString(TEXT("You have fallen in combat. Load your last save, or quit?")), Buttons,
+		[WeakWorld, WeakSelf, LastSave](int32 Answer)
+		{
+			// The box is closed by the time the answer runs: the flag goes back to false, so a failed load
+			// (health still zero) opens it again on the next tick.
+			if (UMwWorldSubsystem* Self = WeakSelf.Get())
+			{
+				Self->bDefeatModalOpen = false;
+			}
+			UWorld* World = WeakWorld.Get();
+			if (World == nullptr)
+			{
+				return;
+			}
+			if (Answer == 0 && !LastSave.IsEmpty())
+			{
+				FString Message;
+				if (MwSaveGame::LoadSlot(World, LastSave, Message))
+				{
+					UE_LOG(LogMw, Display, TEXT("combat pursuit: loaded %s after the defeat"), *LastSave);
+				}
+				else
+				{
+					// Visible failure: the health stays at zero and the next tick opens the box again.
+					UE_LOG(LogMw, Warning, TEXT("combat pursuit: load %s failed: %s"), *LastSave, *Message);
+					if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World))
+					{
+						Ui->ShowMessage(Message);
+					}
+				}
+				return;
+			}
+			UE_LOG(LogMw, Display, TEXT("combat pursuit: quit asked, the game closes"));
+			FPlatformMisc::RequestExit(false, TEXT("mw.combat defeat quit"));
+		});
+	if (!Box.IsValid())
+	{
+		bDefeatModalOpen = false;
 	}
 }
 

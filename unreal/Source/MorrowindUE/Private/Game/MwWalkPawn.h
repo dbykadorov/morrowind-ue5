@@ -61,6 +61,9 @@ protected:
 	void SwimUpInput();
 	void SwimDownInput();
 	void Activate();
+	/* -MWCombatPilot (opt-in): LeftMouseButton strikes what the look ray stops at, within 180 cm, through
+	   UMwWorldState::ApplyActorCombatDamage with a fixed 12 points of damage and a 0.6 s cooldown. */
+	void StrikeInput();
 	void ToggleCellList();
 	// Tab: the inventory window, as the menu mode of the original (runtime step 22).
 	void ToggleInventory();
@@ -96,6 +99,8 @@ private:
 	UPROPERTY()
 	TObjectPtr<UInputAction> ActivateAction;
 	UPROPERTY()
+	TObjectPtr<UInputAction> StrikeAction;
+	UPROPERTY()
 	TObjectPtr<UInputAction> CellListAction;
 	UPROPERTY()
 	TObjectPtr<UInputAction> InventoryAction;
@@ -115,6 +120,8 @@ private:
 	TObjectPtr<UInputAction> MenuAction;
 
 	bool bShiftHeld = false;
+	// -MWCombatPilot: the FPlatformTime::Seconds of the last attempted valid strike (-1 when none yet).
+	double CombatStrikeLast = -1.0;
 	// Steps (runtime step 12): the way walked or swum since the start, cm, and the steps taken.
 	double StepTravelledCm = 0.0;
 	int32 StepCount = 0;
@@ -144,6 +151,9 @@ private:
 	// forward Move action, the FPlatformTime::Seconds of the first eligible frame (-1 when no hold runs), and the
 	// latch that keeps a completed hold from restarting until W is released.
 	void TickDoorHold(APlayerController* PC, const AMwGameMode* Mode);
+	// The script-controlled cinematic lock of UMwGameInstance: while it is set the pawn's own Move, Look, Jump,
+	// swim, activate and strike input is ignored, and a door hold cannot run. The world itself keeps running.
+	bool ScriptControlsLocked() const;
 	void ClearDoorHold();
 	TWeakObjectPtr<UMwDoorComponent> DoorHoldDoor;
 	uint64 DoorHoldContactFrame = 0;

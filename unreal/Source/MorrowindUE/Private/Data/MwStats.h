@@ -41,11 +41,29 @@ struct FMwActorStats
 {
 	int32 Level = 1;
 	bool bPlayer = false;
+	// The pending death notification of one placed reference (the second slice of the generic runtime combat):
+	// true from the hit that took the reference from above zero health to zero until ConsumeActorCombatDeath
+	// takes it back, so the notification survives a save/load. False in every base record.
+	bool bCombatDeathPending = false;
+	// The script combat overrides of one placed reference (OpenMW mFight/mCombat): -1 means the natural
+	// fight value (never set by a script), 0..100 the fight percentage a script set. Saved with the per-ref
+	// record as the optional script_fight.
+	int8 ScriptFight = -1;
+	// The script combat override of one placed reference (OpenMW mCombat): 0 natural, 1 forced toward the
+	// player, -1 stop. Saved with the per-ref record as the optional script_combat.
+	int8 ScriptCombat = 0;
 	float FortifyMaxMagicka = 0.f;
 	FMwStat Attributes[8] = {};
 	FMwStat Skills[27] = {};
 	FMwDynamicStat Health, Magicka, Fatigue;
 	TArray<FString> Abilities;   // the ability ids that were applied, lower-cased
+	// Explicit lower-case spell id overrides versus the content defaults, for future script spellbook support:
+	// never applied effect ids. Empty means the content defaults stand.
+	TArray<FString> GrantedSpells;
+	TArray<FString> RemovedSpells;
+	// The runtime half of OpenMW HitOnMe (mLastHitAttempt): the lower-case id of the item that last struck
+	// this actor, empty for an unarmed hit. Saved with the per-ref record as the optional combat_last_hit_item.
+	FString CombatLastHitItem;
 };
 
 // What a script does with a stat (MWScript::Stats of OpenMW 0.48, mwscript_statsextensions.cpp): GetHealth,

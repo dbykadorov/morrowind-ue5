@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Data/MwDialogue.h"
+#include "Game/MwGameInstance.h"
 #include "World/MwScriptFrame.h"
 #include "World/MwScriptRunner.h"
 
@@ -146,9 +147,26 @@ public:
 	// (UMwWorldState::ActorStats, and SetActorStats after a change), ruled by MwStats::ScriptStat.
 	bool GetActorStat(const FString& Ref, const FString& Stat, EMwStatOp Op, float& Out) override;
 	bool ChangeActorStat(const FString& Ref, const FString& Stat, EMwStatOp Op, float Value) override;
+	/* Runtime combat: the stat of one placed reference, over the stats UMwWorldState::ScriptPlacedActorStat
+	   keeps per cell key, reference number and base id - the very numbers the combat hit wrote. */
+	bool PlacedActorStat(const MwScriptFrame::FFrameRef& Ref, const FString& Stat, EMwStatOp Op, float Input,
+						 float& Out) override;
 	// Runtime step 42: through the interface of the game instance of the state; false without one (tests).
 	bool ShowRestMenu() override;
 	bool GetPcSleep(bool& bOut) const override;
+	// Runtime step 45: the real player input lock through the game instance; false without one (tests).
+	bool SetPlayerControlsLocked(bool bLocked) override;
+	bool BeginPlayerFollow(const FString& Ref, const FString& Destination, const FVector& PositionMw) override;
+	/* PositionCell: the player into a cell, as a travel the ticker of the next frame carries out; an
+	   already-loaded actor (person or creature) placed in place when the target is its own cell. */
+	bool PositionReferenceInCell(const FString& Ref, const FString& Cell, const FVector& PositionMw, double YawMw) override;
+	// Runtime step 45: AddSpell, RemoveSpell and GetSpell over the known spells of the reference.
+	bool ChangeKnownSpell(const FString& Ref, const FString& SpellId, bool bAdd) override;
+	bool GetKnownSpell(const FString& Ref, const FString& SpellId, bool& bOut) const override;
+	/* Runtime combat: SetFight, ModFight, StartCombat and StopCombat over the script combat overrides of
+	   one placed reference (UMwWorldState::SetPlacedActorCombatAi). Gated on -MWCombatPilot; false for an
+	   unknown or unloaded reference, which leaves the name unsupported. */
+	bool CommandActorCombat(const FString& Ref, const FString& Op, int32 Amount) override;
 	void ModDisposition(const FString& Ref, int64 Value) override;
 	void SetDisposition(const FString& Ref, int64 Value) override;
 
@@ -184,6 +202,11 @@ public:
 	bool GoodbyeRequested() const { return bGoodbye; }
 	// The MessageBox calls of the last run: the message and its buttons.
 	const TArray<TPair<FString, TArray<FString>>>& Boxes() const { return Boxes_; }
+	TArray<TPair<FString, TArray<FString>>> TakeFrameBoxes()
+	{
+		Messages_.Reset();
+		return MoveTemp(Boxes_);
+	}
 	// How often a reference the world does not know was used, by lower-cased id.
 	const TMap<FString, int32>& UnknownRefs() const { return UnknownRefs_; }
 	// How often a name that is neither a local nor a global was read.
@@ -195,6 +218,14 @@ public:
 
 	// The store of one reference, as the instructions see it: the stacks of the player or of a person.
 	int64 ItemCount(const FString& Ref, const FString& Item) const;
+	/* The scripted disease membership of the player for the dialogue filter (Function_PcCommonDisease,
+	   Function_PcBlightDisease and Function_PcCorprus of filter.cpp): the effective known spell list of the
+	   player - the base spells of the records, the cached GrantedSpells appended, and RemovedSpells honored -
+	   walked over the SPEL records of the load order. Common disease is membership of a spell of type 3
+	   (ST_Disease), blight of one of type 2 (ST_Blight); Corprus is the magic effect 132
+	   (ESM::MagicEffect::Corprus) in a constant spell of one of the four passive types 1 (ST_Ability), 2,
+	   3 or 4 (ST_Curse). No active timed or cast spell mechanics yet, and no spell id is hardcoded. */
+	void FillPlayerDiseases(MwDialogue::FPlayer& Out) const;
 	/* A reference the world can build or has built: any id of the load order, not only a person. Enable and
 	   Disable work on those, and the flag they leave is what the loader of a cell asks. Returns how many built
 	   components the change touched (step 25: the line that counts what a Disable took away). */
@@ -213,6 +244,12 @@ public:
 	   active cells (MwScriptFrame::RunFrame). The locals of every reference that ran are written back to the
 	   state of the world, which is what a conversation and a later save read. */
 	MwScriptFrame::FFrameReport RunFrame(int32 MaxSteps = MwScriptRunner::DefaultMaxSteps);
+	/* The equipment scripts of the player's owned gear (runtime step 45, -MWCombatPilot): the ids the player
+	   possesses after the frame, each looked up in FMwContent::Scripts, and the SCPT whose declarations hold
+	   `onpcequip` is run once over the player. The instance keeps the locals the state already holds for that
+	   id, and what the run writes goes back to the state; the steps, errors and unsupported counts join the
+	   report of the frame. No record id is hardcoded: the gear scripts are found through the load order. */
+	void RunPlayerEquipmentScripts(MwScriptFrame::FFrameReport& Report);
 	/* GlobalScripts::addStartup (mwscript_globalscripts.cpp:200-215): `main`, and every SSCR record - the
 	   Morrowind load order has none (design section 2). Called once, when the game starts. */
 	void AddStartup();
@@ -248,6 +285,13 @@ public:
 	/* The references whose script asked for the default action since the last frame, in the order the scripts
 	   ran it (OpActivate). The loader takes them after the frame and runs the action of Game/MwActivate.cpp. */
 	TArray<FString> TakePendingActivations();
+	/* The references whose script asked for `ForceGreeting` since the last frame, in the order the scripts ran
+	   it (OpForceGreeting). The loader takes them after the frame and opens the greeting through the same
+	   dialogue the player's activation opens. */
+	TArray<FString> TakePendingForceGreetings();
+	/* Puts references back into the pending force greetings: the loader keeps the requests it could not open
+	   (a busy UI, or a greeting already open this frame) for a later frame. */
+	void RequeueForceGreetings(const TArray<FString>& Refs);
 	// The frame reference of that name, null when the world has none: the look of the activation asks.
 	MwScriptFrame::FFrameRef* FindFrameRef(const FString& RefName) { return FindRef(RefName); }
 
@@ -302,6 +346,9 @@ private:
 	FString ItemName(const FString& Item) const;
 	// The store of a person, seeded from its NPC_ record the first time it is asked for.
 	void EnsureNpcStore(const FString& Ref) const;
+	/* The spells the records give by default (runtime step 45): the player's race and birthsign, a person's
+	   race and its own spells, a creature's own spells. The ids as the records write them. */
+	void BaseSpells(const FString& Ref, TArray<FString>& Out) const;
 
 	UMwWorldState& State;
 	const FMwContent& Content;
@@ -332,7 +379,7 @@ private:
 
 	void ActiveRefs(TArray<MwScriptFrame::FFrameRef*>& OutRefs) override;
 	MwScriptFrame::FFrameRef* FindRef(const FString& Name) override;
-	bool DistanceFrom(const FString& Ref, const FString& Other, double& OutDistance) const override;
+	bool DistanceFrom(const FString& Ref, const FString& Other, double& OutDistance, const MwScriptFrame::FFrameRef* PlacedRef) const override;
 
 	bool SoundPlaying(const FString& Ref, const FString& Sound) const override;
 	void PlaySound(const FString& Ref, const FString& Sound, bool bLoop, double Volume, double Pitch) override;
@@ -359,6 +406,13 @@ private:
 	bool NoteUnsupportedOnce(const FString& Name) override;
 	// The `Activate` of a script: the reference is remembered, the loader runs the action after the frame.
 	void ActivateRequested(const FString& Ref) override;
+	// `ForceGreeting` (OpForceGreeting): the reference is remembered, the loader opens the greeting after the frame.
+	void ForceGreetingRequested(const FString& Ref) override;
+	// `OnDeath` (OpOnDeath): the pending combat death of the reference, read and cleared once.
+	bool ConsumeActorDeath(const MwScriptFrame::FFrameRef& Ref) override;
+	bool PlayActorGroup(const FString& Ref, const FString& Group) override;
+	// `HitOnMe` (OpHitOnMe): the last-hit item of the reference, read and cleared once per matching weapon.
+	bool ConsumeActorHit(const MwScriptFrame::FFrameRef& Ref, const FString& WeaponId) override;
 
 	bool ActiveCellsContain(const FString& Cell) const { return ActiveCells.Contains(Cell.ToLower()); }
 	// Where a name is: the player, or one of the frame references (OpGetDistance).
@@ -440,8 +494,22 @@ private:
 	TMap<uint32, TMap<FString, FScriptSound>> ScriptSounds;
 	// The voice a script said last, per reference (SoundManager::mActiveSaySounds).
 	TMap<uint32, int32> SaySounds;
+	/* The pending PositionCell travel: the target the ticker of the next frame carries, and the world it was
+	   scheduled in. A second PositionCell for the same world while one is pending overwrites the target -
+	   the commands coalesce into the one travel - and the ticker fires exactly once. The ticker holds the
+	   state by shared pointer, so it outlives this world and skips when the world or the game instance is
+	   gone or has changed. */
+	struct FPendingPositionCell
+	{
+		FMwTravelTarget Target;
+		TWeakObjectPtr<UWorld> World;
+		bool bFired = false;
+	};
+	TSharedPtr<FPendingPositionCell> PendingPositionCell;
 	// The references whose script ran `Activate` this frame (OpActivate -> ActivateRequested).
 	TArray<FString> PendingActivate;
+	// The references whose script ran `ForceGreeting` this frame (OpForceGreeting -> ForceGreetingRequested).
+	TArray<FString> PendingForceGreetings;
 	// The state of the deterministic roll of `Random` (mwinterp.World.rng_state).
 	uint64 RngState = MwScriptFrame::RollSeed();
 	// The names the "once" rule of decision 4 has already written.

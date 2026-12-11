@@ -109,11 +109,17 @@ public:
 	// own scale, at the transform of the actor. It blocks the pawn's channel and nothing else, has no simulated body
 	// and no physics asset, and turns with the actor only when its shape is a rotating box. Null for a zero box:
 	// OpenMW keeps one for an actor whose mesh gives no box, and there is nothing to walk into.
-	UBoxComponent* AddActorCollider(const FMwActorBox& Box, const FTransform& ActorTransform, const FMwActorRef& Ref);
+	UBoxComponent* AddActorCollider(const FMwActorBox& Box, const FTransform& ActorTransform, const FMwActorRef& Ref,
+		USkeletalMeshComponent* Visual);
 	// A reference the player can activate (runtime step 22): its own mesh component with the key of its cell and the
 	// number of its reference, and a child box that answers a look ray. The mesh collides when the record type does.
 	UMwActivatableComponent* AddActivatable(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials,
 		const FMwPlacedActivatable& Placed, const FString& InCellKey);
+	/* The rule AddActivatable applies to decide whether the reference collides with the triangles of its cooked
+	   mesh (bUsesMeshCollision): an ACTI that names a collision, with the collision cvar on, whose scaled mesh
+	   bound is large enough to be architecture. The loader asks it before a cell is built (StepCell) to upgrade
+	   the mesh key of such a reference to its collision variant. */
+	static bool UsesActivatableMeshCollision(const UStaticMesh* Mesh, const FMwPlacedActivatable& Placed);
 
 	/* Runtime step 31 portion 4b: the particle systems of the models this cell places (a candle, a torch, a fire,
 		the smoke of a chimney, the steam of a volcano, the mist of a waterfall). One component of the cell holds them

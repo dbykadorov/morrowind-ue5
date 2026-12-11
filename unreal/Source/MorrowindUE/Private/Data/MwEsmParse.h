@@ -229,6 +229,8 @@ struct FMwEsmNpc
 	bool bAutoCalc = false;
 	// AIDT mServices (aipackage.hpp AIData: uint16 hello, 6 bytes, int32 services at offset 8); 0x4000 = Training
 	int32 Services = 0;
+	// AIDT mFight (aipackage.hpp AIData: uint8 at offset 2, right after the uint16 hello)
+	uint8 Fight = 0;
 	// NPDT mLevel, the int16 of the subrecord (0 without a complete one).
 	int32 Level = 0;
 	// NPDT mAttributes: Strength, Intelligence, Willpower, Agility, Speed, Endurance, Personality, Luck
@@ -291,6 +293,11 @@ struct FMwEsmCreature
 	int32 Gold = 0;
 	// AIDT mServices, as FMwEsmNpc::Services
 	int32 Services = 0;
+	// AIDT mFight, as FMwEsmNpc::Fight
+	uint8 Fight = 0;
+	// The NPCO subrecords with their count, in the order of the file: the same 36 byte shape as
+	// FMwEsmNpc::Inventory (loadcont.hpp reads NPCO for containers too), the loot a defeated creature leaves.
+	TArray<FMwEsmNpcItem> Inventory;
 	TArray<FMwEsmTravelDest> Destinations;
 };
 

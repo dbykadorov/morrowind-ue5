@@ -197,8 +197,10 @@ bool FMwEsmTravelTest::RunTest(const FString&)
 		bool bBalmora = false;
 		for (const FMwEsmTravelDest& Dest : Darvame->Destinations)
 		{
-			AddInfo(FString::Printf(TEXT("%f,%f,%f cell=%s grid=%d,%d"), Dest.PosMw.X, Dest.PosMw.Y, Dest.PosMw.Z, *Dest.CellName, FMath::FloorToInt(Dest.PosMw.X / 8192.0), FMath::FloorToInt(Dest.PosMw.Y / 8192.0)));
-			if (FMath::FloorToInt(Dest.PosMw.X / 8192.0) == -3 && FMath::FloorToInt(Dest.PosMw.Y / 8192.0) == -3)
+			const int32 GridX = FMath::FloorToInt32(Dest.PosMw.X / 8192.0);
+			const int32 GridY = FMath::FloorToInt32(Dest.PosMw.Y / 8192.0);
+			AddInfo(FString::Printf(TEXT("%f,%f,%f cell=%s grid=%d,%d"), Dest.PosMw.X, Dest.PosMw.Y, Dest.PosMw.Z, *Dest.CellName, GridX, GridY));
+			if (GridX == -3 && GridY == -3)
 			{
 				bBalmora = true;
 			}

@@ -71,7 +71,7 @@ def load_paths(repo: Path | None = None) -> ProjectPaths:
         data_dir=data_dir,
         cache_dir=_resolve(repo, raw.get("cache_dir", "runtime/cache")),
         blender_exe=_resolve(repo, raw.get("blender_path", "vendor/blender/blender.exe")),
-        ue_engine_dir=_resolve(repo, raw.get("unreal_engine_dir", "C:/Program Files/Epic Games/UE_5.8")),
+        ue_engine_dir=_resolve(repo, raw.get("unreal_engine_dir", "C:/Program Files/Epic Games/UE_5.9")),
     )
 
 

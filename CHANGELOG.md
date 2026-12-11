@@ -11,6 +11,16 @@
 
 Historical entries summarize selected milestones from the development history. Entries predating the public integration use revision IDs from the original development repository.
 
+## 2026-12-11
+
+- Upgrade to Unreal Engine 5.9.
+
+  Classic passed the OneWorld door smoke check on MSI Intel UHD Graphics over DX11/SM5. Holding forward showed the progress ring and opened the transition door, and Space activated it directly. Both flags remain opt-in.
+
+- Prepare Classic for main-quest playtesting with opt-in melee combat, companion travel, and quest script fixes.
+
+  Isolated MSI checks cover combat and recovery, companion movement across doors and water, Mehra Milo's relocation, the Corprus event, and the final quest journal. The [stage 45 plan and verification notes](docs/design/2026-12-11-runtime-step45-main-quest-readiness-plan.md) describe the package and the scope of the later playthrough.
+
 ## 2026-12-09
 
 - Ground walking characters before the view appears after door travel and add opt-in hold-to-enter (`8ba4d41`).

@@ -13,6 +13,7 @@
 #include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
+#include "Misc/CommandLine.h"
 #include "MwLog.h"
 #include "World/MwAnimInstance.h"
 #include "World/MwActivatableComponent.h"
@@ -630,6 +631,24 @@ UMwDoorComponent* AMwCell::AddDoorComponent(UStaticMesh* Mesh, const TArray<UMat
 	return Door;
 }
 
+/* The root cause of the final chamber: the stock Rope Bridge and Akulakhan are named ACTI, and the box of
+   AddActivatable - the full mesh AABB - walls off walkable architecture. A large collision-enabled ACTI is
+   geometry: its collision is the triangles of its cooked mesh, and the loader cooks that body
+   (MwWorldSubsystem::CookBody). The half extent is the mesh bound in world units, so a scaled reference is
+   measured where it stands. */
+bool AMwCell::UsesActivatableMeshCollision(const UStaticMesh* Mesh, const FMwPlacedActivatable& Placed)
+{
+	if (Mesh == nullptr)
+	{
+		return false;
+	}
+	const FBoxSphereBounds MeshBounds = Mesh->GetBounds();
+	const FVector HalfExtent = MeshBounds.BoxExtent * Placed.Transform.GetScale3D().GetAbs();
+	return Placed.Kind == EMwActivatable::Activator && Placed.bCollision
+		&& CVarActivatableCollision.GetValueOnGameThread() != 0
+		&& FMath::Max3(HalfExtent.X, HalfExtent.Y, HalfExtent.Z) >= 450.0;
+}
+
 UMwActivatableComponent* AMwCell::AddActivatable(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials,
 	const FMwPlacedActivatable& Placed, const FString& InCellKey)
 {
@@ -655,6 +674,8 @@ UMwActivatableComponent* AMwCell::AddActivatable(UStaticMesh* Mesh, const TArray
 	Item->BaseId = Placed.BaseId;
 	Item->RecordType = Placed.RecordType;
 	Item->Kind = Placed.Kind;
+	const FBoxSphereBounds MeshBounds = Mesh->GetBounds();
+	Item->bUsesMeshCollision = UsesActivatableMeshCollision(Mesh, Placed);
 	// The mesh of the reference has no collision body of its own. A body cooked for every reference is what the
 	// memory guard of a run found: a group of instanced meshes cooks one body for all its instances, and a
 	// component per reference cooked one each - 1.7 GB more in the ring of cells around the start (mw.stats of
@@ -673,11 +694,19 @@ UMwActivatableComponent* AMwCell::AddActivatable(UStaticMesh* Mesh, const TArray
 	}
 	Item->RegisterComponent();
 	AddInstanceComponent(Item);
+	if (Item->bUsesMeshCollision)
+	{
+		/* The collision is the body of the mesh: it waits in PendingCollision until the loader cooks it, and the
+		   component still answers the look ray (MwTraceActivatable asks the component itself). No box: the box of
+		   the full mesh AABB is what walls off the walkable architecture of the final chamber. */
+		WaitForBody(this, Item);
+		RegisterReferenceComponent(Placed.BaseId, Item);
+		return Item;
+	}
 
 	// The box: what a look ray stops at, as for a door, and - for a CONT and an ACTI, the types Data/MwSceneRules.h
 	// lets collide - what the pawn walks into. A box shape of the physics scene: no BodySetup, no cooked triangles,
 	// no simulated body.
-	const FBoxSphereBounds MeshBounds = Mesh->GetBounds();
 	UMwActivatableBoxComponent* Box = NewObject<UMwActivatableBoxComponent>(this);
 	Box->SetMobility(EComponentMobility::Static);
 	// The box hangs on the cell, not on the component of the reference: a primitive attached to another primitive
@@ -778,7 +807,7 @@ UMwNpcComponent* AMwCell::AddNpc(const FMwPlacedNpc& Placed, const FMwNpcModel& 
 	Npc->PartList = Model.PartList;
 	// The box of the skeleton the person was built on, scaled by the race over the reference (actor.cpp updateScale).
 	Npc->Collider = AddActorCollider(MwActorBoxScaled(Model.ActorBox, Scale), Npc->GetComponentTransform(),
-		{Placed.Id, Placed.BaseId, FString(), false});
+		{Placed.Id, Placed.BaseId, FString(), false}, Npc);
 	// The idle of runtime step 18: every person of every cell plays it (mw.Anim.Idle 0 turns it off) - the KF of the
 	// skeleton the person is skinned to, played between the loop keys of its idle group with the phase the reference
 	// seeds. What it costs is kept down by the update rate of MwAnimConfigureComponent.
@@ -823,7 +852,7 @@ UMwCreatureComponent* AMwCell::AddCreature(const FMwPlacedCreature& Placed, cons
 	Creature->ModelKey = Model.Key;
 	Creature->bBuiltAsNpc = bBuiltAsNpc;
 	Creature->Collider = AddActorCollider(MwActorBoxScaled(Model.ActorBox, Scale), Creature->GetComponentTransform(),
-		{Placed.Id, Placed.BaseId, ListId, true});
+		{Placed.Id, Placed.BaseId, ListId, true}, Creature);
 	// The idle of the creature: its layers (Data/MwAnimSource.h: its own KF, and the base KF under it for a Bipedal
 	// record), with the phase the reference seeds. Every creature of every cell, as for a person (runtime step 18).
 	if (MwAnimIdleEnabled() && Model.Anim.IsValid())
@@ -929,7 +958,8 @@ int32 AMwCell::GroundActors()
 	return Moved;
 }
 
-UBoxComponent* AMwCell::AddActorCollider(const FMwActorBox& Box, const FTransform& ActorTransform, const FMwActorRef& Ref)
+UBoxComponent* AMwCell::AddActorCollider(const FMwActorBox& Box, const FTransform& ActorTransform, const FMwActorRef& Ref,
+	USkeletalMeshComponent* Visual)
 {
 	if (Box.HalfUe.IsNearlyZero())
 	{
@@ -937,7 +967,10 @@ UBoxComponent* AMwCell::AddActorCollider(const FMwActorBox& Box, const FTransfor
 		return nullptr;
 	}
 	UMwActorColliderComponent* Collider = NewObject<UMwActorColliderComponent>(this);
-	Collider->SetMobility(EComponentMobility::Static);
+	// -MWCombatPilot (opt-in): movable, so that UMwActorColliderComponent::TryStepOnGround can step the actor on the
+	// ground; without the flag the box stays Static, as before.
+	static const bool bCombatPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	Collider->SetMobility(bCombatPilot ? EComponentMobility::Movable : EComponentMobility::Static);
 	Collider->SetupAttachment(RootComponent);
 	// actor.cpp: a shape that is not rotationally invariant turns with the actor, and its centre offset turns with it
 	// (getScaledMeshTranslation); an invariant one stays aligned to the world and is not turned at all.
@@ -961,6 +994,8 @@ UBoxComponent* AMwCell::AddActorCollider(const FMwActorBox& Box, const FTransfor
 	Collider->BaseId = Ref.BaseId;
 	Collider->ListId = Ref.ListId;
 	Collider->bCreature = Ref.bCreature;
+	// The skinned component the box stands for, set once: the low-level step translates box and visual together.
+	Collider->Visual = Visual;
 	Collider->SetGenerateOverlapEvents(false);
 	Collider->SetCanEverAffectNavigation(false);
 	Collider->SetCastShadow(false);
@@ -982,6 +1017,13 @@ void AMwCell::RegisterReferenceComponent(const FString& BaseId, UPrimitiveCompon
 	Entry.BaseId = BaseId.ToLower();
 	Entry.Comp = Comp;
 	Entry.Collision = Comp->GetCollisionEnabled();
+	/* A reference that collides with its cooked mesh (bUsesMeshCollision) stands here with collision off until the
+	   body is cooked: what `Enable` gives back is QueryAndPhysics, not the NoCollision it has while it waits. */
+	if (const UMwActivatableComponent* Activatable = Cast<UMwActivatableComponent>(Comp);
+		Activatable != nullptr && Activatable->bUsesMeshCollision)
+	{
+		Entry.Collision = ECollisionEnabled::QueryAndPhysics;
+	}
 	RefComponents.Add(MoveTemp(Entry));
 	++ComponentStamp;
 	// A cell built after a script disabled the reference honours the flag (World::enable leaves mEnabled set).
@@ -1019,8 +1061,9 @@ int32 AMwCell::ApplyDisabled(const FString& BaseId, bool bDisabled)
 			continue;
 		}
 		Comp->SetVisibility(!bDisabled);
-		// The mesh of an activatable never collides (its box does); giving back what the component was built
-		// with is what makes `Enable` put the world back the way the loader left it.
+		// The mesh of an activatable collides only when it is built with its cooked body (bUsesMeshCollision);
+		// giving back what the component was built with is what makes `Enable` put the world back the way the
+		// loader left it.
 		Comp->SetCollisionEnabled(bDisabled ? ECollisionEnabled::NoCollision : Entry.Collision);
 		++Touched;
 	}

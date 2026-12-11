@@ -562,6 +562,11 @@ void FMwDialogueSession::RefreshPlayerFromWorld()
 	/* Function_Dead of filter.cpp:301-303 asks the mechanics manager how many references of that name the world
 		holds as dead; the route hands one over as a seed (runtime step 28 portion 2). */
 	Player_.Deaths = State->DeadReferences();
+	/* Function_PcCommonDisease, Function_PcBlightDisease and Function_PcCorprus of filter.cpp:129-141 ask the
+		mechanics manager for the disease membership of the player. The world reads it from the known spells of
+		the player, so a script that granted or removed a spell before the greeting or between two replies is
+		seen by the filter of the next one. */
+	Script_->FillPlayerDiseases(Player_);
 }
 
 void FMwDialogueSession::SayUnsupported()

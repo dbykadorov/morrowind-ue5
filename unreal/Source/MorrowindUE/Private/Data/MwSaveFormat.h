@@ -12,6 +12,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Data/MwActorFollow.h"
 #include "Data/MwStats.h"
 #include "Data/MwDialogue.h"
 #include "Data/MwEnvironment.h"
@@ -33,7 +34,7 @@ namespace MwSave
 	// MorrowindUE.Save.FieldGuard.
 	// sizeof(UMwWorldState) minus the size of its base UGameInstanceSubsystem: the bytes of the fields the state
 	// owns itself. Measured by the test MorrowindUE.Save.FieldGuard.
-	constexpr size_t WorldStateFieldSize = 2216;
+	constexpr size_t WorldStateFieldSize = 2296;
 
 	// ------------------------------------------------------------------ the pieces of the snapshot
 
@@ -111,6 +112,14 @@ namespace MwSave
 	{
 		FString Id;
 		int32 Rank = 0;
+	};
+
+	/* Runtime step 45: one equipment row of the player, as UMwWorldState::FPlayerEquipSlot keeps it: the
+	   canonical slot name and the id of the item it holds. */
+	struct FPlayerEquipRow
+	{
+		FString Slot;
+		FString ItemId;
 	};
 
 	// The character of the player (FMwPlayer of Data/MwPlayer.h).
@@ -215,6 +224,12 @@ namespace MwSave
 			double LastRestockHours = 0.0;
 		};
 		TArray<FMerchantRow> Merchants;
+		/* Format 4 (runtime step 45): the follow records of the actors that follow the player across cells,
+		   as UMwWorldState keeps them. Empty in older files: no actor follows the player. */
+		TArray<FMwActorFollow> ActorFollows;
+		/* Format 4 (runtime step 45): the equipment rows of the player, in the order the state keeps them.
+		   Empty in older files: the player wears nothing. */
+		TArray<FPlayerEquipRow> PlayerEquipment;
 	};
 
 	struct FEnvironmentSection

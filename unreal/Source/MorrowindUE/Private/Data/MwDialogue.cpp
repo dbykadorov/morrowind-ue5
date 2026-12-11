@@ -936,6 +936,34 @@ namespace MwDialogue
 			const double Value = Speaker.Faction.IsEmpty() ? 0.0 : static_cast<double>(Rank - Speaker.Rank);
 			return SelectCompare(Condition.Compare, Value, Wanted);
 		}
+		if (Function == TEXT("Function_PcCommonDisease"))
+		{
+			if (!Player.bCommonDisease.IsSet())
+			{
+				// No world filled the membership: the condition stays unsupported, as before.
+				OutUnsupported = Function;
+				return !bStrict;
+			}
+			return SelectCompare(Condition.Compare, Player.bCommonDisease.GetValue() ? 1.0 : 0.0, Wanted);
+		}
+		if (Function == TEXT("Function_PcBlightDisease"))
+		{
+			if (!Player.bBlightDisease.IsSet())
+			{
+				OutUnsupported = Function;
+				return !bStrict;
+			}
+			return SelectCompare(Condition.Compare, Player.bBlightDisease.GetValue() ? 1.0 : 0.0, Wanted);
+		}
+		if (Function == TEXT("Function_PcCorprus"))
+		{
+			if (!Player.bCorprus.IsSet())
+			{
+				OutUnsupported = Function;
+				return !bStrict;
+			}
+			return SelectCompare(Condition.Compare, Player.bCorprus.GetValue() ? 1.0 : 0.0, Wanted);
+		}
 		if (Function == TEXT("Function_Weather"))
 		{
 			if (!State.bExterior)
@@ -945,7 +973,7 @@ namespace MwDialogue
 			return SelectCompare(Condition.Compare, static_cast<double>(State.Weather), Wanted);
 		}
 
-		// Rank, disease, AI, clothing, combat and werewolf conditions: a later stage answers them.
+		// Rank, AI, clothing, combat and werewolf conditions: a later stage answers them.
 		OutUnsupported = Function;
 		return !bStrict;
 	}

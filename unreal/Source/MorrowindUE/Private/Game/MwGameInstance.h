@@ -186,10 +186,16 @@ public:
 	 bStartScreenShown is set once per process: a travel to a new game or to a loaded slot opens a fresh game mode
 	 on the same map, and that mode must not put the screen back up. */
 	bool StartScreenOpen() const { return bStartScreen; }
-	void BeginStartScreen() { bStartScreen = true; }
+	void BeginStartScreen() { bStartScreen = true; bScriptPlayerControlsLocked = false; }
 	void EndStartScreen() { bStartScreen = false; }
 	bool StartScreenShown() const { return bStartScreenShown; }
 	void MarkStartScreenShown() { bStartScreenShown = true; }
+	/* A script-controlled temporary lock of the player's own input, for cinematics: while it is set the walking
+	   pawn ignores Move, Look, Jump, swim, activate and strike, but the world keeps running - time, weather and
+	   scripts are not paused. The flag is transient (never saved) and is cleared on BeginLoadPause and
+	   BeginStartScreen; the menu, load and diagnostic console stay usable as a way out. */
+	bool ScriptPlayerControlsLocked() const { return bScriptPlayerControlsLocked; }
+	void SetScriptPlayerControlsLocked(bool bLocked) { bScriptPlayerControlsLocked = bLocked; }
 	/* The one question TickEnvironment and World/MwWorldSubsystem.cpp ask before they move the world this frame. */
 	bool WorldStanding() const { return bLoadPause || bMenuPause; }
 	/* The ticker of the world clock: the time of the game, the weather and the clock of the journal. Public because
@@ -222,4 +228,5 @@ private:
 	bool bMenuPause = false;
 	bool bStartScreen = false;
 	bool bStartScreenShown = false;
+	bool bScriptPlayerControlsLocked = false;
 };
