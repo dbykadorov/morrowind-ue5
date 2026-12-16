@@ -50,6 +50,10 @@ bool FMwActivatableTest::RunTest(const FString&)
 	FMwContent Content;
 	Content.Items.Add(TEXT("ring_keley"), Item(TEXT("ring_keley"), TEXT("WEAP"), TEXT("Keley ring")));
 	Content.Items.Add(TEXT("candle"), Item(TEXT("candle"), TEXT("LIGH"), TEXT("Candle")));
+	Content.Wearables.Add(TEXT("test_shield"), FMwEsmWearable{});
+	Content.Wearables.Add(TEXT("test_robe"), FMwEsmWearable{});
+	TestTrue(TEXT("placed armor is an item"), MwActivatableOf(TEXT("ARMO"), TEXT("test_shield"), &Content) == EMwActivatable::Item);
+	TestTrue(TEXT("placed clothing is an item"), MwActivatableOf(TEXT("CLOT"), TEXT("test_robe"), &Content) == EMwActivatable::Item);
 	Content.Containers.Add(TEXT("my_barrel"), FMwEsmContainer{});
 	Content.Containers[TEXT("my_barrel")].Id = TEXT("my_barrel");
 	Content.Named.Add(TEXT("my_lever"), Named(TEXT("my_lever"), TEXT("ACTI"), TEXT("The lever")));

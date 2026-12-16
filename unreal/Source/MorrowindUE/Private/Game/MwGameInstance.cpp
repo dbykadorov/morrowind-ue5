@@ -236,10 +236,24 @@ bool UMwGameInstance::EnsureEnvironment(const FString& FallbackFile, const FStri
 void UMwGameInstance::BeginLoadPause(UWorld* World)
 {
 	bLoadPause = true;
+	bPendingLoadedScriptCell = true;
 	// A cinematic input lock never survives a load: the pawn takes its input back with the saved game.
 	bScriptPlayerControlsLocked = false;
 	LoadPauseWorld = World ? FObjectKey(World) : FObjectKey();
 	UE_LOG(LogMw, Display, TEXT("load: the time and the scripts stand until the cells of the saved cell are built"));
+}
+
+bool UMwGameInstance::SuppressScriptCellChangeAfterLoad(bool bSceneReady)
+{
+	// The current cell of a save is the baseline of the restored scripts, not a travel: the first frame
+	// must not read as CellChanged and move the pawn before any door. The flag is cleared once the scene
+	// is ready, so the first real door - even across OpenLevel - still fires.
+	const bool bSuppress = bPendingLoadedScriptCell;
+	if (bSceneReady)
+	{
+		bPendingLoadedScriptCell = false;
+	}
+	return bSuppress;
 }
 
 void UMwGameInstance::BeginMenuPause()
@@ -316,7 +330,7 @@ void UMwGameInstance::Shutdown()
 	Super::Shutdown();
 }
 
-void UMwGameInstance::Travel(UWorld* World, const FMwTravelTarget& Target, bool bThroughDoor)
+void UMwGameInstance::Travel(UWorld* World, const FMwTravelTarget& Target, bool bThroughDoor, bool bCarryFollowers)
 {
 	const FString Map = MwTravelMap(Target);
 	if (Map.IsEmpty() || !World)
@@ -324,9 +338,10 @@ void UMwGameInstance::Travel(UWorld* World, const FMwTravelTarget& Target, bool 
 		return;
 	}
 	/* Runtime step 45, part 2: the generic companion door departure. A travel through a door moves the
-	   followers that stand with the player before the map change; fast travel and save loads (bThroughDoor
-	   false) never rewrite them. */
-	if (bThroughDoor)
+	   followers that stand with the player before the map change; save loads never rewrite them. OpenMW
+	   s43 travelwindow: a paid travel (ActionTeleport(..., true)) carries the followers too, so
+	   bCarryFollowers joins the gate; the one-world interior and bDoorArrival stay door-only. */
+	if (bThroughDoor || bCarryFollowers)
 	{
 		MwMoveActorFollowsThroughDoor(World, Target);
 	}

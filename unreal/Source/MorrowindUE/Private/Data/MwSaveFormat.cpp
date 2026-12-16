@@ -12,6 +12,7 @@
 #include "HAL/FileManager.h"
 #include "Misc/DateTime.h"
 #include "Misc/FileHelper.h"
+#include "Math/NumericLimits.h"
 #include "MwLog.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
@@ -305,6 +306,13 @@ namespace
 		if (!Stats.CombatLastHitItem.IsEmpty())
 		{
 			Fields.Add(StrField(TEXT("combat_last_hit_item"), Stats.CombatLastHitItem));
+		}
+		// The optional active levitation dose: written only when both fields are positive, so the object of
+		// every other record stays as it was and no format version bump is needed.
+		if (Stats.LevitationSeconds > 0.f && Stats.LevitationMagnitude > 0.f)
+		{
+			Fields.Add(NumField(TEXT("levitation_seconds"), Stats.LevitationSeconds));
+			Fields.Add(NumField(TEXT("levitation_magnitude"), Stats.LevitationMagnitude));
 		}
 		return Object(Fields, Depth + 1);
 	}
@@ -708,7 +716,8 @@ namespace
 		NoteUnknown(In, { TEXT("level"), TEXT("attributes"), TEXT("skills"), TEXT("health"), TEXT("magicka"),
 						 TEXT("fatigue"), TEXT("fortify_max_magicka"), TEXT("abilities"),
 						 TEXT("combat_death_pending"), TEXT("granted_spells"), TEXT("removed_spells"),
-						 TEXT("combat_last_hit_item"), TEXT("script_fight"), TEXT("script_combat") },
+						 TEXT("combat_last_hit_item"), TEXT("script_fight"), TEXT("script_combat"),
+						 TEXT("levitation_seconds"), TEXT("levitation_magnitude") },
 					Where, Warnings);
 		Out = FMwActorStats();
 		double Fortify = 0.0;
@@ -836,6 +845,35 @@ namespace
 			|| !ReadScriptInt(TEXT("script_combat"), Out.ScriptCombat, -1, 1))
 		{
 			return false;
+		}
+		// The optional levitation dose: read only when present, so an older save gets no warning. Each field
+		// must be a finite number; a negative one clamps to zero, and an inconsistent pair (one positive,
+		// one not) clamps the whole dose back to inactive.
+		auto ReadLevitation = [&](const TCHAR* Key, float& Target)
+		{
+			const TSharedPtr<FJsonValue> Value = In.TryGetField(Key);
+			if (!Value.IsValid())
+			{
+				return true;
+			}
+			if (Value->Type != EJson::Number || !FMath::IsFinite(Value->AsNumber())
+				|| Value->AsNumber() > static_cast<double>(TNumericLimits<float>::Max()))
+			{
+				Error = FString::Printf(TEXT("%s: \"%s\" is not a finite number"), *Where, Key);
+				return false;
+			}
+			Target = static_cast<float>(FMath::Max(0.0, Value->AsNumber()));
+			return true;
+		};
+		if (!ReadLevitation(TEXT("levitation_seconds"), Out.LevitationSeconds)
+			|| !ReadLevitation(TEXT("levitation_magnitude"), Out.LevitationMagnitude))
+		{
+			return false;
+		}
+		if (Out.LevitationSeconds <= 0.f || Out.LevitationMagnitude <= 0.f)
+		{
+			Out.LevitationSeconds = 0.f;
+			Out.LevitationMagnitude = 0.f;
 		}
 		return true;
 	}
@@ -1494,11 +1532,12 @@ namespace
 					return false;
 				}
 				// The identity of a record is the origin cell and the reference number: both are needed, the
-				// reference number is never zero, and the cells and the id are never empty.
+				// reference number is never zero, and the cells and the id are never empty. An inactive follower
+				// may carry an empty destination (e.g. after a legitimate AiWander); an active one may not.
 				if (Follow.OriginCell.IsEmpty() || Follow.BaseId.IsEmpty() || Follow.CurrentCell.IsEmpty()
-					|| Follow.DestinationCell.IsEmpty())
+					|| (Follow.bFollowing && Follow.DestinationCell.IsEmpty()))
 				{
-					Error = FString::Printf(TEXT("%s row %d: the cells and the base id are never empty"), *Where, I);
+					Error = FString::Printf(TEXT("%s row %d: the cells and the base id are never empty, and an active follower needs a destination"), *Where, I);
 					return false;
 				}
 				if (RefNum < 1 || RefNum > static_cast<int64>(MAX_uint32))
@@ -2292,12 +2331,8 @@ FSnapshot Capture(const UMwWorldState& State, const FMwEnvironment& Environment,
 			}
 			Snapshot.Scripts.Globals.Add(Out);
 		}
-		/* The references a script turned or moved are not written. While the cell of a reference is loaded its
-		   built component holds the angle, and CollectScriptRefs reads it back from that component
-		   (World/MwWorldSubsystem.cpp, the loop that fills PosMw and RotMw). When the cell goes, the component goes
-		   with it, and the next CollectScriptRefs builds the reference from Ref.Pos and Ref.Rot of the cell record
-		   again: UMwWorldState keeps no place of a reference, so the world does not remember the change and the
-		   file does not write it (spec 3, not a goal; the list is in RESULT.md). */
+		// The rotations a script assigned to the references that are not actors (spec 6.1 scripts).
+		FrameWorld->CaptureRefRotations(Snapshot.Scripts.Refs);
 	}
 
 	Snapshot.World.Globals = SortedDoublePairs(State.GlobalValues());
@@ -2562,8 +2597,6 @@ bool Apply(const FSnapshot& Snapshot, UMwWorldState& State, FMwEnvironment& Envi
 		}
 	}
 
-	State.SetGameClock(Snapshot.World.Clock);
-
 	for (const FNpcInventory& Npc : Snapshot.World.NpcInventories)
 	{
 		TArray<UMwWorldState::FSlot> NpcSlots;
@@ -2589,6 +2622,8 @@ bool Apply(const FSnapshot& Snapshot, UMwWorldState& State, FMwEnvironment& Envi
 	{
 		State.SetGlobal(Pair.Key, Pair.Value);
 	}
+	// Apply the clock after GLOB so a stale saved global cannot overwrite it.
+	State.SetGameClock(Snapshot.World.Clock);
 	for (const FLocals& Local : Snapshot.World.Locals)
 	{
 		TSharedPtr<TMap<FString, double>> Map = State.MutableScriptLocals(Local.Ref);
@@ -2630,6 +2665,8 @@ bool Apply(const FSnapshot& Snapshot, UMwWorldState& State, FMwEnvironment& Envi
 				return false;
 			}
 		}
+		// The rotations a script assigned; an empty array clears the rotations the world holds.
+		FrameWorld->RestoreRefRotations(Snapshot.Scripts.Refs);
 	}
 
 	Environment.Time = Snapshot.Environment.Time;

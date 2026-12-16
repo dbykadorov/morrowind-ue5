@@ -716,6 +716,11 @@ void AMwWalkPawn::StrikeInput()
 	{
 		return;
 	}
+	if (bKilled)
+	{
+		// A corpse stops blocking the pawn: the same ECC_Pawn response AddActorCollider gives a dead reference.
+		Actor->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore);
+	}
 	CombatStrikeLast = Now;
 	UE_LOG(LogMw, Display, TEXT("combat strike: %s weapon=%s damage=%.1f health=%.1f killed=%d"),
 		*Actor->BaseId, *WeaponName, StrikeDamage, Health, bKilled ? 1 : 0);

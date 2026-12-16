@@ -39,7 +39,8 @@ public:
    swim exit: when the bottom of the box is below the water surface minus 20 cm and the walkable ground at the
    destination is at or above the water surface minus 10 cm, an ascent of up to 120 cm is allowed instead of the
    25 cm limit (the direct shape sweep must still be clear); otherwise the 25 cm limit applies unchanged. */
-	bool TryStepOnGround(const FVector& HorizontalDelta, TOptional<double> WaterSurfaceZ = {});
+	bool TryStepOnGround(const FVector& HorizontalDelta, TOptional<double> WaterSurfaceZ = {},
+		bool bAllowDryFollowerDrop = false);
 
 	/* The step of an escort follower (caller wiring is separate): first TryStepOnGround with the optional
    WaterSurfaceZ; if that fails and water exists, the actor must be a real movable, query-answering body with a
@@ -48,6 +49,19 @@ public:
    swept (ECC_Visibility, ignoring only this component — walls and ground block, the owning cell is not ignored)
    from the current pose to the same horizontal destination with the feet at the water surface minus 65 cm, and the
    step is taken only when the vertical part is at most 16 cm and the sweep is clear; on success the box and Visual
-   are translated by the identical FVector. Flying (non-movable) bodies never move. */
-	bool TryStepForFollower(const FVector& HorizontalDelta, TOptional<double> WaterSurfaceZ);
+   are translated by the identical FVector. Flying (non-movable) bodies never move.
+   The optional bPreferDryRoute is the dry-route preference: while it is set and the bottom of the box is still
+   at or above the water surface, a step whose destination ground lies beneath the water surface is rejected
+   before any movement, and the surface motion below is never taken, so a dry follower does not shortcut
+   through nearby water while the player walks dry ground. A body already in the water (bottom below the
+   surface) is unaffected, so the recovery of existing swimmers and ordinary swimming stay unchanged.
+   The optional SwimTargetBottomZ is the depth target of the surface motion: it is used only when the
+   body is already submerged (bottom at or below the surface minus 65 cm) and the target is finite,
+   and the aimed feet depth is clamped explicitly to 65..320 cm below the surface; when it is absent
+   the ordinary 65 cm depth applies, so a body within the deeper band still recovers upward. When both
+   the combined XY+Z step and the horizontal fallback are blocked, a pure downward displacement of at
+   most one 16 cm step is taken only when a depth target exists, the body is at least 65 cm below the
+   surface, the vertical part is negative, and the vertical sweep itself is clear. */
+	bool TryStepForFollower(const FVector& HorizontalDelta, TOptional<double> WaterSurfaceZ,
+		bool bPreferDryRoute = false, TOptional<double> SwimTargetBottomZ = {});
 };

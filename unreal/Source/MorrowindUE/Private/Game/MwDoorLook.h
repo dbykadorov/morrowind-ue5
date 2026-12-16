@@ -42,7 +42,10 @@ FMwLookTarget MwTraceActivatable(const UWorld* World, const FVector& From, const
 
 // cm the ray of the look reaches (mw.Look.Range, 300 by default).
 float MwLookRangeCm();
-bool MwUseDoor(UWorld* World, const UMwDoorComponent* Door);
+/* Uses the door: the swing branch, then the authored-key gate, then the travel. When the door's FRMR record
+   holds a positive lock level and a key the player does not carry, nothing happens and `OutMessage` (when given)
+   gets the localized sLockLevel line; the key stays in the inventory. */
+bool MwUseDoor(UWorld* World, const UMwDoorComponent* Door, FString* OutMessage = nullptr);
 // Writes the label under the crosshair: the label of a door, or the lines of the tooltip of a reference
 // (Data/MwTooltip.h), red when the thing belongs to somebody.
 void MwUpdateLook(FMwDoorLookState& State, const FMwLookTarget& Target, const AMwGameMode* Mode, APlayerController* PC);

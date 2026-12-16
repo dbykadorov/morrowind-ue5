@@ -581,6 +581,25 @@ private:
 	void TickActorFollows(float DeltaTime);
 	// The accumulator of the 10 Hz tick of TickActorFollows, seconds; reset to 0 at each tick.
 	float ActorFollowElapsed = 0.0f;
+	/* Runtime step 45: the bounded transient player trail of the exterior escort fallback. Recent ACTUAL
+	   grounded player foot positions in UE world space, kept chronologically in a ring of at most
+	   FollowTrailCapacity points spanning at most FollowTrailSpanSeconds; PlayerTrailNext is the monotonic
+	   count of points ever written, so the valid absolute indices are [PlayerTrailNext - PlayerTrail.Num(),
+	   PlayerTrailNext). The trail is cleared on a player cell change, a teleport-sized discontinuity and
+	   while the player swims, and it never steers a step by itself: the fallback only re-aims the direction
+	   of the ordinary TryStepForFollower step. */
+	struct FMwPlayerTrailPoint
+	{
+		FVector Pos = FVector::ZeroVector;
+		double Time = 0.0;
+	};
+	TArray<FMwPlayerTrailPoint> PlayerTrail;
+	uint32 PlayerTrailNext = 0;
+	FVector PlayerTrailLastPos = FVector::ZeroVector;
+	double PlayerTrailLastTime = -1e9;
+	bool bPlayerTrailLastValid = false;
+	// The player cell key the trail was last sampled in ("" before the first sample): a change clears it.
+	FString PlayerTrailCellKey;
 	// The clock of the scripts and the summary of their time.
 	int32 ScriptFrameNumber = 0;
 	double ScriptFrameMs = 0.0;

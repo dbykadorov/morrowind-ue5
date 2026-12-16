@@ -10,6 +10,7 @@
 #include "World/MwActivatableComponent.h"
 #include "World/MwActorColliderComponent.h"
 #include "World/MwDoorComponent.h"
+#include "World/MwWorldState.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -121,7 +122,7 @@ FMwLookTarget MwTraceActivatable(const UWorld* World, const FVector& From, const
 	return Target;
 }
 
-bool MwUseDoor(UWorld* World, const UMwDoorComponent* Door)
+bool MwUseDoor(UWorld* World, const UMwDoorComponent* Door, FString* OutMessage)
 {
 	const AMwGameMode* Mode = World->GetAuthGameMode<AMwGameMode>();
 	UMwGameInstance* Instance = Cast<UMwGameInstance>(World->GetGameInstance());
@@ -133,6 +134,30 @@ bool MwUseDoor(UWorld* World, const UMwDoorComponent* Door)
 	{
 		const_cast<UMwDoorComponent*>(Door)->UseSwing();
 		return true;
+	}
+	/* The authored-key gate: a door whose FRMR record holds a positive lock level and a key opens only for a
+	   player carrying that key (the key stays in the inventory). A door the content knows nothing about - a cell
+	   that came from the cache - and a door with no lock or a negative (unlocked) level pass through untouched. */
+	if (Instance->Content.IsValid() && Door->RefNum != 0)
+	{
+		if (const FMwEsmRef* Ref = MwContentRefOf(*Instance->Content.Get(), Door->CellKey, Door->RefNum))
+		{
+			if (Ref->LockLevel > 0 && !Ref->Key.IsEmpty())
+			{
+				UMwWorldState* State = UMwWorldState::Get(World);
+				if (State == nullptr || !State->Has(Ref->Key))
+				{
+					if (OutMessage != nullptr)
+					{
+						*OutMessage = FString::Printf(TEXT("%s: %d"),
+							*Instance->Content->GmstText(TEXT("sLockLevel"), TEXT("Lock Level")), Ref->LockLevel);
+					}
+					UE_LOG(LogMw, Display, TEXT("door %s of %s ref %u is locked (%d), key '%s' not carried"),
+						*Door->BaseId, *Door->CellKey, Door->RefNum, Ref->LockLevel, *Ref->Key);
+					return false;
+				}
+			}
+		}
 	}
 	const FMwTravelTarget Target = MwTravelFromDoor(Door->Door, Mode->GetScene().Index);
 	if (Target.Kind == EMwCellKind::None)

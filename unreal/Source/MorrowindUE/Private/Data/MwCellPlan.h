@@ -19,6 +19,9 @@ struct FMwPlacedDoor
 	FTransform Transform;
 	FMwDoorDesc Door;
 	FString BaseId; // the DOOR record: its sounds (runtime step 12)
+	// The reference number as an integer (as in FMwPlacedActivatable): the authored-key gate of
+	// World/MwDoorComponent.h looks the reference up with it.
+	uint32 RefNum = 0;
 };
 
 // A door without a teleport: its own colliding component that opens around its Z axis (runtime step 10).

@@ -126,8 +126,8 @@ bool MwActivate(UWorld* World, const FMwLookTarget& Target, FString& OutMessage,
 
 	if (UMwDoorComponent* Door = Target.Door.Get())
 	{
-		// A door: as today.
-		return MwUseDoor(World, Door);
+		// A door: as today, with the authored-key gate's sLockLevel line for the HUD when the key is missing.
+		return MwUseDoor(World, Door, &OutMessage);
 	}
 
 	if (const UMwActorColliderComponent* Actor = Target.Actor.Get())

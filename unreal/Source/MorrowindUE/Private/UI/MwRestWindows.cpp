@@ -463,7 +463,7 @@ bool UMwUiSubsystem::LevelUpConfirm()
 		Log.Add(FString::Printf(TEXT("%d:%d->%d"), I, Stats.Attributes[I].Base, Base));
 		MwStats::SetAttribute(*C.Content, Stats, I, Base, Stats.Attributes[I].Modifier);
 	}
-	MwStats::LevelUp(*C.Content, Stats, Progress);
+	C.State->LevelUpPlayer(*C.Content);
 	UE_LOG(LogMw, Display, TEXT("levelup: level %d, attributes %s, health %.1f/%.1f, progress %d"), Stats.Level,
 		*FString::Join(Log, TEXT(" ")), Stats.Health.Current, Stats.Health.Base, Progress.Progress);
 	CloseWindow(LevelUpWindow);

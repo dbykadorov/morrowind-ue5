@@ -10,6 +10,7 @@
 #include "Data/MwContent.h"
 #include "Data/MwScript.h"
 #include "Data/MwTrade.h"
+#include "Data/MwGrowth.h"
 #include "World/MwWorldState.h"
 
 namespace
@@ -155,6 +156,7 @@ bool FMwDialogueSession::StartWithSpeaker(const FString& ActorRefId, const MwDia
 																			 const MwDialogue::FNpcBrief& Brief, const FContext& Context)
 {
 	View_ = FMwDialogueView();
+	BribeSessionOffset_ = 0;
 	Unsupported_.Reset();
 	ActorKnownTopics_.Reset();
 	ActorOrder_.Reset();
@@ -458,6 +460,9 @@ void FMwDialogueSession::ApplyScript(const MwDialogue::FInfo& Info)
 		if (Parsed.Ok())
 		{
 			MwScriptRunner::FInterpreter Interpreter(*Script_, ActorId_, Instance);
+			/* The lifecycle world for StartScript / StopScript: the persisted frame world of the ready world,
+			   not the per-conversation Script_ world of this interpreter. */
+			Interpreter.SetGlobalScriptWorld(World_ != nullptr ? World_->GetScriptFrameWorld() : nullptr);
 			const MwScriptRunner::FReport Report = Interpreter.Run(Parsed.Body);
 			Script_->CommitLocals(ActorId_, Interpreter.GetInstance());
 			/* What the run wrote is in the map of the world state from that moment on, and the filter of the next
@@ -546,8 +551,16 @@ void FMwDialogueSession::RefreshPlayerFromWorld()
 	   disposition rule passes for a creature, so a creature conversation never reads one. */
 	if (Speaker_.bIsNpc)
 	{
-		Speaker_.Disposition = State->NpcDisposition(Speaker_.Id, ActorBrief_);
+		/* The bribe of this session moves the disposition only for as long as the window is open: the
+		   offset rides on the raw base of the world, clamped to the 0..100 the bar of the window shows.
+		   The gold the window offers for a bribe is the plain count of the pack, with no limit of its own. */
+		Speaker_.Disposition = FMath::Clamp(State->NpcDisposition(Speaker_.Id, ActorBrief_) + BribeSessionOffset_, 0, 100);
 		View_.Disposition = Speaker_.Disposition;
+		View_.AvailableBribeGold = State->Count(TEXT("Gold_001"));
+	}
+	else
+	{
+		View_.AvailableBribeGold = -1;
 	}
 	/* Filter::testPlayer of filter.cpp:107-134 asks the faction ranks of the player from the stats of the
 		character every time the filter runs. A route hands a rank over between two steps of one conversation
@@ -773,6 +786,114 @@ void FMwDialogueSession::Choose(int32 Number)
 	{
 		PublishReply(FMwDialogueEntry::EKind::Choice, *Info, Found);
 	}
+}
+
+bool FMwDialogueSession::Bribe(int32 Gold)
+{
+	// DialogueManager::bribe: only a real NPC, an open window without a choice or a goodbye, a valid
+	// denomination the pack can pay.
+	if (!bStarted || View_.bEnded || View_.bGoodbyeOnly || !View_.Choices.IsEmpty() || !Speaker_.bIsNpc)
+	{
+		return false;
+	}
+	// DialogueManager::bribe pays in one exact denomination: 10, 100 or 1000 gold, nothing else.
+	if (Gold != 10 && Gold != 100 && Gold != 1000)
+	{
+		return false;
+	}
+	if (Content_ == nullptr || Script_ == nullptr)
+	{
+		return false;
+	}
+	UMwWorldState* State = Script_->GetState();
+	if (State == nullptr)
+	{
+		return false;
+	}
+	// The pack must hold the exact amount before any roll is made.
+	if (!State->Has(TEXT("Gold_001"), Gold))
+	{
+		return false;
+	}
+	const FMwActorStats Pc = State->PlayerStats(Content_);
+	FMwActorStats NpcStats;
+	// The stats of the NPC are part of the roll: without them there is no bribe to make.
+	if (!State->ActorStats(*Content_, Speaker_.Id, NpcStats))
+	{
+		return false;
+	}
+	const double fPersonalityMod = FMath::Max(Content_->GmstNumber(TEXT("fPersonalityMod"), 5.0), 0.0001);
+	const double fLuckMod = FMath::Max(Content_->GmstNumber(TEXT("fLuckMod"), 10.0), 0.0001);
+	const double fReputationMod = Content_->GmstNumber(TEXT("fReputationMod"), 1.0);
+	const double fBribeMod = Content_->GmstNumber(Gold == 10 ? TEXT("fBribe10Mod")
+														: (Gold == 100 ? TEXT("fBribe100Mod") : TEXT("fBribe1000Mod")),
+			Gold == 10 ? 35.0 : (Gold == 100 ? 75.0 : 150.0));
+	const double iPerMinChance = Content_->GmstNumber(TEXT("iPerMinChance"), 5.0);
+	const double iPerMinChange = Content_->GmstNumber(TEXT("iPerMinChange"), 10.0);
+	const double fPerDieRollMult = Content_->GmstNumber(TEXT("fPerDieRollMult"), 0.3);
+	const double fPerTempMult = FMath::Max(Content_->GmstNumber(TEXT("fPerTempMult"), 1.0), 0.0001);
+	// One walk of the gmst table for both ratings of the roll.
+	const MwWalkRules::Gmsts WalkGmsts = MwGrowth::WalkGmsts(*Content_);
+	const double PcRating = (Pc.Skills[24].Value() + Pc.Attributes[6].Value() / fPersonalityMod
+		+ Pc.Attributes[7].Value() / fLuckMod) * MwWalkRules::FatigueTerm(WalkGmsts, Pc.Fatigue.Current,
+		Pc.Fatigue.Base);
+	/* The reputation of the NPC joins the rating before the fatigue term, as the formula of the bribe reads
+	   it: the whole sum is tired together. */
+	const double NpcRating = (NpcStats.Skills[24].Value() + NpcStats.Attributes[6].Value() / fPersonalityMod
+		+ NpcStats.Attributes[7].Value() / fLuckMod + State->Reputation(Speaker_.Id) * fReputationMod)
+		* MwWalkRules::FatigueTerm(WalkGmsts, NpcStats.Fatigue.Current, NpcStats.Fatigue.Base);
+	const int32 CurrentDisp = Speaker_.Disposition;
+	const double Target = FMath::Max(iPerMinChance,
+		(1.0 - 0.02 * FMath::Abs(CurrentDisp - 50)) * (PcRating - NpcRating + 50) + fBribeMod);
+	const int32 Roll = FMath::RandRange(0, 99);
+	const bool bSuccess = Roll <= static_cast<int32>(Target);
+	const double C = (Target - Roll) * fPerDieRollMult;
+	const int32 TempDelta = FMath::Clamp(static_cast<int32>((bSuccess ? FMath::Max(iPerMinChange, C) : C) * fPerTempMult),
+		-CurrentDisp, 100 - CurrentDisp);
+	const int32 Permanent = static_cast<int32>(static_cast<double>(TempDelta) / fPerTempMult);
+	// The permanent write goes to the raw base of the world, not to the effective disposition the window shows.
+	const int32 BaseDisp = State->NpcDisposition(Speaker_.Id, ActorBrief_);
+	if (bSuccess)
+	{
+		// The base stock of the NPC is seeded before the gold lands, so the bribe cannot erase or mask it.
+		TArray<FString> LeveledIds;
+		State->SeedNpcInventory(Speaker_.Id, *Content_, LeveledIds);
+		State->Remove(TEXT("Gold_001"), Gold);
+		if (!State->NpcGive(Speaker_.Id, TEXT("Gold_001"), Gold))
+		{
+			// The NPC could not take the gold: refund the player, no disposition moves, no bribe was made.
+			State->Give(TEXT("Gold_001"), Gold);
+			return false;
+		}
+		State->SetNpcDisposition(Speaker_.Id, BaseDisp + Permanent);
+		BribeSessionOffset_ += TempDelta - Permanent;
+	}
+	else
+	{
+		// A failed roll costs no gold; the disposition still moves by its small change.
+		State->SetNpcDisposition(Speaker_.Id, BaseDisp + Permanent);
+		BribeSessionOffset_ += TempDelta - Permanent;
+	}
+	// The response of the store when it holds one, and the English notice of the engine when it does not.
+	const MwDialogue::FDialogue* Response = Store_ != nullptr
+		? Store_->Topic(bSuccess ? TEXT("Bribe Success") : TEXT("Bribe Fail"))
+		: nullptr;
+	const MwDialogue::FInfo* ResponseInfo = Response != nullptr
+		? (ArmActorLocals(), MwDialogue::Search(*Response, Speaker_, Player_, State_, /*bStrict*/ true))
+		: nullptr;
+	if (ResponseInfo != nullptr)
+	{
+		AddEntry(FMwDialogueEntry::EKind::Answer, ResponseInfo->Text);
+	}
+	else
+	{
+		AddNotice(FString::Printf(TEXT("Bribe of %d gold %s."), Gold,
+			bSuccess ? TEXT("worked") : TEXT("failed")));
+	}
+	RefreshPlayerFromWorld();
+	View_.Topics = AvailableTopics();
+	// Any genuine attempted roll is a bribe the window made, failure included.
+	return true;
 }
 
 void FMwDialogueSession::Goodbye()

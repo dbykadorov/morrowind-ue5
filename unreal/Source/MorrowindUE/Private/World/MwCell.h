@@ -88,13 +88,15 @@ public:
 	UPointLightComponent* AddLight(const FMwPlacedLight& Placed);
 	// The door mesh collides (a closed door is a wall; PendingCollision until its body is cooked) but ignores
 	// ECC_Visibility: the box around it is what a look ray hits.
-	UMwDoorComponent* AddDoor(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const FMwPlacedDoor& Placed);
+	UMwDoorComponent* AddDoor(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const FMwPlacedDoor& Placed,
+		const FString& InCellKey);
 	UMwDoorComponent* AddDoorComponent(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const FTransform& Transform,
 		EComponentMobility::Type Mobility);
 	// The door and its look box as components of its reference: Disable / Enable and the flag at build reach them.
 	void RegisterDoorReference(UMwDoorComponent* Door);
 	// A door without a teleport: the same component, movable, which opens when used (UMwDoorComponent::UseSwing).
-	UMwDoorComponent* AddSwingDoor(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const FMwPlacedSwingDoor& Placed);
+	UMwDoorComponent* AddSwingDoor(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const FMwPlacedSwingDoor& Placed,
+		const FString& InCellKey);
 	// A person of the cell: the model built for it, at the place of its reference and scaled by its race. It is only
 	// drawn (no collision until runtime step 15) and goes when the cell does. The model itself stays in the builder,
 	// which keeps it while a cell uses it (UMwNpcBuilder::Release).

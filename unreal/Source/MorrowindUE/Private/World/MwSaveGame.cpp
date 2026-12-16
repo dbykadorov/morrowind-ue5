@@ -5,6 +5,7 @@
 
 #include "World/MwSaveGame.h"
 
+#include "Data/MwCachePaths.h"
 #include "Data/MwContent.h"
 #include "Data/MwCoords.h"
 #include "Data/MwDialogue.h"
@@ -16,6 +17,7 @@
 #include "Game/MwGameInstance.h"
 #include "Game/MwGameMode.h"
 #include "HAL/FileManager.h"
+#include "Misc/CommandLine.h"
 #include "Misc/Paths.h"
 #include "MwLog.h"
 #include "UI/MwUiSubsystem.h"
@@ -440,6 +442,33 @@ bool ApplySlot(UWorld* World, const FSlotCheck& Check, FString& Message)
 		UE_LOG(LogMw, Warning, TEXT("load %s: %s"), *Slot, *Warning);
 	}
 
+	/* A load from the start screen happens while the environment is not ready yet; the GameMode startup would then
+	   call EnsureEnvironment and Init would reset the restored time and weather. The environment is brought up here,
+	   before anything of the world changes, so the snapshot below is what stands. */
+	if (!Instance->Environment.bReady)
+	{
+		const FMwCachePaths Paths = FMwCachePaths::FromCommandLine(FCommandLine::Get());
+		if (!Instance->EnsureEnvironment(Paths.FallbackFile, Paths.DataDir))
+		{
+			Message = FString::Printf(TEXT("Загрузка не удалась: %s"), *Instance->EnvironmentError);
+			UE_LOG(LogMw, Error, TEXT("load %s: %s"), *Slot, *Instance->EnvironmentError);
+			return false;
+		}
+	}
+
+	/* The frame world is built lazily at the first playing scene; on a cold start it is still null here. The saved
+	   running globals are restored into it, so it is brought up before the world is reset - otherwise the saved
+	   scripts would be silently dropped and the game would start with the default ones. */
+	FString Error;
+	FMwScriptWorld* FrameWorld = Instance->Content.IsValid() ? State->ScriptFrameWorld(*Instance->Content, Error) : nullptr;
+	if (FrameWorld == nullptr && (!Check.Snapshot.Scripts.Globals.IsEmpty() || !Check.Snapshot.Scripts.Refs.IsEmpty()))
+	{
+		const FString& Reason = Error.IsEmpty() ? TEXT("мир скриптов не готов") : *Error;
+		Message = FString::Printf(TEXT("Загрузка не удалась: %s"), *Reason);
+		UE_LOG(LogMw, Error, TEXT("load %s: the script frame world is not ready: %s"), *Slot, *Reason);
+		return false;
+	}
+
 	// Spec 6.2 point 3: the windows of the interface close, the world goes back to the start of the game, and the
 	// sections of the file are put on top of it.
 	if (UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World))
@@ -447,9 +476,9 @@ bool ApplySlot(UWorld* World, const FSlotCheck& Check, FString& Message)
 		Ui->CloseAll();
 	}
 	State->ResetToWorldStart(Instance->Content.Get());
-	FString StoreError, Error;
+	FString StoreError;
 	const MwDialogue::FStore* Store = Instance->Content.IsValid() ? State->DialogueStore(*Instance->Content, StoreError) : nullptr;
-	if (!MwSave::Apply(Check.Snapshot, *State, Instance->Environment, Store, State->GetScriptFrameWorld(), Error))
+	if (!MwSave::Apply(Check.Snapshot, *State, Instance->Environment, Store, FrameWorld, Error))
 	{
 		Message = FString::Printf(TEXT("Load failed: %s"), *Error);
 		UE_LOG(LogMw, Error, TEXT("load %s: %s"), *Slot, *Error);

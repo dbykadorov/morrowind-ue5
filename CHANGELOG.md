@@ -11,6 +11,30 @@
 
 Historical entries summarize selected milestones from the development history. Entries predating the public integration use revision IDs from the original development repository.
 
+## 2026-12-16
+
+- Match companion swim depth to the player during deep-water following.
+
+  Classic on MSI Intel confirmed that Falura crossed the deep section and stayed within 1.75 m horizontally. Boat boarding and recovery onto dry land still need verification.
+
+## 2026-12-12
+
+- Preserve script-controlled object rotation across Continue.
+
+  Holamayan's timed cover retained its angle after reloading and the player passed its exit. The UE 5.9 Save automation suite passed all 21 tests.
+
+- Restore running quest scripts and keep the script calendar in sync after Continue.
+
+  Verify Mehra's relocation after the first real transition and reconcile stale GameHour, Day, and Month values in older saves. Classic on MSI Intel confirmed the relocation, and all 20 UE 5.9 Save automation tests passed.
+
+- Support timed single-effect levitation potions through the inventory.
+
+  A Classic MSI Intel test consumed one real quest dose, confirmed ascent, continued mid-effect, and returned to normal movement after expiry. The UE 5.9 Save automation suite passed all 19 tests.
+
+- Synchronize player level on Continue and preserve companion placement and follow state across interior transitions and saves.
+
+  The Huleeya escort and the full Vivec assignment passed in Classic on MSI Intel UHD Graphics. The UE 5.9 Save automation suite passed all 18 tests.
+
 ## 2026-12-11
 
 - Upgrade to Unreal Engine 5.9.

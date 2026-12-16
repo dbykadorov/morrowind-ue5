@@ -372,6 +372,15 @@ namespace MwScriptRunner
 										const FString& Ref)
 	{
 		const FString& Name = Node->Name;
+		if (Name == TEXT("aiwander"))
+		{
+			/* `aiwander` clears the current AI package of the reference (OpAiWander). The model has no
+			   packages; the game world clears the follow package and answers true. */
+			if (FrameWorld->ClearFollowPackage(OwnRefOf(Node, Ref)))
+			{
+				return true;
+			}
+		}
 		if (!FrameInstructions().Contains(Name))
 		{
 			return false;
@@ -421,17 +430,8 @@ namespace MwScriptRunner
 				MwScriptRunner::Field(TEXT("known"), static_cast<int64>(Target != nullptr ? 1 : 0)) });
 			return true;
 		}
-		if (Name == TEXT("startscript"))
-		{
-			// GlobalScripts::addScript of the reference the instruction ran on.
-			FrameWorld->StartScript(Args.IsEmpty() ? FString() : Args[0].AsText(), Ref);
-			return true;
-		}
-		if (Name == TEXT("stopscript"))
-		{
-			FrameWorld->StopScript(Args.IsEmpty() ? FString() : Args[0].AsText());
-			return true;
-		}
+		/* StartScript and StopScript are no longer handled here: FInterpreter::Call dispatches the two to the
+		   lifecycle world (FrameWorld, else GlobalScriptWorld) once, for every run. */
 		if (Name == TEXT("say"))
 		{
 			/* DialogueManager::say (dialoguemanagerimp.cpp:633-667): OpenMW looks the topic up among the
@@ -521,6 +521,18 @@ namespace MwScriptRunner
 									 const FString& Ref, FValue& OutValue)
 	{
 		const FString& Name = Node->Name;
+		if (Name == TEXT("getcurrentaipackage") || Name == TEXT("getaipackagedone"))
+		{
+			/* The two package queries (OpGetActivePackage / OpGetAiPackageDone). The model has no
+			   packages; the game world answers from the follow package. */
+			bool bDone = false;
+			if (FrameWorld->FollowPackageDone(OwnRefOf(Node, Ref), bDone))
+			{
+				OutValue = FValue(static_cast<int64>(Name == TEXT("getcurrentaipackage")
+					? 3 : (bDone ? 1 : 0)));
+				return true;
+			}
+		}
 		const int32* Neutral = NeutralAnswers().Find(Name);
 		if (!FrameFunctions().Contains(Name) && Neutral == nullptr)
 		{

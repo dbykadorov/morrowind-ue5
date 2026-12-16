@@ -94,6 +94,24 @@ void FMwScriptWorld::RebuildRefSlots() const
 	bRefSlotsDirty = false;
 }
 
+static bool ApplyBuiltScriptRotation(UPrimitiveComponent* Component, UInstancedStaticMeshComponent* Group,
+	int32 InstanceIndex, const FVector& Rotation)
+{
+	const FQuat Turn = MwCoords::ToUeRotation(Rotation);
+	if (Component != nullptr)
+	{
+		Component->SetWorldRotation(Turn);
+		return true;
+	}
+	FTransform Place;
+	if (Group == nullptr || InstanceIndex < 0 || !Group->GetInstanceTransform(InstanceIndex, Place, false))
+	{
+		return false;
+	}
+	Place.SetRotation(Turn);
+	return Group->UpdateInstanceTransform(InstanceIndex, Place, false, false, true);
+}
+
 void FMwScriptWorld::BeginFrame(const FMwFrameClock& Clock, const TArray<FMwScriptRefDesc>& Refs)
 {
 	FrameNo = Clock.Frame;
@@ -120,6 +138,22 @@ void FMwScriptWorld::BeginFrame(const FMwFrameClock& Clock, const TArray<FMwScri
 		Extra.Comp = Desc.Live;
 		Extra.Group = Desc.Group;
 		Extra.InstanceIndex = Desc.InstanceIndex;
+		FVector Rotation = Desc.RotMw;
+		if (bHandleChanged && !StoredRefRotations.IsEmpty() && Desc.RefNum != 0
+			&& !Content.Npcs.Contains(Desc.BaseId) && !Content.Creatures.Contains(Desc.BaseId))
+		{
+			const AMwCell* Cell = Cast<AMwCell>(Desc.Owner.Get());
+			const FString PhysicalCell = Cell != nullptr ? Cell->CellKey() : Desc.CellKey;
+			if (const auto* CellRotations = StoredRefRotations.Find(PhysicalCell.ToLower()))
+			{
+				const MwSave::FScriptRefState* Saved = CellRotations->Find(Desc.RefNum);
+				if (Saved != nullptr && Saved->Id.Equals(Desc.BaseId, ESearchCase::IgnoreCase)
+					&& ApplyBuiltScriptRotation(Extra.Comp.Get(), Extra.Group.Get(), Extra.InstanceIndex, Saved->Rot))
+				{
+					Rotation = Saved->Rot;
+				}
+			}
+		}
 		/* Step 26 portion 2: the slot keeps a copy of that handle, so a reference whose instance came back (the
 		   `Enable` of a record that was hidden when its cell was built) asks for the slots again. Only the frame
 		   of a change pays; the handle of a built component does not move while the cell stays loaded. */
@@ -133,7 +167,7 @@ void FMwScriptWorld::BeginFrame(const FMwFrameClock& Clock, const TArray<FMwScri
 			// actor may have been grounded or turned, so its place comes from the component again.
 			MwScriptFrame::FFrameRef* Ref = Known->Get();
 			Ref->Pos = Desc.PosMw;
-			Ref->Rot = Desc.RotMw;
+			Ref->Rot = Rotation;
 			Ref->bDisabled = State.IsDisabled(Desc.BaseId);
 			/* The locals of a reference are also written outside the frame: a result script of a conversation takes
 			   the locals of the script of the actor (DialogueManager::compile, mwscript_dialogueextensions.cpp) and
@@ -155,7 +189,7 @@ void FMwScriptWorld::BeginFrame(const FMwFrameClock& Clock, const TArray<FMwScri
 		Ref->Cell = Desc.CellKey;
 		Ref->Script = Desc.Script;
 		Ref->Pos = Desc.PosMw;
-		Ref->Rot = Desc.RotMw;
+		Ref->Rot = Rotation;
 		Ref->StartPos = Desc.bHasStart ? Desc.StartPosMw : Desc.PosMw;
 		Ref->StartRot = Desc.bHasStart ? Desc.StartRotMw : Desc.RotMw;
 		Ref->bDisabled = State.IsDisabled(Desc.BaseId);
@@ -315,6 +349,7 @@ void FMwScriptWorld::AddStartup()
 
 void FMwScriptWorld::ResetGlobalScripts()
 {
+	StoredRefRotations.Reset();
 	/* GlobalScripts::mScripts of a new game. A script that a conversation, a quest or a frame started after the
 	   save is not part of it: its description, the target StartScript named and the values its locals hold have to
 	   go with it. StartScript makes the instance of a script it has never seen from the declarations of its SCPT
@@ -743,24 +778,31 @@ void FMwScriptWorld::ApplySetAngle(MwScriptFrame::FFrameRef& Ref, int32 Axis, do
 		return;
 	}
 	const FRefSlot& Slot = RefSlots[*SlotIndex];
-	const FQuat Turn = MwCoords::ToUeRotation(Ref.Rot);
-	if (UPrimitiveComponent* Comp = Slot.Comp.Get())
-	{
-		Comp->SetWorldRotation(Turn);
-		return;
-	}
-	UInstancedStaticMeshComponent* Group = Slot.Group.Get();
-	if (Group == nullptr || Slot.InstanceIndex < 0 || Slot.InstanceIndex >= Group->GetInstanceCount())
+	if (!ApplyBuiltScriptRotation(Slot.Comp.Get(), Slot.Group.Get(), Slot.InstanceIndex, Ref.Rot)
+		|| Ref.CombatRefNum == 0 || Ref.CombatCellKey.IsEmpty() || Ref.BaseId.IsEmpty()
+		|| Ref.Rot.ContainsNaN() || Content.Npcs.Contains(Ref.BaseId) || Content.Creatures.Contains(Ref.BaseId))
 	{
 		return;
 	}
-	FTransform Place;
-	if (!Group->GetInstanceTransform(Slot.InstanceIndex, Place, false))
+	const FString CellKey = Ref.CombatCellKey.ToLower();
+	if (MwCoords::ToUeRotation(Ref.Rot).Equals(MwCoords::ToUeRotation(Ref.StartRot), 1.e-5))
 	{
+		if (auto* CellRotations = StoredRefRotations.Find(CellKey))
+		{
+			CellRotations->Remove(Ref.CombatRefNum);
+			if (CellRotations->IsEmpty())
+			{
+				StoredRefRotations.Remove(CellKey);
+			}
+		}
 		return;
 	}
-	Place.SetRotation(Turn);
-	Group->UpdateInstanceTransform(Slot.InstanceIndex, Place, false, false, true);
+	MwSave::FScriptRefState& Saved = StoredRefRotations.FindOrAdd(CellKey).FindOrAdd(Ref.CombatRefNum);
+	Saved.Cell = CellKey;
+	Saved.RefNum = Ref.CombatRefNum;
+	Saved.Id = Ref.BaseId;
+	Saved.Pos = Ref.Pos;
+	Saved.Rot = Ref.Rot;
 }
 
 // --------------------------------------------------------------------------- the global scripts
@@ -827,6 +869,34 @@ bool FMwScriptWorld::ScriptRunning(const FString& Name) const
 bool FMwScriptWorld::IsGlobalScriptRunning(const FString& Name) const
 {
 	return ScriptRunning(Name);
+}
+
+void FMwScriptWorld::CaptureRefRotations(TArray<MwSave::FScriptRefState>& Out) const
+{
+	Out.Reset();
+	for (const auto& Cell : StoredRefRotations)
+	{
+		for (const auto& Reference : Cell.Value)
+		{
+			Out.Add(Reference.Value);
+		}
+	}
+	Out.Sort([](const MwSave::FScriptRefState& A, const MwSave::FScriptRefState& B)
+	{
+		return A.Cell == B.Cell ? A.RefNum < B.RefNum : A.Cell < B.Cell;
+	});
+}
+
+void FMwScriptWorld::RestoreRefRotations(const TArray<MwSave::FScriptRefState>& In)
+{
+	StoredRefRotations.Reset();
+	for (const MwSave::FScriptRefState& Ref : In)
+	{
+		if (Ref.RefNum != 0 && !Ref.Cell.IsEmpty() && !Ref.Id.IsEmpty() && !Ref.Rot.ContainsNaN())
+		{
+			StoredRefRotations.FindOrAdd(Ref.Cell.ToLower()).Add(Ref.RefNum, Ref);
+		}
+	}
 }
 
 void FMwScriptWorld::RunningGlobalScriptsSnapshot(TArray<FMwGlobalScriptSave>& Out) const

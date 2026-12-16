@@ -245,6 +245,23 @@ public:
 	/* The centre of one row of the topic list, in the screen pixels of the Slate window: the point a real click
 	   on a topic goes to (mw.ring_quest_test, runtime step 24 portion 4). */
 	bool TopicButtonCenter(int32 Index, FVector2D& OutCenter) const;
+	/* The generic bribe (the fixed core contract of World/MwDialogueView.h): the window offers the buttons 10,
+	   100 and 1000 while View().AvailableBribeGold is >= 0, and greys one out the player cannot pay for.
+	   Bribe is the click of one of those buttons - the same call the button makes - and mw.bribe of
+	   World/MwDevCommands.cpp goes through it, so the smoke input and the player take one path. True when the
+	   controller was called and answered that it attempted the bribe; false when the window refused (no bribe
+	   offered, a Choice waits, goodbye locked, the talk ended, or the controller refused). */
+	bool Bribe(int32 Gold);
+	/* Asks a topic of the open conversation, the same call a topic row click makes (AskTopicRow -> AskTopic):
+	   the window guards the choice and goodbye locks, then IMwDialogueController::AskTopic. mw.dialogue_ask of
+	   World/MwDevCommands.cpp goes through it, so the console input and the player take one path. */
+	void AskTopic(const FString& Topic);
+	/* The travel service of the open conversation: the first row of View().Services whose ServiceKinds entry is
+	   5 (Travel), asked through AskTopicRow - the same handler a topic row click takes, so the choice and
+	   goodbye guards and CheckServiceRefused run exactly as for the player. True when the handler was invoked
+	   (a valid service row, no Choice waiting, goodbye not locked); the travel window it opens (or the refusal
+	   it answers) is the controller's business. mw.dialogue_travel of World/MwDevCommands.cpp goes through it. */
+	bool SelectTravelService();
 	// The size of the window, from openmw_dialogue_window.layout.
 	static constexpr float WindowWidth = 588.0f;
 	static constexpr float WindowHeight = 433.0f;
@@ -253,7 +270,6 @@ public:
 
 private:
 	void Build();
-	void AskTopic(const FString& Topic);
 	// A row of the list and the row Enter selects.
 	void AskTopicRow(int32 Row);
 	void AskSelectedTopic();
@@ -280,14 +296,22 @@ private:
 	   wraps instead of running into the next button. */
 	TSharedPtr<SVerticalBox> ChoiceRows;
 	TArray<TSharedPtr<SMwButton>> ChoiceButtons;
+	/* The row of the bribe buttons (10, 100, 1000) between the disposition bar and the topic list, shown only
+	   while the view offers a bribe (AvailableBribeGold >= 0). */
+	TSharedPtr<SVerticalBox> BribeRow;
 	FMwDialogueColours Colours;
 	// What the last Refresh drew, so a frame that changed nothing lays nothing out again.
 	int32 LastHistoryCount = -1;
 	int32 LastTopicsCount = -1;
 	int32 LastChoicesCount = -1;
 	int32 LastDisposition = -1;
+	// The gold the last Refresh drew the bribe row for (-1: none offered), so a frame that changed the gold
+	// lays the row out again.
+	int32 LastBribeGold = -1;
 	bool bLastGoodbyeOnly = false;
 	FString GoodbyeCaption;
+	// The heading of the bribe row: the string of the GMST record sBribe, English "Bribe" as the fallback.
+	FString BribeCaption;
 	bool bOpened = false;
 	// Goodbye is told to the controller once, whoever ended the conversation.
 	bool bGoodbyeSent = false;

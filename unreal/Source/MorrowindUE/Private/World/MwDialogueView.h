@@ -42,6 +42,8 @@ struct FMwDialogueView
 	FString NpcName;
 	// 0..100, the bar under the name.
 	int32 Disposition = 0;
+	// The gold_001 the pack holds, for the bribe button; -1 when the window is not over a person.
+	int32 AvailableBribeGold = -1;
 	TArray<FMwDialogueEntry> History;
 	// The topics of the right-hand list, in the order of the list (case-insensitive alphabetical, as OpenMW).
 	TArray<FString> Topics;
@@ -73,6 +75,8 @@ public:
 	virtual void Choose(int32 Number) = 0;
 	// The Goodbye button (or Esc).
 	virtual void Goodbye() = 0;
+	// The Bribe button: offer `Gold` gold_001 to the NPC (DialogueManager::bribe).
+	virtual bool Bribe(int32 Gold) { return false; }
 	/* Runtime step 43: DialogueManager::checkServiceRefused before a service window opens. True when the topic
 	   "Service Refusal" answered for that ServiceType: the answer is in the history and the window stays shut. */
 	virtual bool CheckServiceRefused(int32 Service) { return false; }

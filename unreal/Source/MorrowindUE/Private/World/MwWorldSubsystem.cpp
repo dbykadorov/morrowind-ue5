@@ -1,4 +1,5 @@
 #include "World/MwWorldSubsystem.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "World/MwAnimInstance.h"
 #include "Build/MwMeshBuilder.h"
 #include "Data/MwBc5.h"
@@ -1439,7 +1440,7 @@ bool UMwWorldSubsystem::StepCell()
 			const FBuiltMesh* Built = Meshes.Find(Door.MeshKey);
 			if (Built && Built->Mesh)
 			{
-				Cell->AddDoor(Built->Mesh, Built->Materials, Door);
+				Cell->AddDoor(Built->Mesh, Built->Materials, Door, Job.StateKey);
 				CookBody(Door.MeshKey, Built->Mesh);
 				++Stats.Doors;
 			}
@@ -1457,7 +1458,7 @@ bool UMwWorldSubsystem::StepCell()
 			const FBuiltMesh* Built = Meshes.Find(Door.MeshKey);
 			if (Built && Built->Mesh)
 			{
-				Cell->AddSwingDoor(Built->Mesh, Built->Materials, Door);
+				Cell->AddSwingDoor(Built->Mesh, Built->Materials, Door, Job.StateKey);
 				CookBody(Door.MeshKey, Built->Mesh);
 				++Stats.SwingDoors;
 			}
@@ -3230,7 +3231,9 @@ void UMwWorldSubsystem::RunScripts(float DeltaTime)
 		Clock.PlayerCellName = !Mode->IsSceneReady() || CellKey.IsEmpty() ? FString() : DialogueCellName(CellKey);
 	}
 	// World::hasCellChanged (mwworld_worldimp.cpp:630-633): the flag of the frame the cell changed in.
-	Clock.bCellChanged = CellKey != ScriptCellKey;
+	UMwGameInstance* GameInstance = Cast<UMwGameInstance>(GetWorld()->GetGameInstance());
+	const bool bSuppressCellChange = GameInstance && GameInstance->SuppressScriptCellChangeAfterLoad(Mode && Mode->IsSceneReady() && !CellKey.IsEmpty());
+	Clock.bCellChanged = !bSuppressCellChange && CellKey != ScriptCellKey;
 	ScriptCellKey = CellKey;
 	if (const UMwUiSubsystem* Ui = UMwUiSubsystem::Get(GetWorld()))
 	{
@@ -3630,9 +3633,36 @@ namespace
 	constexpr float FollowSpeedCm = 165.0f;
 	constexpr float FollowStopCm = 175.0f;
 	constexpr float FollowZDiffCm = 145.0f;
+	// Exterior slope support: allow a rise proportional to horizontal distance; the limit derives from
+	// the walkable pitch and the already enforced maximum XY leash.
+	constexpr float FollowExteriorSlopeRisePerCm = 1.1f;
+	constexpr float FollowShoreReachCm = 300.f;
+	constexpr float FollowShoreFollowerAboveWaterCm = 45.0f;
 	constexpr float FollowMaxDistCm = 1800.0f;
 	constexpr double FollowArriveXYMw = 256.0;
 	constexpr double FollowArriveZMw = 96.0;
+	// The persistent side-preference bypass: the total distance of one committed episode in centimetres, and
+	// the number of consecutive failed ticks after which the opposite side is tried once, and after which
+	// the episode ends and the ordinary route takes over.
+	constexpr float FollowAvoidanceBudgetCm = 360.0f;
+	constexpr int32 FollowAvoidanceFlipTicks = 3;
+	// The destination-side travel placement: the room a candidate must keep around the player's actual pose,
+	// cm, so the spawn never stands on the player.
+	constexpr float FollowPlaceMinPlayerCm = 120.0f;
+	/* The bounded transient player trail of the exterior escort fallback: the ring capacity in points, the
+	   span in seconds, the minimum spacing between samples in cm (a sample is only taken after the player
+	   actually moved that far, or after a second at a small crawl), the maximum spacing in cm (a larger jump
+	   is a teleport-sized discontinuity and clears the trail), the stall window in seconds and the net
+	   closing below which the window counts as materially insufficient in cm, the horizontal reach of a
+	   trail target in cm, and the distance at which the body counts as standing next to a trail point in cm. */
+	constexpr int32 FollowTrailCapacity = 48;
+	constexpr double FollowTrailSpanSeconds = 35.0;
+	constexpr double FollowTrailMinSpacingCm = 50.0;
+	constexpr double FollowTrailMaxSpacingCm = 500.0;
+	constexpr float FollowTrailStallSeconds = 2.5f;
+	constexpr float FollowTrailStallMinClosingCm = 120.0f;
+	constexpr float FollowTrailReachCm = 600.0f;
+	constexpr float FollowTrailTargetReachedCm = 120.0f;
 }
 
 void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
@@ -3649,14 +3679,38 @@ void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
 	{
 		return;
 	}
+	/* Temporary gated diagnostics for the MSI follow investigation: only with -MWFollowTrace, only while
+	   follow records exist (checked above), throttled to about one line per 2 seconds. No gameplay effect. */
+	static const bool bFollowTrace = FParse::Param(FCommandLine::Get(), TEXT("MWFollowTrace"));
+	auto TraceGate = [](const FString& What)
+	{
+		static double LastTraceSeconds = -1e9;
+		const double NowSeconds = FPlatformTime::Seconds();
+		if (NowSeconds - LastTraceSeconds < 2.0)
+		{
+			return;
+		}
+		LastTraceSeconds = NowSeconds;
+		UE_LOG(LogMw, Display, TEXT("follow trace: gate %s"), *What);
+	};
+
 	const AMwGameMode* Mode = GetWorld()->GetAuthGameMode<AMwGameMode>();
 	if (!Mode || !Mode->IsSceneReady() || !IsIdle())
 	{
+		if (bFollowTrace)
+		{
+			TraceGate(Mode == nullptr ? TEXT("no gamemode")
+				: (!Mode->IsSceneReady() ? TEXT("Mode->IsSceneReady false") : TEXT("IsIdle false")));
+		}
 		return;
 	}
 	// A window of the interface holds the input: the following waits for a later tick.
 	if (MwUiBlocksGameInput(GetWorld()))
 	{
+		if (bFollowTrace)
+		{
+			TraceGate(TEXT("MwUiBlocksGameInput true"));
+		}
 		return;
 	}
 	const APlayerController* PlayerController = GetWorld()->GetFirstPlayerController();
@@ -3679,12 +3733,100 @@ void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
 	/* The player's cell: the interior the game mode holds - in OneWorld the target is the actual current one -
 	   else the exterior grid under the pawn. */
 	const FVector PawnPos = Pawn->GetActorLocation();
+	const UCharacterMovementComponent* PawnMovement = Pawn->FindComponentByClass<UCharacterMovementComponent>();
+	const bool bPlayerSwimming = PawnMovement != nullptr && PawnMovement->IsSwimming();
+	const UCapsuleComponent* Capsule = Pawn->FindComponentByClass<UCapsuleComponent>();
+	const FVector PlayerFeet = Capsule != nullptr
+		? FVector(PawnPos.X, PawnPos.Y, Capsule->GetComponentLocation().Z - Capsule->GetScaledCapsuleHalfHeight())
+		: PawnPos;
 	FString PlayerInterior;
 	if (Mode->IsOneWorldInterior() || Mode->CellTarget().Kind == EMwCellKind::Interior)
 	{
 		PlayerInterior = Mode->CellTarget().File;
 	}
 	const FIntPoint PlayerGrid = MwCoords::GridOf(MwCoords::ToMwPosition(PawnPos));
+
+	/* The bounded transient player trail: sample the player's ACTUAL grounded foot position once per tick.
+	   Only a grounded, non-swimming pawn contributes, so no footing is ever fabricated; the ring is bounded
+	   by count, span and spacing. A player cell change (door travel, interior) or a teleport-sized jump
+	   clears the trail and every follower's fallback state; while the player swims the trail stops growing
+	   and the fallback is disarmed (the swimming behavior itself is untouched). */
+	auto AddTrailPoint = [&](const FVector& Pos, double Time)
+	{
+		PlayerTrail.Add({ Pos, Time });
+		if (PlayerTrail.Num() > FollowTrailCapacity)
+		{
+			PlayerTrail.RemoveAt(0);
+		}
+		++PlayerTrailNext;
+		PlayerTrailLastPos = Pos;
+		PlayerTrailLastTime = Time;
+		bPlayerTrailLastValid = true;
+	};
+	auto ClearPlayerTrail = [&]()
+	{
+		PlayerTrail.Empty();
+		PlayerTrailNext = 0;
+		PlayerTrailLastPos = FVector::ZeroVector;
+		PlayerTrailLastTime = -1e9;
+		bPlayerTrailLastValid = false;
+		for (FMwActorFollow& F : State->MutableActorFollowRecords())
+		{
+			F.bTrailFallback = false;
+			F.TrailWatchSeconds = 0.f;
+			F.TrailWatchStartDistCm = -1.f;
+			F.TrailCursor = 0;
+		}
+	};
+	const FString TrailCellKey = !PlayerInterior.IsEmpty()
+		? PlayerInterior
+		: FString::Printf(TEXT("%d,%d"), PlayerGrid.X, PlayerGrid.Y);
+	if (!PlayerTrailCellKey.IsEmpty() && !PlayerTrailCellKey.Equals(TrailCellKey, ESearchCase::IgnoreCase))
+	{
+		// A different world cell (door travel, interior, load): the trail of the old cell is stale.
+		ClearPlayerTrail();
+	}
+	PlayerTrailCellKey = TrailCellKey;
+	const bool bTrailGrounded = PawnMovement != nullptr && !bPlayerSwimming
+		&& PawnMovement->IsMovingOnGround();
+	if (bTrailGrounded)
+	{
+		const double TrailNow = FPlatformTime::Seconds();
+		if (!bPlayerTrailLastValid)
+		{
+			AddTrailPoint(PlayerFeet, TrailNow);
+		}
+		else
+		{
+			const double Moved = FVector::Dist(PlayerFeet, PlayerTrailLastPos);
+			if (Moved > FollowTrailMaxSpacingCm)
+			{
+				// A teleport-sized discontinuity: the trail is stale, clear it and start fresh.
+				ClearPlayerTrail();
+				AddTrailPoint(PlayerFeet, TrailNow);
+			}
+			else if (Moved >= FollowTrailMinSpacingCm
+				|| (TrailNow - PlayerTrailLastTime >= 1.0 && Moved >= 10.0))
+			{
+				AddTrailPoint(PlayerFeet, TrailNow);
+			}
+		}
+		// Drop points older than the span: the ring stays bounded in time as well as count.
+		while (PlayerTrail.Num() > 0
+			&& FPlatformTime::Seconds() - PlayerTrail[0].Time > FollowTrailSpanSeconds)
+		{
+			PlayerTrail.RemoveAt(0);
+		}
+	}
+	else if (bPlayerSwimming)
+	{
+		// The player swims: the trail must not steer anyone; the fallback is disarmed until the player is
+		// grounded again (the follower's own swimming and shore behavior is untouched).
+		for (FMwActorFollow& F : State->MutableActorFollowRecords())
+		{
+			F.bTrailFallback = false;
+		}
+	}
 
 	/* Runtime step 45 portion 4: the grid ownership of an exterior follower that WALKS across a grid boundary.
 	   Once the record's saved pose leaves the grid its CurrentCell names, the record moves to the new cell key
@@ -3732,6 +3874,23 @@ void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
 		// The cell the record stands in by its physical key: an interior by its file first, else an exterior
 		// by its "x,y" grid key.
 		AMwCell* Cell = FindInterior(Follow.CurrentCell);
+		if (bFollowTrace)
+		{
+			const TCHAR* TraceWhat = nullptr;
+			if (Cell == nullptr)
+			{
+				TraceWhat = TEXT("FindInterior null");
+			}
+			else if (Cell->IsHidden())
+			{
+				TraceWhat = TEXT("cell IsHidden");
+			}
+			if (TraceWhat != nullptr)
+			{
+				TraceGate(FString::Printf(TEXT("%s for %s key %s"), TraceWhat,
+					*Follow.BaseId, *Follow.CurrentCell));
+			}
+		}
 		FIntPoint FollowGrid = FIntPoint::ZeroValue;
 		bool bExterior = false;
 		if (Cell == nullptr)
@@ -3774,6 +3933,136 @@ void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
 		   scale as it was saved, the origin cell's dialogue name as the seed. The job is skipped when one is
 		   already pending for the cell and reference, so the tick does not queue it twice; a body built by an
 		   earlier job is found by the lookup above. */
+		if (Actor != nullptr && bFollowTrace)
+		{
+			TraceGate(FString::Printf(TEXT("follow key %s cell %s visible, body ref %u found"),
+				*Follow.BaseId, *Follow.CurrentCell, Follow.RefNum));
+		}
+		/* Runtime step 45 portion 5: the destination-side placement of a follower a door travel carried. The
+		   travel commit left the record at the behind point of the player's facing there and set the pending
+		   flag; this tick runs under IsIdle, so the destination cell is solid and its collision is usable.
+		   While the player stands in the cell, the behind point is tried first and then lateral and forward
+		   candidates around the recorded anchor; a candidate is accepted only with a walkable floor within
+		   +/- 100 cm of the player's actual landing floor, a floor normal within 45 degrees, a clear body
+		   capsule that ignores this follower's own collider, and room around the player. The first accepted
+		   candidate wins: the record's saved pose takes it (the rebuild job below reads it) and an already
+		   built body is moved to it. With no accepted candidate the record stays untouched - the pending flag
+		   is never forced through an unvalidated pose. Regular follow saves and cell reloads never carry the
+		   flag, so they are not repositioned here. */
+		if (Follow.bPendingTravelPlacement && Actor != nullptr && Actor->Visual.IsValid())
+		{
+			const bool bPlayerLocal = !PlayerInterior.IsEmpty()
+				? PlayerInterior.Equals(Follow.CurrentCell, ESearchCase::IgnoreCase)
+				: (bExterior && FindCell(PlayerGrid) == Cell);
+			if (bPlayerLocal && Cell->IsSolid())
+			{
+				// The nearest walkable WorldStatic floor under an XY point, bounded to the band around the
+				// player's actual landing floor: the same activatable-box skip as AMwCell::GroundActors.
+				auto TracePlaceFloor = [&](const FVector& UeXy, FHitResult& OutHit) -> bool
+				{
+					const FVector From(UeXy.X, UeXy.Y, PlayerFeet.Z + 100.0);
+					const FVector To(UeXy.X, UeXy.Y, PlayerFeet.Z - 100.0);
+					TArray<FHitResult> Hits;
+					GetWorld()->LineTraceMultiByObjectType(Hits, From, To,
+						FCollisionObjectQueryParams(ECC_WorldStatic),
+						FCollisionQueryParams(SCENE_QUERY_STAT(MwFollowPlace), false));
+					Hits.Sort([](const FHitResult& A, const FHitResult& B) { return A.Distance < B.Distance; });
+					for (const FHitResult& Hit : Hits)
+					{
+						if (Hit.GetComponent() != nullptr
+							&& !Hit.GetComponent()->IsA<UMwActivatableBoxComponent>()
+							&& !Hit.bStartPenetrating
+							&& (!bExterior
+								|| Hit.GetComponent()->GetCollisionResponseToChannel(ECC_Pawn) == ECR_Block))
+						{
+							OutHit = Hit;
+							return true;
+						}
+					}
+					return false;
+				};
+				// The body volume above a floor point: the follower's own box extent, centred on the body,
+				// clear of everything that blocks a pawn except this follower's own collider (the body may
+				// already stand at the candidate).
+				auto BodyClear = [&](const FVector& Floor) -> bool
+				{
+					const FVector Centre = Floor + Actor->GetComponentLocation()
+						- Actor->Visual.Get()->GetComponentLocation() + FVector(0.0, 0.0, 2.0);
+					const FCollisionShape Body = FCollisionShape::MakeBox(Actor->GetScaledBoxExtent());
+					FCollisionQueryParams Params(SCENE_QUERY_STAT(MwFollowPlaceBody), false);
+					Params.AddIgnoredComponent(Actor);
+					return !GetWorld()->OverlapBlockingTestByChannel(Centre, Actor->GetComponentQuat(),
+						ECC_Pawn, Body, Params);
+				};
+				const FVector AnchorUe = MwCoords::ToUePosition(Follow.TravelAnchorMw) + Cell->PlacementOffset;
+				const FVector Forward = Pawn->GetActorRotation().Vector();
+				const FVector Right = FVector::CrossProduct(FVector::UpVector, Forward);
+				// The behind point first (the existing preference), then the lateral and forward candidates:
+				// 220 cm first, then 160 cm, the same deterministic set as the interior crossing fix.
+				const TArray<FVector> Candidates = {
+					MwCoords::ToUePosition(Follow.CurrentPosMw) + Cell->PlacementOffset,
+					AnchorUe + Forward * 220.0, AnchorUe - Forward * 220.0,
+					AnchorUe + Right * 220.0, AnchorUe - Right * 220.0,
+					AnchorUe + Forward * 160.0, AnchorUe - Forward * 160.0,
+					AnchorUe + Right * 160.0, AnchorUe - Right * 160.0
+				};
+				for (const FVector& Candidate : Candidates)
+				{
+					// Room around the player: the spawn must not stand on the player's actual pose.
+					if (FVector::Dist2D(Candidate, PawnPos) < FollowPlaceMinPlayerCm)
+					{
+						continue;
+					}
+					FHitResult FloorHit;
+					if (!TracePlaceFloor(Candidate, FloorHit))
+					{
+						continue;
+					}
+					// The wrong floor against the actual destination player landing, and the steep ground.
+					if (FMath::Abs(FloorHit.ImpactPoint.Z - PlayerFeet.Z) > 100.0
+						|| FloorHit.Normal.Z < 0.7071)
+					{
+						continue;
+					}
+					// Underwater exterior candidates are skipped, but the pending flag stays: the body is
+					// placed once the player stands on dry ground.
+					if (bExterior && PlayerFeet.Z < 0.0)
+					{
+						continue;
+					}
+					if (!BodyClear(FloorHit.ImpactPoint))
+					{
+						continue;
+					}
+					/* The accepted pose: the floor point in UE space. The record takes it back in Morrowind
+					   units with the cell's placement offset taken off - the same convention as the follow step
+					   - and an already built body is moved to it by the same offset the movement steps use.
+					   The pending flag clears here, once the solution is applied. */
+					const FVector Accepted = FloorHit.ImpactPoint;
+					Follow.CurrentPosMw = MwCoords::ToMwPosition(Accepted - Cell->PlacementOffset);
+					if (Actor != nullptr)
+					{
+						const FVector BodyPos = Actor->Visual.Get() != nullptr
+							? Actor->Visual.Get()->GetComponentLocation() : Actor->GetComponentLocation();
+						const FVector Offset = Accepted - BodyPos;
+						if (!Offset.IsNearlyZero())
+						{
+							Actor->AddWorldOffset(Offset, false, nullptr);
+							if (USkeletalMeshComponent* VisualNow = Actor->Visual.Get())
+							{
+								VisualNow->AddWorldOffset(Offset, false, nullptr);
+							}
+						}
+					}
+					Follow.bPendingTravelPlacement = false;
+					UE_LOG(LogMw, Display,
+						TEXT("follow travel placement: %s ref %u accepted at %s in %s (body %s)"),
+						*Follow.BaseId, Follow.RefNum, *Accepted.ToCompactString(), *Cell->CellKey(),
+						Actor != nullptr ? TEXT("moved") : TEXT("queued"));
+					break;
+				}
+			}
+		}
 		if (Actor == nullptr && !Follow.CurrentCell.Equals(Follow.OriginCell, ESearchCase::IgnoreCase))
 		{
 			const FString RefId = FString::Printf(TEXT("%u"), Follow.RefNum);
@@ -3787,6 +4076,14 @@ void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
 					bPending = true;
 					break;
 				}
+			}
+			if (bFollowTrace)
+			{
+				TraceGate(FString::Printf(TEXT("no-body %s ref %u in %s (no matching ref actor): pending=%d Npcs.Contains=%d NpcsEnabled=%d"),
+					*Follow.BaseId, Follow.RefNum, *Cell->CellKey(),
+					bPending ? 1 : 0,
+					Content->Npcs.Contains(Follow.BaseId) ? 1 : 0,
+					CVarNpcsEnabled.GetValueOnGameThread() != 0 ? 1 : 0));
 			}
 			if (!bPending && Content->Npcs.Contains(Follow.BaseId)
 				&& CVarNpcsEnabled.GetValueOnGameThread() != 0)
@@ -3806,6 +4103,116 @@ void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
 				   that vertical pose across the transfer - the job skips grounding in StepNpc, so the surface pose
 				   does not snap to the deep seabed while the body is rebuilt. */
 				Job.bKeepSavedVerticalPose = bExterior && Follow.CurrentPosMw.Z < 0.0;
+				/* Interior crossing fix: an active interior follow record whose saved candidate stands where the
+				   crossing happens (within 650 cm XY and 150 cm Z of the walking player's feet) is checked against
+				   the player's actual floor. When the saved candidate has no walkable WorldStatic floor within
+				   +/- 100 cm of the player's floor - the pose the arrival left behind, over a hole or above a
+				   lower floor - AMwCell::GroundActors would ground the rebuilt body one cell down and the next
+				   door would reject it. Instead a supported fallback around the player is chosen: deterministic
+				   forward, backward, right and left offsets at 220 cm, then 160 cm, each requiring a walkable
+				   floor (normal within 45 degrees) within +/- 100 cm of the player's floor and 180 cm of
+				   clearance above it. The job takes the selected floor in UE space with the cell's placement
+				   offset applied exactly once; the saved yaw, the reference scale and the whole identity of the
+				   record stay. Dry exterior arrivals use the same search with Pawn-blocking support and clearance. */
+				const bool bLocalInterior = !bExterior && !PlayerInterior.IsEmpty()
+					&& PlayerInterior.Equals(Follow.CurrentCell, ESearchCase::IgnoreCase);
+				const bool bLocalDryExterior = bExterior && !Job.bKeepSavedVerticalPose
+					&& PlayerInterior.IsEmpty() && FindCell(PlayerGrid) == Cell;
+				if (Follow.bFollowing && (bLocalInterior || bLocalDryExterior))
+				{
+					const FVector SavedUe = MwCoords::ToUePosition(Follow.CurrentPosMw) + Cell->PlacementOffset;
+					const bool bCrossingNear = FVector::Dist2D(SavedUe, PawnPos) <= 650.0
+						&& FMath::Abs(SavedUe.Z - PlayerFeet.Z) <= 150.0
+						&& (!bLocalDryExterior || PlayerFeet.Z >= 0.0);
+					if (bCrossingNear)
+					{
+						// The nearest walkable WorldStatic floor under an XY point, bounded to the band around
+						// the player's floor: the same activatable-box skip as AMwCell::GroundActors.
+						auto TraceFloorBand = [&](const FVector& UeXy, FHitResult& OutHit) -> bool
+						{
+							const FVector From(UeXy.X, UeXy.Y, PlayerFeet.Z + 100.0);
+							const FVector To(UeXy.X, UeXy.Y, PlayerFeet.Z - 100.0);
+							TArray<FHitResult> Hits;
+							GetWorld()->LineTraceMultiByObjectType(Hits, From, To,
+								FCollisionObjectQueryParams(ECC_WorldStatic),
+								FCollisionQueryParams(SCENE_QUERY_STAT(MwFollowGround), false));
+							Hits.Sort([](const FHitResult& A, const FHitResult& B) { return A.Distance < B.Distance; });
+							for (const FHitResult& Hit : Hits)
+							{
+								if (Hit.GetComponent() != nullptr
+									&& !Hit.GetComponent()->IsA<UMwActivatableBoxComponent>()
+									&& (!bLocalDryExterior || (!Hit.bStartPenetrating
+										&& Hit.GetComponent()->GetCollisionResponseToChannel(ECC_Pawn) == ECR_Block)))
+								{
+									OutHit = Hit;
+									return true;
+								}
+							}
+							return false;
+						};
+						auto HasClearance = [&](const FVector& Floor) -> bool
+						{
+							const FVector Centre = Floor + FVector(0.0, 0.0, 97.0);
+							const FCollisionShape Body = FCollisionShape::MakeCapsule(42.0f, 95.0f);
+							const FCollisionQueryParams Params(SCENE_QUERY_STAT(MwFollowClearance), false);
+							return bLocalDryExterior
+								? !GetWorld()->OverlapBlockingTestByChannel(Centre, FQuat::Identity, ECC_Pawn, Body, Params)
+								: !GetWorld()->OverlapAnyTestByObjectType(Centre, FQuat::Identity,
+									FCollisionObjectQueryParams(ECC_WorldStatic), Body, Params);
+						};
+						FHitResult SavedHit;
+						const bool bSavedFloorNear = TraceFloorBand(SavedUe, SavedHit)
+							&& FMath::Abs(SavedHit.ImpactPoint.Z - PlayerFeet.Z) <= 100.0;
+						if (bSavedFloorNear && SavedHit.ImpactNormal.Z >= 0.7071
+							&& (!bLocalDryExterior || HasClearance(SavedHit.ImpactPoint)))
+						{
+							FVector Grounded = SavedUe;
+							Grounded.Z = SavedHit.ImpactPoint.Z;
+							Job.Placed.Transform.SetTranslation(Grounded);
+							Job.bKeepSavedVerticalPose = bLocalDryExterior;
+						}
+						else
+						{
+							const FVector Forward = Pawn->GetActorRotation().Vector();
+							const FVector Right = FVector::CrossProduct(FVector::UpVector, Forward);
+							// Deterministic candidate set: 220 cm first (outside the 175 cm stop ring), then 160.
+							const TArray<FVector2D> Offsets = {
+								FVector2D(220.0, 0.0), FVector2D(-220.0, 0.0),
+								FVector2D(0.0, 220.0), FVector2D(0.0, -220.0),
+								FVector2D(160.0, 0.0), FVector2D(-160.0, 0.0),
+								FVector2D(0.0, 160.0), FVector2D(0.0, -160.0)
+							};
+							for (const FVector2D& Offset : Offsets)
+							{
+								const FVector Candidate = PlayerFeet + Forward * Offset.X + Right * Offset.Y;
+								FHitResult FloorHit;
+								if (!TraceFloorBand(Candidate, FloorHit))
+								{
+									continue;
+								}
+								if (FMath::Abs(FloorHit.ImpactPoint.Z - PlayerFeet.Z) > 100.0
+									|| FloorHit.Normal.Z < 0.7071)
+								{
+									continue;
+								}
+								// Clearance: capsule around the body volume above the floor, or the body would clip.
+								if (!HasClearance(FloorHit.ImpactPoint))
+								{
+									continue;
+								}
+								Job.Placed.Transform.SetTranslation(FloorHit.ImpactPoint);
+								Job.bKeepSavedVerticalPose = bLocalDryExterior;
+								if (bFollowTrace)
+								{
+									UE_LOG(LogMw, Display,
+										TEXT("follow trace: %s ref %u saved pose has no floor near the player; body queued at fallback %s"),
+										*Follow.BaseId, Follow.RefNum, *Candidate.ToCompactString());
+								}
+								break;
+							}
+						}
+					}
+				}
 				NpcJobs.Add(MoveTemp(Job));
 				UE_LOG(LogMw, Display, TEXT("actor follow: queued body for %s ref %u in %s"),
 					*Follow.BaseId, Follow.RefNum, *Cell->CellKey());
@@ -3879,32 +4286,309 @@ void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
 		   distance left over the stop ring. The gates are centimetres of the world, measured on the UE poses
 		   (the same cell, so the placement offset cancels): no walking across a Z difference over 145 cm or a
 		   distance over 1800 cm, and no teleport - TryStepOnGround refuses a blocked corridor, so the body
-		   never cuts a wall. */
-		const FVector ToPlayerUe = PawnPos - ActorPos;
-		const float DistXY = static_cast<float>(FVector::Dist2D(ActorPos, PawnPos));
-		if (DistXY <= FollowStopCm || FMath::Abs(ToPlayerUe.Z) > FollowZDiffCm || DistXY > FollowMaxDistCm)
+		   never cuts a wall. The waterline exemption below relaxes only the Z gate near the surface. */
+		// Use a common water-surface height for a follower near the waterline while the player swims or
+		// ascends the shore, so the follower climbs out with them instead of stopping at the Z gate.
+		const TOptional<double> WaterZ = bExterior ? TOptional<double>(0.0) : TOptional<double>();
+		/* The dry-route preference: while the actual player is grounded above the water surface (the surface
+		   they recently traversed is dry ground), a follower still standing on dry support must not shortcut
+		   through nearby water: the step rejects entering swim and landing beneath the surface before
+		   movement, while the ordinary dry stepping, detours, bypasses and the trail stay unchanged. A
+		   follower already in the water, or a player who has entered the water, is unaffected. */
+		const bool bDryRoutePreferred = WaterZ.IsSet() && bTrailGrounded && PlayerFeet.Z >= *WaterZ;
+		FVector ToPlayerUe = (Visual != nullptr ? PlayerFeet : PawnPos) - ActorPos;
+		const bool bPlayerAtShore = WaterZ.IsSet() && Visual != nullptr
+			&& PlayerFeet.Z >= *WaterZ && PlayerFeet.Z <= *WaterZ + FollowShoreReachCm
+			&& ActorPos.Z <= *WaterZ + FollowShoreFollowerAboveWaterCm;
+		if ((bPlayerSwimming || bPlayerAtShore) && WaterZ.IsSet() && FMath::Abs(ActorPos.Z - *WaterZ) <= FollowZDiffCm)
 		{
+			ToPlayerUe.Z = *WaterZ - ActorPos.Z;
+		}
+		const float DistXY = static_cast<float>(FVector::Dist2D(ActorPos, PawnPos));
+		/* The net-closing window of the trail fallback: for an active exterior follower, watch the NET
+		   closing progress over a 2.5 s window - the distance at the window start minus the distance now.
+		   Materially insufficient closing (under 120 cm, while the body walks at 165 cm/s) arms the
+		   fallback: the step direction then re-aims at the recent actual grounded player footprints instead
+		   of the player's live pose. This triggers on the progress itself, not on a failed sweep: an
+		   oscillating or water-cutting step that is accepted still counts here. */
+		if (bExterior && !Follow.bTrailFallback && !bPlayerSwimming)
+		{
+			if (Follow.TrailWatchStartDistCm < 0.f)
+			{
+				Follow.TrailWatchSeconds = 0.f;
+				Follow.TrailWatchStartDistCm = DistXY;
+			}
+			else
+			{
+				Follow.TrailWatchSeconds += StepSeconds;
+				if (Follow.TrailWatchSeconds >= FollowTrailStallSeconds)
+				{
+					if (Follow.TrailWatchStartDistCm - DistXY < FollowTrailStallMinClosingCm)
+					{
+						Follow.bTrailFallback = true;
+						// The cursor starts at the oldest valid trail point and only ever moves forward.
+						Follow.TrailCursor = static_cast<uint32>(PlayerTrailNext - PlayerTrail.Num());
+						if (bFollowTrace)
+						{
+							UE_LOG(LogMw, Display,
+								TEXT("follow trace: %s ref %u net closing stalled (%.0f cm in %.1f s); trail fallback armed"),
+								*Follow.BaseId, Follow.RefNum,
+								Follow.TrailWatchStartDistCm - DistXY, Follow.TrailWatchSeconds);
+						}
+					}
+					Follow.TrailWatchSeconds = 0.f;
+					Follow.TrailWatchStartDistCm = DistXY;
+				}
+			}
+		}
+		// Exterior: relax the Z gate along walkable slopes (rise proportional to horizontal distance);
+		// interiors keep the fixed 145 cm limit.
+		const float MaxFollowZ = bExterior && Visual != nullptr
+			? FMath::Max(FollowZDiffCm, DistXY * FollowExteriorSlopeRisePerCm)
+			: FollowZDiffCm;
+		if (DistXY <= FollowStopCm || FMath::Abs(ToPlayerUe.Z) > MaxFollowZ || DistXY > FollowMaxDistCm)
+		{
+			// A gate rejection ends any committed bypass: no stale continuation on a later tick.
+			Follow.AvoidanceRemainingCm = 0.f;
+			Follow.AvoidanceDirection = FVector::ZeroVector;
+			Follow.AvoidanceSide = 0;
+			Follow.AvoidanceFailedTicks = 0;
+			Follow.bAvoidanceSideFlipped = false;
+			// Standing next to the player is the success case of the trail fallback: disarm it.
+			if (DistXY <= FollowStopCm)
+			{
+				Follow.bTrailFallback = false;
+				Follow.TrailWatchStartDistCm = -1.f;
+			}
 			continue;
 		}
 		const float MoveCm = FMath::Min(FollowSpeedCm * StepSeconds, DistXY - FollowStopCm);
 		if (MoveCm <= 0.0f)
 		{
+			Follow.AvoidanceRemainingCm = 0.f;
+			Follow.AvoidanceDirection = FVector::ZeroVector;
+			Follow.AvoidanceSide = 0;
+			Follow.AvoidanceFailedTicks = 0;
+			Follow.bAvoidanceSideFlipped = false;
 			continue;
 		}
-		const FVector Direction = FVector(ToPlayerUe.X, ToPlayerUe.Y, 0.0).GetSafeNormal();
-		const FVector Step = Direction * MoveCm;
-		const TOptional<double> WaterZ = bExterior ? TOptional<double>(0.0) : TOptional<double>();
-		if (!Actor->TryStepForFollower(Step, WaterZ))
+		FVector Direction = FVector(ToPlayerUe.X, ToPlayerUe.Y, 0.0).GetSafeNormal();
+		/* The armed trail fallback re-aims the step at the recent actual grounded player footprints: the
+		   nearest viable OLDER point within safe horizontal and vertical reach, chosen from the monotonic
+		   cursor forward, so the body continues through chronologically adjacent points and never shortcuts
+		   back over ground it has passed. The step itself is unchanged - the same TryStepForFollower sweep,
+		   the same detour and bypass logic below - so no teleport and no fabricated footing: a point that is
+		   out of reach is skipped, and with no viable point the fallback disarms and the ordinary route takes
+		   over for the tick. */
+		if (Follow.bTrailFallback)
 		{
-			// An obstruction: a small detour around it - the step turned 45 degrees left, then right, at
-			// half the length - before waiting for the next tick.
-			const FVector DetourLeft =
-				Direction.RotateAngleAxis(45.0f, FVector::UpVector) * (MoveCm * 0.5f);
-			const FVector DetourRight =
-				Direction.RotateAngleAxis(-45.0f, FVector::UpVector) * (MoveCm * 0.5f);
-			if (!Actor->TryStepForFollower(DetourLeft, WaterZ) && !Actor->TryStepForFollower(DetourRight, WaterZ))
+			if (PlayerTrail.IsEmpty())
 			{
+				// Nothing to walk yet: disarm and let the ordinary route take over.
+				Follow.bTrailFallback = false;
+				Follow.TrailWatchStartDistCm = -1.f;
 				continue;
+			}
+			const uint64 TrailFirstValid = PlayerTrailNext - PlayerTrail.Num();
+			if (Follow.TrailCursor < TrailFirstValid)
+			{
+				// The points behind the cursor expired: the cursor moves forward to the oldest valid one.
+				Follow.TrailCursor = static_cast<uint32>(TrailFirstValid);
+			}
+			// Advance past the points the body already stands next to (chronological adjacency).
+			while (Follow.TrailCursor + 1 < PlayerTrailNext
+				&& FVector::Dist2D(PlayerTrail[Follow.TrailCursor - TrailFirstValid].Pos, ActorPos)
+					<= FollowTrailTargetReachedCm)
+			{
+				++Follow.TrailCursor;
+			}
+			bool bTrailTargetFound = false;
+			for (uint64 TrailAbs = Follow.TrailCursor; TrailAbs < PlayerTrailNext; ++TrailAbs)
+			{
+				const FVector TrailPos = PlayerTrail[TrailAbs - TrailFirstValid].Pos;
+				if (FVector::Dist2D(TrailPos, ActorPos) > FollowTrailReachCm)
+				{
+					continue;
+				}
+				if (FMath::Abs(TrailPos.Z - ActorPos.Z) > FollowZDiffCm)
+				{
+					continue;
+				}
+				Follow.TrailCursor = static_cast<uint32>(TrailAbs);
+				Direction = FVector(TrailPos.X - ActorPos.X, TrailPos.Y - ActorPos.Y, 0.0).GetSafeNormal();
+				bTrailTargetFound = true;
+				break;
+			}
+			if (!bTrailTargetFound)
+			{
+				/* No viable point within reach: disarm the fallback and reset the watch, then fall through
+				   to the ordinary route so the body keeps moving toward the player's live pose instead of
+				   freezing; the stall window can rearm the fallback on a later tick. The previous heading
+				   episode is reset with it, so the ordinary route is not blocked by a stale commitment. */
+				Follow.bTrailFallback = false;
+				Follow.TrailWatchStartDistCm = -1.f;
+				Follow.AvoidanceRemainingCm = 0.f;
+				Follow.AvoidanceFailedTicks = 0;
+				Follow.bAvoidanceSideFlipped = false;
+			}
+		}
+		bool bStepped = false;
+		/* A committed episode runs first and on its own: the ordinary direct path is not retried while it
+		   lives. Each tick reattempts the preferred world heading at the smaller of the tick move and the
+		   remaining budget, and on a failure walks the same-side yaw angles around the player direction -
+		   90, 45, 135, 157.5 and 180 degrees times the side sign - one step at a time. A success updates the
+		   preferred heading and spends the commanded XY distance from the budget; a tick where every attempt
+		   failed counts, and after three failed ticks the opposite side is tried once with the budget kept,
+		   and after three more the episode ends and the ordinary route takes over. */
+		if (Follow.AvoidanceRemainingCm > 0.f)
+		{
+			const float AvoidMoveCm = FMath::Min(MoveCm, Follow.AvoidanceRemainingCm);
+			// Probe the preferred heading only when one is set; a flip clears it, so the side walk runs.
+			const bool bProbePreferred = !Follow.AvoidanceDirection.IsNearlyZero();
+			const FVector PreferredStep = Follow.AvoidanceDirection * AvoidMoveCm;
+			if (bProbePreferred && Actor->TryStepForFollower(PreferredStep, WaterZ, bDryRoutePreferred,
+				bPlayerSwimming && WaterZ.IsSet() ? TOptional<double>(PlayerFeet.Z) : TOptional<double>()))
+			{
+				bStepped = true;
+				Follow.AvoidanceDirection = FVector(PreferredStep.X, PreferredStep.Y, 0.0).GetSafeNormal();
+				Follow.AvoidanceFailedTicks = 0;
+			}
+			else
+			{
+				const float SideSign = Follow.AvoidanceSide >= 0 ? 1.f : -1.f;
+				const float SideAngles[] = { 90.0f, 45.0f, 135.0f, 157.5f, 180.0f };
+				for (const float SideAngle : SideAngles)
+				{
+					const FVector SideStep = Direction.RotateAngleAxis(SideSign * SideAngle, FVector::UpVector)
+						* AvoidMoveCm;
+					if (Actor->TryStepForFollower(SideStep, WaterZ, bDryRoutePreferred,
+						bPlayerSwimming && WaterZ.IsSet() ? TOptional<double>(PlayerFeet.Z) : TOptional<double>()))
+					{
+						bStepped = true;
+						Follow.AvoidanceDirection = FVector(SideStep.X, SideStep.Y, 0.0).GetSafeNormal();
+						Follow.AvoidanceFailedTicks = 0;
+						break;
+					}
+				}
+			}
+			if (bStepped)
+			{
+				// The budget spends the actual commanded XY step, not the distance walked.
+				Follow.AvoidanceRemainingCm -= AvoidMoveCm;
+				if (Follow.AvoidanceRemainingCm <= 0.f)
+				{
+					Follow.AvoidanceRemainingCm = 0.f;
+					Follow.AvoidanceDirection = FVector::ZeroVector;
+					Follow.AvoidanceSide = 0;
+					Follow.AvoidanceFailedTicks = 0;
+					Follow.bAvoidanceSideFlipped = false;
+				}
+			}
+			else
+			{
+				// Every attempt of this tick failed: count it, flip the side once after three, and end the
+				// episode after three more failed ticks on the flipped side.
+				++Follow.AvoidanceFailedTicks;
+				if (!Follow.bAvoidanceSideFlipped && Follow.AvoidanceFailedTicks >= FollowAvoidanceFlipTicks)
+				{
+					Follow.AvoidanceSide = static_cast<int8>(-Follow.AvoidanceSide);
+					Follow.AvoidanceFailedTicks = 0;
+					Follow.bAvoidanceSideFlipped = true;
+					// The old preferred heading belongs to the abandoned side: drop it.
+					Follow.AvoidanceDirection = FVector::ZeroVector;
+					if (bFollowTrace)
+					{
+						UE_LOG(LogMw, Display,
+							TEXT("follow trace: %s ref %u bypass side flipped to %+d, %.0f cm left"),
+							*Follow.BaseId, Follow.RefNum, Follow.AvoidanceSide, Follow.AvoidanceRemainingCm);
+					}
+				}
+				else if (Follow.AvoidanceFailedTicks >= FollowAvoidanceFlipTicks)
+				{
+					Follow.AvoidanceRemainingCm = 0.f;
+					Follow.AvoidanceDirection = FVector::ZeroVector;
+					Follow.AvoidanceSide = 0;
+					Follow.AvoidanceFailedTicks = 0;
+					Follow.bAvoidanceSideFlipped = false;
+				}
+				continue;
+			}
+		}
+		else
+		{
+			const FVector Step = Direction * MoveCm;
+			if (Actor->TryStepForFollower(Step, WaterZ, bDryRoutePreferred,
+				bPlayerSwimming && WaterZ.IsSet() ? TOptional<double>(PlayerFeet.Z) : TOptional<double>()))
+			{
+				bStepped = true;
+			}
+			else
+			{
+				// An obstruction: a small detour around it - the step turned 45 degrees left, then right, at
+				// half the length - before waiting for the next tick.
+				const FVector DetourLeft =
+					Direction.RotateAngleAxis(45.0f, FVector::UpVector) * (MoveCm * 0.5f);
+				const FVector DetourRight =
+					Direction.RotateAngleAxis(-45.0f, FVector::UpVector) * (MoveCm * 0.5f);
+				if (Actor->TryStepForFollower(DetourLeft, WaterZ, bDryRoutePreferred,
+					bPlayerSwimming && WaterZ.IsSet() ? TOptional<double>(PlayerFeet.Z) : TOptional<double>())
+					|| Actor->TryStepForFollower(DetourRight, WaterZ, bDryRoutePreferred,
+						bPlayerSwimming && WaterZ.IsSet() ? TOptional<double>(PlayerFeet.Z) : TOptional<double>()))
+				{
+					bStepped = true;
+				}
+				else
+				{
+					/* All three common paths failed: the wide bypass at the full move length, -90, +90,
+					   -135, +135, -157.5, +157.5 degrees and straight back, the first collision-safe heading
+					   wins and starts an episode: its world heading, its side (the sign of the yaw offset,
+					   -1 for the exact reverse) and the full 360 cm budget minus the commanded step. */
+					const FVector Bypasses[] = {
+						Direction.RotateAngleAxis(-90.0f, FVector::UpVector) * MoveCm,
+						Direction.RotateAngleAxis(90.0f, FVector::UpVector) * MoveCm,
+						Direction.RotateAngleAxis(-135.0f, FVector::UpVector) * MoveCm,
+						Direction.RotateAngleAxis(135.0f, FVector::UpVector) * MoveCm,
+						Direction.RotateAngleAxis(-157.5f, FVector::UpVector) * MoveCm,
+						Direction.RotateAngleAxis(157.5f, FVector::UpVector) * MoveCm,
+						-Direction * MoveCm
+					};
+					const float BypassAngles[] = { -90.0f, 90.0f, -135.0f, 135.0f, -157.5f, 157.5f, 180.0f };
+					for (int32 BypassIndex = 0; BypassIndex < UE_ARRAY_COUNT(Bypasses); ++BypassIndex)
+					{
+						if (Actor->TryStepForFollower(Bypasses[BypassIndex], WaterZ, bDryRoutePreferred,
+							bPlayerSwimming && WaterZ.IsSet() ? TOptional<double>(PlayerFeet.Z) : TOptional<double>()))
+						{
+							bStepped = true;
+							Follow.AvoidanceDirection = FVector(Bypasses[BypassIndex].X, Bypasses[BypassIndex].Y, 0.0).GetSafeNormal();
+							// The side is the sign of the yaw offset from the player direction; the exact
+							// reverse (180 degrees) has no side and commits -1.
+							Follow.AvoidanceSide = BypassAngles[BypassIndex] < 0.f
+								? static_cast<int8>(-1) : static_cast<int8>(1);
+							Follow.AvoidanceFailedTicks = 0;
+							Follow.bAvoidanceSideFlipped = false;
+							Follow.AvoidanceRemainingCm = FollowAvoidanceBudgetCm - MoveCm;
+							if (Follow.AvoidanceRemainingCm <= 0.f)
+							{
+								Follow.AvoidanceRemainingCm = 0.f;
+								Follow.AvoidanceDirection = FVector::ZeroVector;
+								Follow.AvoidanceSide = 0;
+								Follow.AvoidanceFailedTicks = 0;
+								Follow.bAvoidanceSideFlipped = false;
+							}
+							else if (bFollowTrace)
+							{
+								UE_LOG(LogMw, Display,
+									TEXT("follow trace: %s ref %u bypass episode started, side %+d, %.0f cm left"),
+									*Follow.BaseId, Follow.RefNum, Follow.AvoidanceSide, Follow.AvoidanceRemainingCm);
+							}
+							break;
+						}
+					}
+					if (!bStepped)
+					{
+						continue;
+					}
+				}
 			}
 		}
 		// The record follows the actual visual pose after the step: the position with the cell's placement

@@ -32,9 +32,9 @@ EMwActivatable MwActivatableOf(const FString& RecordType, const FString& BaseId,
 	const FString Id = BaseId.ToLower();
 	if (Content != nullptr)
 	{
-		// The item records of the load order: the twelve carryable classes of items.py and only the LIGH records
-		// that carry the Carry flag (Data/MwContent.h, loadligh.hpp).
-		if (Content->Items.Contains(Id))
+		// Armor and clothing live in Wearables; placed pieces are picked up like other carried items.
+		// Lights remain items only when the item index says they are carryable.
+		if (Content->Items.Contains(Id) || Content->Wearables.Contains(Id))
 		{
 			return EMwActivatable::Item;
 		}
@@ -119,7 +119,8 @@ FMwCellPlan MwPlanCell(const FMwCellDoc& Doc, const TSet<FString>& SkipKeys, con
 		}
 		if (Ref.Door.IsSet())
 		{
-			Plan.Doors.Add({MwGlbKey(MwModelKey(Ref.ModelPath)), Transform, *Ref.Door, Ref.BaseId});
+			Plan.Doors.Add({MwGlbKey(MwModelKey(Ref.ModelPath)), Transform, *Ref.Door, Ref.BaseId,
+				MwRefNumOf(Ref.Id)});
 		}
 		else if (!Ref.ModelPath.IsEmpty() && MwActivatableOf(Ref.RecordType, Ref.BaseId, Content) != EMwActivatable::None)
 		{

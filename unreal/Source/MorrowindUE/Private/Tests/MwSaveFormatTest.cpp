@@ -5,7 +5,9 @@
 // format, the refusals of a broken file and of a newer format, the unknown key that is only a warning, and the
 // doubles that come back exactly as they were written.
 
+#include "Components/BoxComponent.h"
 #include "Data/MwContent.h"
+#include "Data/MwCoords.h"
 #include "Data/MwDialogue.h"
 #include "Data/MwEnvironment.h"
 #include "Data/MwItems.h"
@@ -277,6 +279,72 @@ bool FMwSaveRoundTripTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("the quest index"), Clean->JournalIndex(TEXT("MS_FargothRing")), 2);
 	TestEqual(TEXT("the weather of the region"), CleanEnvironment.Weather.Current, 3);
 	TestEqual(TEXT("the seed of the random stream"), CleanEnvironment.Random.GetCurrentSeed(), 987654);
+	return true;
+}
+
+// ------------------------------------------------------------------ the gamehour global of a stale clock
+
+/* Spec 6.2: the clock of the world is authoritative. A save written by an older build could hold stale
+   "gamehour", "day" and "month" globals (9, 16, 7) beside a World.Clock of 7.25 on day 1 of month 8, a
+   date rollover the older build never mirrored; the load applies the globals first and the clock after,
+   so the clock wins and the globals read 7.25, 1 and 8 again. */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMwSaveScriptClockTest, "MorrowindUE.Save.ScriptClock", MW_TEST_FLAGS)
+bool FMwSaveScriptClockTest::RunTest(const FString& Parameters)
+{
+	UGameInstance* Instance = NewObject<UGameInstance>(GetTransientPackage());
+	UMwWorldState* State = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	if (!TestNotNull(TEXT("the world state"), State))
+	{
+		return false;
+	}
+
+	MwDialogue::FStore Store = MwSaveTest::MakeStore();
+	FMwContent Content = MwSaveTest::TestContent();
+	FMwScriptWorld FrameWorld(*State, Content, &Store);
+	FMwEnvironment Environment;
+	MwSaveTest::FillState(*State, Store, Environment, FrameWorld);
+
+	// The globals a script reads: gamehour 9, day 16 and month 7 (stale), and dayspassed 41, then the
+	// clock moves to 7.25 on day 1 of month 8.
+	State->SetGlobal(TEXT("gamehour"), 9.0);
+	State->SetGlobal(TEXT("day"), 16.0);
+	State->SetGlobal(TEXT("month"), 7.0);
+	State->SetGlobal(TEXT("dayspassed"), 41.0);
+	FMwGameTime Clock = State->GameClock();
+	Clock.Hour = 7.25;
+	Clock.Day = 1;
+	Clock.Month = 8;
+	Clock.DaysPassed = 8;
+	State->SetGameClock(Clock);
+	TestEqual(TEXT("the clock mirrors into the gamehour global"), State->Global(TEXT("gamehour")), 7.25);
+	TestEqual(TEXT("the clock mirrors into the day global"), State->Global(TEXT("day")), 1.0);
+	TestEqual(TEXT("the clock mirrors into the month global"), State->Global(TEXT("month")), 8.0);
+	TestEqual(TEXT("dayspassed keeps its value"), State->Global(TEXT("dayspassed")), 41.0);
+
+	// The stale snapshot: the globals written as 9, 16 and 7 while the clock of the world holds 7.25
+	// on day 1 of month 8. Restore the stale date deliberately before the capture.
+	State->SetGlobal(TEXT("gamehour"), 9.0);
+	State->SetGlobal(TEXT("day"), 16.0);
+	State->SetGlobal(TEXT("month"), 7.0);
+	Environment.Time = Clock;
+	const MwSave::FSnapshot Snapshot = MwSave::Capture(*State, Environment, &Content, &FrameWorld,
+													  MwSaveTest::TestPlayer(), TEXT("test"));
+
+	UMwWorldState* Clean = NewObject<UMwWorldState>(Instance);
+	FMwEnvironment CleanEnvironment;
+	FMwScriptWorld CleanFrameWorld(*Clean, Content, &Store);
+	FString Error;
+	if (!MwSave::Apply(Snapshot, *Clean, CleanEnvironment, &Store, &CleanFrameWorld, Error))
+	{
+		AddError(FString::Printf(TEXT("the snapshot did not apply: %s"), *Error));
+		return false;
+	}
+
+	TestEqual(TEXT("the clock wins over the stale gamehour global"), Clean->Global(TEXT("gamehour")), 7.25);
+	TestEqual(TEXT("the clock wins over the stale day global"), Clean->Global(TEXT("day")), 1.0);
+	TestEqual(TEXT("the clock wins over the stale month global"), Clean->Global(TEXT("month")), 8.0);
+	TestEqual(TEXT("dayspassed reads back"), Clean->Global(TEXT("dayspassed")), 41.0);
+	TestEqual(TEXT("the environment takes the hour of the clock"), CleanEnvironment.Time.Hour, 7.25);
 	return true;
 }
 
@@ -773,6 +841,39 @@ bool FMwSaveStatsTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+/* A save whose character level (1) and serialized stats level (3) disagree: the stats win, and the character
+   level follows them through Apply, so the HUD and the stats never show two levels. */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMwSavePlayerLevelTest, "MorrowindUE.Save.PlayerLevel", MW_TEST_FLAGS)
+bool FMwSavePlayerLevelTest::RunTest(const FString& Parameters)
+{
+	UGameInstance* Instance = NewObject<UGameInstance>(GetTransientPackage());
+	UMwWorldState* Loaded = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	if (!TestNotNull(TEXT("the world state"), Loaded))
+	{
+		return false;
+	}
+	MwDialogue::FStore Store = MwSaveTest::MakeStore();
+	FMwContent Content;
+	Content.Files = { TEXT("Morrowind.esm") };
+	FMwEnvironment Environment;
+	FMwScriptWorld FrameWorld(*Loaded, Content, &Store);
+
+	MwSave::FSnapshot Snapshot;
+	Snapshot.World.Player.Level = 1;
+	Snapshot.World.bHasPlayerStats = true;
+	Snapshot.World.PlayerStats.Level = 3;
+
+	FString Error;
+	if (!TestTrue(TEXT("the mismatched save applies"), MwSave::Apply(Snapshot, *Loaded, Environment, &Store, &FrameWorld, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	TestEqual(TEXT("the character level follows the serialized stats"), Loaded->Player().Level, 3);
+	TestEqual(TEXT("the stats keep their level"), Loaded->CachedStats().Level, 3);
+	return true;
+}
+
 // ------------------------------------------------------------------ the growth (runtime step 42, format 3)
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMwSaveGrowthTest, "MorrowindUE.Save.Growth", MW_TEST_FLAGS)
@@ -1248,5 +1349,306 @@ bool FMwSaveScriptSpellbookTest::RunTest(const FString& Parameters)
 	Why.Empty();
 	TestFalse(TEXT("the filter no longer sees the corprus"),
 			  MwDialogue::TestCondition(Corprus, Nobody, RemovedDiseases, DialogueState, true, Why));
+	return true;
+}
+
+// ------------------------------------------------------------------ the cleared follow package
+
+/* Runtime step 45: a follow record that has stopped following (bFollowing false) with an empty destination
+   cell is a legitimate state (e.g. after an AiWander) and must survive the file untouched: the identity of
+   the record is (OriginCell, RefNum), never the current cell. The same record with bFollowing true and the
+   empty destination is refused by the reader. */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMwSaveClearedFollowPackageTest, "MorrowindUE.Save.ClearedFollowPackage", MW_TEST_FLAGS)
+bool FMwSaveClearedFollowPackageTest::RunTest(const FString& Parameters)
+{
+	UGameInstance* Instance = NewObject<UGameInstance>(GetTransientPackage());
+	UMwWorldState* State = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	UMwWorldState* Loaded = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	if (!TestNotNull(TEXT("the world state"), State) || !TestNotNull(TEXT("the second world state"), Loaded))
+	{
+		return false;
+	}
+	MwDialogue::FStore Store = MwSaveTest::MakeStore();
+	FMwContent Content;
+	Content.Files = { TEXT("Morrowind.esm") };
+	FMwEnvironment Environment;
+	FMwScriptWorld FrameWorld(*State, Content, &Store);
+	FMwScriptWorld LoadedFrame(*Loaded, Content, &Store);
+
+	// The fixture: an arrived follower of reference 11, first seen in "0,0", now standing in "1,0", with no
+	// destination left.
+	FMwActorFollow Follow;
+	Follow.OriginCell = TEXT("0,0");
+	Follow.BaseId = TEXT("test_follower");
+	Follow.CurrentCell = TEXT("1,0");
+	Follow.DestinationCell.Empty();
+	Follow.RefNum = 11;
+	Follow.CurrentPosMw = FVector(128.5, -64.0, 3000.0);
+	Follow.DestinationPosMw = FVector(0.0, 0.0, 0.0);
+	Follow.RefScale = 1.25f;
+	Follow.CurrentYawMw = 90.0;
+	Follow.bFollowing = false;
+	TestTrue(TEXT("the cleared record registers"), State->SetActorFollow(Follow));
+
+	// The round trip through the file.
+	const MwSave::FPlayerSection Player = MwSaveTest::TestPlayer();
+	const MwSave::FSnapshot Snapshot = MwSave::Capture(*State, Environment, &Content, &FrameWorld, Player, TEXT("test"));
+	const FString Text = MwSave::ToJson(Snapshot);
+
+	MwSave::FSnapshot Parsed;
+	FString Error;
+	TArray<FString> Warnings;
+	if (!TestTrue(TEXT("the file reads"), MwSave::FromJson(Text, Parsed, Error, Warnings)))
+	{
+		AddError(Error);
+		return false;
+	}
+	TestEqual(TEXT("the parsed snapshot holds the one record"), Parsed.World.ActorFollows.Num(), 1);
+	if (!TestTrue(TEXT("the record applies"),
+				  MwSave::Apply(Parsed, *Loaded, Environment, &Store, &LoadedFrame, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+
+	// The physical identity and the inactive flag come back exactly as they were written.
+	const TArray<FMwActorFollow>& Records = Loaded->ActorFollowRecords();
+	if (!TestEqual(TEXT("the loaded state holds one follow record"), Records.Num(), 1))
+	{
+		return false;
+	}
+	const FMwActorFollow& Back = Records[0];
+	TestEqual(TEXT("the origin cell is the identity, not the current cell"), Back.OriginCell, TEXT("0,0"));
+	TestEqual(TEXT("the reference number is the identity"), Back.RefNum, 11u);
+	TestEqual(TEXT("the current cell says where the actor stands now"), Back.CurrentCell, TEXT("1,0"));
+	TestEqual(TEXT("the base id is kept"), Back.BaseId, TEXT("test_follower"));
+	TestEqual(TEXT("the destination cell stays empty"), Back.DestinationCell, TEXT(""));
+	TestEqual(TEXT("the position is kept"), Back.CurrentPosMw, Follow.CurrentPosMw);
+	TestEqual(TEXT("the scale is kept"), Back.RefScale, Follow.RefScale);
+	TestEqual(TEXT("the yaw is kept"), Back.CurrentYawMw, Follow.CurrentYawMw);
+	TestFalse(TEXT("the follower is still inactive"), Back.bFollowing);
+
+	// The same fixture with bFollowing true and the empty destination: an active follower needs a destination,
+	// so the reader refuses the row.
+	FMwActorFollow Active = Follow;
+	Active.bFollowing = true;
+	TestFalse(TEXT("an active follower with an empty destination is refused at write time"),
+			  State->SetActorFollow(Active));
+	MwSave::FSnapshot ActiveSnapshot = Snapshot;
+	ActiveSnapshot.World.ActorFollows = { Active };
+	const FString ActiveText = MwSave::ToJson(ActiveSnapshot);
+	MwSave::FSnapshot ActiveParsed;
+	FString ActiveError;
+	TArray<FString> ActiveWarnings;
+	TestFalse(TEXT("an active follower with an empty destination is refused"),
+			  MwSave::FromJson(ActiveText, ActiveParsed, ActiveError, ActiveWarnings));
+	TestTrue(TEXT("the refusal names the missing destination"),
+			 ActiveError.Contains(TEXT("an active follower needs a destination")));
+	return true;
+}
+
+// ------------------------------------------------------------------ the levitation dose in the file
+
+/* The supported dose of TryDrinkLevitationPotion: an owned ALCH with exactly one Levitation effect (id 10) at
+   self range, 45 seconds and a fixed magnitude of 15. The drink consumes exactly one unit and the dose lives in
+   the player stats, so the save writes levitation_seconds and levitation_magnitude and the loaded world ticks
+   the same dose down. The unsupported and the unowned id change nothing. */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMwSaveLevitationPotionTest, "MorrowindUE.Save.LevitationPotion", MW_TEST_FLAGS)
+bool FMwSaveLevitationPotionTest::RunTest(const FString& Parameters)
+{
+	UGameInstance* Instance = NewObject<UGameInstance>(GetTransientPackage());
+	UMwWorldState* State = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	UMwWorldState* Loaded = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	if (!TestNotNull(TEXT("the world state"), State) || !TestNotNull(TEXT("the second world state"), Loaded))
+	{
+		return false;
+	}
+	MwDialogue::FStore Store = MwSaveTest::MakeStore();
+	FMwContent Content;
+	Content.Files = { TEXT("Morrowind.esm") };
+
+	// The synthetic ALCH record of the supported dose: one Levitation effect, self range, 45 seconds, fixed 15.
+	FMwEsmItem Potion;
+	Potion.Id = TEXT("test_levi_potion");
+	Potion.Record = TEXT("ALCH");
+	FMwEsmEffect Dose;
+	Dose.Effect = 10;
+	Dose.Range = 0;
+	Dose.Duration = 45;
+	Dose.MagnitudeMin = 15;
+	Dose.MagnitudeMax = 15;
+	Potion.Effects.Add(Dose);
+	Content.Items.Add(TEXT("test_levi_potion"), Potion);
+
+	// An owned ALCH the dose does not support: two effects, so the drink refuses it and consumes nothing.
+	FMwEsmItem Unsupported;
+	Unsupported.Id = TEXT("test_two_effect_potion");
+	Unsupported.Record = TEXT("ALCH");
+	Unsupported.Effects.Add(Dose);
+	Unsupported.Effects.Add(Dose);
+	Content.Items.Add(TEXT("test_two_effect_potion"), Unsupported);
+
+	State->Give(TEXT("test_levi_potion"), 2);
+	State->Give(TEXT("test_two_effect_potion"), 1);
+	// The synthetic test state: the stats are set directly, so no race or class content is needed to build them.
+	State->SetPlayerStats(FMwActorStats());
+
+	// The drink consumes exactly one of the two units and the dose takes hold at the fixed magnitude.
+	if (!TestTrue(TEXT("the supported dose is drunk"), State->TryDrinkLevitationPotion(Content, TEXT("test_levi_potion"))))
+	{
+		return false;
+	}
+	TestEqual(TEXT("exactly one unit is consumed"), State->Count(TEXT("test_levi_potion")), 1);
+	TestEqual(TEXT("the effective magnitude is the fixed 15"), State->PlayerLevitationMagnitude(), 15.f);
+	TestEqual(TEXT("the dose holds 45 seconds"), State->CachedStats().LevitationSeconds, 45.f);
+
+	// Five seconds pass: 40 remain and the magnitude stays.
+	State->TickPlayerLevitation(5.f);
+	TestEqual(TEXT("five seconds leave 40"), State->CachedStats().LevitationSeconds, 40.f);
+	TestEqual(TEXT("the magnitude stays while the dose holds"), State->PlayerLevitationMagnitude(), 15.f);
+
+	// The save writes the remaining dose: the loaded world holds 40 seconds at magnitude 15.
+	FMwEnvironment Environment;
+	FMwScriptWorld FrameWorld(*State, Content, &Store);
+	const FString Text = MwSave::ToJson(MwSave::Capture(*State, Environment, &Content, &FrameWorld,
+														MwSaveTest::TestPlayer(), TEXT("s")));
+	MwSave::FSnapshot Parsed;
+	FString Error;
+	TArray<FString> Warnings;
+	if (!TestTrue(TEXT("the file reads"), MwSave::FromJson(Text, Parsed, Error, Warnings)))
+	{
+		AddError(Error);
+		return false;
+	}
+	TestEqual(TEXT("no warnings"), Warnings.Num(), 0);
+	FMwScriptWorld LoadedFrame(*Loaded, Content, &Store);
+	FMwEnvironment LoadedEnvironment;
+	if (!TestTrue(TEXT("the file applies"), MwSave::Apply(Parsed, *Loaded, LoadedEnvironment, &Store, &LoadedFrame, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	TestEqual(TEXT("the loaded dose holds the remaining 40 seconds"), Loaded->CachedStats().LevitationSeconds, 40.f);
+	TestEqual(TEXT("the loaded dose keeps the magnitude 15"), Loaded->PlayerLevitationMagnitude(), 15.f);
+
+	// The loaded dose ticks down the same way: 41 more seconds expire it to zero seconds and zero magnitude.
+	Loaded->TickPlayerLevitation(41.f);
+	TestEqual(TEXT("the loaded dose expires to zero seconds"), Loaded->CachedStats().LevitationSeconds, 0.f);
+	TestEqual(TEXT("the expired dose answers no magnitude"), Loaded->PlayerLevitationMagnitude(), 0.f);
+
+	// The refusals change nothing: an id the player does not own, and the owned but unsupported ALCH.
+	TestFalse(TEXT("an unowned id is refused"),
+			  State->TryDrinkLevitationPotion(Content, TEXT("test_not_owned_potion")));
+	TestEqual(TEXT("the unowned refusal leaves the count unchanged"), State->Count(TEXT("test_not_owned_potion")), 0);
+	TestFalse(TEXT("the unsupported dose is refused"),
+			  State->TryDrinkLevitationPotion(Content, TEXT("test_two_effect_potion")));
+	TestEqual(TEXT("the unsupported refusal leaves the count unchanged"), State->Count(TEXT("test_two_effect_potion")), 1);
+	TestEqual(TEXT("the refused drinks leave the dose untouched"), State->CachedStats().LevitationSeconds, 40.f);
+	return true;
+}
+
+// ------------------------------------------------------------------ the angle of a script reference survives the file
+
+/* The rotations a script assigned to references that are not actors (MwSave::FScriptRefState): the frame world
+   keeps them in StoredRefRotations while the cell is loaded, Capture writes them, Apply restores them, and the
+   next BeginFrame of a rebuilt reference - a new component under a new StableId, the same physical key, refnum
+   and base id - turns the component and the frame reference again. A second reference of the same base with
+   another refnum is not in the file and stays where the cell record put it. */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMwSaveScriptRefRotationTest, "MorrowindUE.Save.ScriptRefRotation", MW_TEST_FLAGS)
+bool FMwSaveScriptRefRotationTest::RunTest(const FString& Parameters)
+{
+	UGameInstance* Instance = NewObject<UGameInstance>(GetTransientPackage());
+	UMwWorldState* State = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	if (!TestNotNull(TEXT("the world state"), State))
+	{
+		return false;
+	}
+
+	MwDialogue::FStore Store = MwSaveTest::MakeStore();
+	FMwContent Content = MwSaveTest::TestContent();
+	FMwEnvironment Environment;
+	FMwScriptWorld FrameWorld(*State, Content, &Store);
+
+	// A transient movable box the reference stands on: the angle of the script is written to it.
+	UBoxComponent* Gate = NewObject<UBoxComponent>(Instance, TEXT("Gate"));
+	Gate->SetMobility(EComponentMobility::Movable);
+
+	FMwScriptRefDesc Desc;
+	Desc.CellKey = TEXT("test_rotation");
+	Desc.BaseId = TEXT("gate");
+	Desc.RefNum = 11;
+	Desc.StableId = 41;
+	Desc.Live = Gate;
+
+	FMwFrameClock Clock;
+	Clock.ActiveCells.Add(TEXT("test_rotation"));
+	FrameWorld.BeginFrame(Clock, {Desc});
+
+	TArray<MwScriptFrame::FFrameRef*> Refs;
+	static_cast<MwScriptFrame::IFrameWorld&>(FrameWorld).ActiveRefs(Refs);
+	if (!TestEqual(TEXT("the reference of the active cell is listed"), Refs.Num(), 1))
+	{
+		return false;
+	}
+	static_cast<MwScriptFrame::IFrameWorld&>(FrameWorld).ApplySetAngle(*Refs[0], 0, 20.0);
+	TestTrue(TEXT("the component turns with the angle of the script"),
+			 Gate->GetComponentQuat().Equals(MwCoords::ToUeRotation(FVector(20.0, 0.0, 0.0)), 1e-4));
+
+	// The cell unloads: the frame reference goes, the kept angle stays.
+	FrameWorld.BeginFrame(Clock, {});
+
+	const MwSave::FSnapshot Snapshot = MwSave::Capture(*State, Environment, &Content, &FrameWorld,
+														MwSaveTest::TestPlayer(), TEXT("rotation"));
+	if (!TestEqual(TEXT("the turned reference is written"), Snapshot.Scripts.Refs.Num(), 1))
+	{
+		return false;
+	}
+	TestEqual(TEXT("the record names the cell"), Snapshot.Scripts.Refs[0].Cell, TEXT("test_rotation"));
+	TestEqual(TEXT("the record names the reference number"), Snapshot.Scripts.Refs[0].RefNum, 11u);
+	TestEqual(TEXT("the record names the base"), Snapshot.Scripts.Refs[0].Id, TEXT("gate"));
+	TestTrue(TEXT("the record holds the angle"), Snapshot.Scripts.Refs[0].Rot.Equals(FVector(20.0, 0.0, 0.0), 1e-4));
+
+	// Apply to a fresh world, then rebuild the reference with a fresh component and a fresh StableId.
+	UMwWorldState* Loaded = NewObject<UMwWorldState>(Instance);
+	FMwEnvironment LoadedEnvironment;
+	FMwScriptWorld LoadedFrame(*Loaded, Content, &Store);
+	FString Error;
+	if (!TestTrue(TEXT("the file applies"), MwSave::Apply(Snapshot, *Loaded, LoadedEnvironment, &Store, &LoadedFrame, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+
+	UBoxComponent* FreshGate = NewObject<UBoxComponent>(Instance, TEXT("FreshGate"));
+	FreshGate->SetMobility(EComponentMobility::Movable);
+	UBoxComponent* OtherGate = NewObject<UBoxComponent>(Instance, TEXT("OtherGate"));
+	OtherGate->SetMobility(EComponentMobility::Movable);
+
+	FMwScriptRefDesc FreshDesc = Desc;
+	FreshDesc.StableId = 42;
+	FreshDesc.Live = FreshGate;
+	FMwScriptRefDesc OtherDesc = Desc;
+	OtherDesc.RefNum = 12;
+	OtherDesc.StableId = 43;
+	OtherDesc.Live = OtherGate;
+
+	FMwFrameClock FreshClock;
+	FreshClock.ActiveCells.Add(TEXT("test_rotation"));
+	LoadedFrame.BeginFrame(FreshClock, {FreshDesc, OtherDesc});
+
+	TArray<MwScriptFrame::FFrameRef*> FreshRefs;
+	static_cast<MwScriptFrame::IFrameWorld&>(LoadedFrame).ActiveRefs(FreshRefs);
+	if (!TestEqual(TEXT("both references run in the loaded world"), FreshRefs.Num(), 2))
+	{
+		return false;
+	}
+	const MwScriptFrame::FFrameRef* Turned = FreshRefs[0]->CombatRefNum == 11 ? FreshRefs[0] : FreshRefs[1];
+	const MwScriptFrame::FFrameRef* Unturned = FreshRefs[0] == Turned ? FreshRefs[1] : FreshRefs[0];
+	TestTrue(TEXT("the rebuilt reference keeps the angle of the script"),
+			 Turned->Rot.Equals(FVector(20.0, 0.0, 0.0), 1e-4));
+	TestTrue(TEXT("the rebuilt component turns with it"),
+			 FreshGate->GetComponentQuat().Equals(MwCoords::ToUeRotation(FVector(20.0, 0.0, 0.0)), 1e-4));
+	TestTrue(TEXT("the other reference of the same base stays at zero"),
+			 Unturned->Rot.Equals(FVector::ZeroVector, 1e-4));
 	return true;
 }

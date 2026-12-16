@@ -43,6 +43,12 @@ namespace
 	constexpr float ChoiceButtonGap = 6.0f;
 	constexpr float ChoiceRowGap = 4.0f;
 
+	/* The generic bribe: three buttons (10, 100, 1000) in the right column between the disposition bar and the
+	   topic list, shown only while the view offers a bribe. Three of them fit the 166 px column with a small gap. */
+	constexpr float BribeButtonGap = 4.0f;
+	constexpr float BribeButtonMinW = 50.0f;
+	constexpr int32 BribeAmounts[] = { 10, 100, 1000 };
+
 	// The inset and the scrollbar column of SMwList (the file-local constants of UI/MwUiWidgets.cpp).
 	constexpr float ListInset = 3.0f;
 	constexpr float ListScrollArrow = 20.0f;
@@ -588,6 +594,8 @@ void FMwUiDialogueWindow::Build()
 	const FMwContent* Content = Game ? Game->Content.Get() : nullptr;
 	// The caption of ByeButton and of the goodbye link: the string of the GMST record sGoodbye.
 	GoodbyeCaption = Content ? Content->GmstText(TEXT("sGoodbye"), TEXT("Goodbye")) : FString(TEXT("Goodbye"));
+	// The heading over the bribe buttons: the string of the GMST record sBribe, English "Bribe" as the fallback.
+	BribeCaption = Content ? Content->GmstText(TEXT("sBribe"), TEXT("Bribe")) : FString(TEXT("Bribe"));
 	const FMwFallback* Settings = Game ? &Game->EnvironmentSettings : nullptr;
 	Colours = MwDialogueColours(*Theme, Settings);
 
@@ -661,8 +669,16 @@ void FMwUiDialogueWindow::Build()
 
 	TSharedPtr<SMwTopicList> TopicList;
 	TSharedPtr<SMwButton> Bye;
+	/* The bribe row sits between the bar and the list and is collapsed until the view offers a bribe; Refresh
+	   fills it with the three buttons. The gap under the row lives inside it, so a collapsed row leaves the
+	   layout as it was. */
+	TSharedPtr<SVerticalBox> BribeRowWidget;
 	const TSharedRef<SVerticalBox> Right = SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight()[ BarBox ]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SAssignNew(BribeRowWidget, SVerticalBox)
+		]
 		+ SVerticalBox::Slot().FillHeight(1.0f).Padding(0.0f, BarToListGap, 0.0f, 0.0f)
 		[
 			SAssignNew(TopicList, SMwTopicList)
@@ -684,6 +700,11 @@ void FMwUiDialogueWindow::Build()
 		];
 	Topics = TopicList;
 	GoodbyeButton = Bye;
+	BribeRow = BribeRowWidget;
+	if (BribeRow.IsValid())
+	{
+		BribeRow->SetVisibility(EVisibility::Collapsed);
+	}
 	if (TopicList.IsValid())
 	{
 		TopicList->SetOnRowClicked([this](int32 Row) { AskTopicRow(Row); });
@@ -760,6 +781,7 @@ void FMwUiDialogueWindow::Close()
 	GoodbyeButton.Reset();
 	ChoiceRows.Reset();
 	ChoiceButtons.Reset();
+	BribeRow.Reset();
 	bOpened = false;
 }
 
@@ -809,6 +831,30 @@ int32 FMwUiDialogueWindow::TopicCount() const
 bool FMwUiDialogueWindow::TopicButtonCenter(int32 Index, FVector2D& OutCenter) const
 {
 	return Topics.IsValid() && Topics->RowCenter(Index, OutCenter);
+}
+
+/* The click of one of the bribe buttons, and the call mw.bribe of World/MwDevCommands.cpp makes: the guards of
+   the window (no bribe offered, a Choice waits, goodbye locked, the talk ended), then IMwDialogueController::Bribe,
+   which owns the mechanics and the state writes. The view is read again through AfterAction, as every action is. */
+bool FMwUiDialogueWindow::Bribe(int32 Gold)
+{
+	if (!Controller.IsValid())
+	{
+		return false;
+	}
+	const FMwDialogueView& V = Controller->View();
+	if (V.AvailableBribeGold < 0 || !V.Choices.IsEmpty() || V.bGoodbyeOnly || V.bEnded)
+	{
+		UE_LOG(LogMw, Display,
+			TEXT("mw dialogue: the bribe of %d was refused by the window (gold %d, %d choices wait, goodbye %d, ended %d)"),
+			Gold, V.AvailableBribeGold, V.Choices.Num(), V.bGoodbyeOnly ? 1 : 0, V.bEnded ? 1 : 0);
+		return false;
+	}
+	const bool bAttempted = Controller->Bribe(Gold);
+	UE_LOG(LogMw, Display, TEXT("mw dialogue: the bribe of %d gold was %s"), Gold,
+		bAttempted ? TEXT("attempted") : TEXT("refused by the controller"));
+	AfterAction();
+	return bAttempted;
 }
 
 FString FMwUiDialogueWindow::TopicAt(int32 Index) const
@@ -869,6 +915,50 @@ void FMwUiDialogueWindow::Refresh()
 	if (GoodbyeButton.IsValid())
 	{
 		GoodbyeButton->SetEnabled(!bChoiceWaits);
+	}
+	if (BribeRow.IsValid())
+	{
+		/* The generic bribe: the three buttons 10, 100 and 1000 while the view offers a bribe
+		   (AvailableBribeGold >= 0, the player's gold), one of them greyed out when the player cannot pay it.
+		   The row is rebuilt the way the Choice buttons are; the click goes through Bribe, the same call
+		   mw.bribe makes. */
+		const bool bBribeOffered = V.AvailableBribeGold >= 0;
+		BribeRow->SetVisibility(bBribeOffered ? EVisibility::Visible : EVisibility::Collapsed);
+		BribeRow->ClearChildren();
+		if (bBribeOffered)
+		{
+			// The heading over the buttons: the same header text the Training and Travel windows write their
+			// titles with (GMST sBribe, English "Bribe" as the fallback), so the amounts are not naked numbers.
+			if (Theme.IsValid())
+			{
+				BribeRow->AddSlot().AutoHeight().HAlign(HAlign_Center)
+				[
+					Theme->MakeText(FText::FromString(BribeCaption), Theme->Header())
+				];
+			}
+			TSharedPtr<SHorizontalBox> Row = SNew(SHorizontalBox);
+			for (const int32 Amount : BribeAmounts)
+			{
+				TSharedPtr<SMwButton> Button;
+				Row->AddSlot().AutoWidth().Padding(0.0f, 0.0f, BribeButtonGap, 0.0f)
+				[
+					SAssignNew(Button, SMwButton)
+					.Theme(Theme)
+					.Text(FText::FromString(FString::Printf(TEXT("%d"), Amount)))
+					.Height(24.0f)
+					.MinWidth(BribeButtonMinW)
+					.OnClicked(FSimpleDelegate::CreateLambda([this, Amount]() { Bribe(Amount); }))
+				];
+				if (Button.IsValid())
+				{
+					// A bribe the player cannot pay for is greyed out; the click is refused while a Choice waits,
+					// after goodbye or once the talk ended (Bribe above).
+					Button->SetEnabled(!bChoiceWaits && !V.bGoodbyeOnly && !V.bEnded && V.AvailableBribeGold >= Amount);
+				}
+			}
+			// The air above the buttons lives inside the row, so a collapsed row leaves the layout as it was.
+			BribeRow->AddSlot().AutoHeight().Padding(FMargin(0.0f, ChoiceRowGap, 0.0f, 0.0f))[ Row.ToSharedRef() ];
+		}
 	}
 	if (ChoiceRows.IsValid())
 	{
@@ -936,6 +1026,7 @@ void FMwUiDialogueWindow::Refresh()
 	LastTopicsCount = V.Topics.Num();
 	LastChoicesCount = V.Choices.Num();
 	LastDisposition = V.Disposition;
+	LastBribeGold = V.AvailableBribeGold;
 	bLastGoodbyeOnly = V.bGoodbyeOnly;
 }
 
@@ -952,6 +1043,26 @@ void FMwUiDialogueWindow::AskTopic(const FString& Topic)
 	}
 	Controller->AskTopic(Topic);
 	AfterAction();
+}
+
+bool FMwUiDialogueWindow::SelectTravelService()
+{
+	if (!Controller.IsValid())
+	{
+		return false;
+	}
+	const FMwDialogueView& V = Controller->View();
+	for (int32 Row = 0; Row < V.Services.Num(); ++Row)
+	{
+		if (V.ServiceKinds.IsValidIndex(Row) && V.ServiceKinds[Row] == 5)
+		{
+			// The same handler a topic row click takes: the choice and goodbye guards and
+			// CheckServiceRefused run inside it, and Kind 5 opens the travel window.
+			AskTopicRow(Row);
+			return true;
+		}
+	}
+	return false;
 }
 
 void FMwUiDialogueWindow::AskTopicRow(int32 Row)
@@ -1069,7 +1180,7 @@ bool FMwUiDialogueWindow::Tick(float)
 	const FMwDialogueView& V = Controller->View();
 	if (V.History.Num() != LastHistoryCount || V.Topics.Num() != LastTopicsCount
 		|| V.Choices.Num() != LastChoicesCount || V.Disposition != LastDisposition
-		|| V.bGoodbyeOnly != bLastGoodbyeOnly)
+		|| V.AvailableBribeGold != LastBribeGold || V.bGoodbyeOnly != bLastGoodbyeOnly)
 	{
 		Refresh();
 	}

@@ -538,12 +538,97 @@ void UMwWorldState::RebuildPlayerStats(const FMwContent* Content)
 		}
 	}
 	bPlayerStatsBuilt = true;
+	// A genuine legacy save without serialized stats keeps the level of the character.
+	if (PlayerCharacter.Level > 0)
+	{
+		CachedPlayerStats.Level = PlayerCharacter.Level;
+	}
 }
 
 void UMwWorldState::SetPlayerStats(const FMwActorStats& Stats)
 {
 	CachedPlayerStats = Stats;
 	bPlayerStatsBuilt = true;
+	// Recover mismatched saves: the character level follows the serialized stats.
+	PlayerCharacter.Level = Stats.Level;
+}
+
+void UMwWorldState::LevelUpPlayer(const FMwContent& Content)
+{
+	FMwActorStats& Stats = MutablePlayerStats(&Content);
+	MwStats::LevelUp(Content, Stats, PlayerProgress());
+	PlayerCharacter.Level = Stats.Level;
+}
+
+// The effect id of Levitation (MGEF 10 of Morrowind.esm), the one effect the supported dose carries.
+static constexpr int32 MwLevitationEffectId = 10;
+
+bool UMwWorldState::TryDrinkLevitationPotion(const FMwContent& Content, const FString& Id)
+{
+	if (Id.IsEmpty())
+	{
+		return false;
+	}
+	// The canonical key of the content tables is the lower-cased id, the same rule Remove and Has follow.
+	const FMwEsmItem* Item = Content.Items.Find(Id.ToLower());
+	if (Item == nullptr || !Item->Record.Equals(TEXT("ALCH"), ESearchCase::IgnoreCase))
+	{
+		return false;
+	}
+	// The supported dose: exactly one effect, Levitation at self range (Range 0), with a positive duration
+	// and a positive, ordered magnitude range. Anything else is unsupported and changes nothing.
+	if (Item->Effects.Num() != 1)
+	{
+		return false;
+	}
+	const FMwEsmEffect& Effect = Item->Effects[0];
+	if (Effect.Effect != MwLevitationEffectId || Effect.Range != 0 || Effect.Duration <= 0
+		|| Effect.MagnitudeMin <= 0 || Effect.MagnitudeMax <= 0 || Effect.MagnitudeMax < Effect.MagnitudeMin)
+	{
+		return false;
+	}
+	// Consume exactly one, and only now does the dose take hold. Remove already checks ownership and does not
+	// mutate on failure. The state holds a single supported dose, so a repeated drink refreshes and replaces
+	// the current one.
+	if (!Remove(Id))
+	{
+		return false;
+	}
+	const float Magnitude = Effect.MagnitudeMin == Effect.MagnitudeMax
+		? static_cast<float>(Effect.MagnitudeMin)
+		: static_cast<float>(FMath::RandRange(Effect.MagnitudeMin, Effect.MagnitudeMax));
+	FMwActorStats& Stats = MutablePlayerStats(&Content);
+	Stats.LevitationSeconds = static_cast<float>(Effect.Duration);
+	Stats.LevitationMagnitude = Magnitude;
+	LogChange(FString::Printf(TEXT("drink %s"), *Id));
+	return true;
+}
+
+float UMwWorldState::PlayerLevitationMagnitude() const
+{
+	// The cache only: an unbuilt stats cache answers no dose, and this reader never materializes stats.
+	return bPlayerStatsBuilt ? CachedPlayerStats.LevitationMagnitude : 0.f;
+}
+
+void UMwWorldState::TickPlayerLevitation(float DeltaSeconds)
+{
+	// Only an active dose moves; a non-finite or nonpositive delta never grows the remaining seconds.
+	if (!bPlayerStatsBuilt || CachedPlayerStats.LevitationSeconds <= 0.f
+		|| !FMath::IsFinite(DeltaSeconds) || DeltaSeconds <= 0.f)
+	{
+		return;
+	}
+	const float Remaining = CachedPlayerStats.LevitationSeconds - DeltaSeconds;
+	if (Remaining <= 0.f)
+	{
+		// Expired: the seconds clamp to zero and the magnitude goes with them.
+		CachedPlayerStats.LevitationSeconds = 0.f;
+		CachedPlayerStats.LevitationMagnitude = 0.f;
+	}
+	else
+	{
+		CachedPlayerStats.LevitationSeconds = Remaining;
+	}
 }
 
 const FMwActorStats& UMwWorldState::PlayerStats(const FMwContent* Content)
@@ -790,7 +875,7 @@ bool UMwWorldState::ConsumeActorCombatHit(const FString& CellKey, uint32 RefNum,
 bool UMwWorldState::SetActorFollow(const FMwActorFollow& Follow)
 {
 	if (Follow.OriginCell.IsEmpty() || Follow.BaseId.IsEmpty() || Follow.CurrentCell.IsEmpty()
-		|| Follow.DestinationCell.IsEmpty() || Follow.RefNum == 0)
+		|| (Follow.bFollowing && Follow.DestinationCell.IsEmpty()) || Follow.RefNum == 0)
 	{
 		return false;
 	}
@@ -978,6 +1063,20 @@ bool UMwWorldState::AddTopicEntry(const MwDialogue::FStore& Dialogues, const FSt
 void UMwWorldState::SetGameClock(const FMwGameTime& Time)
 {
 	Clock = Time;
+	// TES scripts read the seeded gamehour, day, and month globals for time-sensitive conditions.
+	static const FString GameHourId(TEXT("gamehour"));
+	static const FString DayId(TEXT("day"));
+	static const FString MonthId(TEXT("month"));
+	auto MirrorClockGlobal = [this](const FString& Id, double Value)
+	{
+		if (double* Seeded = GlobalVariables.Find(Id))
+		{
+			*Seeded = Value;
+		}
+	};
+	MirrorClockGlobal(GameHourId, Clock.Hour);
+	MirrorClockGlobal(DayId, Clock.Day);
+	MirrorClockGlobal(MonthId, Clock.Month);
 }
 
 // ------------------------------------------------------------------ the inventory of an NPC

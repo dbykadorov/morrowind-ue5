@@ -155,6 +155,28 @@ public:
 	const FMwActorStats& PlayerStats(const FMwContent* Content);
 	FMwActorStats& MutablePlayerStats(const FMwContent* Content);
 	FMwLevelProgress& PlayerProgress();
+	/* Levels the player up (MwStats::LevelUp) and keeps PlayerCharacter.Level in step with the stats. */
+	void LevelUpPlayer(const FMwContent& Content);
+
+	/* ------------------------------------------------------------------ the levitation potion dose
+
+	   The one supported magic dose: a drink of an ALCH potion whose entire effect list is a single
+	   self-target Levitation (effect id 10, Range 0) with a positive duration and a positive magnitude
+	   range. The state holds a single dose: a repeated drink refreshes and replaces the current one. */
+	/* Drink the potion `Id`: false - with nothing changed in the stats or the inventory - when the id is
+	   empty, the content has no record for it, the record is not an ALCH, its effects are not exactly one
+	   self-target Levitation with a positive duration and a positive magnitude range, or the player owns
+	   none of it. On success exactly one is taken out of the inventory (Remove) and the dose takes hold:
+	   the duration in seconds and the magnitude, rolled inclusively between the record's minimum and
+	   maximum (the exact magnitude when they are equal). */
+	bool TryDrinkLevitationPotion(const FMwContent& Content, const FString& Id);
+	// The magnitude of the active dose, 0 when there is none. Reads the cache only: it never builds the
+	// player stats.
+	float PlayerLevitationMagnitude() const;
+	/* Count the dose down by `DeltaSeconds` (the game-thread tick). Only an active dose moves: the
+	   remaining seconds never grow, and when the last second runs out both the seconds and the magnitude
+	   go back to zero. */
+	void TickPlayerLevitation(float DeltaSeconds);
 	/* The statistics of one actor (a person or a creature): the changed value of the state first (the key is the
 	   id in the lower case), then MwStats::ForNpc and MwStats::ForCreature. False when neither builds. */
 	bool ActorStats(const FMwContent& Content, const FString& ActorId, FMwActorStats& Out);

@@ -34,7 +34,7 @@ namespace MwSave
 	// MorrowindUE.Save.FieldGuard.
 	// sizeof(UMwWorldState) minus the size of its base UGameInstanceSubsystem: the bytes of the fields the state
 	// owns itself. Measured by the test MorrowindUE.Save.FieldGuard.
-	constexpr size_t WorldStateFieldSize = 2296;
+	constexpr size_t WorldStateFieldSize = 2304;
 
 	// ------------------------------------------------------------------ the pieces of the snapshot
 
@@ -262,10 +262,9 @@ namespace MwSave
 		TArray<FDoublePair> Locals;
 	};
 
-	/* A reference whose position or angle a script changed. The writer only fills it for the references the
-	   world really remembers when its cell is loaded again; today it remembers none of them (the table "the
-	   world does not remember" in RESULT.md), so the array is written empty and the key stays in the file for
-	   the version that stores the place of a moved reference. */
+	/* A reference whose rotation a script assigned. The frame world captures the rotations of the references
+	   that are not actors when the save is written; Pos is the place of the reference at the moment of the
+	   save, kept in the file alongside the rotation. */
 	struct FScriptRefState
 	{
 		FString Cell;

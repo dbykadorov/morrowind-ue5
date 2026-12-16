@@ -869,16 +869,18 @@ FString FMwContent::RegionOf(FIntPoint Grid) const
 
 const FMwEsmRef* MwContentRefOf(const FMwContent& Content, const FString& CellKey, uint32 RefNum)
 {
-	const FMwContentCell* Cell = nullptr;
-	if (const int32 Comma = CellKey.Find(TEXT(",")); Comma != INDEX_NONE)
+	// Named interiors can contain commas. Only fall back to a grid when the key is numeric.
+	const FMwContentCell* Cell = Content.Interiors.Find(CellKey.ToLower());
+	if (Cell == nullptr)
 	{
-		// "x,y": an island cell.
-		const FIntPoint Grid(FCString::Atoi(*CellKey.Left(Comma)), FCString::Atoi(*CellKey.Mid(Comma + 1)));
-		Cell = Content.Exteriors.Find(Grid);
-	}
-	else
-	{
-		Cell = Content.Interiors.Find(CellKey.ToLower());
+		FString X;
+		FString Y;
+		FIntPoint Grid;
+		if (CellKey.Split(TEXT(","), &X, &Y)
+			&& LexTryParseString(Grid.X, *X) && LexTryParseString(Grid.Y, *Y))
+		{
+			Cell = Content.Exteriors.Find(Grid);
+		}
 	}
 	if (Cell == nullptr)
 	{

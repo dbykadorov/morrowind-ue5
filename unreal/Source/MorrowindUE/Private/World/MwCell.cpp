@@ -566,20 +566,27 @@ int32 MwApplyShadowPolicy(UWorld* World, const FVector& From, int32 Max)
 	return Shadowed.CountSetBits();
 }
 
-UMwDoorComponent* AMwCell::AddDoor(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const FMwPlacedDoor& Placed)
+UMwDoorComponent* AMwCell::AddDoor(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const FMwPlacedDoor& Placed,
+	const FString& InCellKey)
 {
 	UMwDoorComponent* Door = AddDoorComponent(Mesh, Materials, Placed.Transform, EComponentMobility::Static);
 	Door->Door = Placed.Door;
 	Door->BaseId = Placed.BaseId.ToLower();
+	Door->CellKey = InCellKey;
+	Door->RefNum = Placed.RefNum;
 	RegisterDoorReference(Door);
 	return Door;
 }
 
-UMwDoorComponent* AMwCell::AddSwingDoor(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const FMwPlacedSwingDoor& Placed)
+UMwDoorComponent* AMwCell::AddSwingDoor(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const FMwPlacedSwingDoor& Placed,
+	const FString& InCellKey)
 {
 	UMwDoorComponent* Door = AddDoorComponent(Mesh, Materials, Placed.Transform, EComponentMobility::Movable);
 	Door->bSwing = true;
 	Door->BaseId = Placed.BaseId.ToLower();
+	// The reference identity a look ray and mw.face name a door by: the cell it stands in and its refnum.
+	Door->CellKey = InCellKey;
+	Door->RefNum = MwRefNumOf(Placed.Id);
 	Door->ClosedRotation = Placed.Transform.GetRotation();
 	RegisterDoorReference(Door);
 	return Door;
@@ -984,7 +991,6 @@ UBoxComponent* AMwCell::AddActorCollider(const FMwActorBox& Box, const FTransfor
 	Collider->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 	Collider->SetCollisionObjectType(ECC_WorldDynamic);
 	Collider->SetCollisionResponseToAllChannels(ECR_Ignore);
-	Collider->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
 	// Runtime step 22: the look ray of the pawn is an ECC_Visibility trace, so the box of an actor answers it too -
 	// that is how the HUD knows who the player is looking at (Game/MwDoorLook.cpp).
 	Collider->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
@@ -994,6 +1000,21 @@ UBoxComponent* AMwCell::AddActorCollider(const FMwActorBox& Box, const FTransfor
 	Collider->BaseId = Ref.BaseId;
 	Collider->ListId = Ref.ListId;
 	Collider->bCreature = Ref.bCreature;
+	// A corpse (per-ref combat stats at zero health) stops blocking the pawn: dead actors are walked over.
+	Collider->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
+	if (UMwGameInstance* Instance = Cast<UMwGameInstance>(GetGameInstance());
+		Instance && Instance->Content.IsValid())
+	{
+		if (UMwWorldState* State = UMwWorldState::Get(GetWorld()))
+		{
+			FMwActorStats Stats;
+			if (State->ActorCombatStats(*Instance->Content, Collider->CellKey, Collider->RefNum,
+				Collider->BaseId, Stats) && Stats.Health.Current <= 0.f)
+			{
+				Collider->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore);
+			}
+		}
+	}
 	// The skinned component the box stands for, set once: the low-level step translates box and visual together.
 	Collider->Visual = Visual;
 	Collider->SetGenerateOverlapEvents(false);

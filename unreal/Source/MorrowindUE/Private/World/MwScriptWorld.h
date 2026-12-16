@@ -4,12 +4,14 @@
 
 #include "CoreMinimal.h"
 #include "Data/MwDialogue.h"
+#include "Data/MwSaveFormat.h"
 #include "Game/MwGameInstance.h"
 #include "World/MwScriptFrame.h"
 #include "World/MwScriptRunner.h"
 
 class UMwWorldState;
 struct FMwContent;
+struct FMwActorFollow;
 class UPrimitiveComponent;
 class UInstancedStaticMeshComponent;
 class UMwSoundSubsystem;
@@ -157,6 +159,8 @@ public:
 	// Runtime step 45: the real player input lock through the game instance; false without one (tests).
 	bool SetPlayerControlsLocked(bool bLocked) override;
 	bool BeginPlayerFollow(const FString& Ref, const FString& Destination, const FVector& PositionMw) override;
+	bool FollowPackageDone(const FString& Ref, bool& bDone) override;
+	bool ClearFollowPackage(const FString& Ref) override;
 	/* PositionCell: the player into a cell, as a travel the ticker of the next frame carries out; an
 	   already-loaded actor (person or creature) placed in place when the target is its own cell. */
 	bool PositionReferenceInCell(const FString& Ref, const FString& Cell, const FVector& PositionMw, double YawMw) override;
@@ -266,6 +270,8 @@ public:
 	   name). A script whose description exists but that StopScript stopped is not in the list: OpenMW keeps the
 	   description and its locals, and StartScript starts those same locals up again, so only what runs is state. */
 	void RunningGlobalScriptsSnapshot(TArray<FMwGlobalScriptSave>& Out) const;
+	void CaptureRefRotations(TArray<MwSave::FScriptRefState>& Out) const;
+	void RestoreRefRotations(const TArray<MwSave::FScriptRefState>& In);
 	/* Put one script of the file back: start it if the startup did not, and write its locals. A script AddStartup
 	   already started (Main and the SSCR records) is not started a second time and its locals are not reset.
 	   False when the load order has no SCPT record of that name: the script cannot run, and the caller says so. */
@@ -333,6 +339,11 @@ public:
 	void MarkNpcSeeded(const FString& Ref) const { SeededNpcs.Add(Ref.ToLower()); }
 
 private:
+	/* The follow record of one placed reference: the loaded actor the reference resolves to (the same
+	   -MWCombatPilot guard and LookTargetOfBase lookup as BeginPlayerFollow), matched against the records
+	   UMwWorldState holds by base id, reference number and current cell. Inactive records that are not a
+	   package travel (not following and no destination cell) are skipped. Null when there is none. */
+	FMwActorFollow* FindFollowPackage(const FString& Ref);
 	// `player` and nothing else: the reference of the player in a script.
 	static bool IsPlayer(const FString& Ref);
 	// A reference the world can hold a store for: the player or an NPC_ record of the load order.
@@ -471,6 +482,7 @@ private:
 		int32 InstanceIndex = INDEX_NONE;
 	};
 	TMap<uint32, FRefExtra> RefExtra;
+	TMap<FString, TMap<uint32, MwSave::FScriptRefState>> StoredRefRotations;
 	// The flat array and the id index, made again when a reference came or went.
 	void RebuildRefSlots() const;
 	// GlobalScripts::mScripts: the lower-cased name -> the description.

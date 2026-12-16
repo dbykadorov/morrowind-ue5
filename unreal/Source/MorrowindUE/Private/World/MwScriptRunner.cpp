@@ -432,6 +432,25 @@ namespace MwScriptRunner
 				return;
 			}
 		}
+		/* The lifecycle dispatch: StartScript and StopScript go to the frame world of the run, or to the frame
+		   world of the global scripts when the run has none of its own (a dialogue result script). Handled here
+		   once, with the same reference and arguments the frame instruction used; with no world at all the two
+		   names stay unsupported, as before. */
+		MwScriptFrame::IFrameWorld* Lifecycle = FrameWorld != nullptr ? FrameWorld : GlobalScriptWorld;
+		if (Lifecycle != nullptr)
+		{
+			if (Name == TEXT("startscript"))
+			{
+				// GlobalScripts::addScript of the reference the instruction ran on.
+				Lifecycle->StartScript(Args.IsEmpty() ? FString() : Args[0].AsText(), Ref);
+				return;
+			}
+			if (Name == TEXT("stopscript"))
+			{
+				Lifecycle->StopScript(Args.IsEmpty() ? FString() : Args[0].AsText());
+				return;
+			}
+		}
 		if (FrameWorld != nullptr && FrameInstruction(Node, Args, Ref))
 		{
 			// The instructions of decision 5 of the step 25 design, installed only on a frame world.

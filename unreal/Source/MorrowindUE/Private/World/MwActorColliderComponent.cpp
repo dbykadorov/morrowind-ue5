@@ -3,6 +3,12 @@
 #include "World/MwActorColliderComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/World.h"
+#include "MwLog.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+
+/* Movement probes use ECC_Pawn to share the player's physical blockers. Door interaction boxes
+   respond only to ECC_Visibility. */
 
 /* The constants of TryStepOnGround, all in centimetres: the ground probe runs from 30 cm above the bottom of the box
    to 45 cm below it, the surface must be walkable (normal Z >= 0.65) and within 25 cm of the bottom, and the wall
@@ -15,19 +21,26 @@ namespace
 	constexpr float MinWalkableNormalZ = 0.65f;
 	constexpr float MaxGroundDeltaCm = 25.0f;
 	constexpr float WallShrinkCm = 4.0f;
-	// The swim-exit constants of TryStepOnGround: the box bottom must be this far below the water surface for the
-	// exit to apply, the ground at the destination must be at or above this far below the surface, and the ascent
-	// is then allowed up to this many centimetres instead of MaxGroundDeltaCm.
+	// The dry-route slope retry of TryStepOnGround: when the first sweep is blocked by a ground-like surface
+	// at the feet, the sweep box is retried once with this much lower clearance (centre lifted and half-height
+	// reduced by the same amount, same top and XY), and the blocking hit must be within this many centimetres
+	// of the higher support level.
+	constexpr float SlopeStepRetryLiftCm = 6.0f;
+	constexpr float SlopeStepFeetToleranceCm = 12.0f;
+	// Maximum lift for a capsule step over a shallow contact with its walkable support.
+	constexpr float CapsuleRiseCm = 16.0f;
+	// The swim exit allows a higher step onto walkable shallows from below the surface.
 	constexpr double SwimExitBelowWaterCm = 20.0;
-	constexpr double SwimExitGroundBelowWaterCm = 10.0;
 	constexpr double SwimExitMaxRiseCm = 120.0;
 	// The constants of TryStepForFollower: the bottom of the box must be within this range around the water surface
 	// for the surface motion, the feet are aimed this far below the surface, and the vertical part of one step is
 	// capped at this many centimetres.
-	constexpr double SwimBodyBelowWaterCm = 155.0;
+	constexpr double SwimBodyBelowWaterCm = 320.0;
 	constexpr double SwimBodyAboveWaterCm = 45.0;
 	constexpr double SwimFootBelowWaterCm = 65.0;
 	constexpr double SwimMaxStepZCm = 16.0;
+	// The deepest the surface motion aims the feet below the water plane (depth band 65..320 cm).
+	constexpr double SwimMaxDepthBelowWaterCm = 320.0;
 }
 
 FString UMwActorColliderComponent::Describe() const
@@ -35,7 +48,8 @@ FString UMwActorColliderComponent::Describe() const
 	return FString::Printf(TEXT("%s %s of %s (%s)"), bCreature ? TEXT("creature") : TEXT("npc"), *Id, *CellKey, *BaseId);
 }
 
-bool UMwActorColliderComponent::TryStepOnGround(const FVector& HorizontalDelta, TOptional<double> WaterSurfaceZ)
+bool UMwActorColliderComponent::TryStepOnGround(const FVector& HorizontalDelta, TOptional<double> WaterSurfaceZ,
+	bool bAllowDryFollowerDrop)
 {
 	// No world, no visual, or a box that is not movable: nothing to step with.
 	UWorld* World = GetWorld();
@@ -55,9 +69,43 @@ bool UMwActorColliderComponent::TryStepOnGround(const FVector& HorizontalDelta, 
 	const FVector Bottom = Start - FVector(0.0, 0.0, Half.Z);
 	const FVector Destination = Bottom + FVector(HorizontalDelta.X, HorizontalDelta.Y, 0.0);
 
+	// Diagnostics only: -MWFollowTrace together with -MWFollowTraceRef=<numeric RefNum> enables a throttled
+	// trace of this component's blocked step attempts. The command line is parsed once, nothing is formatted
+	// unless both flags match this component, and at most one line is logged per second; the gameplay
+	// conditions below are untouched.
+	static const bool bFollowTraceFlag = FParse::Param(FCommandLine::Get(), TEXT("MWFollowTrace"));
+	static const int32 FollowTraceRef = []
+	{
+		int32 Ref = -1;
+		return FParse::Value(FCommandLine::Get(), TEXT("-MWFollowTraceRef="), Ref) ? Ref : -1;
+	}();
+	const bool bFollowTrace = bFollowTraceFlag && FollowTraceRef >= 0
+		&& RefNum == static_cast<uint32>(FollowTraceRef);
+	auto FollowTraceLog = [this, &HorizontalDelta](const TCHAR* Reason, const FHitResult& Hit) -> bool
+	{
+		static double LastLogTime[16] = {};
+		const double Now = FPlatformTime::Seconds();
+		const int32 Bucket = FMath::RoundToInt(FMath::Atan2(HorizontalDelta.Y, HorizontalDelta.X)
+			/ FMath::DegreesToRadians(22.5));
+		const int32 WrappedBucket = ((Bucket % 16) + 16) % 16;
+		if (Now - LastLogTime[WrappedBucket] < 1.0)
+		{
+			return false;
+		}
+		LastLogTime[WrappedBucket] = Now;
+		const USceneComponent* HitComp = Hit.GetComponent();
+		UE_LOG(LogMw, Log,
+			TEXT("MwSlopeTrace %s ref=%u step=%s location=%s hitComp=%s impact=%s normal=%s"),
+			Reason, RefNum, *HorizontalDelta.ToString(),
+			*GetComponentLocation().ToString(),
+			HitComp != nullptr ? *HitComp->GetName() : TEXT("none"),
+			*Hit.ImpactPoint.ToString(), *Hit.ImpactNormal.ToString());
+		return true;
+	};
+
 	// The swim exit: only when the water surface is supplied and the bottom of the box is below it minus 20 cm. The
 	// ground probe then starts 30 cm above the water surface so that the shore the follower swims out onto (at or
-	// above the surface minus 10 cm) is found, and the 25 cm limit is replaced by the 120 cm ascent limit below.
+	// at normal swimming depth) is found, and the 25 cm limit is replaced by the 120 cm ascent limit below.
 	const bool bSwimExit = WaterSurfaceZ.IsSet() && Bottom.Z < *WaterSurfaceZ - SwimExitBelowWaterCm;
 
 	// The ground at the destination: a line trace from 30 cm above the bottom of the box to 45 cm below it (higher
@@ -71,22 +119,141 @@ bool UMwActorColliderComponent::TryStepOnGround(const FVector& HorizontalDelta, 
 	FVector TraceEnd(Destination.X, Destination.Y, Bottom.Z - GroundProbeDownCm);
 	FCollisionQueryParams GroundParams(SCENE_QUERY_STAT(MwActorStep), false);
 	GroundParams.AddIgnoredComponent(this);
-	if (!World->LineTraceSingleByChannel(GroundHit, TraceStart, TraceEnd, ECC_Visibility, GroundParams)
-		|| GroundHit.ImpactNormal.Z < MinWalkableNormalZ)
+	auto TryDryFollowerDrop = [&]() -> bool
 	{
+		constexpr double MaxDropCm = 90.0;
+		const double CapsuleRadius = FMath::Max(1.0, FMath::Max(Half.X, Half.Y) - WallShrinkCm);
+		const double CapsuleHalfHeight = Half.Z - WallShrinkCm;
+		if (CapsuleHalfHeight < 2.0 * CapsuleRadius
+			|| (WaterSurfaceZ.IsSet() && Bottom.Z <= WaterSurfaceZ.GetValue()))
+		{
+			if (bFollowTrace)
+			{
+				const FHitResult NoHit;
+				FollowTraceLog(TEXT("dry drop rejected: capsule size or water"), NoHit);
+			}
+			return false;
+		}
+		const auto Capsule = FCollisionShape::MakeCapsule(CapsuleRadius, CapsuleHalfHeight);
+		const FVector Edge(Destination.X, Destination.Y, Start.Z);
+		// Diagnostics only: the horizontal sweep is queried with SweepSingleByChannel instead of
+		// SweepTestByChannel so a blocking hit can be logged; the boolean result is identical.
+		FHitResult HorizontalHit;
+		if (World->SweepSingleByChannel(HorizontalHit, Start, Edge, GetComponentQuat(), ECC_Pawn, Capsule,
+			GroundParams))
+		{
+			if (bFollowTrace)
+			{
+				FollowTraceLog(TEXT("dry drop rejected: horizontal hit"), HorizontalHit);
+			}
+			return false;
+		}
+		FHitResult Landing;
+		if (!World->SweepSingleByChannel(Landing, Edge, Edge - FVector(0.0, 0.0, MaxDropCm + WallShrinkCm),
+			GetComponentQuat(), ECC_Pawn, Capsule, GroundParams))
+		{
+			if (bFollowTrace)
+			{
+				const FHitResult NoHit;
+				FollowTraceLog(TEXT("dry drop rejected: down miss"), NoHit);
+			}
+			return false;
+		}
+		if (Landing.bStartPenetrating || Landing.ImpactNormal.Z < MinWalkableNormalZ)
+		{
+			if (bFollowTrace)
+			{
+				FollowTraceLog(Landing.bStartPenetrating
+					? TEXT("dry drop rejected: penetrating")
+					: TEXT("dry drop rejected: steep normal"), Landing);
+			}
+			return false;
+		}
+		const double LandCentreZ = Landing.Location.Z + WallShrinkCm;
+		const double Drop = Start.Z - LandCentreZ;
+		if (Drop < 0.0 || Drop > MaxDropCm
+			|| (WaterSurfaceZ.IsSet() && LandCentreZ - Half.Z <= WaterSurfaceZ.GetValue()))
+		{
+			if (bFollowTrace)
+			{
+				const TCHAR* DryDropReason = (Drop < 0.0 || Drop > MaxDropCm)
+					? TEXT("dry drop rejected: range")
+					: TEXT("dry drop rejected: water landing");
+				FollowTraceLog(DryDropReason, Landing);
+			}
+			return false;
+		}
+		if (bFollowTrace)
+		{
+			FollowTraceLog(TEXT("dry drop accepted"), Landing);
+		}
+		const FVector Step(Edge.X - Start.X, Edge.Y - Start.Y, -Drop);
+		AddWorldOffset(Step, false, nullptr);
+		VisualComp->AddWorldOffset(Step, false, nullptr);
+		return true;
+	};
+	const bool bGroundTraced = World->LineTraceSingleByChannel(GroundHit, TraceStart, TraceEnd, ECC_Pawn,
+		GroundParams);
+	if (bAllowDryFollowerDrop && !bSwimExit
+		&& (!bGroundTraced
+			|| (GroundHit.ImpactNormal.Z >= MinWalkableNormalZ
+				&& GroundHit.ImpactPoint.Z < Bottom.Z - MaxGroundDeltaCm))
+		&& TryDryFollowerDrop())
+	{
+		return true;
+	}
+	if (!bGroundTraced || GroundHit.ImpactNormal.Z < MinWalkableNormalZ)
+	{
+		if (bFollowTrace)
+		{
+			const bool bTraced = FollowTraceLog(bGroundTraced ? TEXT("steep normal") : TEXT("ground miss"), GroundHit);
+			// Diagnostics only: on a short ground miss, probe up to 300 cm below the bottom at the same
+			// destination XY with the same ECC_Pawn query to see whether a surface exists further down.
+			// The probe runs only when the log line above was actually emitted (the lambda returns false
+			// under its throttle), so it is gated by the same once-per-second throttle and never runs on
+			// a throttled or steep-normal failure.
+			if (!bGroundTraced && bTraced)
+			{
+				FHitResult DeepHit;
+				const FVector DeepStart(Destination.X, Destination.Y, Bottom.Z);
+				const FVector DeepEnd(Destination.X, Destination.Y, Bottom.Z - 300.0);
+				if (World->LineTraceSingleByChannel(DeepHit, DeepStart, DeepEnd, ECC_Pawn, GroundParams))
+				{
+					const USceneComponent* DeepComp = DeepHit.GetComponent();
+					UE_LOG(LogMw, Log,
+						TEXT("MwSlopeTrace deep probe ref=%u depth=%.1f impact=%s normal=%s hitComp=%s"),
+						RefNum, Bottom.Z - DeepHit.ImpactPoint.Z, *DeepHit.ImpactPoint.ToString(),
+						*DeepHit.ImpactNormal.ToString(),
+						DeepComp != nullptr ? *DeepComp->GetName() : TEXT("none"));
+				}
+				else
+				{
+					UE_LOG(LogMw, Log, TEXT("MwSlopeTrace deep probe ref=%u long miss below %s"),
+						RefNum, *DeepEnd.ToString());
+				}
+			}
+		}
 		return false;
 	}
 	const double GroundRise = GroundHit.ImpactPoint.Z - Bottom.Z;
 	if (bSwimExit)
 	{
-		// The exit is allowed only onto ground at or above the water surface minus 10 cm, and the ascent is capped.
-		if (GroundHit.ImpactPoint.Z < *WaterSurfaceZ - SwimExitGroundBelowWaterCm || GroundRise > SwimExitMaxRiseCm)
+		// Accept walkable shallows from the normal swimming depth up.
+		if (GroundHit.ImpactPoint.Z < *WaterSurfaceZ - SwimFootBelowWaterCm || GroundRise > SwimExitMaxRiseCm)
 		{
+			if (bFollowTrace)
+			{
+				FollowTraceLog(TEXT("excessive rise"), GroundHit);
+			}
 			return false;
 		}
 	}
 	else if (FMath::Abs(GroundRise) > MaxGroundDeltaCm)
 	{
+		if (bFollowTrace)
+		{
+			FollowTraceLog(TEXT("excessive rise"), GroundHit);
+		}
 		return false;
 	}
 
@@ -95,10 +262,238 @@ bool UMwActorColliderComponent::TryStepOnGround(const FVector& HorizontalDelta, 
 	const FVector SweepExtent(FMath::Max(1.0, Half.X - WallShrinkCm),
 		FMath::Max(1.0, Half.Y - WallShrinkCm), FMath::Max(1.0, Half.Z - WallShrinkCm));
 	const FVector FinalCentre(Destination.X, Destination.Y, GroundHit.ImpactPoint.Z + Half.Z);
-	if (World->SweepTestByChannel(Start, FinalCentre, GetComponentQuat(), ECC_Visibility,
-		FCollisionShape::MakeBox(SweepExtent), GroundParams))
+	// A capsule clears shallow ground contours under tall actors while preserving their height and width.
+	const double CapsuleRadius = FMath::Max(SweepExtent.X, SweepExtent.Y);
+	if (SweepExtent.Z >= 2.0 * CapsuleRadius)
 	{
-		return false;
+		const FCollisionShape Capsule = FCollisionShape::MakeCapsule(CapsuleRadius, SweepExtent.Z);
+		FHitResult CapsuleHit;
+		if (World->SweepSingleByChannel(CapsuleHit, Start, FinalCentre, GetComponentQuat(), ECC_Pawn,
+			Capsule, GroundParams))
+		{
+			const bool bDescending = GroundRise < 0.0;
+			const bool bCompatibleRiseSupport = CapsuleHit.GetComponent() == GroundHit.GetComponent()
+				|| (bDescending
+					&& FVector::DotProduct(CapsuleHit.ImpactNormal, GroundHit.ImpactNormal) >= 0.9);
+			// A sloped stair skin can start the capsule overlapping well below the probed feet, so the lift is
+			// scaled by the slope (depth / normal.Z) to actually clear the overlap instead of a flat 16 cm.
+			const bool bRecoveringSupportContact = CapsuleHit.bStartPenetrating
+				&& CapsuleHit.PenetrationDepth <= CapsuleRiseCm
+				&& CapsuleHit.ImpactNormal.Z >= MinWalkableNormalZ
+				&& CapsuleHit.ImpactPoint.Z <= Bottom.Z + MaxGroundDeltaCm;
+			const bool bRiseEligible = bRecoveringSupportContact
+				|| (bCompatibleRiseSupport
+					&& (!CapsuleHit.bStartPenetrating || CapsuleHit.PenetrationDepth <= CapsuleRiseCm)
+					&& CapsuleHit.ImpactNormal.Z >= MinWalkableNormalZ
+					&& CapsuleHit.ImpactPoint.Z <= FMath::Max(Bottom.Z, GroundHit.ImpactPoint.Z) + CapsuleRiseCm);
+			if (!bRiseEligible)
+			{
+				// Bounded follower overlap recovery: a dry follower whose capsule starts penetrating a
+				// shallow contact is nudged sideways out of the overlap instead of being blocked. The
+				// escape direction is the MTD normal (which points OUT of the surface, so it is used
+				// as-is, never negated) projected onto XY; the candidate is re-validated with the same
+				// ground probe and the same capsule sweep, and a reverse sweep from the candidate back
+				// to the start checks the corridor without ignoring the original geometry.
+				const double Depth = CapsuleHit.PenetrationDepth;
+				const FVector PushDir = FVector(CapsuleHit.Normal.X, CapsuleHit.Normal.Y, 0.0);
+				const double PushMag = PushDir.Size();
+				const bool bOverlapRecovery = bAllowDryFollowerDrop && !bSwimExit
+					&& CapsuleHit.bStartPenetrating
+					&& Depth > 0.0 && Depth <= CapsuleRiseCm
+					&& PushMag >= 0.75;
+				if (bOverlapRecovery)
+				{
+					// The horizontal distance that clears the overlap along the MTD direction.
+					const double EscapeDist = (Depth + 3.0) / PushMag;
+					if (EscapeDist > 26.0)
+					{
+						if (bFollowTrace)
+						{
+							FollowTraceLog(TEXT("overlap escape rejected: distance"), CapsuleHit);
+						}
+						return false;
+					}
+					const FVector EscapeDir = PushDir / PushMag;
+					const FVector EscapeXY = Start + FVector(EscapeDir.X, EscapeDir.Y, 0.0) * EscapeDist;
+					// The same ground probe as the ordinary step, from the candidate feet +30 to -45.
+					FHitResult EscapeGround;
+					const FVector ProbeStart(EscapeXY.X, EscapeXY.Y, Start.Z - Half.Z + GroundProbeUpCm);
+					const FVector ProbeEnd(EscapeXY.X, EscapeXY.Y, Start.Z - Half.Z - GroundProbeDownCm);
+					if (!World->LineTraceSingleByChannel(EscapeGround, ProbeStart, ProbeEnd, ECC_Pawn,
+						GroundParams)
+						|| EscapeGround.ImpactNormal.Z < MinWalkableNormalZ
+						|| FMath::Abs(EscapeGround.ImpactPoint.Z - (Start.Z - Half.Z)) > MaxGroundDeltaCm
+						|| (WaterSurfaceZ.IsSet() && EscapeGround.ImpactPoint.Z <= *WaterSurfaceZ))
+					{
+						if (bFollowTrace)
+						{
+							FollowTraceLog(TEXT("overlap escape rejected: ground"), EscapeGround);
+						}
+						return false;
+					}
+					// The endpoint capsule centre sits on the walkable ground like the ordinary step.
+					const FVector EscapeCentre(EscapeXY.X, EscapeXY.Y,
+						EscapeGround.ImpactPoint.Z + Half.Z);
+					// The endpoint must not itself be blocked: an endpoint overlap test with the
+					// same capsule, quaternion, channel and params, with the original component NOT ignored.
+					if (World->OverlapBlockingTestByChannel(EscapeCentre, GetComponentQuat(),
+						ECC_Pawn, Capsule, GroundParams))
+					{
+						if (bFollowTrace)
+						{
+							FollowTraceLog(TEXT("overlap escape rejected: endpoint"), CapsuleHit);
+						}
+						return false;
+					}
+					// Reverse sweep from the endpoint back to the start: the corridor is checked
+					// without ignoring the original geometry, so a hit must be a clean directional
+					// contact on the same component and outward-facing normal, reached only after
+					// the capsule has cleared the original surface.
+					FHitResult ReverseHit;
+					if (World->SweepSingleByChannel(ReverseHit, EscapeCentre, Start, GetComponentQuat(),
+						ECC_Pawn, Capsule, GroundParams))
+					{
+						const bool bCleanReverse = !ReverseHit.bStartPenetrating
+							&& ReverseHit.GetComponent() == CapsuleHit.GetComponent()
+							&& (CapsuleHit.Item < 0 || ReverseHit.Item == CapsuleHit.Item)
+							&& FVector::DotProduct(ReverseHit.Normal, CapsuleHit.Normal) >= 0.5
+							&& ReverseHit.Time >= 0.10;
+						if (!bCleanReverse)
+						{
+							if (bFollowTrace)
+							{
+								FollowTraceLog(TEXT("overlap escape rejected: reverse"), ReverseHit);
+							}
+							return false;
+						}
+					}
+					// No reverse hit: the endpoint is validated and the original hit was directional.
+					if (bFollowTrace)
+					{
+						FollowTraceLog(TEXT("overlap escape accepted"), CapsuleHit);
+					}
+					const FVector Step(EscapeCentre.X - Start.X, EscapeCentre.Y - Start.Y,
+						EscapeCentre.Z - Start.Z);
+					AddWorldOffset(Step, false, nullptr);
+					VisualComp->AddWorldOffset(Step, false, nullptr);
+					return true;
+				}
+				if (bFollowTrace)
+				{
+					FollowTraceLog(TEXT("corridor block CapsuleHit"), CapsuleHit);
+				}
+				return false;
+			}
+			const double LiftCm = bRecoveringSupportContact
+				? FMath::Min<double>(MaxGroundDeltaCm,
+					FMath::Max<double>(CapsuleRiseCm, CapsuleHit.PenetrationDepth / CapsuleHit.ImpactNormal.Z + WallShrinkCm))
+				: CapsuleRiseCm;
+			const FVector Rise(0.0, 0.0, LiftCm);
+			// Sweep horizontally above the upper support first, then descend, so a step is not clipped while lowering.
+			const FVector RaisedEnd(FinalCentre.X, FinalCentre.Y,
+				FMath::Max(Start.Z, FinalCentre.Z) + LiftCm);
+			FHitResult UpHit;
+			if (World->SweepSingleByChannel(UpHit, Start, Start + Rise, GetComponentQuat(), ECC_Pawn,
+				Capsule, GroundParams))
+			{
+				// The raised sweep still checks the full capsule after separating from shallow support contact.
+				const bool bLeavesSupport = CapsuleHit.bStartPenetrating && UpHit.bStartPenetrating
+					&& (UpHit.GetComponent() == GroundHit.GetComponent()
+						|| (bRecoveringSupportContact && UpHit.GetComponent() == CapsuleHit.GetComponent()))
+					&& UpHit.ImpactNormal.Z >= MinWalkableNormalZ
+					&& UpHit.PenetrationDepth <= CapsuleRiseCm
+					&& UpHit.ImpactPoint.Z <= Bottom.Z + (bRecoveringSupportContact ? MaxGroundDeltaCm : CapsuleRiseCm);
+				if (!bLeavesSupport)
+				{
+					if (bFollowTrace)
+					{
+						FollowTraceLog(TEXT("corridor block UpHit"), UpHit);
+					}
+					return false;
+				}
+			}
+			if (World->SweepTestByChannel(Start + Rise, RaisedEnd, GetComponentQuat(), ECC_Pawn,
+					Capsule, GroundParams))
+			{
+				if (bFollowTrace)
+				{
+					FHitResult CorridorHit;
+					World->SweepSingleByChannel(CorridorHit, Start + Rise, RaisedEnd, GetComponentQuat(),
+						ECC_Pawn, Capsule, GroundParams);
+					FollowTraceLog(TEXT("corridor block CorridorHit"), CorridorHit);
+				}
+				return false;
+			}
+			// The landing sweep resolves the capsule centre on the walkable support.
+			FHitResult DownHit;
+			double StepCentreZ = FinalCentre.Z;
+			if (World->SweepSingleByChannel(DownHit, RaisedEnd, FinalCentre, GetComponentQuat(),
+				ECC_Pawn, Capsule, GroundParams))
+			{
+				// Exterior caps can settle onto contiguous walkable patches when a downward capsule sweep hits the next piece before its centre line.
+				const bool bCompatibleSupport = DownHit.GetComponent() == GroundHit.GetComponent()
+					|| (bRecoveringSupportContact && DownHit.GetComponent() == CapsuleHit.GetComponent())
+					|| ((WaterSurfaceZ.IsSet() || bDescending)
+						&& FVector::DotProduct(DownHit.ImpactNormal, GroundHit.ImpactNormal) >= 0.9);
+				const bool bSafeDown = !DownHit.bStartPenetrating
+					&& bCompatibleSupport
+					&& DownHit.ImpactNormal.Z >= MinWalkableNormalZ
+					&& DownHit.Location.Z >= FinalCentre.Z
+					&& DownHit.Location.Z <= RaisedEnd.Z
+					&& FMath::Abs(DownHit.Location.Z - Start.Z) <= (bSwimExit ? SwimExitMaxRiseCm : MaxGroundDeltaCm);
+				if (!bSafeDown)
+				{
+					if (bFollowTrace)
+					{
+						FollowTraceLog(TEXT("corridor block DownHit"), DownHit);
+					}
+					return false;
+				}
+				StepCentreZ = DownHit.Location.Z;
+			}
+			const FVector Step(HorizontalDelta.X, HorizontalDelta.Y, StepCentreZ - Start.Z);
+			AddWorldOffset(Step, false, nullptr);
+			VisualComp->AddWorldOffset(Step, false, nullptr);
+			return true;
+		}
+	}
+	else
+	{
+		FHitResult WallHit;
+		if (World->SweepSingleByChannel(WallHit, Start, FinalCentre, GetComponentQuat(), ECC_Pawn,
+			FCollisionShape::MakeBox(SweepExtent), GroundParams))
+		{
+			// A corner of the original box can touch a walkable slope while its centre is grounded.
+			// An initial overlap is eligible for the smaller sweep only on the confirmed support.
+			const bool bTouchesSupport = WallHit.GetComponent() == GroundHit.GetComponent();
+			const bool bSlopeRetry = !bSwimExit
+				&& WallHit.ImpactNormal.Z >= MinWalkableNormalZ
+				&& (!WallHit.bStartPenetrating || bTouchesSupport)
+				&& WallHit.ImpactPoint.Z <= FMath::Max(Bottom.Z, GroundHit.ImpactPoint.Z) + SlopeStepFeetToleranceCm;
+			if (!bSlopeRetry)
+			{
+				if (bFollowTrace)
+				{
+					FollowTraceLog(TEXT("corridor block WallHit"), WallHit);
+				}
+				return false;
+			}
+			const double RetryLift = FMath::Min<double>(SlopeStepRetryLiftCm, SweepExtent.Z - 1.0);
+			const FVector Lift(0.0, 0.0, RetryLift);
+			const FVector RetryExtent(SweepExtent.X, SweepExtent.Y, SweepExtent.Z - RetryLift);
+			if (World->SweepTestByChannel(Start + Lift, FinalCentre + Lift, GetComponentQuat(), ECC_Pawn,
+				FCollisionShape::MakeBox(RetryExtent), GroundParams))
+			{
+				if (bFollowTrace)
+				{
+					FHitResult RetryHit;
+					World->SweepSingleByChannel(RetryHit, Start + Lift, FinalCentre + Lift,
+						GetComponentQuat(), ECC_Pawn, FCollisionShape::MakeBox(RetryExtent), GroundParams);
+					FollowTraceLog(TEXT("corridor block RetryHit"), RetryHit);
+				}
+				return false;
+			}
+		}
 	}
 
 	// The step: the box and its visual translated by the identical FVector, no rotation.
@@ -108,12 +503,51 @@ bool UMwActorColliderComponent::TryStepOnGround(const FVector& HorizontalDelta, 
 	return true;
 }
 
-bool UMwActorColliderComponent::TryStepForFollower(const FVector& HorizontalDelta, TOptional<double> WaterSurfaceZ)
+bool UMwActorColliderComponent::TryStepForFollower(const FVector& HorizontalDelta, TOptional<double> WaterSurfaceZ,
+	bool bPreferDryRoute, TOptional<double> SwimTargetBottomZ)
 {
+	/* The dry-route preference: while the caller reports the player grounded above water and the bottom of
+	   this box is still at or above the water surface, the follower must not shortcut through water. A step
+	   whose destination ground lies beneath the surface is rejected before any movement, and the surface
+	   motion below is never taken. A body already in the water (bottom below the surface) keeps the ordinary
+	   behavior, so the recovery of existing swimmers is untouched. */
+	bool bDryRoute = bPreferDryRoute && WaterSurfaceZ.IsSet();
+	if (bDryRoute)
+	{
+		bDryRoute = GetComponentLocation().Z - GetScaledBoxExtent().Z >= *WaterSurfaceZ;
+	}
+	if (bDryRoute)
+	{
+		// Reject a landing beneath the water surface before movement: the same ground probe as the step
+		// below (destination XY, bottom +30 cm to -45 cm, this component ignored). A miss or a surface at
+		// or above the water leaves the ordinary step to decide; nothing moves on a rejection.
+		UWorld* DryWorld = GetWorld();
+		const FVector DryBottom = GetComponentLocation()
+			- FVector(0.0, 0.0, GetScaledBoxExtent().Z);
+		const FVector DryDest(DryBottom.X + HorizontalDelta.X, DryBottom.Y + HorizontalDelta.Y, DryBottom.Z);
+		FHitResult DryGround;
+		FCollisionQueryParams DryParams(SCENE_QUERY_STAT(MwActorStep), false);
+		DryParams.AddIgnoredComponent(this);
+		if (DryWorld != nullptr
+			&& DryWorld->LineTraceSingleByChannel(DryGround,
+				DryDest + FVector(0.0, 0.0, GroundProbeUpCm),
+				DryDest - FVector(0.0, 0.0, GroundProbeDownCm),
+				ECC_Pawn, DryParams)
+			&& DryGround.ImpactPoint.Z < *WaterSurfaceZ)
+		{
+			return false;
+		}
+	}
+
 	// The ordinary step first, with the water surface passed through for the swim exit.
-	if (TryStepOnGround(HorizontalDelta, WaterSurfaceZ))
+	if (TryStepOnGround(HorizontalDelta, WaterSurfaceZ, true))
 	{
 		return true;
+	}
+	// The dry-route preference never enters the surface motion: no swimming while the follower is dry.
+	if (bDryRoute)
+	{
+		return false;
 	}
 	// The surface motion below is only for water: without a water surface there is nothing to swim out of.
 	if (!WaterSurfaceZ.IsSet())
@@ -146,19 +580,53 @@ bool UMwActorColliderComponent::TryStepForFollower(const FVector& HorizontalDelt
 		return false;
 	}
 
-	// The surface motion: the unchanged box is swept to the same horizontal destination with the feet at the water
-	// surface minus 65 cm. Only this component is ignored — walls and ground block, and the owning cell is not
-	// ignored. The vertical part of the step is capped at 16 cm.
-	const double Vertical = FMath::Clamp(WaterZ - SwimFootBelowWaterCm - BottomZ, -SwimMaxStepZCm, SwimMaxStepZCm);
-	const FVector Step(Horizontal.X, Horizontal.Y, Vertical);
-	const FVector FinalCentre = Start + Step;
+	/* Surface motion aims the feet 65 cm below the water plane, clamped explicitly to a depth of
+	   65..320 cm below the surface. A shallow bank can block the descent while leaving a clear
+	   horizontal path into deeper water. The deeper optional target is used only when the body is
+	   already submerged (bottom at or below the surface minus 65 cm), the target is finite, and real
+	   water exists (the surface gate above); when the target is absent the ordinary 65 cm depth
+	   applies, so a body within the deeper band still recovers upward. */
+	double TargetFeetZ = WaterZ - SwimFootBelowWaterCm;
+	if (SwimTargetBottomZ.IsSet() && BottomZ <= WaterZ - SwimFootBelowWaterCm + 1.0
+		&& FMath::IsFinite(*SwimTargetBottomZ))
+	{
+		TargetFeetZ = *SwimTargetBottomZ;
+	}
+	TargetFeetZ = FMath::Clamp(TargetFeetZ, WaterZ - SwimMaxDepthBelowWaterCm, WaterZ - SwimFootBelowWaterCm);
+	const double Vertical = FMath::Clamp(TargetFeetZ - BottomZ, -SwimMaxStepZCm, SwimMaxStepZCm);
+	FVector Step(Horizontal.X, Horizontal.Y, Vertical);
+	const FVector Extent(FMath::Max(1.0, Half.X - 2.0), FMath::Max(1.0, Half.Y - 2.0),
+		FMath::Max(1.0, Half.Z - 2.0));
+	const double Radius = FMath::Max(Extent.X, Extent.Y);
+	const FCollisionShape Shape = Extent.Z >= 2.0 * Radius
+		? FCollisionShape::MakeCapsule(Radius, Extent.Z) : FCollisionShape::MakeBox(Extent);
 	FCollisionQueryParams SweepParams(SCENE_QUERY_STAT(MwActorStep), false);
 	SweepParams.AddIgnoredComponent(this);
-	if (World->SweepTestByChannel(Start, FinalCentre, GetComponentQuat(), ECC_Visibility,
-		FCollisionShape::MakeBox(FVector(FMath::Max(1.0, Half.X - 2.0), FMath::Max(1.0, Half.Y - 2.0),
-			FMath::Max(1.0, Half.Z - 2.0))), SweepParams))
+	if (World->SweepTestByChannel(Start, Start + Step, GetComponentQuat(), ECC_Pawn, Shape, SweepParams))
 	{
-		return false;
+		if (Vertical >= 0.0
+			|| World->SweepTestByChannel(Start, Start + Horizontal, GetComponentQuat(), ECC_Pawn, Shape, SweepParams))
+		{
+			/* Both the combined XY+Z step and the horizontal fallback are blocked. A pure downward
+			   displacement of at most one 16 cm step is allowed only when a depth target exists, the
+			   body is already at least 65 cm below the surface, the vertical part is negative, and
+			   the vertical sweep itself is clear; otherwise nothing moves and no unchecked
+			   displacement is ever taken. */
+			const FVector DownStep(0.0, 0.0, Vertical);
+			const bool bDownAllowed = SwimTargetBottomZ.IsSet()
+				&& BottomZ <= WaterZ - SwimFootBelowWaterCm + 1.0
+				&& Vertical < 0.0
+				&& !World->SweepTestByChannel(Start, Start + DownStep, GetComponentQuat(), ECC_Pawn, Shape, SweepParams);
+			if (!bDownAllowed)
+			{
+				return false;
+			}
+			Step = DownStep;
+		}
+		else
+		{
+			Step = Horizontal;
+		}
 	}
 
 	// The step: the box and its visual translated by the identical FVector, no rotation.

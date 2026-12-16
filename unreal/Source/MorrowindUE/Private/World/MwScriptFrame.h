@@ -152,6 +152,15 @@ namespace MwScriptFrame
 		virtual bool ConsumeActorDeath(const FFrameRef& Ref) { return false; }
 		virtual bool PlayActorGroup(const FString& Ref, const FString& Group) { return false; }
 
+		/* `aiwander` (OpAiWander, mwscript_aiextensions.cpp): clears the current AI package of the reference.
+		   The model has no packages, so the default does nothing; the game world clears the follow package
+		   and returns true. */
+		virtual bool ClearFollowPackage(const FString& Ref) { return false; }
+		/* `GetAiPackageDone` / `GetActivePackage` (mwscript_aiextensions.cpp): whether the reference has a
+		   current AI package and whether it is done. The model has no packages; the game world answers from
+		   the follow package and returns true. */
+		virtual bool FollowPackageDone(const FString& Ref, bool& bDone) { return false; }
+
 		/* `HitOnMe` (OpHitOnMe, mwscript_statsextensions.cpp): true exactly once per hit of the weapon named in
 		   the argument - the last-hit item of the reference, read and cleared. The game world forwards this to
 		   UMwWorldState::ConsumeActorCombatHit; a world without combat leaves it false. */

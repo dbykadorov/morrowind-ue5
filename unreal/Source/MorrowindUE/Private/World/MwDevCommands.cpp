@@ -1,3 +1,8 @@
+#include "Camera/PlayerCameraManager.h"
+#include "Components/SceneCaptureComponent2D.h"
+#include "Engine/TextureRenderTarget2D.h"
+#include "TextureResource.h"
+#include "Engine/GameViewportClient.h"
 #include "Data/MwStats.h"
 #include "World/MwScriptWorld.h"
 #include "Data/MwScript.h"
@@ -1475,6 +1480,243 @@ static FAutoConsoleCommandWithWorldAndArgs GMwLook(
 		MwWhenWorldReady([](UWorld* World) { MwLogLook(World); }, TEXT("mw.look"), 1800, MwAfterArg(Args));
 	}));
 
+/* mw.quest_view (scratch diagnostic): render the current camera into a transient 960x540 scene capture and save
+the result as a PNG under Saved/QuestViews/. The viewport backbuffer readback came out all-black, so this uses a
+throwaway USceneCaptureComponent2D at the player camera transform instead. No pawn or gameplay actor is spawned
+or moved; the capture component is destroyed right after the readback. */
+static FAutoConsoleCommandWithWorldAndArgs GMwQuestView(
+	TEXT("mw.quest_view"),
+	TEXT("Saves the current viewport pixels to Saved/QuestViews/<name>.png: mw.quest_view name=<simple-safe-name> [after=<frames>]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		FString Name;
+		for (const FString& Arg : Args)
+		{
+			if (Arg.StartsWith(TEXT("name="), ESearchCase::IgnoreCase))
+			{
+				Name = Arg.Mid(5);
+			}
+		}
+		// Only alnum + '-' + '_' survive as the basename.
+		FString Safe;
+		for (const TCHAR C : Name)
+		{
+			if (FChar::IsAlnum(C) || C == TEXT('-') || C == TEXT('_'))
+			{
+				Safe.AppendChar(C);
+			}
+		}
+		if (Safe.IsEmpty())
+		{
+			UE_LOG(LogMw, Warning, TEXT("quest_view: no usable name (need alnum/'-'/'_'); usage: mw.quest_view name=<simple-safe-name> [after=<frames>]"));
+			return;
+		}
+		MwWhenWorldReady([Safe](UWorld* World)
+		{
+			constexpr int32 W = 960;
+			constexpr int32 H = 540;
+			APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+			if (!PC)
+			{
+				UE_LOG(LogMw, Warning, TEXT("quest_view: no player controller"));
+				return;
+			}
+			FVector CamLoc = FVector::ZeroVector;
+			FRotator CamRot = FRotator::ZeroRotator;
+			PC->GetPlayerViewPoint(CamLoc, CamRot);
+			float Fov = 90.f;
+			if (const APlayerCameraManager* Cam = PC->PlayerCameraManager)
+			{
+				Fov = Cam->GetFOVAngle();
+			}
+			UE_LOG(LogMw, Display, TEXT("quest_view: camera at (%.0f, %.0f, %.0f) rot %s fov %.1f"),
+				CamLoc.X, CamLoc.Y, CamLoc.Z, *CamRot.ToString(), Fov);
+
+			UTextureRenderTarget2D* RT = NewObject<UTextureRenderTarget2D>(GetTransientPackage(), TEXT("MwQuestViewRT"));
+			if (!RT)
+			{
+				UE_LOG(LogMw, Warning, TEXT("quest_view: could not create render target"));
+				return;
+			}
+			RT->InitCustomFormat(W, H, PF_B8G8R8A8, false);
+			RT->UpdateResourceImmediate(/*bDrawingPolicyUpdate =*/ true);
+
+			USceneCaptureComponent2D* Cap = NewObject<USceneCaptureComponent2D>(World, TEXT("MwQuestViewCapture"));
+			if (!Cap)
+			{
+				UE_LOG(LogMw, Warning, TEXT("quest_view: could not create scene capture component"));
+				return;
+			}
+			Cap->TextureTarget = RT;
+			Cap->CaptureSource = ESceneCaptureSource::SCS_FinalColorLDR;
+			Cap->bCaptureEveryFrame = false;
+			Cap->bCaptureOnMovement = false;
+			Cap->FOVAngle = Fov;
+			Cap->RegisterComponentWithWorld(World);
+			Cap->SetWorldLocationAndRotation(CamLoc, CamRot);
+			Cap->CaptureScene();
+
+			TArray<FColor> Pixels;
+			FlushRenderingCommands();
+			if (FTextureRenderTargetResource* Resource = RT->GameThread_GetRenderTargetResource())
+			{
+				Resource->ReadPixels(Pixels);
+			}
+
+			// Tear the temporary capture down before encoding so nothing is left in the world.
+			Cap->DestroyComponent();
+
+			if (Pixels.Num() != W * H)
+			{
+				UE_LOG(LogMw, Warning, TEXT("quest_view: readback returned %d pixels, expected %dx%d=%d"), Pixels.Num(), W, H, W * H);
+				return;
+			}
+			bool bAnyNonBlack = false;
+			for (const FColor& C : Pixels)
+			{
+				if (C.R != 0 || C.G != 0 || C.B != 0)
+				{
+					bAnyNonBlack = true;
+					break;
+				}
+			}
+			if (!bAnyNonBlack)
+			{
+				UE_LOG(LogMw, Warning, TEXT("quest_view: all RGB samples are black; not writing a success PNG"));
+				return;
+			}
+			FMwImageMip Mip;
+			Mip.Width = W;
+			Mip.Height = H;
+			Mip.Bgra.SetNumUninitialized(Pixels.Num() * 4);
+			FMemory::Memcpy(Mip.Bgra.GetData(), Pixels.GetData(), static_cast<size_t>(Pixels.Num()) * 4);
+			// Force opaque alpha so the PNG is not fully transparent.
+			for (uint8* P = Mip.Bgra.GetData(); P != Mip.Bgra.GetData() + Mip.Bgra.Num(); P += 4)
+			{
+				P[3] = 255;
+			}
+			TArray64<uint8> Png;
+			if (!MwEncodePng(Mip, Png))
+			{
+				UE_LOG(LogMw, Warning, TEXT("quest_view: MwEncodePng failed at %dx%d"), W, H);
+				return;
+			}
+			const FString Dir = FPaths::ProjectSavedDir() / TEXT("QuestViews");
+			IFileManager::Get().MakeDirectory(*Dir, /*Tree =*/ true);
+			const FString Path = Dir / (Safe + TEXT(".png"));
+			if (!FFileHelper::SaveArrayToFile(Png, *Path))
+			{
+				UE_LOG(LogMw, Warning, TEXT("quest_view: SaveArrayToFile failed for %s"), *Path);
+				return;
+			}
+			UE_LOG(LogMw, Display, TEXT("quest_view: wrote %s (%dx%d, %lld bytes)"), *Path, W, H, static_cast<long long>(Png.Num()));
+		}, TEXT("mw.quest_view"), 1800, MwAfterArg(Args));
+	}));
+
+/* mw.quest_control (scratch diagnostic): a controlled-play probe. The host writes one console command per file
+into Saved/QuestControl (000001.cmd, 000002.cmd, ...; written atomically, one line, at most 256 chars, no embedded
+newline, semicolon or comma). A game-thread ticker reads the next file every 0.25 s and runs the line through the
+same console invocation mw.later uses (GEngine->Exec on the game thread). Only the exact first-token allowlist
+below is accepted; every other command - shell, direct reference activation, position, item, journal or save
+edits - is rejected and logged. The command itself changes no camera and no game state; it only forwards
+allowlisted lines. Nothing runs unless mw.quest_control is called explicitly. The ticker holds a weak world
+reference and stops when the world goes, and after 15 minutes without command files. */
+static FAutoConsoleCommandWithWorldAndArgs GMwQuestControl(
+	TEXT("mw.quest_control"),
+	TEXT("mw.quest_control [after=<frames>]: runs one console command per file from Saved/QuestControl (000001.cmd, ...); "
+		"allowlisted first tokens only: mw.run, mw.look, mw.activate (no arguments), mw.save, mw.quest_view, "
+		"mw.walk_ground_probe, mw.dialogue_reply, mw.quit_after"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		MwWhenWorldReady([Args](UWorld* World)
+		{
+			const FString Dir = FPaths::ProjectSavedDir() / TEXT("QuestControl");
+			IFileManager::Get().MakeDirectory(*Dir, /*Tree =*/ true);
+			TWeakObjectPtr<UWorld> WeakWorld = World;
+			int32 Sequence = 0;
+			double LastFile = FPlatformTime::Seconds();
+			double SincePoll = 0.0;
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Dir, WeakWorld, Sequence, LastFile, SincePoll](float Delta) mutable -> bool
+			{
+				UWorld* W = WeakWorld.Get();
+				if (!W)
+				{
+					UE_LOG(LogMw, Display, TEXT("quest_control: world gone, stopped after %d consumed files"), Sequence);
+					return false;
+				}
+				const double Now = FPlatformTime::Seconds();
+				if (Now - LastFile > 900.0)
+				{
+					UE_LOG(LogMw, Display, TEXT("quest_control: no command files for 15 minutes, stopped after %d consumed files"), Sequence);
+					return false;
+				}
+				SincePoll += Delta;
+				if (SincePoll < 0.25)
+				{
+					return true;
+				}
+				SincePoll = 0.0;
+				const FString Path = Dir / FString::Printf(TEXT("%06d.cmd"), Sequence + 1);
+				FString Text;
+				if (!FFileHelper::LoadFileToString(Text, *Path))
+				{
+					// Not there yet: the host writes atomically, so a half-written file cannot be seen.
+					return true;
+				}
+				// Every file that exists is consumed, valid or not.
+				++Sequence;
+				LastFile = Now;
+				Text.TrimStartAndEndInline();
+				static const TCHAR* Allowed[] = {TEXT("mw.run"), TEXT("mw.look"), TEXT("mw.activate"), TEXT("mw.save"),
+					TEXT("mw.quest_view"), TEXT("mw.walk_route"), TEXT("mw.walk_ground_probe"), TEXT("mw.dialogue_reply"), TEXT("mw.quit_after")};
+				FString Reason;
+				if (Text.IsEmpty())
+				{
+					Reason = TEXT("empty");
+				}
+				else if (Text.Len() > 256)
+				{
+					Reason = TEXT("longer than 256 chars");
+				}
+				else if (Text.Contains(TEXT("\n")) || Text.Contains(TEXT("\r")))
+				{
+					Reason = TEXT("embedded newline");
+				}
+				else if (Text.Contains(TEXT(";")) || Text.Contains(TEXT(",")))
+				{
+					Reason = TEXT("semicolon or comma");
+				}
+				else
+				{
+					TArray<FString> Words;
+					Text.ParseIntoArrayWS(Words);
+					const FString& First = Words[0];
+					bool bKnown = false;
+					for (const TCHAR* Command : Allowed)
+					{
+						bKnown |= First.Equals(Command);
+					}
+					if (!bKnown)
+					{
+						Reason = FString::Printf(TEXT("command '%s' is not on the allowlist"), *First);
+					}
+					else if (First.Equals(TEXT("mw.activate")) && Words.Num() > 1)
+					{
+						Reason = TEXT("mw.activate takes no arguments");
+					}
+				}
+				if (!Reason.IsEmpty())
+				{
+					UE_LOG(LogMw, Warning, TEXT("quest_control: seq %d rejected (%s): %s"), Sequence, *Reason, *Text);
+					return true;
+				}
+				UE_LOG(LogMw, Display, TEXT("quest_control: seq %d allowed: %s"), Sequence, *Text);
+				GEngine->Exec(W, *Text);
+				return true;
+			}));
+		}, TEXT("mw.quest_control"), 1800, MwAfterArg(Args));
+	}));
+
 /* mw.particle_spawn and mw.particles (runtime step 31 portion 1b): spawn the particle systems of a NIF in front
 of the pawn and report what they cost. */
 static FAutoConsoleCommandWithWorldAndArgs GMwParticleSpawn(
@@ -1791,7 +2033,7 @@ static FAutoConsoleCommandWithWorldAndArgs GMwActivatables(
 
 static FAutoConsoleCommandWithWorldAndArgs GMwActivate(
 	TEXT("mw.activate"),
-	TEXT("Activates what the pawn looks at, or a reference: mw.activate [ref=<cellkey>:<refnum>]"),
+	TEXT("Activates what the pawn looks at, or a reference: mw.activate [ref=<cellkey>:<refnum> | ref=here:<refnum> (the interior the world loaded in)]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
 	{
 		MwWhenWorldReady([Args](UWorld* World)
@@ -1813,7 +2055,18 @@ static FAutoConsoleCommandWithWorldAndArgs GMwActivate(
 				UE_LOG(LogMw, Warning, TEXT("activate: usage mw.activate [ref=<cellkey>:<refnum>], for example ref=-2,-9:172851 (a ';' may stand for the comma of a cell)"));
 				return;
 			}
-			const FString CellKey = Ref.Left(Colon).Replace(TEXT(";"), TEXT(","));
+			FString CellKey = Ref.Left(Colon).Replace(TEXT(";"), TEXT(","));
+			if (Ref.Left(Colon).Equals(TEXT("here"), ESearchCase::IgnoreCase))
+			{
+				// The interior the world loaded in, keyed as the world subsystem keys its build jobs (Job.StateKey).
+				const AMwGameMode* Mode = World ? World->GetAuthGameMode<AMwGameMode>() : nullptr;
+				if (!Mode || Mode->CellTarget().Kind != EMwCellKind::Interior)
+				{
+					UE_LOG(LogMw, Warning, TEXT("activate: ref=here: needs an interior world, this one is not interior"));
+					return;
+				}
+				CellKey = MwLeveled::CellKey(Mode->CellTarget().Name);
+			}
 			const uint32 RefNum = static_cast<uint32>(FCString::Atoi(*Ref.Mid(Colon + 1)));
 			UMwActivatableComponent* Component = MwFindActivatable(World, CellKey, RefNum);
 			if (Component == nullptr)
@@ -1842,6 +2095,32 @@ static FAutoConsoleCommandWithWorldAndArgs GMwActivate(
 		UE_LOG(LogMw, Display, TEXT("activate: %s %s%s%s"), *What, bDone ? TEXT("activated") : TEXT("did nothing"),
 			Message.IsEmpty() ? TEXT("") : TEXT(": "), *Message);
 		}, TEXT("mw.activate"), 1800, MwAfterArg(Args));
+	}));
+
+/* Takes everything of the container window that is already open, through the same handler the Take All button
+   calls (UI/MwUiItemWindows.cpp OnTakeAll). It opens nothing and names no reference: mw.take_all only acts on
+   the open container, and OnTakeAll itself does nothing when no container is open. */
+static FAutoConsoleCommandWithWorldAndArgs GMwTakeAll(
+	TEXT("mw.take_all"),
+	TEXT("Takes all items of the open container window, as its Take All button does: mw.take_all"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		MwWhenWorldReady([Args](UWorld* World)
+		{
+			UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
+			if (Ui == nullptr)
+			{
+				UE_LOG(LogMw, Warning, TEXT("take_all: no interface in this world"));
+				return;
+			}
+			if (!Ui->IsContainerOpen())
+			{
+				UE_LOG(LogMw, Warning, TEXT("take_all: no container window is open (activate a container first)"));
+				return;
+			}
+			Ui->ItemWindows().OnTakeAll();
+			UE_LOG(LogMw, Display, TEXT("take_all: took everything of the open container"));
+		}, TEXT("mw.take_all"), 1800, MwAfterArg(Args));
 	}));
 
 /* Turns the camera of the pawn onto a built reference, so that a frame of the HUD can show its label
@@ -1907,6 +2186,243 @@ static FAutoConsoleCommandWithWorldAndArgs GMwTalk(
 				}
 			}
 		}, TEXT("mw.talk"), 1800, MwAfterArg(Args));
+	}));
+
+/* Answers the conversation that is open now, through the same calls the window makes (UI/MwDialogueWindow.h):
+   mw.dialogue_reply <number|goodbye>. A number is the click of a row of the list - the window checks that the
+   number is offered before it calls IMwDialogueController::Choose - and 'goodbye' is the click of the goodbye
+   button, which closes the window through UMwUiSubsystem::CloseDialogue. It never opens a conversation and
+   never writes game data of its own: mw.talk opens, this answers. */
+static FAutoConsoleCommandWithWorldAndArgs GMwDialogueReply(
+	TEXT("mw.dialogue_reply"),
+	TEXT("Answers the open dialogue window: mw.dialogue_reply <number|goodbye>"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		if (Args.Num() != 1)
+		{
+			UE_LOG(LogMw, Warning, TEXT("dialogue_reply: usage mw.dialogue_reply <number|goodbye>"));
+			return;
+		}
+		const FString& Arg = Args[0];
+		MwWhenWorldReady([Arg](UWorld* World)
+		{
+			UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
+			if (!Ui)
+			{
+				UE_LOG(LogMw, Warning, TEXT("dialogue_reply: no UI subsystem"));
+				return;
+			}
+			const TSharedPtr<FMwUiDialogueWindow> Window = Ui->DialogueWindow();
+			if (!Window.IsValid() || !Window->ControllerRef().IsValid())
+			{
+				UE_LOG(LogMw, Warning, TEXT("dialogue_reply: no dialogue window is open"));
+				return;
+			}
+			const TSharedPtr<IMwDialogueController> Controller = Window->ControllerRef();
+			if (Arg == TEXT("goodbye"))
+			{
+				// The click of the goodbye button: the window closes itself, as the runtime does.
+				Ui->CloseDialogue();
+				UE_LOG(LogMw, Display, TEXT("dialogue_reply: said goodbye, the window closed"));
+				return;
+			}
+			int32 Number = 0;
+			if (!LexTryParseString(Number, *Arg))
+			{
+				UE_LOG(LogMw, Warning, TEXT("dialogue_reply: '%s' is neither a number nor 'goodbye'"), *Arg);
+				return;
+			}
+			const FMwDialogueView& View = Controller->View();
+			const bool bOffered = View.Choices.ContainsByPredicate(
+				[Number](const FMwDialogueChoice& Choice) { return Choice.Number == Number; });
+			if (!bOffered)
+			{
+				UE_LOG(LogMw, Warning, TEXT("dialogue_reply: choice %d is not offered (%d choices wait)"),
+					Number, View.Choices.Num());
+				return;
+			}
+			// The click of the row of the list (IMwDialogueController::Choose), the same call the window makes.
+			Controller->Choose(Number);
+			UE_LOG(LogMw, Display, TEXT("dialogue_reply: chose %d, %d entries, %d choices wait"),
+				Number, Controller->View().History.Num(), Controller->View().Choices.Num());
+		}, TEXT("mw.dialogue_reply"), 1800, MwAfterArg(Args));
+	}));
+
+/* The smoke input of the generic bribe (the fixed core contract of World/MwDialogueView.h): mw.bribe
+   <10|100|1000> [after=<frames>]. The amount goes through FMwUiDialogueWindow::Bribe - the same call the bribe
+   buttons of the dialogue window make - which guards the window and then calls IMwDialogueController::Bribe;
+   the mechanics and the state writes stay in the controller. The log reports attempted or refused with the
+   disposition and the available gold before and after, so a Classic Intel acceptance run can read one line. */
+static FAutoConsoleCommandWithWorldAndArgs GMwBribe(
+	TEXT("mw.bribe"),
+	TEXT("Offers a generic bribe in the open dialogue window, as the bribe buttons do: "
+		"mw.bribe <10|100|1000> [after=<frames>]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		int32 Gold = 0;
+		bool bAmount = false;
+		for (const FString& Arg : Args)
+		{
+			if (Arg.StartsWith(TEXT("after=")))
+			{
+				continue;
+			}
+			const int32 Amount = FCString::Atoi(*Arg);
+			if (Amount == 10 || Amount == 100 || Amount == 1000)
+			{
+				Gold = Amount;
+				bAmount = true;
+			}
+		}
+		if (!bAmount)
+		{
+			UE_LOG(LogMw, Warning, TEXT("bribe: usage mw.bribe <10|100|1000> [after=<frames>]"));
+			return;
+		}
+		MwWhenWorldReady([Gold](UWorld* World)
+		{
+			UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
+			if (!Ui)
+			{
+				UE_LOG(LogMw, Warning, TEXT("bribe: no UI subsystem"));
+				return;
+			}
+			const TSharedPtr<FMwUiDialogueWindow> Window = Ui->DialogueWindow();
+			if (!Window.IsValid() || !Window->ControllerRef().IsValid())
+			{
+				UE_LOG(LogMw, Warning, TEXT("bribe: no dialogue window is open"));
+				return;
+			}
+			const FMwDialogueView& Before = Window->ControllerRef()->View();
+			const int32 Disposition0 = Before.Disposition;
+			const int32 Gold0 = Before.AvailableBribeGold;
+			// The same call the bribe buttons of the window make; the controller owns the mechanics.
+			const bool bAttempted = Window->Bribe(Gold);
+			const FMwDialogueView& After = Window->ControllerRef()->View();
+			UE_LOG(LogMw, Display,
+				TEXT("bribe: %d gold %s: disposition %d -> %d, available gold %d -> %d"),
+				Gold, bAttempted ? TEXT("attempted") : TEXT("refused"),
+				Disposition0, After.Disposition, Gold0, After.AvailableBribeGold);
+		}, TEXT("mw.bribe"), 1800, MwAfterArg(Args));
+	}));
+
+/* Asks a topic of the conversation that is open now, through the same call the window makes when the player
+   clicks a topic row: FMwUiDialogueWindow::AskTopic, which refuses while a Choice waits or goodbye locks the
+   talk and then calls IMwDialogueController::AskTopic. It never opens a conversation and never bypasses the
+   choice locks: mw.dialogue_ask <topic words...>, the words joined with a space, with an optional after=<frames>
+   scheduling argument removed from them. */
+static FAutoConsoleCommandWithWorldAndArgs GMwDialogueAsk(
+	TEXT("mw.dialogue_ask"),
+	TEXT("Asks a topic in the open dialogue window, as a topic click does: mw.dialogue_ask <topic words...> [after=<frames>]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		TArray<FString> Words;
+		for (const FString& Arg : Args)
+		{
+			if (!Arg.StartsWith(TEXT("after=")))
+			{
+				Words.Add(Arg);
+			}
+		}
+		const FString Topic = FString::Join(Words, TEXT(" "));
+		if (Topic.IsEmpty())
+		{
+			UE_LOG(LogMw, Warning, TEXT("dialogue_ask: usage mw.dialogue_ask <topic words...> [after=<frames>]"));
+			return;
+		}
+		MwWhenWorldReady([Topic](UWorld* World)
+		{
+			UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
+			if (!Ui)
+			{
+				UE_LOG(LogMw, Warning, TEXT("dialogue_ask: no UI subsystem"));
+				return;
+			}
+			const TSharedPtr<FMwUiDialogueWindow> Window = Ui->DialogueWindow();
+			if (!Window.IsValid() || !Window->ControllerRef().IsValid())
+			{
+				UE_LOG(LogMw, Warning, TEXT("dialogue_ask: no dialogue window is open"));
+				return;
+			}
+			// The same call the topic row click makes (AskTopicRow -> AskTopic); the window guards the locks.
+			Window->AskTopic(Topic);
+			const FMwDialogueView& View = Window->ControllerRef()->View();
+			UE_LOG(LogMw, Display, TEXT("dialogue_ask: asked '%s', %d entries, %d choices wait"),
+				*Topic, View.History.Num(), View.Choices.Num());
+		}, TEXT("mw.dialogue_ask"), 1800, MwAfterArg(Args));
+	}));
+
+/* The paid ferry after a native ray activation: mw.dialogue_travel <npc id words...> to=<row> [after=<frames>].
+   The expected NPC id is matched case-insensitively against the live dialogue window (Ui->DialogueWindow, its
+   IsOpen and its controller's View().NpcId), then FMwUiDialogueWindow::SelectTravelService asks the Kind 5
+   service row through AskTopicRow - the same handler a topic row click takes, so the choice and goodbye guards
+   and CheckServiceRefused run exactly as for the player. A stale travel window is closed first (CloseTravelWindow
+   before the service, so TravelTo can never run against a window that is not the one this service opened), and
+   TravelTo is called only when the travel window is actually in the stack after the service ran. No direct
+   OpenTravelWindow, no state writes and no teleport of its own: the existing travel mechanics do the trip. */
+static FAutoConsoleCommandWithWorldAndArgs GMwDialogueTravel(
+	TEXT("mw.dialogue_travel"),
+	TEXT("Takes the travel service of the open dialogue window: mw.dialogue_travel <npc id words...> to=<row> [after=<frames>]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		FString Id;
+		int32 Row = -1;
+		bool bRow = false;
+		for (const FString& Arg : Args)
+		{
+			if (Arg.StartsWith(TEXT("after=")))
+			{
+				continue;
+			}
+			if (FParse::Value(*Arg, TEXT("to="), Row))
+			{
+				bRow = true;
+				continue;
+			}
+			Id += Id.IsEmpty() ? Arg : FString(TEXT(" ")) + Arg;
+		}
+		if (Id.IsEmpty() || !bRow || Row < 0)
+		{
+			UE_LOG(LogMw, Warning, TEXT("dialogue_travel: usage mw.dialogue_travel <npc id words...> to=<row> [after=<frames>]"));
+			return;
+		}
+		MwWhenWorldReady([Id, Row](UWorld* World)
+		{
+			UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
+			if (!Ui)
+			{
+				UE_LOG(LogMw, Warning, TEXT("dialogue_travel: no UI subsystem"));
+				return;
+			}
+			const TSharedPtr<FMwUiDialogueWindow> Window = Ui->DialogueWindow();
+			if (!Window.IsValid() || !Window->IsOpen() || !Window->ControllerRef().IsValid())
+			{
+				UE_LOG(LogMw, Warning, TEXT("dialogue_travel: no dialogue window is open"));
+				return;
+			}
+			const FMwDialogueView& View = Window->ControllerRef()->View();
+			if (!View.NpcId.Equals(Id, ESearchCase::IgnoreCase))
+			{
+				UE_LOG(LogMw, Warning, TEXT("dialogue_travel: the open conversation is with '%s', not '%s'"),
+					*View.NpcId, *Id);
+				return;
+			}
+			// A stale travel window cannot be used: it goes away before the service runs.
+			Ui->CloseTravelWindow();
+			if (!Window->SelectTravelService())
+			{
+				UE_LOG(LogMw, Warning, TEXT("dialogue_travel: '%s' offers no travel service here"), *Id);
+				return;
+			}
+			// The trip only when the service actually opened the travel window (AskTopicRow -> OpenTravelWindow).
+			if (!Ui->IsWindowOpen(Ui->TravelWindowWidget()))
+			{
+				UE_LOG(LogMw, Display, TEXT("dialogue_travel: the service of '%s' opened no travel window (refused or no destination)"), *Id);
+				return;
+			}
+			UE_LOG(LogMw, Display, TEXT("dialogue_travel: travel window open, row %d %s"), Row,
+				Ui->TravelTo(Row) ? TEXT("travelled") : TEXT("refused"));
+		}, TEXT("mw.dialogue_travel"), 1800, MwAfterArg(Args));
 	}));
 
 static FAutoConsoleCommandWithWorldAndArgs GMwMainQuestOpeningTest(
@@ -2075,7 +2591,7 @@ static FAutoConsoleCommandWithWorldAndArgs GMwGoto(
 
 static FAutoConsoleCommandWithWorldAndArgs GMwFace(
 	TEXT("mw.face"),
-	TEXT("Turns the camera of the pawn onto a reference: mw.face ref=<cellkey>:<refnum>"),
+	TEXT("Turns the camera of the pawn onto a reference: mw.face ref=<cellkey>:<refnum> [after=<frames>] (ref=here:<refnum> uses the loaded interior)"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
 	{
 		MwWhenWorldReady([Args](UWorld* World)
@@ -2094,13 +2610,53 @@ static FAutoConsoleCommandWithWorldAndArgs GMwFace(
 			UE_LOG(LogMw, Warning, TEXT("face: usage mw.face ref=<cellkey>:<refnum>, for example ref=-2,-10:266939 (a ';' may stand for the comma)"));
 			return;
 		}
-		const FString CellKey = Ref.Left(Colon).Replace(TEXT(";"), TEXT(","));
+		FString CellKey = Ref.Left(Colon).Replace(TEXT(";"), TEXT(","));
+		if (Ref.Left(Colon).Equals(TEXT("here"), ESearchCase::IgnoreCase))
+		{
+			// The interior the world loaded in, keyed as the world subsystem keys its build jobs (Job.StateKey).
+			const AMwGameMode* Mode = World ? World->GetAuthGameMode<AMwGameMode>() : nullptr;
+			if (!Mode || Mode->CellTarget().Kind != EMwCellKind::Interior)
+			{
+				UE_LOG(LogMw, Warning, TEXT("face: ref=here: needs an interior world, this one is not interior"));
+				return;
+			}
+			CellKey = MwLeveled::CellKey(Mode->CellTarget().Name);
+		}
 		const uint32 RefNum = static_cast<uint32>(FCString::Atoi(*Ref.Mid(Colon + 1)));
 		UMwActivatableComponent* Component = MwFindActivatable(World, CellKey, RefNum);
-		if (Component == nullptr)
+		FVector To = FVector::ZeroVector;
+		FString Desc;
+		if (Component != nullptr)
 		{
-			UE_LOG(LogMw, Warning, TEXT("face: no built component for %s"), *Ref);
-			return;
+			To = Component->Bounds.Origin;
+			Desc = Component->Describe();
+		}
+		else
+		{
+			// Doors have no activatable component: look for the door component of the same reference on the loaded cells.
+			for (TActorIterator<AMwCell> It(World); It; ++It)
+			{
+				TArray<UMwDoorComponent*> Doors;
+				It->GetComponents<UMwDoorComponent>(Doors);
+				for (const UMwDoorComponent* Door : Doors)
+				{
+					if (Door && Door->CellKey == CellKey && Door->RefNum == RefNum)
+					{
+						To = IsValid(Door->Box.Get()) ? Door->Box->Bounds.Origin : Door->Bounds.Origin;
+						Desc = FString::Printf(TEXT("door %s:%u"), *CellKey, RefNum);
+						break;
+					}
+				}
+				if (!Desc.IsEmpty())
+				{
+					break;
+				}
+			}
+			if (Desc.IsEmpty())
+			{
+				UE_LOG(LogMw, Warning, TEXT("face: no built component for %s"), *Ref);
+				return;
+			}
 		}
 		APlayerController* PC = World->GetFirstPlayerController();
 		const APawn* Pawn = PC ? PC->GetPawn() : nullptr;
@@ -2110,9 +2666,6 @@ static FAutoConsoleCommandWithWorldAndArgs GMwFace(
 			return;
 		}
 		const FVector From = Pawn->GetActorLocation() + FVector(0.0, 0.0, AMwWalkPawn::EyeAboveCentreCm());
-		// The middle of what the reference draws, not the point of its record: the look box of the component stands
-		// there, and a model whose pivot is at its feet has its bounds well above the record position.
-		const FVector To = Component->Bounds.Origin;
 		const FVector Dir = (To - From).GetSafeNormal();
 		if (Dir.IsNearlyZero())
 		{
@@ -2121,7 +2674,7 @@ static FAutoConsoleCommandWithWorldAndArgs GMwFace(
 		}
 		PC->SetControlRotation(FRotationMatrix::MakeFromX(Dir).Rotator());
 		UE_LOG(LogMw, Display, TEXT("face: %s at %s, %.0f cm from the pawn, the camera turns %.1f degrees"),
-			*Component->Describe(), *To.ToString(), FVector::Dist(From, To),
+			*Desc, *To.ToString(), FVector::Dist(From, To),
 			FRotationMatrix::MakeFromX(Dir).Rotator().Yaw);
 		// The pawn traces again in the Tick after the camera turned: log what he sees then, so the label of the HUD
 		// can be checked against what the frame shows.
@@ -2130,8 +2683,127 @@ static FAutoConsoleCommandWithWorldAndArgs GMwFace(
 			MwLogLook(World);
 			return false;
 		}), 0.5);
-		}, TEXT("mw.face"));
+		}, TEXT("mw.face"), 1800, MwAfterArg(Args));
 	}));
+
+static FAutoConsoleCommandWithWorldAndArgs GMwFaceActor(
+	TEXT("mw.face_actor"),
+	TEXT("Turns the camera of the pawn onto the actor of a base id: mw.face_actor <actor_base_id> [after=<frames>]. The id may contain spaces; '_' is literal (creature ids have underscores)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		FString Id;
+		for (const FString& Arg : Args)
+		{
+			if (!Arg.StartsWith(TEXT("after=")))
+			{
+				if (!Id.IsEmpty())
+				{
+					Id += TEXT(" ");
+				}
+				Id += Arg;
+			}
+		}
+		if (Id.IsEmpty())
+		{
+			UE_LOG(LogMw, Warning, TEXT("face_actor: usage mw.face_actor <actor_base_id> [after=<frames>]"));
+			return;
+		}
+		const int32 After = MwAfterArg(Args);
+		MwWhenWorldReady([Id, After](UWorld* World)
+		{
+			UMwWorldSubsystem* Loader = World ? World->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+			FMwLookTarget Target;
+			if (!Loader || !Loader->LookTargetOfBase(Id, Target))
+			{
+				UE_LOG(LogMw, Warning, TEXT("face_actor: no look target for the base id %s"), *Id);
+				return;
+			}
+			UMwActorColliderComponent* Actor = Target.Actor.Get();
+			if (Actor == nullptr)
+			{
+				UE_LOG(LogMw, Warning, TEXT("face_actor: the look target for %s has no actor"), *Id);
+				return;
+			}
+			APlayerController* PC = World->GetFirstPlayerController();
+			if (PC == nullptr)
+			{
+				UE_LOG(LogMw, Warning, TEXT("face_actor: no player controller to turn"));
+				return;
+			}
+			const APawn* Pawn = PC->GetPawn();
+			if (Pawn == nullptr)
+			{
+				UE_LOG(LogMw, Warning, TEXT("face_actor: no pawn to turn"));
+				return;
+			}
+			const FVector From = PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraLocation()
+				: Pawn->GetActorLocation() + FVector(0.0, 0.0, AMwWalkPawn::EyeAboveCentreCm());
+			const FVector To = Actor->Bounds.Origin;
+			const FVector Dir = (To - From).GetSafeNormal();
+			if (Dir.IsNearlyZero())
+			{
+				UE_LOG(LogMw, Warning, TEXT("face_actor: the camera stands where the actor is"));
+				return;
+			}
+			PC->SetControlRotation(FRotationMatrix::MakeFromX(Dir).Rotator());
+			UE_LOG(LogMw, Display, TEXT("face_actor: %s at %s, %.0f cm from the view, the camera turns %.1f degrees"),
+				*Id, *To.ToString(), FVector::Dist(From, To),
+				FRotationMatrix::MakeFromX(Dir).Rotator().Yaw);
+		}, TEXT("mw.face_actor"), 1800, After);
+	}));
+
+	// mw.equip: the equipment path of an inventory click (MwUiItemWindows::OnInventoryCellClicked) as a command.
+	// It only toggles what the player already owns - TogglePlayerEquipment refuses an unowned id - and it checks
+	// IsPlayerItemEquipped first, so a second call leaves the item equipped instead of unequipping it again.
+	static FAutoConsoleCommandWithWorldAndArgs GMwEquip(
+		TEXT("mw.equip"),
+		TEXT("Equips an owned item the way an inventory click does: mw.equip <owned_item_base_id> [after=<frames>]."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+		{
+			FString Id;
+			for (const FString& Arg : Args)
+			{
+				if (!Arg.StartsWith(TEXT("after=")))
+				{
+					Id = Arg;
+					break;
+				}
+			}
+			if (Id.IsEmpty())
+			{
+				UE_LOG(LogMw, Warning, TEXT("equip: usage mw.equip <owned_item_base_id> [after=<frames>]"));
+				return;
+			}
+			const int32 After = MwAfterArg(Args);
+			MwWhenWorldReady([Id, After](UWorld* World)
+			{
+				UMwGameInstance* Instance = World ? World->GetGameInstance<UMwGameInstance>() : nullptr;
+				if (!Instance || !Instance->Content.IsValid())
+				{
+					UE_LOG(LogMw, Warning, TEXT("equip: no game instance or content"));
+					return;
+				}
+				UMwWorldState* State = UMwWorldState::Get(World);
+				if (State == nullptr)
+				{
+					UE_LOG(LogMw, Warning, TEXT("equip: no world state"));
+					return;
+				}
+				if (State->IsPlayerItemEquipped(Id))
+				{
+					UE_LOG(LogMw, Display, TEXT("equip: '%s' is already equipped"), *Id);
+					return;
+				}
+				if (State->TogglePlayerEquipment(*Instance->Content, Id))
+				{
+					UE_LOG(LogMw, Display, TEXT("equip: equipped '%s'"), *Id);
+				}
+				else
+				{
+					UE_LOG(LogMw, Warning, TEXT("equip: '%s' is unavailable: not owned or not equippable"), *Id);
+				}
+			}, TEXT("mw.equip"), 1800, After);
+		}));
 
 namespace
 {
@@ -3314,6 +3986,48 @@ namespace
 		}, TEXT("mw.combat_input_test"), 1800, Args0);
 	}
 
+	/* mw.strike: presses the left mouse button of the player for one game frame and releases it again, so the
+	   strike happens exactly from the current aim and the native cooldown; no target is chosen and no state is
+	   touched. Needs -MWCombatPilot, without the flag the left mouse button is not mapped. */
+	void StrikeStart(int32 Args0)
+	{
+		MwWhenWorldReady([](UWorld* World)
+		{
+			if (!FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot")))
+			{
+				UE_LOG(LogMw, Error, TEXT("strike: run with -MWCombatPilot: without the flag the left mouse button is not mapped"));
+				return;
+			}
+			APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+			if (PC == nullptr)
+			{
+				UE_LOG(LogMw, Error, TEXT("strike: no player controller"));
+				return;
+			}
+			TWeakObjectPtr<APlayerController> WeakPC(PC);
+			int32 Tick = 0;
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+				[WeakPC, Tick](float) mutable -> bool
+			{
+				APlayerController* PC = WeakPC.Get();
+				if (PC == nullptr)
+				{
+					return false;
+				}
+				if (++Tick == 1)
+				{
+					PC->InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, EKeys::LeftMouseButton,
+						IE_Pressed, 1.0f, false, FPlatformTime::Cycles64()));
+					return true;
+				}
+				PC->InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, EKeys::LeftMouseButton,
+					IE_Released, 0.0f, false, FPlatformTime::Cycles64()));
+				UE_LOG(LogMw, Display, TEXT("strike: pressed the left mouse button for one frame"));
+				return false;
+			}));
+		}, TEXT("mw.strike"), 1800, Args0);
+	}
+
 	UMwActorColliderComponent* TalkInputFindActor(UWorld* World, const TCHAR* Id)
 	{
 		for (TObjectIterator<UMwActorColliderComponent> It; It; ++It)
@@ -3659,6 +4373,198 @@ static FAutoConsoleCommandWithWorldAndArgs GMwCombatInputTest(
 		}
 		CombatInputStart(Args[0].Replace(TEXT("~"), TEXT(" ")), Args.Contains(TEXT("quit")), MwAfterArg(Args));
 	}));
+
+static FAutoConsoleCommandWithWorldAndArgs GMwStrike(
+	TEXT("mw.strike"),
+	TEXT("Presses the left mouse button of the player for one game frame and releases it, striking from the current "
+		"aim through the real input path and the native cooldown; optional after=<frames> delays the press; "
+		"needs -MWCombatPilot"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+{
+		StrikeStart(MwAfterArg(Args));
+	}));
+
+	/* mw.melee_spacing: native input automation for a fair melee duel. One bounded ticker keeps the pawn in the
+	   native strike band around one target - it walks back under ~174 cm and forward over ~196 cm with the real
+	   AddMovementInput, aims the camera at the actor bounds exactly like mw.face_actor, and presses the left mouse
+	   button through the real input path (the same FInputKeyEventArgs and ignores as mw.strike) only when the
+	   horizontal center distance is at least 165 and within 200 cm, at most every 0.65 s of game time, and only
+	   when the native 180 cm visibility ray from the camera stops at the target collider. The run stops and logs
+	   when the pawn dies (player state read), when the target dies (ActorCombatStats read), or after 55 s of game
+	   time. Nothing writes health, damage or positions and no gameplay rate is altered. Needs -MWCombatPilot. */
+	namespace
+	{
+		struct FMwMeleeSpacing
+		{
+			TWeakObjectPtr<UWorld> World;
+			TWeakObjectPtr<AMwWalkPawn> Pawn;
+			TWeakObjectPtr<UMwActorColliderComponent> Actor;
+			double Start = 0.0;
+			double LastPress = -1e9;
+			bool bHeld = false;
+		};
+	}
+
+	void MeleeSpacingStart(const FString& Id, int32 Args0)
+	{
+		MwWhenWorldReady([Id, Args0](UWorld* World)
+		{
+			if (!FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot")))
+			{
+				UE_LOG(LogMw, Error, TEXT("melee_spacing: run with -MWCombatPilot: without the flag the left mouse button is not mapped"));
+				return;
+			}
+			UMwWorldSubsystem* Loader = World ? World->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+			FMwLookTarget Target;
+			if (!Loader || !Loader->LookTargetOfBase(Id, Target))
+			{
+				UE_LOG(LogMw, Warning, TEXT("melee_spacing: no look target for the base id %s"), *Id);
+				return;
+			}
+			UMwActorColliderComponent* Actor = Target.Actor.Get();
+			if (Actor == nullptr)
+			{
+				UE_LOG(LogMw, Warning, TEXT("melee_spacing: the look target for %s has no actor"), *Id);
+				return;
+			}
+			APlayerController* PC = World->GetFirstPlayerController();
+			AMwWalkPawn* Pawn = PC ? Cast<AMwWalkPawn>(PC->GetPawn()) : nullptr;
+			if (Pawn == nullptr)
+			{
+				UE_LOG(LogMw, Warning, TEXT("melee_spacing: no pawn to move"));
+				return;
+			}
+			TSharedRef<FMwMeleeSpacing> Run = MakeShared<FMwMeleeSpacing>();
+			Run->World = World;
+			Run->Pawn = Pawn;
+			Run->Actor = Actor;
+			Run->Start = World->GetTimeSeconds();
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+				[Id, Run](float) mutable -> bool
+			{
+				UWorld* W = Run->World.Get();
+				AMwWalkPawn* Pawn = Run->Pawn.Get();
+				UMwActorColliderComponent* Actor = Run->Actor.Get();
+				APlayerController* PC = W ? W->GetFirstPlayerController() : nullptr;
+				if (W == nullptr || Pawn == nullptr || Actor == nullptr || PC == nullptr)
+				{
+					UE_LOG(LogMw, Display, TEXT("melee_spacing: %s stopped - the world, the pawn, the target or the controller is gone"), *Id);
+					return false;
+				}
+				// A press is released on the following frame, exactly like mw.strike, before any stop check so a
+				// target that died on the previous frame cannot leave the button held.
+				if (Run->bHeld)
+				{
+					Run->bHeld = false;
+					PC->InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, EKeys::LeftMouseButton,
+						IE_Released, 0.0f, false, FPlatformTime::Cycles64()));
+					return true;
+				}
+				const double Now = W->GetTimeSeconds();
+				if (Now - Run->Start > 55.0)
+				{
+					UE_LOG(LogMw, Display, TEXT("melee_spacing: %s stopped - 55 s of game time passed"), *Id);
+					return false;
+				}
+				UMwWorldState* State = UMwWorldState::Get(W);
+				UMwGameInstance* Instance = W->GetGameInstance<UMwGameInstance>();
+				if (State == nullptr || Instance == nullptr || !Instance->Content.IsValid())
+				{
+					UE_LOG(LogMw, Display, TEXT("melee_spacing: %s stopped - no world state or content"), *Id);
+					return false;
+				}
+				// The pawn is alive while the player state still holds health (read only).
+				if (State->PlayerStats(Instance->Content.Get()).Health.Current <= 0.f)
+				{
+					UE_LOG(LogMw, Display, TEXT("melee_spacing: %s stopped - the pawn died"), *Id);
+					return false;
+				}
+				// The target is alive while its combat stats hold health (read only).
+				FMwActorStats Stats;
+				if (!State->ActorCombatStats(*Instance->Content, Actor->CellKey, Actor->RefNum, Actor->BaseId, Stats))
+				{
+					UE_LOG(LogMw, Display, TEXT("melee_spacing: %s stopped - the combat stats of the target are gone"), *Id);
+					return false;
+				}
+				if (Stats.Health.Current <= 0.f)
+				{
+					UE_LOG(LogMw, Display, TEXT("melee_spacing: %s stopped - the target died"), *Id);
+					return false;
+				}
+				// Aim the camera at the actor bounds, exactly like mw.face_actor.
+				const FVector To = Actor->Bounds.Origin;
+				const FVector From = PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraLocation()
+					: Pawn->GetActorLocation() + FVector(0.0, 0.0, AMwWalkPawn::EyeAboveCentreCm());
+				const FVector Dir = (To - From).GetSafeNormal();
+				if (Dir.IsNearlyZero())
+				{
+					return true;
+				}
+				PC->SetControlRotation(FRotationMatrix::MakeFromX(Dir).Rotator());
+				// The horizontal center distance and the native range band: back under ~174 cm, forward over ~196 cm.
+				const FVector ActorPos = Actor->GetComponentLocation();
+				const FVector Flat = FVector(ActorPos.X - Pawn->GetActorLocation().X, ActorPos.Y - Pawn->GetActorLocation().Y, 0.0)
+					.GetSafeNormal2D();
+				const double Dist = FVector::Dist2D(Pawn->GetActorLocation(), ActorPos);
+				if (Dist < 174.0)
+				{
+					Pawn->AddMovementInput(-Flat, 1.0f);
+				}
+				else if (Dist > 196.0)
+				{
+					Pawn->AddMovementInput(Flat, 1.0f);
+				}
+				// Strike only inside the band, at most every 0.65 s of game time, and only when the native
+				// 180 cm visibility ray from the camera stops at the target collider (the same reach and the
+				// same ignores as AMwWalkPawn::StrikeInput: the pawn is the only ignore).
+				if (Dist < 165.0 || Dist > 200.0 || Now - Run->LastPress < 0.65)
+				{
+					return true;
+				}
+				FHitResult Hit;
+				FCollisionQueryParams Params(SCENE_QUERY_STAT(MwMeleeSpacing), false, Pawn);
+				if (!W->LineTraceSingleByChannel(Hit, From, From + Dir * 180.0, ECC_Visibility, Params)
+					|| Hit.GetComponent() != Actor)
+				{
+					return true;
+				}
+				Run->LastPress = Now;
+				Run->bHeld = true;
+				PC->InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, EKeys::LeftMouseButton,
+					IE_Pressed, 1.0f, false, FPlatformTime::Cycles64()));
+				return true;
+			}));
+		}, TEXT("mw.melee_spacing"), 1800, Args0);
+	}
+
+	static FAutoConsoleCommandWithWorldAndArgs GMwMeleeSpacing(
+		TEXT("mw.melee_spacing"),
+		TEXT("Keeps the pawn in the native melee range band around one actor and strikes it through the real input "
+			"path: mw.melee_spacing <actor_base_id> [after=<frames>]. Walks back under ~174 cm and forward over "
+			"~196 cm, presses the left mouse button only within 165..200 cm with a clear 180 cm visibility ray, "
+			"at most every 0.65 s of game time; stops after 55 s or when the pawn or the target dies; "
+			"needs -MWCombatPilot"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+		{
+			FString Id;
+			for (const FString& Arg : Args)
+			{
+				if (!Arg.StartsWith(TEXT("after=")))
+				{
+					if (!Id.IsEmpty())
+					{
+						Id += TEXT(" ");
+					}
+					Id += Arg;
+				}
+			}
+			if (Id.IsEmpty())
+			{
+				UE_LOG(LogMw, Warning, TEXT("melee_spacing: usage mw.melee_spacing <actor_base_id> [after=<frames>]"));
+				return;
+			}
+			MeleeSpacingStart(Id, MwAfterArg(Args));
+		}));
 
 namespace
 {
@@ -8107,6 +9013,804 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalk(
 			return WalkStep();
 		}));
 	}));
+
+namespace
+{
+	// mw.walk_route: a route of points given on the command line, walked by the same real movement as mw.walk
+	// (WalkTowards, no teleport, no fly, no SetActorLocation). The state lives in the ticker's lambda.
+	constexpr double WalkRouteLegTimeoutS = 60.0;
+	constexpr double WalkRouteTotalTimeoutS = 360.0;
+	// The local sidestep: a leg that gains less than 40 cm over 3 s steps around the obstacle by real movement.
+	constexpr double WalkRouteStallWindowS = 3.0;
+	constexpr double WalkRouteStallProgressCm = 40.0;
+	constexpr int32 WalkRouteMaxDetours = 6;
+	constexpr double WalkRouteDetourSweepCm = 450.0;
+	constexpr double WalkRouteDetourSideCm = 650.0;
+	constexpr double WalkRouteDetourS = 3.5;
+	// Bumped by 'mw.walk_route cancel'; a running route ticker compares its captured copy and stops itself.
+	uint64 WalkRouteCancelGeneration = 0;
+
+	// The state of one mw.walk_route run, owned by the ticker's lambda.
+	struct FMwWalkRouteState
+	{
+		bool bStarted = false;
+		FMwWalkState Walk;
+		int32 Leg = 0;
+		double LegStarted = 0.0;
+		double RouteStarted = 0.0;
+		// The stall monitor and the sidestep of the current leg; reset for each accepted waypoint.
+		double SampleDist = 0.0;
+		double SampleTime = 0.0;
+		FVector DetourTarget = FVector::ZeroVector;
+		double DetourUntil = 0.0;
+		int32 DetourAttempts = 0;
+	};
+
+	bool WalkRoutePoint(FString Arg, FVector& Out)
+	{
+		Arg = Arg.RightChop(6);
+		const int32 Colon = Arg.Find(TEXT(":"), ESearchCase::IgnoreCase, ESearchDir::FromEnd);
+		if (Colon == INDEX_NONE)
+		{
+			return false;
+		}
+		const FString X = Arg.Left(Colon), Y = Arg.Mid(Colon + 1);
+		if (!X.IsNumeric() || !Y.IsNumeric())
+		{
+			return false;
+		}
+		const double Xv = FCString::Atod(*X), Yv = FCString::Atod(*Y);
+		if (!FMath::IsFinite(Xv) || !FMath::IsFinite(Yv))
+		{
+			return false;
+		}
+		Out = FVector(Xv, Yv, 0.0);
+		return true;
+	}
+
+	// The ground grid of mw.walk_ground_probe, shared with the optional probe of mw.walk_route: read-only, no
+	// movement, no state, no save. Pawn and null validation stay here; the callers only locate the pawn.
+	static void LogWalkGroundProbe(UWorld* World, AMwWalkPawn* Pawn, int32 GridRadius, bool bLayers = false, int32 SpacingCm = 180)
+	{
+		if (Pawn == nullptr)
+		{
+			UE_LOG(LogMw, Warning, TEXT("walk_ground_probe: no walk pawn to probe from"));
+			return;
+		}
+		UCharacterMovementComponent* Movement = Pawn->GetCharacterMovement();
+		if (Movement == nullptr)
+		{
+			UE_LOG(LogMw, Warning, TEXT("walk_ground_probe: the pawn has no character movement component"));
+			return;
+		}
+		UCapsuleComponent* Capsule = Pawn->GetCapsuleComponent();
+		if (Capsule == nullptr)
+		{
+			UE_LOG(LogMw, Warning, TEXT("walk_ground_probe: the pawn has no capsule component"));
+			return;
+		}
+		// The real capsule of the pawn, not the default: MwWalkPawn resizes it from the walk rules.
+		const float Radius = Capsule->GetScaledCapsuleRadius();
+		const float HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
+		const FName CapsuleProfile = Capsule->GetCollisionProfileName();
+		// The immutable current pawn centre: the probe never moves the pawn, so one snapshot serves all 441 queries.
+		const FVector Origin = Pawn->GetActorLocation();
+		if (bLayers)
+		{
+			UE_LOG(LogMw, Display, TEXT("walk ground probe: origin=%s spacing=%d radius=%d layers=1"), *Origin.ToString(), SpacingCm, GridRadius);
+		}
+		else
+		{
+			UE_LOG(LogMw, Display, TEXT("walk ground probe: origin=%s spacing=%d radius=%d"), *Origin.ToString(), SpacingCm, GridRadius);
+		}
+		const int32 GridMin = -GridRadius;
+		const int32 GridMax = GridRadius;
+		// The wider the atlas, the deeper the probe: +950/-1400 at the default radius, +1900/-2800 beyond it.
+		const double TraceUp = GridRadius > 10 ? 1900.0 : 950.0;
+		const double TraceDown = GridRadius > 10 ? 2800.0 : 1400.0;
+		// The verified real movement floor at the pawn centre, queried once before the loops: the top-down proxy
+		// can take a nearby steep/overlapping triangle even where the pawn actually stands on a valid floor.
+		FFindFloorResult CentreFloor;
+		if (Movement->IsMovingOnGround())
+		{
+			Movement->FindFloor(Origin, CentreFloor, false);
+		}
+		for (int32 Gy = GridMin; Gy <= GridMax; ++Gy)
+		{
+			FString Row;
+			for (int32 Gx = GridMin; Gx <= GridMax; ++Gx)
+			{
+				if (Gx > GridMin)
+				{
+					Row += TEXT("|");
+				}
+				const FVector Spot(Origin.X + Gx * SpacingCm, Origin.Y + Gy * SpacingCm, Origin.Z);
+				if (!bLayers && Gx == 0 && Gy == 0 && CentreFloor.IsWalkableFloor() && CentreFloor.HitResult.IsValidBlockingHit())
+				{
+					// The real pawn already fits at the origin: report its actual floor Z, no capsule overlap recheck.
+					Row += FString::Printf(TEXT("%.1f"), CentreFloor.HitResult.ImpactPoint.Z);
+					continue;
+				}
+				// Up to 5 descending blocking floor hits per grid point, only the pawn ignored: from Z+TraceUp down to
+				// Z-TraceDown on the pawn channel. The first hit may be an overhead ledge; when it is not walkable or
+				// the candidate capsule overlaps, the top drops to Hit.ImpactPoint.Z-8 and the next layer is tried.
+				// With bLayers the descent keeps past the first valid floor, keeps up to 8 hits over at most 10 traces
+				// and logs every valid Z per token, '/'-separated in descending order, x if none.
+				const int32 LayerCap = bLayers ? 10 : 5;
+				FCollisionQueryParams Params(SCENE_QUERY_STAT(MwWalkGroundProbe), false, Pawn);
+				FCollisionQueryParams OverlapParams(SCENE_QUERY_STAT(MwWalkGroundProbeFit), false, Pawn);
+				const FVector Bottom(Spot.X, Spot.Y, Origin.Z - TraceDown);
+				double Top = Origin.Z + TraceUp;
+				bool bValid = false;
+				double FloorZ = 0.0;
+				TArray<double> LayerZs;
+				// One candidate Z, deduplicated within 8 cm of the candidates already kept, capped at 8.
+				auto AddLayerZ = [&](double Z)
+				{
+					if (LayerZs.Num() >= 8)
+					{
+						return;
+					}
+					for (const double Existing : LayerZs)
+					{
+						if (FMath::Abs(Z - Existing) < 8.0)
+						{
+							return;
+						}
+					}
+					LayerZs.Add(Z);
+				};
+				if (bLayers && Gx == 0 && Gy == 0 && CentreFloor.IsWalkableFloor() && CentreFloor.HitResult.IsValidBlockingHit())
+				{
+					// The verified real movement floor at the origin stays one candidate among the traced layers.
+					AddLayerZ(CentreFloor.HitResult.ImpactPoint.Z);
+				}
+				for (int32 Layer = 0; Layer < LayerCap; ++Layer)
+				{
+					FHitResult Ground;
+					if (!World->LineTraceSingleByChannel(Ground, FVector(Spot.X, Spot.Y, Top), Bottom, ECC_Pawn, Params))
+					{
+						break;
+					}
+					if (Movement->IsWalkable(Ground))
+					{
+						const FVector Centre = Ground.Location + FVector(0.0, 0.0, HalfHeight + 4.0);
+						// The capsule must fit: no blocking shape of the pawn profile may overlap it, only the pawn ignored.
+						if (!World->OverlapBlockingTestByProfile(Centre, FQuat::Identity, CapsuleProfile,
+							FCollisionShape::MakeCapsule(Radius, HalfHeight), OverlapParams))
+						{
+							if (!bLayers)
+							{
+								bValid = true;
+								FloorZ = Ground.Location.Z;
+								break;
+							}
+							AddLayerZ(Ground.Location.Z);
+							if (LayerZs.Num() >= 8)
+							{
+								break;
+							}
+						}
+					}
+					// Next layer strictly below the previous top and above the bottom, or the descent stops.
+					const double NextTop = Ground.ImpactPoint.Z - 8.0;
+					if (NextTop <= Bottom.Z || NextTop >= Top)
+					{
+						break;
+					}
+					Top = NextTop;
+				}
+				if (bLayers)
+				{
+					if (LayerZs.Num() == 0)
+					{
+						Row += TEXT("x");
+					}
+					else
+					{
+						// The centre cell may seed the standing floor before the traces run.
+						LayerZs.Sort([](double A, double B) { return A > B; });
+						for (int32 i = 0; i < LayerZs.Num(); ++i)
+						{
+							if (i > 0)
+							{
+								Row += TEXT("/");
+							}
+							Row += FString::Printf(TEXT("%.1f"), LayerZs[i]);
+						}
+					}
+				}
+				else
+				{
+					Row += bValid ? FString::Printf(TEXT("%.1f"), FloorZ) : TEXT("x");
+				}
+			}
+			UE_LOG(LogMw, Display, TEXT("%s"), *Row);
+		}
+	}
+
+	// One frame of the route; false when it is over. State and weak captures live in the ticker's lambda.
+	bool WalkRouteStep(TWeakObjectPtr<UWorld> WorldPtr, TWeakObjectPtr<AMwWalkPawn> PawnPtr, FMwWalkRouteState& State,
+		const TArray<FVector>& Points, const FString& SaveSlot, const FString& CheckpointPrefix, bool bQuit, bool bProbe)
+	{
+		UWorld* World = WorldPtr.Get();
+		AMwWalkPawn* Pawn = PawnPtr.Get();
+		const AMwGameMode* Mode = World ? Cast<AMwGameMode>(World->GetAuthGameMode()) : nullptr;
+		if (!World || !Pawn || !Mode)
+		{
+			UE_LOG(LogMw, Error, TEXT("walk_route: the world, the pawn or the game mode is gone"));
+			if (bQuit)
+			{
+				FPlatformMisc::RequestExitWithStatus(true, 1);
+			}
+			return false;
+		}
+		const double Now = FPlatformTime::Seconds();
+		// The active interior, looked up exactly as the save does (MwSaveGame.cpp); never iterate cached cells.
+		UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
+		const AMwCell* Interior = nullptr;
+		if (Mode->CellTarget().Kind == EMwCellKind::Interior)
+		{
+			Interior = Loader ? Loader->FindInterior(Mode->CellTarget().File) : nullptr;
+			if (!Interior)
+			{
+				if (Now - State.RouteStarted > WalkRouteTotalTimeoutS || Now - State.LegStarted > WalkRouteLegTimeoutS)
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_route: active interior '%s' is not built after %.0f s, pawn at %s"),
+						*Mode->CellTarget().File, WalkRouteLegTimeoutS, *Pawn->GetActorLocation().ToString());
+					if (bQuit)
+					{
+						FPlatformMisc::RequestExitWithStatus(1, 1);
+					}
+					return false;
+				}
+				// The interior is expected but not built yet: wait within the existing timeout.
+				State.Walk.ProgressTime = Now;
+				return true;
+			}
+		}
+		if (Now - State.RouteStarted > WalkRouteTotalTimeoutS)
+		{
+			UE_LOG(LogMw, Error, TEXT("walk_route: the whole route took over %.0f s at point %d"), WalkRouteTotalTimeoutS, State.Leg);
+			if (bQuit)
+			{
+				FPlatformMisc::RequestExitWithStatus(1, 1);
+			}
+			return false;
+		}
+		if (Now - State.LegStarted > WalkRouteLegTimeoutS)
+		{
+			UE_LOG(LogMw, Error, TEXT("walk_route: point %d took over %.0f s, pawn at %s"), State.Leg, WalkRouteLegTimeoutS,
+				*Pawn->GetActorLocation().ToString());
+			if (bQuit)
+			{
+				FPlatformMisc::RequestExitWithStatus(1, 1);
+			}
+			return false;
+		}
+		if (!Mode->IsSceneReady())
+		{
+			return true;
+		}
+		UCharacterMovementComponent* Movement = Pawn->GetCharacterMovement();
+		if (Movement->MovementMode == MOVE_None)
+		{
+			// Waiting for solid ground under the pawn: not stuck.
+			State.Walk.ProgressTime = Now;
+			return true;
+		}
+		// Interior points are in cell space; the placement offset brings them to UE space, as the save does.
+		const FVector Point = MwCoords::ToUePosition(Points[State.Leg]) + (Interior ? Interior->PlacementOffset : FVector::ZeroVector);
+		if (Now < State.DetourUntil)
+		{
+			// The sidestep runs by the same real WalkTowards; the leg is still only reached at the real point.
+			WalkTowards(State.Walk, Pawn, State.DetourTarget);
+			if (FVector::Dist2D(Pawn->GetActorLocation(), Point) < WalkReachCm)
+			{
+				State.DetourUntil = 0.0;
+			}
+			else
+			{
+				return true;
+			}
+		}
+		else if (State.SampleTime <= 0.0)
+		{
+			State.SampleTime = Now;
+			State.SampleDist = FVector::Dist2D(Pawn->GetActorLocation(), Point);
+		}
+		const double Distance = WalkTowards(State.Walk, Pawn, Point);
+		if (State.SampleTime > 0.0 && Now - State.SampleTime >= WalkRouteStallWindowS)
+		{
+			const double Progress = State.SampleDist - Distance;
+			State.SampleTime = Now;
+			State.SampleDist = Distance;
+			if (Progress < WalkRouteStallProgressCm && State.DetourAttempts < WalkRouteMaxDetours)
+			{
+				// Sweeps the pawn's own capsule along both side directions and picks the clearer one.
+				const FVector At = Pawn->GetActorLocation();
+				FVector Forward = Pawn->GetActorForwardVector();
+				Forward.Z = 0.0;
+				Forward.Normalize();
+				const FVector Right = FVector::CrossProduct(FVector::UpVector, Forward);
+				const FVector Sides[2] = { (Forward * 0.25 + Right).GetSafeNormal2D(), (Forward * 0.25 - Right).GetSafeNormal2D() };
+				const UCapsuleComponent* Capsule = Pawn->GetCapsuleComponent();
+				const FCollisionShape Shape = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), Capsule->GetScaledCapsuleHalfHeight());
+				FCollisionQueryParams Params(SCENE_QUERY_STAT(WalkRouteDetour), false, Pawn);
+				const FVector Start = At + FVector(0.0, 0.0, 10.0);
+				double Frac[2] = { 1.0, 1.0 };
+				for (int32 i = 0; i < 2; ++i)
+				{
+					FHitResult Hit;
+					if (World->SweepSingleByChannel(Hit, Start, Start + Sides[i] * WalkRouteDetourSweepCm, FQuat::Identity, ECC_Pawn, Shape, Params) && Hit.bBlockingHit)
+					{
+						Frac[i] = Hit.Time;
+					}
+				}
+				const int32 Side = Frac[0] > Frac[1] ? 0 : (Frac[1] > Frac[0] ? 1 : State.DetourAttempts % 2);
+				++State.DetourAttempts;
+				State.DetourTarget = At + Sides[Side] * WalkRouteDetourSideCm;
+				State.DetourUntil = Now + WalkRouteDetourS;
+				UE_LOG(LogMw, Display, TEXT("walk_route: point %d stalled (%.0f cm in %.0f s), detour %d to the %s side (clear %.2f vs %.2f)"),
+					State.Leg, Progress, WalkRouteStallWindowS, State.DetourAttempts, Side == 0 ? TEXT("left") : TEXT("right"), Frac[0], Frac[1]);
+			}
+		}
+		if (Distance > WalkReachCm)
+		{
+			return true;
+		}
+		UE_LOG(LogMw, Display, TEXT("walk_route: reached point %d (%.0f, %.0f) pos=%s distance=%.0f cm time=%.1f s"),
+			State.Leg, Points[State.Leg].X, Points[State.Leg].Y, *Pawn->GetActorLocation().ToString(), Distance, Now - State.LegStarted);
+		WalkNext(State.Walk, Pawn->GetActorLocation());
+		if (++State.Leg >= Points.Num())
+		{
+			UE_LOG(LogMw, Display, TEXT("walk_route: done"));
+			if (bProbe)
+			{
+				LogWalkGroundProbe(World, Pawn, 20);
+			}
+			if (!SaveSlot.IsEmpty())
+			{
+				// The normal save of the frame's queue, as mw.save does; no fabricated state.
+				if (Loader)
+				{
+					Loader->QueueSave(SaveSlot);
+					UE_LOG(LogMw, Display, TEXT("walk_route: saves the slot %s"), *SaveSlot);
+				}
+				else
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_route: no world subsystem to save %s"), *SaveSlot);
+				}
+			}
+			if (bQuit)
+			{
+				if (APlayerController* Controller = Cast<APlayerController>(Pawn->GetController()))
+				{
+					Controller->ConsoleCommand(TEXT("mw.quit_after 10"));
+				}
+			}
+			return false;
+		}
+		if (!CheckpointPrefix.IsEmpty())
+		{
+			// A real checkpoint after each accepted leg but the last; the final leg keeps the save= slot only,
+			// so no duplicate final save. The save goes through the normal queue, no fabricated state.
+			if (Loader)
+			{
+				const FString Checkpoint = FString::Printf(TEXT("%s-%d"), *CheckpointPrefix, State.Leg);
+				Loader->QueueSave(Checkpoint);
+				UE_LOG(LogMw, Display, TEXT("walk_route: checkpoint saves the slot %s"), *Checkpoint);
+			}
+			else
+			{
+				UE_LOG(LogMw, Error, TEXT("walk_route: no world subsystem to save checkpoint %s-%d"), *CheckpointPrefix, State.Leg);
+			}
+		}
+		State.LegStarted = Now;
+		State.SampleTime = State.SampleDist = 0.0;
+		State.DetourTarget = FVector::ZeroVector;
+		State.DetourUntil = 0.0;
+		State.DetourAttempts = 0;
+		return true;
+	}
+}
+
+static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
+	TEXT("mw.walk_route"),
+	TEXT("Walks the live pawn through points given as point=<x>:<y> in Morrowind units (1..64, no commas) by its own movement (no teleport, fly or SetActorLocation); "
+		 "optional after=<frames> delay, save=<slot> saves the game normally on success, checkpoints=<safe-slot-prefix> saves <prefix>-<1-based-leg> after each real leg "
+		 "except the final one (which uses save= only), quit exits afterwards (code 1 on a failure), "
+		 "sprint holds Shift through the route via the real input path and releases it when the route ends, "
+		 "probe logs the read-only walk_ground_probe grid at radius 20 once the final waypoint succeeds, "
+		 "cancel stops the running route without a save or a quit"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		if (Args.Num() == 1 && Args[0] == TEXT("cancel"))
+		{
+			++WalkRouteCancelGeneration;
+			UE_LOG(LogMw, Display, TEXT("walk_route: cancel requested (generation %llu)"), WalkRouteCancelGeneration);
+			return;
+		}
+		TArray<FVector> Points;
+		FString SaveSlot;
+		FString CheckpointPrefix;
+		int32 After = 0;
+		bool bQuit = false;
+		bool bSprint = false;
+		bool bProbe = false;
+		for (const FString& Arg : Args)
+		{
+			if (Arg.StartsWith(TEXT("point="), ESearchCase::IgnoreCase))
+			{
+				FVector Point;
+				if (!WalkRoutePoint(Arg, Point))
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_route: malformed point '%s'"), *Arg);
+					return;
+				}
+				Points.Add(Point);
+			}
+			else if (Arg.StartsWith(TEXT("after="), ESearchCase::IgnoreCase))
+			{
+				if (!Arg.RightChop(6).IsNumeric())
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_route: after= takes a number of frames, got '%s'"), *Arg);
+					return;
+				}
+				After = FCString::Atoi(*Arg.RightChop(6));
+			}
+			else if (Arg.StartsWith(TEXT("save="), ESearchCase::IgnoreCase))
+			{
+				SaveSlot = Arg.RightChop(5);
+				if (!MwSaveGame::IsSafeSlotName(SaveSlot))
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_route: '%s' is not a safe slot name"), *SaveSlot);
+					return;
+				}
+			}
+			else if (Arg.StartsWith(TEXT("checkpoints="), ESearchCase::IgnoreCase))
+			{
+				CheckpointPrefix = Arg.RightChop(12);
+				if (!MwSaveGame::IsSafeSlotName(CheckpointPrefix))
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_route: '%s' is not a safe slot name"), *CheckpointPrefix);
+					return;
+				}
+			}
+			else if (Arg == TEXT("quit"))
+			{
+				bQuit = true;
+			}
+			else if (Arg == TEXT("sprint"))
+			{
+				bSprint = true;
+			}
+			else if (Arg == TEXT("probe"))
+			{
+				bProbe = true;
+			}
+			else
+			{
+				UE_LOG(LogMw, Error, TEXT("walk_route: unknown argument '%s'"), *Arg);
+				return;
+			}
+		}
+		if (Points.Num() == 0 || Points.Num() > 64)
+		{
+			UE_LOG(LogMw, Error, TEXT("walk_route: needs 1..64 point=<x>:<y> arguments, got %d"), Points.Num());
+			return;
+		}
+		// The route runs on the ticker: it waits for the world, the scene and a live walk pawn, then walks each
+		// point by real movement; the route state is owned by the ticker's lambda, the world and pawn weakly.
+		TSharedRef<FMwWalkRouteState, ESPMode::ThreadSafe> State = MakeShared<FMwWalkRouteState, ESPMode::ThreadSafe>();
+		TWeakObjectPtr<UWorld> WorldPtr;
+		TWeakObjectPtr<AMwWalkPawn> PawnPtr;
+		// The sprint token only holds Shift through the real input path; the controller stays weak and the
+		// press happens once the world, the pawn and the loader are ready, the release when the route ends.
+		TWeakObjectPtr<APlayerController> SprintCtrl;
+		const uint64 CancelGeneration = WalkRouteCancelGeneration;
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+			[Points, SaveSlot, CheckpointPrefix, bQuit, bSprint, bProbe, After, State, WorldPtr, PawnPtr, SprintCtrl, CancelGeneration](float) mutable -> bool
+		{
+			// The same Shift release as the normal stop, shared with the cancelled stop below.
+			auto ReleaseSprint = [&SprintCtrl]()
+			{
+				if (SprintCtrl.IsValid())
+				{
+					SprintCtrl->InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, EKeys::LeftShift,
+						IE_Released, 0.0f, false, FPlatformTime::Cycles64()));
+					UE_LOG(LogMw, Display, TEXT("walk_route: releases Shift"));
+					SprintCtrl.Reset();
+				}
+			};
+			if (CancelGeneration != WalkRouteCancelGeneration)
+			{
+				// Cancelled: release any held Shift and stop before any movement; no save, no quit.
+				ReleaseSprint();
+				UE_LOG(LogMw, Display, TEXT("walk_route: cancelled at point %d, no save, no quit"), State->Leg);
+				return false;
+			}
+			UWorld* World = GameWorld();
+			if (!State->bStarted)
+			{
+				if (!World)
+				{
+					return true;
+				}
+				const AMwGameMode* Mode = Cast<AMwGameMode>(World->GetAuthGameMode());
+				APlayerController* PC = World->GetFirstPlayerController();
+				AMwWalkPawn* Pawn = PC ? Cast<AMwWalkPawn>(PC->GetPawn()) : nullptr;
+				const UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
+				if (!Mode || !Mode->IsSceneReady() || !Pawn || !Loader || !Loader->IsIdle())
+				{
+					return true;
+				}
+				if (After > 0)
+				{
+					--After;
+					return true;
+				}
+				State->bStarted = true;
+				State->Walk.StepStarted = State->Walk.ProgressTime = FPlatformTime::Seconds();
+				State->Walk.ProgressAt = Pawn->GetActorLocation();
+				WorldPtr = World;
+				PawnPtr = Pawn;
+				State->LegStarted = State->RouteStarted = State->Walk.ProgressTime;
+				UE_LOG(LogMw, Display, TEXT("walk_route: starts at %s with %d point(s)"), *Pawn->GetActorLocation().ToString(), Points.Num());
+				if (bSprint && PC)
+				{
+					SprintCtrl = PC;
+					PC->InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, EKeys::LeftShift,
+						IE_Pressed, 1.0f, false, FPlatformTime::Cycles64()));
+					UE_LOG(LogMw, Display, TEXT("walk_route: holds Shift through the route"));
+				}
+			}
+			const bool bContinueRoute = WalkRouteStep(WorldPtr, PawnPtr, *State, Points, SaveSlot, CheckpointPrefix, bQuit, bProbe);
+			if (!bContinueRoute)
+			{
+				ReleaseSprint();
+			}
+			return bContinueRoute;
+		}));
+	}));
+
+/* mw.walk_ground_probe: a read-only developer probe of the ground around the pawn. It moves nothing, changes no
+   state and writes no save: it only line traces a 21x21 grid of offsets at 180 cm spacing from the immutable
+   current pawn centre, judges each hit with the real movement component's IsWalkable and the real capsule
+   profile, and logs one row per grid line. No grid pathfinding happens here. */
+
+static FAutoConsoleCommandWithWorldAndArgs GMwWalkGroundProbe(
+	TEXT("mw.walk_ground_probe"),
+	TEXT("Logs the walkable ground Z under a grid of offsets (-10..10 at 180 cm, default 21x21) around the pawn; "
+		 "each row is one pipe-delimited token per column, the floor Z in UE cm or x where the spot is rejected; "
+		 "optional radius=<10..20> grid half-width, spacing=<20..180> grid spacing in cm (default 180), "
+		 "after=<frames> delay and the bare layers flag, which keeps up "
+		 "to 8 valid floor Zs per spot ('/'-separated, descending, x if none) over at most 10 traces. "
+		 "Read-only: no movement, no state, no save."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		int32 After = 0;
+		int32 GridRadius = 10;
+		bool bLayers = false;
+		int32 SpacingCm = 180;
+		for (const FString& Arg : Args)
+		{
+			if (Arg.Equals(TEXT("layers"), ESearchCase::IgnoreCase))
+			{
+				bLayers = true;
+			}
+			else if (Arg.StartsWith(TEXT("spacing="), ESearchCase::IgnoreCase))
+			{
+				if (!Arg.RightChop(8).IsNumeric())
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_ground_probe: spacing= takes a number, got '%s'"), *Arg);
+					return;
+				}
+				SpacingCm = FCString::Atoi(*Arg.RightChop(8));
+				if (SpacingCm < 20 || SpacingCm > 180)
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_ground_probe: spacing= must be 20..180, got %d"), SpacingCm);
+					return;
+				}
+			}
+			else if (Arg.StartsWith(TEXT("radius="), ESearchCase::IgnoreCase))
+			{
+				if (!Arg.RightChop(7).IsNumeric())
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_ground_probe: radius= takes a number, got '%s'"), *Arg);
+					return;
+				}
+				GridRadius = FCString::Atoi(*Arg.RightChop(7));
+				if (GridRadius < 10 || GridRadius > 20)
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_ground_probe: radius= must be 10..20, got %d"), GridRadius);
+					return;
+				}
+			}
+			else if (Arg.StartsWith(TEXT("after="), ESearchCase::IgnoreCase))
+			{
+				if (!Arg.RightChop(6).IsNumeric())
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_ground_probe: after= takes a number of frames, got '%s'"), *Arg);
+					return;
+				}
+				After = FCString::Atoi(*Arg.RightChop(6));
+			}
+			else
+			{
+				UE_LOG(LogMw, Error, TEXT("walk_ground_probe: unknown argument '%s', it takes only radius=<10..20>, spacing=<20..180>, after=<frames> and the bare layers flag"), *Arg);
+				return;
+			}
+		}
+		MwWhenWorldReady([GridRadius, bLayers, SpacingCm](UWorld* World)
+		{
+			APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+			AMwWalkPawn* Pawn = PC ? Cast<AMwWalkPawn>(PC->GetPawn()) : nullptr;
+			LogWalkGroundProbe(World, Pawn, GridRadius, bLayers, SpacingCm);
+		}, TEXT("mw.walk_ground_probe"), 1800, After);
+	}));
+
+/* mw.levitation_move: the confirmation harness of the actual levitating pawn motion. It moves nothing itself: it
+   only holds the up or down movement input while the real levitation dose is active and the pawn really flies, and
+   the normal movement physics carries the pawn. No velocity, no relocation, no mode change, no fake effect, no stat
+   change; the world and the pawn stay weak across the ticker. */
+
+// The conditions of mw.levitation_move, checked at the start and on every tick: a real walk pawn, a ready scene,
+// an active levitation dose and the pawn really in MOVE_Flying. Why carries the reason they fail.
+static bool MwLevitationMoveReady(UWorld* World, AMwWalkPawn*& Pawn, FString& Why)
+{
+	const AMwGameMode* Mode = World ? Cast<AMwGameMode>(World->GetAuthGameMode()) : nullptr;
+	const UMwWorldSubsystem* Loader = World ? World->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+	APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+	Pawn = PC ? Cast<AMwWalkPawn>(PC->GetPawn()) : nullptr;
+	const UMwWorldState* State = UMwWorldState::Get(World);
+	UCharacterMovementComponent* Movement = Pawn ? Pawn->GetCharacterMovement() : nullptr;
+	if (!Mode || !Mode->IsSceneReady())
+	{
+		Why = TEXT("the scene is not ready");
+		return false;
+	}
+	if (!Loader || !Loader->IsIdle())
+	{
+		Why = TEXT("the loader is not idle");
+		return false;
+	}
+	if (!Pawn)
+	{
+		Why = TEXT("there is no walk pawn");
+		return false;
+	}
+	if (MwUiBlocksGameInput(World))
+	{
+		Why = TEXT("the interface holds the input");
+		return false;
+	}
+	const UMwGameInstance* Game = World ? World->GetGameInstance<UMwGameInstance>() : nullptr;
+	if (Game && Game->ScriptPlayerControlsLocked())
+	{
+		Why = TEXT("the script holds the player controls");
+		return false;
+	}
+	if (!State || State->PlayerLevitationMagnitude() <= 0.f)
+	{
+		Why = TEXT("the player carries no levitation dose");
+		return false;
+	}
+	if (!Movement || Movement->MovementMode != MOVE_Flying)
+	{
+		Why = TEXT("the pawn is not in MOVE_Flying");
+		return false;
+	}
+	return true;
+}
+
+static FAutoConsoleCommandWithWorldAndArgs GMwLevitationMove(
+	TEXT("mw.levitation_move"),
+	TEXT("Holds the up or down movement input for seconds=<0.1..5> on the live levitating walk pawn (real movement physics only, "
+		 "no velocity, no relocation, no mode change); optional after=<frames> delay; logs the Z at the start and the end and the delta in cm"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		bool bUp = false;
+		bool bDirection = false;
+		float Seconds = 0.0f;
+		for (const FString& Arg : Args)
+		{
+			if (Arg == TEXT("up"))
+			{
+				if (bDirection)
+				{
+					UE_LOG(LogMw, Error, TEXT("levitation_move: up and down given twice"));
+					return;
+				}
+				bUp = true;
+				bDirection = true;
+			}
+			else if (Arg == TEXT("down"))
+			{
+				if (bDirection)
+				{
+					UE_LOG(LogMw, Error, TEXT("levitation_move: up and down given twice"));
+					return;
+				}
+				bUp = false;
+				bDirection = true;
+			}
+			else if (Arg.StartsWith(TEXT("seconds="), ESearchCase::IgnoreCase))
+			{
+				if (!Arg.RightChop(8).IsNumeric())
+				{
+					UE_LOG(LogMw, Error, TEXT("levitation_move: seconds= takes a number, got '%s'"), *Arg);
+					return;
+				}
+				Seconds = static_cast<float>(FCString::Atof(*Arg.RightChop(8)));
+			}
+			else if (Arg.StartsWith(TEXT("after=")))
+			{
+				// Handled by MwAfterArg; not an unknown argument.
+			}
+			else
+			{
+				UE_LOG(LogMw, Error, TEXT("levitation_move: unknown argument '%s'"), *Arg);
+				return;
+			}
+		}
+		if (!bDirection)
+		{
+			UE_LOG(LogMw, Error, TEXT("levitation_move: needs up or down"));
+			return;
+		}
+		if (!(Seconds >= 0.1f && Seconds <= 5.0f))
+		{
+			UE_LOG(LogMw, Error, TEXT("levitation_move: seconds= must be 0.1..5, got %.2f"), Seconds);
+			return;
+		}
+		const FVector Direction = bUp ? FVector::UpVector : FVector::DownVector;
+		const TCHAR* Word = bUp ? TEXT("up") : TEXT("down");
+		MwWhenWorldReady([Direction, Word, Seconds](UWorld* World)
+		{
+			AMwWalkPawn* Pawn = nullptr;
+			FString Why;
+			if (!MwLevitationMoveReady(World, Pawn, Why))
+			{
+				UE_LOG(LogMw, Warning, TEXT("levitation_move: stops at the start: %s"), *Why);
+				return;
+			}
+			const TWeakObjectPtr<UWorld> WeakWorld(World);
+			const TWeakObjectPtr<AMwWalkPawn> WeakPawn(Pawn);
+			const double Started = FPlatformTime::Seconds();
+			const double StartZ = Pawn->GetActorLocation().Z;
+			UE_LOG(LogMw, Display, TEXT("levitation_move: starts %s at Z %.1f cm for %.2f s"), Word, StartZ, Seconds);
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+				[Direction, Word, Seconds, Started, StartZ, WeakWorld, WeakPawn](float) mutable -> bool
+			{
+				AMwWalkPawn* CurrentPawn = nullptr;
+				FString StopReason;
+				UWorld* CurrentWorld = WeakWorld.Get();
+				if (!MwLevitationMoveReady(CurrentWorld, CurrentPawn, StopReason))
+				{
+					UE_LOG(LogMw, Warning, TEXT("levitation_move: stops after %.1f s: %s"), FPlatformTime::Seconds() - Started, *StopReason);
+					return false;
+				}
+				if (CurrentPawn != WeakPawn.Get())
+				{
+					UE_LOG(LogMw, Warning, TEXT("levitation_move: stops after %.1f s: the pawn changed"),
+						FPlatformTime::Seconds() - Started);
+					return false;
+				}
+				if (FPlatformTime::Seconds() - Started >= Seconds)
+				{
+					const double EndZ = CurrentPawn->GetActorLocation().Z;
+					UE_LOG(LogMw, Display, TEXT("levitation_move: done %s: Z %.1f -> %.1f cm, delta %.1f cm"),
+						Word, StartZ, EndZ, EndZ - StartZ);
+					return false;
+				}
+				// The real movement physics carries the pawn: only the movement input, no velocity, no relocation.
+				CurrentPawn->AddMovementInput(Direction, 1.0f);
+				return true;
+			}));
+		}, TEXT("mw.levitation_move"), 1800, MwAfterArg(Args));
+	}));
+
 static FAutoConsoleCommandWithWorldAndArgs GMwVerifyBsa(
 TEXT("mw.verify_bsa"),
 TEXT("Verifies BSA archive and writes JSON with names and SHA1 hashes; path=<bsa> out=<json> [quit]"),
@@ -11492,7 +13196,7 @@ static FAutoConsoleCommandWithWorldAndArgs GMwTrain(
    offer=<roll> presses Offer with that roll of the dice (0 rolls them). The log names every step. */
 static FAutoConsoleCommandWithWorldAndArgs GMwBarter(
 	TEXT("mw.barter"),
-	TEXT("mw.barter <npc id> [buy=<item>[:<n>]] [sell=<item>[:<n>]] [adjust=<n>] [max] [offer=<roll>] [after=<frames>]"),
+	TEXT("mw.barter <npc id> [buy=<item>[:<n>]] [sell=<item>[:<n>]] [adjust=<n>] [max] [offer=<roll>] [after=<frames>] (item ids may use %20 for spaces)"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
 	{
 		if (Args.IsEmpty())
@@ -11526,9 +13230,10 @@ static FAutoConsoleCommandWithWorldAndArgs GMwBarter(
 			{
 				Count = 0;
 				Item = Value;
+				Item.ReplaceInline(TEXT("%20"), TEXT(" "), ESearchCase::CaseSensitive);
 				FString Left;
 				FString Right;
-				if (Value.Split(TEXT(":"), &Left, &Right, ESearchCase::IgnoreCase, ESearchDir::FromEnd) && Right.IsNumeric())
+				if (Item.Split(TEXT(":"), &Left, &Right, ESearchCase::IgnoreCase, ESearchDir::FromEnd) && Right.IsNumeric())
 				{
 					Item = Left;
 					Count = FCString::Atoi(*Right);
@@ -12179,10 +13884,12 @@ namespace
 /* mw.door_timing <interior name> [n=<runs>] [in] [shot] [expect=0|1] [route=<a+out+b>] [rest=<hours>] [take=<refnum>] [savecheck] [quit] (runtime step 44): through the door of the cell the player stands in
    that leads to that interior (a part of its name: -ExecCmds splits on commas), and back out through a door of the interior that leads outside, n times (5 by
    default). Every transition logs its "door timing" line (UMwGameInstance::DoorTimingShown); at the end the summary
-   of MwOneWorld::Summary. Spaces of the name may be written as underscores. */
+   of MwOneWorld::Summary. Spaces of the name may be written as underscores. A route step may carry an authored landing
+   point as a suffix: <destination>@<authored-landing-x>:<authored-landing-y> (e.g. out@148997:27500); the door is then
+   picked among those within 16 TES units of the point, and several such doors fail as ambiguous. */
 static FAutoConsoleCommandWithWorldAndArgs GMwDoorTiming(
 	TEXT("mw.door_timing"),
-	TEXT("mw.door_timing <interior name> [n=<runs>] [in] [shot] [expect=0|1] [route=<a+out+b>] [rest=<hours>] [take=<refnum>] [savecheck] [quest=<id>] [quit]: time doors, check saves, or run a quest after the last door"),
+	TEXT("mw.door_timing <interior name> [n=<runs>] [in] [shot] [expect=0|1] [route=<a+out+b>] [rest=<hours>] [take=<refnum>] [savecheck] [quest=<id>] [quit]: time doors, check saves, or run a quest after the last door; a route step may end in @<x>:<y> to pick the door landing near that authored point"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
 	{
 		FString Name;
@@ -12226,6 +13933,11 @@ static FAutoConsoleCommandWithWorldAndArgs GMwDoorTiming(
 				int32 Frames = 0;
 			};
 			TSharedRef<FState> S = MakeShared<FState>();
+			// Start from the cell the world loaded in, so a route can begin inside (route=out from a loaded interior).
+			{
+				const AMwGameMode* Mode = StartWorld->GetAuthGameMode<AMwGameMode>();
+				S->bInside = Mode && Mode->CellTarget().Kind == EMwCellKind::Interior;
+			}
 			if (UMwGameInstance* Game = StartWorld->GetGameInstance<UMwGameInstance>())
 			{
 				Game->DoorRuns.Reset();
@@ -12376,9 +14088,37 @@ static FAutoConsoleCommandWithWorldAndArgs GMwDoorTiming(
 					if (!Ui->StartRest(RestHours, false)) { return Finish(TEXT("rest refused")); }
 				}
 				if (Ui->IsResting()) { return true; }
-				const FString& Next = Route.IsEmpty() ? Name : Route[S->Done];
-				const bool bGoOut = Route.IsEmpty() ? S->bInside : Next.Equals(TEXT("out"), ESearchCase::IgnoreCase);
+				FString Next = Route.IsEmpty() ? Name : Route[S->Done];
+				// A step may carry an authored landing point after '@': <destination>@<x>:<y> in TES units.
+				FString NamePart = Next;
+				bool bHasLanding = false;
+				FVector2D Landing = FVector2D::ZeroVector;
+				if (const int32 At = Next.Find(TEXT("@"), ESearchCase::IgnoreCase, ESearchDir::FromEnd); At != INDEX_NONE)
+				{
+					NamePart = Next.Left(At);
+					const FString LandingText = Next.Mid(At + 1);
+					TArray<FString> Parts;
+					LandingText.ParseIntoArray(Parts, TEXT(":"), false);
+					if (NamePart.TrimStart().TrimEnd().IsEmpty())
+					{
+						return Finish(*FString::Printf(TEXT("invalid route landing coordinates '%s'"), *LandingText));
+					}
+					if (Parts.Num() != 2 || !Parts[0].IsNumeric() || !Parts[1].IsNumeric())
+					{
+						return Finish(*FString::Printf(TEXT("invalid route landing coordinates '%s'"), *LandingText));
+					}
+					const double LandingX = FCString::Atod(*Parts[0]);
+					const double LandingY = FCString::Atod(*Parts[1]);
+					if (!FMath::IsFinite(LandingX) || !FMath::IsFinite(LandingY))
+					{
+						return Finish(*FString::Printf(TEXT("invalid route landing coordinates '%s'"), *LandingText));
+					}
+					bHasLanding = true;
+					Landing = FVector2D(LandingX, LandingY);
+				}
+				const bool bGoOut = Route.IsEmpty() ? S->bInside : NamePart.Equals(TEXT("out"), ESearchCase::IgnoreCase);
 				const UMwDoorComponent* Door = nullptr;
+				int32 LandingMatches = 0;
 				for (TObjectIterator<UMwDoorComponent> It; It; ++It)
 				{
 					const AMwCell* Cell = Cast<AMwCell>(It->GetOwner());
@@ -12387,10 +14127,25 @@ static FAutoConsoleCommandWithWorldAndArgs GMwDoorTiming(
 					{
 						continue;
 					}
-					const bool bMatch = bGoOut ? It->Door.Cell.IsEmpty() : It->Door.Cell.Contains(Next, ESearchCase::IgnoreCase);
-					if (bMatch) { Door = *It; break; }
+					const bool bMatch = bGoOut ? It->Door.Cell.IsEmpty() : It->Door.Cell.Contains(NamePart, ESearchCase::IgnoreCase);
+					if (!bMatch) { continue; }
+					if (bHasLanding)
+					{
+						if (FVector2D::Distance(FVector2D(It->Door.Pos), Landing) > 16.0) { continue; }
+						++LandingMatches;
+						Door = *It;
+					}
+					else
+					{
+						Door = *It;
+						break;
+					}
 				}
-				if (Door == nullptr) { return Finish(bGoOut ? TEXT("no door leads outside") : TEXT("no door leads to ") + Next); }
+				if (bHasLanding && LandingMatches > 1)
+				{
+					return Finish(*FString::Printf(TEXT("ambiguous route landing '%s': %d doors within 16 units"), *Next, LandingMatches));
+				}
+				if (Door == nullptr) { return Finish(bGoOut ? TEXT("no door leads outside") : TEXT("no door leads to ") + NamePart); }
 				if (S->Done == 0 && ExpectedOneWorld == 1)
 				{
 					const APlayerController* PC = World->GetFirstPlayerController();

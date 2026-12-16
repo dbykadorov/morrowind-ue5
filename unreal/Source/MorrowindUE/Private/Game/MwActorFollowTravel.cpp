@@ -33,6 +33,9 @@ void MwMoveActorFollowsThroughDoor(UWorld* World, const FMwTravelTarget& Target)
 {
 	// The same opt-in flag as the follow movement and the combat pursuit gates this slice.
 	static const bool bCombatPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	/* Temporary gated diagnostics for the MSI follow investigation: only with -MWFollowTrace, one line per
+	   actor per departure (this function runs once per door travel, never per tick). No gameplay effect. */
+	static const bool bFollowTrace = FParse::Param(FCommandLine::Get(), TEXT("MWFollowTrace"));
 	if (!bCombatPilot || World == nullptr || !Target.PosMw.IsSet())
 	{
 		return;
@@ -97,6 +100,12 @@ void MwMoveActorFollowsThroughDoor(UWorld* World, const FMwTravelTarget& Target)
 		}
 		if (Cell == nullptr || Cell->IsHidden())
 		{
+			if (bFollowTrace)
+			{
+				UE_LOG(LogMw, Display, TEXT("follow travel trace: %s (%s, ref %u) rejected - source cell %s %s"),
+					*Follow.BaseId, *Follow.CurrentCell, Follow.RefNum,
+					Cell == nullptr ? TEXT("missing") : TEXT("hidden"), *TargetKey);
+			}
 			continue;
 		}
 		/* The exact actor of the record: the reference number and the base id together, never the base id
@@ -115,6 +124,11 @@ void MwMoveActorFollowsThroughDoor(UWorld* World, const FMwTravelTarget& Target)
 		}
 		if (Actor == nullptr)
 		{
+			if (bFollowTrace)
+			{
+				UE_LOG(LogMw, Display, TEXT("follow travel trace: %s (%s, ref %u) rejected - exact actor not found in cell"),
+					*Follow.BaseId, *Follow.CurrentCell, Follow.RefNum);
+			}
 			continue;
 		}
 		// Near the player: the gates above, measured on the poses in world units.
@@ -122,6 +136,17 @@ void MwMoveActorFollowsThroughDoor(UWorld* World, const FMwTravelTarget& Target)
 		const FVector ActorPos = Visual ? Visual->GetComponentLocation() : Actor->GetComponentLocation();
 		if (FVector::Dist2D(ActorPos, PawnPos) > FollowDoorMaxXYCm || FMath::Abs(ActorPos.Z - PawnPos.Z) > FollowDoorMaxZCm)
 		{
+			if (bFollowTrace)
+			{
+				const FVector SavedUe = MwCoords::ToUePosition(Follow.CurrentPosMw);
+				UE_LOG(LogMw, Display,
+					TEXT("follow travel trace: %s (%s, ref %u) rejected - over the door gates: live %s at %s, pawn at %s, saved pose %s (MW %s), dXY %.1f dZ %.1f (gates %.0f/%.0f)"),
+					*Follow.BaseId, *Follow.CurrentCell, Follow.RefNum,
+					Visual ? TEXT("visual") : TEXT("collider"), *ActorPos.ToCompactString(), *PawnPos.ToCompactString(),
+					*SavedUe.ToCompactString(), *Follow.CurrentPosMw.ToCompactString(),
+					FVector::Dist2D(ActorPos, PawnPos), FMath::Abs(ActorPos.Z - PawnPos.Z),
+					FollowDoorMaxXYCm, FollowDoorMaxZCm);
+			}
 			continue;
 		}
 		/* Alive: the per-ref stats under the stable origin identity of the record (the origin cell and the
@@ -130,18 +155,44 @@ void MwMoveActorFollowsThroughDoor(UWorld* World, const FMwTravelTarget& Target)
 		if (!State->ActorCombatStats(*Content, Follow.OriginCell, Follow.RefNum, Follow.BaseId, Stats)
 			|| Stats.Health.Current <= 0.f)
 		{
+			if (bFollowTrace)
+			{
+				UE_LOG(LogMw, Display, TEXT("follow travel trace: %s (%s, ref %u) rejected - stats %s"),
+					*Follow.BaseId, *Follow.CurrentCell, Follow.RefNum,
+					Stats.Health.Current > 0.f ? TEXT("unavailable") : TEXT("unavailable or dead"));
+			}
 			continue;
 		}
 		// A follower already in the destination cell stays where it stands: nothing to commit.
 		if (Follow.CurrentCell.Equals(TargetKey, ESearchCase::IgnoreCase))
 		{
+			if (bFollowTrace)
+			{
+				UE_LOG(LogMw, Display, TEXT("follow travel trace: %s (%s, ref %u) rejected - already in destination %s"),
+					*Follow.BaseId, *Follow.CurrentCell, Follow.RefNum, *TargetKey);
+			}
 			continue;
 		}
 		/* Commit the travel: the record keeps its origin identity (OriginCell, BaseId, RefNum) and its
 		   logical bFollowing flag; only where it stands now changes - the physical key of the destination
 		   and the spawn behind the player's facing there. */
+		if (bFollowTrace)
+		{
+			UE_LOG(LogMw, Display,
+				TEXT("follow travel trace: %s (%s, ref %u) leaves - live %s at %s, pawn at %s, dXY %.1f dZ %.1f (gates %.0f/%.0f)"),
+				*Follow.BaseId, *Follow.CurrentCell, Follow.RefNum,
+				Visual ? TEXT("visual") : TEXT("collider"), *ActorPos.ToCompactString(), *PawnPos.ToCompactString(),
+				FVector::Dist2D(ActorPos, PawnPos), FMath::Abs(ActorPos.Z - PawnPos.Z),
+				FollowDoorMaxXYCm, FollowDoorMaxZCm);
+		}
 		Follow.CurrentCell = TargetKey;
 		Follow.CurrentPosMw = SpawnMw;
+		/* The transient destination-side placement state: the player's landing pose at the destination as the
+		   anchor the lateral and forward candidates are tried around, and the pending flag the destination-side
+		   placement of UMwWorldSubsystem::TickActorFollows clears once an accepted pose is applied. The behind
+		   point above stays the preferred candidate; regular follow saves and cell reloads never set this. */
+		Follow.bPendingTravelPlacement = true;
+		Follow.TravelAnchorMw = Target.PosMw.GetValue();
 		UE_LOG(LogMw, Display, TEXT("actor follow: %s leaves through the door to %s"), *Actor->Describe(), *TargetKey);
 		/* The old paired body goes with the record: the skeletal visual and the collider box of this exact
 		   reference, and nothing else - not the cell, not another component. */

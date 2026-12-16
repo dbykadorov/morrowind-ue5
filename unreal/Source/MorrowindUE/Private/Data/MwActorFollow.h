@@ -33,4 +33,33 @@ struct FMwActorFollow
 	double CurrentYawMw = 0.;
 	// Whether the actor is following the player at all (false once it has arrived or the travel stopped).
 	bool bFollowing = true;
+	/* Transient local-escort obstacle bypass state, never part of the manual save format: the committed world
+	   XY heading of a successful wide bypass step, the distance left of it in centimetres, the side of the
+	   bypass (-1 or +1, the sign of the yaw offset from the player direction; an exact reverse commits -1),
+	   and the number of consecutive ticks whose every step attempt failed. Zero remaining means no committed
+	   bypass. */
+	FVector AvoidanceDirection = FVector::ZeroVector;
+	float AvoidanceRemainingCm = 0.f;
+	int8 AvoidanceSide = 0;
+	int32 AvoidanceFailedTicks = 0;
+	// Whether the side has already been flipped once during this episode (transient, never saved).
+	bool bAvoidanceSideFlipped = false;
+	/* Transient destination-side placement state for a follower a door travel actually carried, never part of
+	   the manual save format: the pending flag says the body at the destination still has to be validated (or
+	   moved) once the destination collision is usable, and the anchor is the player's landing pose at the
+	   destination in Morrowind units - the centre the lateral and forward candidates are tried around. Both
+	   are set by MwMoveActorFollowsThroughDoor for the records it carries; the behind point of the commit
+	   (CurrentPosMw) stays the preferred candidate. The destination-side placement of
+	   UMwWorldSubsystem::TickActorFollows clears the flag only once an accepted pose is applied. */
+	bool bPendingTravelPlacement = false;
+	FVector TravelAnchorMw = FVector::ZeroVector;
+	/* Transient bounded player-trail fallback state for a blocked exterior escort, never part of the manual
+	   save format: the seconds the net-closing window has run, the XY distance the window started at in
+	   centimetres (< 0 means no window is running), whether the fallback is armed for this follower, and the
+	   monotonic consumption cursor into the subsystem's player-trail ring (an absolute write index; it never
+	   decreases, so the body walks the trail forward and never shortcuts back over ground it has passed). */
+	float TrailWatchSeconds = 0.f;
+	float TrailWatchStartDistCm = -1.f;
+	bool bTrailFallback = false;
+	uint32 TrailCursor = 0;
 };

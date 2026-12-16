@@ -327,6 +327,14 @@ namespace MwScriptRunner
 			FrameRef = InFrameRef;
 		}
 
+		/* The frame world of the global scripts, for runs that have no frame world of their own (a dialogue
+		   result script): `StartScript` and `StopScript` dispatch to it, and only to it - the other frame
+		   instructions stay installed on FrameWorld alone. Left null, the two names stay unsupported, as before. */
+		void SetGlobalScriptWorld(MwScriptFrame::IFrameWorld* InGlobalScriptWorld)
+		{
+			GlobalScriptWorld = InGlobalScriptWorld;
+		}
+
 		/* Run one script body. `Completed` is "no error happened", as in mwinterp.py: an unsupported name
 		   does not stop a script, a division by zero or the step limit does. */
 		FReport Run(const TArray<TSharedPtr<MwScript::FNode>>& Body);
@@ -402,6 +410,8 @@ namespace MwScriptRunner
 		/* The frame reference the script runs on, when the run is a local script of a reference: `OnDeath`
 		   reads the pending combat death of that very reference. Null for a global script. */
 		const MwScriptFrame::FFrameRef* FrameRef = nullptr;
+		/* The frame world of the global scripts StartScript / StopScript dispatch to when FrameWorld is null. */
+		MwScriptFrame::IFrameWorld* GlobalScriptWorld = nullptr;
 		FString SelfRef;
 		/* Portion 4: the locals are not copied in and out of every run - the interpreter works on the instance of
 		   the reference or of the global script itself, which is what the run wrote back to it anyway. A frame runs

@@ -321,6 +321,58 @@ bool FMwScriptWorld::BeginPlayerFollow(const FString& Ref, const FString& Destin
 	return State.SetActorFollow(Follow);
 }
 
+FMwActorFollow* FMwScriptWorld::FindFollowPackage(const FString& Ref)
+{
+	static const bool bCombatPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
+	UGameInstance* Instance = State.GetGameInstance();
+	UWorld* World = Instance ? Instance->GetWorld() : nullptr;
+	const UMwWorldSubsystem* Loader = World ? World->GetSubsystem<UMwWorldSubsystem>() : nullptr;
+	FMwLookTarget Look;
+	if (!bCombatPilot || !Loader || !Loader->LookTargetOfBase(Ref, Look))
+	{
+		return nullptr;
+	}
+	const UMwActorColliderComponent* Actor = Look.Actor.Get();
+	if (!Actor)
+	{
+		return nullptr;
+	}
+	return State.MutableActorFollowRecords().FindByPredicate(
+		[&Actor](const FMwActorFollow& Follow)
+		{
+			/* A record that is not following and never asked for a destination is not a package travel. */
+			if (!Follow.bFollowing && Follow.DestinationCell.IsEmpty())
+			{
+				return false;
+			}
+			return Follow.BaseId == Actor->BaseId && Follow.RefNum == Actor->RefNum
+				&& Follow.CurrentCell.Equals(Actor->CellKey, ESearchCase::IgnoreCase);
+		});
+}
+
+bool FMwScriptWorld::FollowPackageDone(const FString& Ref, bool& bDone)
+{
+	FMwActorFollow* Package = FindFollowPackage(Ref);
+	if (!Package)
+	{
+		return false;
+	}
+	bDone = !Package->bFollowing;
+	return true;
+}
+
+bool FMwScriptWorld::ClearFollowPackage(const FString& Ref)
+{
+	FMwActorFollow* Package = FindFollowPackage(Ref);
+	if (!Package)
+	{
+		return false;
+	}
+	Package->bFollowing = false;
+	Package->DestinationCell.Reset();
+	return true;
+}
+
 bool FMwScriptWorld::PositionReferenceInCell(const FString& Ref, const FString& Cell, const FVector& PositionMw,
 											 double YawMw)
 {

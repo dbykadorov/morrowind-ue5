@@ -97,6 +97,7 @@ public:
 	void AskTopic(const FString& Topic) override;
 	void Choose(int32 Number) override;
 	void Goodbye() override;
+	bool Bribe(int32 Gold) override;
 	bool CheckServiceRefused(int32 Service) override;
 
 	bool Started() const { return bStarted; }
@@ -196,6 +197,8 @@ private:
 	MwHypertext::FKeywordSearch AllTopicIds_;
 	FString LastTopic_;
 	bool bStarted = false;
+	// The temporary disposition change of the last bribe, added to the world disposition on top of the base.
+	int32 BribeSessionOffset_ = 0;
 	TMap<FString, int32> Unsupported_;
 	// Runtime step 24 portion 3: the world of the runner, and what the scripts of this conversation did.
 	TSharedPtr<FMwScriptWorld> Script_;

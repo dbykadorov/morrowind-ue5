@@ -26,6 +26,10 @@ public:
 
 	// The lower-cased id of the DOOR record: its open and close sounds (runtime step 12).
 	FString BaseId;
+	// The key of the cell the door stands in, and the reference number of its record: the authored-key
+	// gate looks the door up with them.
+	FString CellKey;
+	uint32 RefNum = 0;
 	bool bSwing = false;
 	FMwDoorSwing Swing;
 	// The rotation of the closed door.

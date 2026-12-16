@@ -152,7 +152,7 @@ public:
 	FString ContentError;
 
 	// Stores the target and opens its map; a target of Kind None is ignored.
-	void Travel(UWorld* World, const FMwTravelTarget& Target, bool bThroughDoor = false);
+	void Travel(UWorld* World, const FMwTravelTarget& Target, bool bThroughDoor = false, bool bCarryFollowers = false);
 	// Build content on first use; returns true if built or already built.
 	bool EnsureContent(const TArray<FString>& Files);
 	// Data Files and their archives, indexed once per process (textures from Data Files, runtime step 7).
@@ -172,6 +172,7 @@ public:
 	   clears the flag when the map of the travel says it is ready. */
 	void BeginLoadPause(UWorld* World);
 	bool LoadPaused() const { return bLoadPause; }
+	bool SuppressScriptCellChangeAfterLoad(bool bSceneReady);
 	/* Roadmap stage 9 portion S5 (spec 6.4 and 9 point 7): the main menu of the game holds the world still while it
 	 is open - the clock, the weather and the scripts do not move. The flag sits next to the one of a load and is
 	 cleared when the menu window leaves the stack of the interface (UI/MwUiSubsystem.cpp). The sound of the world
@@ -186,7 +187,7 @@ public:
 	 bStartScreenShown is set once per process: a travel to a new game or to a loaded slot opens a fresh game mode
 	 on the same map, and that mode must not put the screen back up. */
 	bool StartScreenOpen() const { return bStartScreen; }
-	void BeginStartScreen() { bStartScreen = true; bScriptPlayerControlsLocked = false; }
+	void BeginStartScreen() { bStartScreen = true; bScriptPlayerControlsLocked = false; bPendingLoadedScriptCell = false; }
 	void EndStartScreen() { bStartScreen = false; }
 	bool StartScreenShown() const { return bStartScreenShown; }
 	void MarkStartScreenShown() { bStartScreenShown = true; }
@@ -224,6 +225,7 @@ private:
 	FDelegateHandle PostLoadMapHandle;
 	FTSTicker::FDelegateHandle EnvironmentTicker;
 	bool bLoadPause = false;
+	bool bPendingLoadedScriptCell = false;
 	FObjectKey LoadPauseWorld;
 	bool bMenuPause = false;
 	bool bStartScreen = false;

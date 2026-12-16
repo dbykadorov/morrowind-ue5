@@ -233,6 +233,7 @@ bool UMwUiSubsystem::TravelTo(int32 Index)
 		DialoguePtr->SayGoodbye();
 	}
 	CloseDialogue();
-	Instance->Travel(GetGameInstance()->GetWorld(), Row.Target);
+	// OpenMW s43 travelwindow ActionTeleport(..., true): the paid travel carries nearby followers.
+	Instance->Travel(GetGameInstance()->GetWorld(), Row.Target, false, true);
 	return true;
 }
