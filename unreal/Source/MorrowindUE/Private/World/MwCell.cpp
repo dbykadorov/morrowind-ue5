@@ -77,7 +77,7 @@ void AMwCell::Destroyed()
 	Super::Destroyed();
 }
 
-UInstancedStaticMeshComponent* AMwCell::AddMeshGroup(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const TArray<FMwPlacedInstance>& Instances, bool bCollision, bool bCastShadow, bool bGroundcover)
+UInstancedStaticMeshComponent* AMwCell::AddMeshGroup(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const TArray<FMwPlacedInstance>& Instances, bool bCollision, bool bCastShadow, bool bGroundcover, bool bCameraOnlyCollision)
 {
 	UInstancedStaticMeshComponent* Group = NewObject<UInstancedStaticMeshComponent>(this);
 	Group->SetMobility(EComponentMobility::Static);
@@ -129,6 +129,12 @@ UInstancedStaticMeshComponent* AMwCell::AddMeshGroup(UStaticMesh* Mesh, const TA
 	else
 	{
 		Group->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	}
+	// Keep deferred body activation and let only the camera hit this group.
+	if (bCollision && bCameraOnlyCollision)
+	{
+		Group->SetCollisionResponseToAllChannels(ECR_Ignore);
+		Group->SetCollisionResponseToChannel(ECC_Camera, ECR_Block);
 	}
 	Group->RegisterComponent();
 	AddInstanceComponent(Group);

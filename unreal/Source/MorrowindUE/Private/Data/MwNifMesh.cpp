@@ -197,13 +197,14 @@ bool MwNifToMesh(const FMwNif& Nif, FMwGlbMesh& Out, TMap<FName, FMwSlotDesc>& S
 
 	// Walk from the roots as Importer.resolve_nodes; the first root's own transform is discarded.
 	TArray<FShapeRef> Shapes;
-	struct FVisit { int32 Block; FMwXform Parent; TMap<FString, int32> Properties; bool bHidden; bool bRoot; bool bMarkers; };
+	bool bAllCameraOnlyCollision = true;
+	struct FVisit { int32 Block; FMwXform Parent; TMap<FString, int32> Properties; bool bHidden; bool bRoot; bool bMarkers; bool bCameraOnlyCollision; };
 	TArray<FVisit> Stack;
 	for (int32 Index = Nif.Roots.Num() - 1; Index >= 0; --Index)
 	{
 		if (Valid(Nif.Roots[Index]))
 		{
-			Stack.Add({Nif.Roots[Index], FMwXform(), {}, false, Index == 0, false});
+			Stack.Add({Nif.Roots[Index], FMwXform(), {}, false, Index == 0, false, false});
 		}
 	}
 	TSet<int32> Seen;
@@ -222,17 +223,29 @@ bool MwNifToMesh(const FMwNif& Nif, FMwGlbMesh& Out, TMap<FName, FMwSlotDesc>& S
 			Local = FMwXform();
 		}
 		FVisit Child{-1, Visit.Parent * Local, Visit.Properties, Visit.bHidden || (B.Flags & HiddenFlag) != 0, false,
-			Visit.bMarkers};
+			Visit.bMarkers, Visit.bCameraOnlyCollision};
 		// OpenMW 0.48 nifloader.cpp: a NiStringExtraData "MRK" marks the node and everything below it, and a shape
-		// of that subtree whose name starts with "tri editormarker" is not drawn.
-		if (!Child.bMarkers)
+		// of that subtree whose name starts with "tri editormarker" is not drawn. An "NCC" extra data (the "NC"
+		// prefix case insensitively, the third letter an upper case 'C', as in furn_de_tapestry_12.nif) marks the
+		// node and everything below it camera-only collision. Both are detected in the same bounded walk.
+		if (!Child.bMarkers || !Child.bCameraOnlyCollision)
 		{
 			for (int32 Extra = B.ExtraData, Links = 0; Valid(Extra) && Links < 64; Extra = Blocks[Extra].ExtraData, ++Links)
 			{
-				if (Blocks[Extra].Type == TEXT("NiStringExtraData") && Blocks[Extra].Name == TEXT("MRK"))
+				if (Blocks[Extra].Type != TEXT("NiStringExtraData"))
+				{
+					continue;
+				}
+				const FString& ExtraName = Blocks[Extra].Name;
+				if (!Child.bMarkers && ExtraName == TEXT("MRK"))
 				{
 					Child.bMarkers = true;
-					break;
+				}
+				if (!Child.bCameraOnlyCollision && ExtraName.Len() >= 3 &&
+					(ExtraName[0] == TEXT('N') || ExtraName[0] == TEXT('n')) &&
+					(ExtraName[1] == TEXT('C') || ExtraName[1] == TEXT('c')) && ExtraName[2] == TEXT('C'))
+				{
+					Child.bCameraOnlyCollision = true;
 				}
 			}
 		}
@@ -249,6 +262,7 @@ bool MwNifToMesh(const FMwNif& Nif, FMwGlbMesh& Out, TMap<FName, FMwSlotDesc>& S
 				&& !(Child.bMarkers && B.Name.ToLower().StartsWith(TEXT("tri editormarker"))))
 			{
 				Shapes.Add({Visit.Block, Child.Parent, Child.Properties});
+				bAllCameraOnlyCollision &= Child.bCameraOnlyCollision;
 			}
 			continue;
 		}
@@ -290,6 +304,8 @@ bool MwNifToMesh(const FMwNif& Nif, FMwGlbMesh& Out, TMap<FName, FMwSlotDesc>& S
 		Error = TEXT("no visible mesh objects");
 		return false;
 	}
+	// Only when every visible shape carries the marker is the whole mesh camera-only; a mixed mesh stays solid.
+	Out.bCameraOnlyCollision = bAllCameraOnlyCollision;
 
 	// The joined mesh exports the colour layer of the active object, the first visible mesh by name
 	// (bpy.data.objects is sorted by name): without colours there, the GLB has none (white).

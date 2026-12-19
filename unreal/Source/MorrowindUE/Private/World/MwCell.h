@@ -76,7 +76,7 @@ public:
 	   off for the plants of a groundcover plugin (runtime step 38 G2d), bCastShadow is off for the model of a light
 	   and for the grass when mw.grass.shadows is 0; bGroundcover gives the group the sway and the distance fade of
 	   World/MwGroundcover.cpp. */
-	UInstancedStaticMeshComponent* AddMeshGroup(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const TArray<FMwPlacedInstance>& Instances, bool bCollision, bool bCastShadow = true, bool bGroundcover = false);
+	UInstancedStaticMeshComponent* AddMeshGroup(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const TArray<FMwPlacedInstance>& Instances, bool bCollision, bool bCastShadow = true, bool bGroundcover = false, bool bCameraOnlyCollision = false);
 	// The terrain is also the ground of the engine water: depth, shore, where the waves die down. It collides
 	// (PendingCollision until its body is cooked).
 	UStaticMeshComponent* AddTerrain(UStaticMesh* Mesh, const TArray<UMaterialInterface*>& Materials, const FTransform& Transform);

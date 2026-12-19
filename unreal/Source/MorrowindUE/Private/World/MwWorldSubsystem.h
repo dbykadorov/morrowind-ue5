@@ -403,6 +403,9 @@ private:
 		TArray<FString> TextureKeys;
 		TArray<FString> InstanceKeys;
 		TSharedPtr<const FMwParticleModel> Particles;
+		// True when the mesh blocks the camera only (Data/MwGlb.h FMwGlbMesh::bCameraOnlyCollision): the group gets
+		// collision responses that ignore everything except the camera (AMwCell::AddMeshGroup).
+		bool bCameraOnlyCollision = false;
 	};
 
 	void AddJob(FIntPoint Grid, const FString& Interior, const FString& File,

@@ -18,6 +18,9 @@ struct FMwGlbMesh
 {
 	TArray<FMwGlbSection> Sections;
 
+	// All visible shapes inherit the NIF camera-only collision marker.
+	bool bCameraOnlyCollision = false;
+
 	int32 NumTriangles() const
 	{
 		int32 N = 0;

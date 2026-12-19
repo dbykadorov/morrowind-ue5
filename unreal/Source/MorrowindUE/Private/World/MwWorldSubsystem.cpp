@@ -1197,6 +1197,7 @@ bool UMwWorldSubsystem::StepMesh()
 		}
 		FBuiltMesh Built;
 		Built.Mesh = Mesh;
+		Built.bCameraOnlyCollision = Data->Glb.bCameraOnlyCollision;
 		Built.Particles = Data->Particles;
 		for (const FStaticMaterial& Slot : Mesh->GetStaticMaterials())
 		{
@@ -1373,7 +1374,7 @@ bool UMwWorldSubsystem::StepCell()
 			{
 				if (Group->Mesh)
 				{
-					Cell->AddMeshGroup(Group->Mesh, Group->Materials, Instances, Part.bCollision, Part.bCastShadow, Part.bGroundcover);
+					Cell->AddMeshGroup(Group->Mesh, Group->Materials, Instances, Part.bCollision, Part.bCastShadow, Part.bGroundcover, Group->bCameraOnlyCollision);
 					if (Part.bCollision)
 					{
 						CookBody(Part.MeshKey, Group->Mesh);
