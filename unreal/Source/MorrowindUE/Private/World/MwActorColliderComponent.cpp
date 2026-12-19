@@ -29,6 +29,12 @@ namespace
 	constexpr float SlopeStepFeetToleranceCm = 12.0f;
 	// Maximum lift for a capsule step over a shallow contact with its walkable support.
 	constexpr float CapsuleRiseCm = 16.0f;
+	// The dry-follower indoor stair rise: a real indoor stair has a vertical riser well above the feet
+	// (e.g. 34.4 cm), so the ordinary probe (starting 30 cm above the feet) misses the tread and the 25 cm
+	// step limit rejects it. The stair re-probe runs from this much above the feet and accepts a walkable
+	// tread up to the same height; the capsule crosses it with a small clearance above the tread.
+	constexpr float StairMaxRiseCm = 45.0f;
+	constexpr float StairClearanceCm = 2.0f;
 	// The swim exit allows a higher step onto walkable shallows from below the surface.
 	constexpr double SwimExitBelowWaterCm = 20.0;
 	constexpr double SwimExitMaxRiseCm = 120.0;
@@ -192,6 +198,186 @@ bool UMwActorColliderComponent::TryStepOnGround(const FVector& HorizontalDelta, 
 		VisualComp->AddWorldOffset(Step, false, nullptr);
 		return true;
 	};
+	// The dry-follower indoor stair rise: a capsule whose leading edge meets the vertical riser before its
+	// centre line reaches the tread cannot use the ordinary 25 cm step, and the ordinary ground probe
+	// (30 cm above the feet) starts below a 34.4 cm tread. For a dry follower only, the destination is
+	// re-probed from up to 45 cm above the feet; a walkable tread within 45 cm then goes through the
+	// existing corridor flow: the capsule must sweep straight up without touching anything (no start
+	// penetration, no ceiling or wall bypass), cross horizontally above the tread with a small clearance,
+	// and resolve the landing with a downward sweep whose hit may be the tread itself under the capsule's
+	// leading edge before the centre line arrives, or the next tread of a contiguous stair. The obstacle is
+	// never ignored (only this component is); drops stay with the dry drop and water, swim exit, exterior
+	// geometry beyond the limits, and ordinary non-follower steps keep their existing behavior.
+	auto TryDryFollowerStairRise = [&](const FHitResult* Riser = nullptr) -> bool
+	{
+		if (WaterSurfaceZ.IsSet() && Bottom.Z <= WaterSurfaceZ.GetValue())
+		{
+			if (bFollowTrace)
+			{
+				const FHitResult NoHit;
+				FollowTraceLog(TEXT("stair rejected: wet start"), NoHit);
+			}
+			return false;
+		}
+		const double CapsuleRadius = FMath::Max(1.0, FMath::Max(Half.X, Half.Y) - WallShrinkCm);
+		const double CapsuleHalfHeight = Half.Z - WallShrinkCm;
+		if (CapsuleHalfHeight < 2.0 * CapsuleRadius)
+		{
+			if (bFollowTrace)
+			{
+				const FHitResult NoHit;
+				FollowTraceLog(TEXT("stair rejected: capsule size"), NoHit);
+			}
+			return false;
+		}
+		const auto Capsule = FCollisionShape::MakeCapsule(CapsuleRadius, CapsuleHalfHeight);
+		// A start already overlapping geometry is never lifted out: the stair flow runs only from a clean
+		// start, so a penetrating capsule cannot use it to bypass a wall or ceiling.
+		if (World->OverlapBlockingTestByChannel(Start, GetComponentQuat(), ECC_Pawn, Capsule, GroundParams))
+		{
+			if (bFollowTrace)
+			{
+				const FHitResult NoHit;
+				FollowTraceLog(TEXT("stair rejected: start overlap"), NoHit);
+			}
+			return false;
+		}
+		// The stair ground probe: same channel and params as the ordinary probe (this component
+		// ignored, the stair itself not), but from 45 cm above the feet so a tread above the 30 cm
+		// probe top is found. Only a walkable surface rising between the feet and 45 cm above them is
+		// accepted; drops remain the dry drop's job. The probe XY is the destination itself, unless the
+		// caller hands over the blocking riser: then the support is probed 3 cm beyond the riser impact
+		// along the negative horizontal impact normal (the direction the capsule was pushing), and only
+		// when that point lies within CapsuleRadius + 5 of the destination - never an arbitrary forward
+		// snap. For consecutive stairs called without a riser, a probe that did not rise at the
+		// destination is retried once at the destination plus the movement unit XY times the capsule
+		// radius, which stays within the footprint.
+		auto ProbeWalkableTread = [&](const FVector& ProbeXY, FHitResult& OutHit, double& OutRise) -> bool
+		{
+			const FVector StairProbeStart(ProbeXY.X, ProbeXY.Y, Bottom.Z + StairMaxRiseCm);
+			const FVector StairProbeEnd(ProbeXY.X, ProbeXY.Y, Bottom.Z - GroundProbeDownCm);
+			FHitResult Hit;
+			if (!World->LineTraceSingleByChannel(Hit, StairProbeStart, StairProbeEnd, ECC_Pawn,
+				GroundParams)
+				|| Hit.ImpactNormal.Z < MinWalkableNormalZ)
+			{
+				return false;
+			}
+			const double Rise = Hit.ImpactPoint.Z - Bottom.Z;
+			if (Rise <= 0.0 || Rise > StairMaxRiseCm)
+			{
+				return false;
+			}
+			OutHit = Hit;
+			OutRise = Rise;
+			return true;
+		};
+		FHitResult StairGround;
+		double StairRise = 0.0;
+		if (Riser != nullptr)
+		{
+			FVector RiserNormal(Riser->ImpactNormal.X, Riser->ImpactNormal.Y, 0.0);
+			if (RiserNormal.Size() < KINDA_SMALL_NUMBER)
+			{
+				if (bFollowTrace)
+				{
+					const FHitResult NoHit;
+					FollowTraceLog(TEXT("stair rejected: flat riser normal"), NoHit);
+				}
+				return false;
+			}
+			const FVector ProbeXY = FVector(Riser->ImpactPoint.X, Riser->ImpactPoint.Y, 0.0)
+				- RiserNormal.GetSafeNormal() * 3.0;
+			if (FVector::Dist2D(ProbeXY, Destination) > CapsuleRadius + 5.0)
+			{
+				if (bFollowTrace)
+				{
+					const FHitResult NoHit;
+					FollowTraceLog(TEXT("stair rejected: probe beyond footprint"), NoHit);
+				}
+				return false;
+			}
+			if (!ProbeWalkableTread(ProbeXY, StairGround, StairRise))
+			{
+				if (bFollowTrace)
+				{
+					FollowTraceLog(TEXT("stair rejected: no walkable tread"), StairGround);
+				}
+				return false;
+			}
+		}
+		else if (!ProbeWalkableTread(Destination, StairGround, StairRise))
+		{
+			const FVector MoveUnit = FVector(HorizontalDelta.X, HorizontalDelta.Y, 0.0).GetSafeNormal();
+			const FVector ProbeXY = Destination + MoveUnit * CapsuleRadius;
+			if (!ProbeWalkableTread(ProbeXY, StairGround, StairRise))
+			{
+				if (bFollowTrace)
+				{
+					FollowTraceLog(TEXT("stair rejected: no walkable tread"), StairGround);
+				}
+				return false;
+			}
+		}
+		// The corridor: lift the capsule so its bottom clears the tread with a small clearance, sweep
+		// straight up (any hit is a ceiling, wall or riser above the feet and blocks the step: nothing is
+		// ignored), cross horizontally above the tread, then lower onto it.
+		const double StairLift = StairRise + StairClearanceCm;
+		const FVector FinalCentre(Destination.X, Destination.Y, StairGround.ImpactPoint.Z + Half.Z);
+		const FVector RaisedEnd(FinalCentre.X, FinalCentre.Y, FinalCentre.Z + StairClearanceCm);
+		FHitResult UpHit;
+		if (World->SweepSingleByChannel(UpHit, Start, Start + FVector(0.0, 0.0, StairLift),
+			GetComponentQuat(), ECC_Pawn, Capsule, GroundParams))
+		{
+			if (bFollowTrace)
+			{
+				FollowTraceLog(TEXT("stair rejected: up sweep"), UpHit);
+			}
+			return false;
+		}
+		FHitResult ForwardHit;
+		if (World->SweepSingleByChannel(ForwardHit, Start + FVector(0.0, 0.0, StairLift), RaisedEnd,
+			GetComponentQuat(), ECC_Pawn, Capsule, GroundParams))
+		{
+			if (bFollowTrace)
+			{
+				FollowTraceLog(TEXT("stair rejected: forward sweep"), ForwardHit);
+			}
+			return false;
+		}
+		// The landing sweep resolves the capsule centre on the tread. The capsule's leading edge can
+		// touch the tread - or the next tread of a contiguous stair - before its centre line arrives;
+		// that is accepted only as a clean, walkable contact inside the corridor and within the 45 cm
+		// rise limit from the current centre.
+		FHitResult DownHit;
+		double StepCentreZ = FinalCentre.Z;
+		if (World->SweepSingleByChannel(DownHit, RaisedEnd, FinalCentre, GetComponentQuat(), ECC_Pawn,
+			Capsule, GroundParams))
+		{
+			const bool bSafeDown = !DownHit.bStartPenetrating
+				&& DownHit.ImpactNormal.Z >= MinWalkableNormalZ
+				&& DownHit.Location.Z >= FinalCentre.Z
+				&& DownHit.Location.Z <= RaisedEnd.Z
+				&& DownHit.Location.Z - Start.Z <= StairMaxRiseCm;
+			if (!bSafeDown)
+			{
+				if (bFollowTrace)
+				{
+					FollowTraceLog(TEXT("stair rejected: down sweep"), DownHit);
+				}
+				return false;
+			}
+			StepCentreZ = DownHit.Location.Z;
+		}
+		if (bFollowTrace)
+		{
+			FollowTraceLog(TEXT("stair accepted"), StairGround);
+		}
+		const FVector Step(HorizontalDelta.X, HorizontalDelta.Y, StepCentreZ - Start.Z);
+		AddWorldOffset(Step, false, nullptr);
+		VisualComp->AddWorldOffset(Step, false, nullptr);
+		return true;
+	};
 	const bool bGroundTraced = World->LineTraceSingleByChannel(GroundHit, TraceStart, TraceEnd, ECC_Pawn,
 		GroundParams);
 	if (bAllowDryFollowerDrop && !bSwimExit
@@ -199,6 +385,17 @@ bool UMwActorColliderComponent::TryStepOnGround(const FVector& HorizontalDelta, 
 			|| (GroundHit.ImpactNormal.Z >= MinWalkableNormalZ
 				&& GroundHit.ImpactPoint.Z < Bottom.Z - MaxGroundDeltaCm))
 		&& TryDryFollowerDrop())
+	{
+		return true;
+	}
+	// The stair rise runs only where the ordinary probe yields no usable ground (miss, steep normal, or a
+	// delta beyond the 25 cm limit), so every successful ordinary step - including all non-follower and
+	// water-exit steps - is decided exactly as before, and the stair flow is follower-only.
+	const bool bOrdinaryGroundFailed = !bGroundTraced
+		|| GroundHit.ImpactNormal.Z < MinWalkableNormalZ
+		|| FMath::Abs(GroundHit.ImpactPoint.Z - Bottom.Z) > MaxGroundDeltaCm;
+	if (bOrdinaryGroundFailed && bAllowDryFollowerDrop && !bSwimExit && CellKey.StartsWith(TEXT("interior/"))
+		&& TryDryFollowerStairRise())
 	{
 		return true;
 	}
@@ -288,6 +485,20 @@ bool UMwActorColliderComponent::TryStepOnGround(const FVector& HorizontalDelta, 
 					&& CapsuleHit.ImpactPoint.Z <= FMath::Max(Bottom.Z, GroundHit.ImpactPoint.Z) + CapsuleRiseCm);
 			if (!bRiseEligible)
 			{
+				// The corridor riser: a dry follower blocked by a clean, non-penetrating capsule contact
+				// whose impact is 0..45 cm above the bottom of the box (a stair riser, e.g. 34.4 cm) while
+				// the ordinary probe at the destination centre still finds flat ground, so the stair lambda
+				// is never reached through bOrdinaryGroundFailed. The stair flow is re-run here with the
+				// riser hit so the support is probed beyond it; follower-only, dry-only, interior-only.
+				const bool bRiserBlocked = bAllowDryFollowerDrop && !bSwimExit
+					&& CellKey.StartsWith(TEXT("interior/"))
+					&& !CapsuleHit.bStartPenetrating
+					&& CapsuleHit.ImpactPoint.Z >= Bottom.Z
+					&& CapsuleHit.ImpactPoint.Z <= Bottom.Z + StairMaxRiseCm;
+				if (bRiserBlocked && TryDryFollowerStairRise(&CapsuleHit))
+				{
+					return true;
+				}
 				// Bounded follower overlap recovery: a dry follower whose capsule starts penetrating a
 				// shallow contact is nudged sideways out of the overlap instead of being blocked. The
 				// escape direction is the MTD normal (which points OUT of the surface, so it is used

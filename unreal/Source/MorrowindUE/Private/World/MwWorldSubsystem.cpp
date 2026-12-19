@@ -4345,9 +4345,13 @@ void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
 			}
 		}
 		// Exterior: relax the Z gate along walkable slopes (rise proportional to horizontal distance);
-		// interiors keep the fixed 145 cm limit.
-		const float MaxFollowZ = bExterior && Visual != nullptr
-			? FMath::Max(FollowZDiffCm, DistXY * FollowExteriorSlopeRisePerCm)
+		// interiors get a capped rise allowance (450 cm max) so indoor stairs can be attempted --
+		// this only allows movement attempts; TryStepForFollower still enforces local sweep and
+		// support per step. Missing visual falls back to the fixed 145 cm limit.
+		const float MaxFollowZ = Visual != nullptr
+			? FMath::Max(FollowZDiffCm,
+				bExterior ? DistXY * FollowExteriorSlopeRisePerCm
+						: FMath::Min(450.0f, static_cast<float>(DistXY * FollowExteriorSlopeRisePerCm)))
 			: FollowZDiffCm;
 		if (DistXY <= FollowStopCm || FMath::Abs(ToPlayerUe.Z) > MaxFollowZ || DistXY > FollowMaxDistCm)
 		{
