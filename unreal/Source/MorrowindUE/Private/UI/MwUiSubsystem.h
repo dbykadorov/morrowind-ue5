@@ -297,9 +297,12 @@ public:
 	TSharedPtr<SMwWindow> BookWindowWidget() const { return BookWindow; }
 	// The text of the pages shown, for the log of mw.read_book.
 	FString BookText() const;
+	// The Take of the open book: the Take button of the book window and mw.book_take call it. It closes the
+	// window and runs the OnTake given to OpenBookWindow (the take of a book of the world); it does nothing
+	// beyond closing when the open book has no take.
+	void BookTakeNow();
 
 private:
-	void BookTakeNow();
 	TSharedPtr<SMwWindow> BookWindow;
 	TSharedPtr<class SMwBookPage> BookLeft;
 	TSharedPtr<class SMwBookPage> BookRight;

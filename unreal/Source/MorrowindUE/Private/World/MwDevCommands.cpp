@@ -2123,6 +2123,32 @@ static FAutoConsoleCommandWithWorldAndArgs GMwTakeAll(
 		}, TEXT("mw.take_all"), 1800, MwAfterArg(Args));
 	}));
 
+/* Takes the open book into the inventory, through the public handler the Take button of the book window calls
+   (UI/MwBookWindows.cpp, UMwUiSubsystem::BookTakeNow). It opens nothing and names no book: mw.book_take only
+   acts on the open book window, and BookTakeNow itself does nothing when no book is open. */
+static FAutoConsoleCommandWithWorldAndArgs GMwBookTake(
+	TEXT("mw.book_take"),
+	TEXT("Takes the open book, as its Take button does: mw.book_take [after=<frames>]"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		MwWhenWorldReady([Args](UWorld* World)
+		{
+			UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
+			if (Ui == nullptr)
+			{
+				UE_LOG(LogMw, Warning, TEXT("book_take: no interface in this world"));
+				return;
+			}
+			if (!Ui->IsBookOpen())
+			{
+				UE_LOG(LogMw, Warning, TEXT("book_take: no book window is open (read a book first)"));
+				return;
+			}
+			Ui->BookTakeNow();
+			UE_LOG(LogMw, Display, TEXT("book_take: requested the take of the open book"));
+		}, TEXT("mw.book_take"), 1800, MwAfterArg(Args));
+	}));
+
 /* The two Slate helpers mw.take_stack clicks with, defined below in the anonymous namespace of
    mw.talk_input_test and used there and by mw.ring_quest_test: the pointer of the player at a point, and the
    screen coordinates a hit test routes a click with. Declared here so a command above them can use them. */
