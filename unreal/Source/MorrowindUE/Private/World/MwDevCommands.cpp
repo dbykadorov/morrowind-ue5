@@ -9044,7 +9044,24 @@ namespace
 		FVector DetourTarget = FVector::ZeroVector;
 		double DetourUntil = 0.0;
 		int32 DetourAttempts = 0;
+		// The opt-in escort= pause: the follow ref the route waits for (0 = off, the default behaviour),
+		// whether the route is paused for that escort now, when the current pause episode started,
+		// when its no-progress timer was last reset and the best distance seen in the episode.
+		int32 EscortRef = 0;
+		bool bEscortWaiting = false;
+		double EscortWaitStarted = 0.0;
+		double EscortWaitIdle = 0.0;
+		double BestEscortDist = 0.0;
 	};
+
+	// The escort= leash of mw.walk_route: pause above this XY distance from the followed actor, resume once
+	// it is back within the hysteresis band, fail the route after 10 s without a new best distance or a
+	// hard 30 s cap on any one pause episode.
+	constexpr double WalkRouteEscortPauseCm = 440.0;
+	constexpr double WalkRouteEscortResumeCm = 240.0;
+	constexpr double WalkRouteEscortWaitTimeoutS = 10.0;
+	constexpr double WalkRouteEscortHardWaitCapS = 30.0;
+	constexpr double WalkRouteEscortProgressCm = 50.0;
 
 	bool WalkRoutePoint(FString Arg, FVector& Out)
 	{
@@ -9299,6 +9316,84 @@ namespace
 			State.Walk.ProgressTime = Now;
 			return true;
 		}
+		if (State.EscortRef != 0)
+		{
+			// The opt-in escort: inspect the active follow record by ref and read only. The record's position
+			// is in Morrowind units and comes to UE space through the same conversion as the interior points.
+			const UMwWorldState* EscortState = UMwWorldState::Get(World);
+			const FMwActorFollow* Escort = EscortState ? EscortState->ActorFollowRecords().FindByPredicate(
+				[&State](const FMwActorFollow& Follow)
+			{
+				return Follow.RefNum == static_cast<uint32>(State.EscortRef) && Follow.bFollowing;
+			}) : nullptr;
+			// One read of the escort's XY distance in UE space (-1.0 while it is missing or not following).
+			const double EscortDist = Escort != nullptr
+				? FVector::Dist2D(Pawn->GetActorLocation(),
+					MwCoords::ToUePosition(Escort->CurrentPosMw)
+					+ (Interior ? Interior->PlacementOffset : FVector::ZeroVector))
+				: -1.0;
+			if (!State.bEscortWaiting && (Escort == nullptr || EscortDist > WalkRouteEscortPauseCm))
+			{
+				// Farther than the leash (or missing/inactive): pause the real input this frame and from
+				// here on, logging the wait once for the episode.
+				State.bEscortWaiting = true;
+				State.EscortWaitStarted = Now;
+				State.EscortWaitIdle = Now;
+				// 0.0 marks "no best distance yet" (the escort is missing); only a real reading seeds it.
+				State.BestEscortDist = Escort != nullptr ? EscortDist : 0.0;
+				UE_LOG(LogMw, Display, TEXT("walk_route: escort %d is out of reach, pausing the route at point %d"),
+					State.EscortRef, State.Leg);
+			}
+			if (State.bEscortWaiting)
+			{
+				if (Escort != nullptr && EscortDist <= WalkRouteEscortResumeCm)
+				{
+					// Back within the hysteresis band: resume with the leg stall window and its progress
+					// reset, so the pause itself never counts as a stall; the route timeout stays.
+					State.bEscortWaiting = false;
+					State.LegStarted = Now;
+					State.SampleTime = State.SampleDist = 0.0;
+					UE_LOG(LogMw, Display, TEXT("walk_route: escort %d is back at %.0f cm, resuming the route"),
+						State.EscortRef, EscortDist);
+				}
+				else
+				{
+					// A new best distance at least WalkRouteEscortProgressCm closer than the best so far
+					// resets the no-progress timer, so steadily closing (e.g. 647 cm down to 318 cm) is not a
+					// false timeout; a missing escort never registers progress and times out on its own.
+					if (Escort != nullptr
+						&& (State.BestEscortDist <= 0.0 || EscortDist <= State.BestEscortDist - WalkRouteEscortProgressCm))
+					{
+						State.BestEscortDist = EscortDist;
+						State.EscortWaitIdle = Now;
+					}
+					if (Now - State.EscortWaitIdle > WalkRouteEscortWaitTimeoutS)
+					{
+						// No progress toward the leash (or missing/inactive) for the whole window: fail.
+						UE_LOG(LogMw, Error, TEXT("walk_route: escort %d made no progress toward the leash for %.0f s, the route fails at point %d"),
+							State.EscortRef, WalkRouteEscortWaitTimeoutS, State.Leg);
+						if (bQuit)
+						{
+							FPlatformMisc::RequestExitWithStatus(true, 1);
+						}
+						return false;
+					}
+					if (Now - State.EscortWaitStarted > WalkRouteEscortHardWaitCapS)
+					{
+						// Oscillating escort: progress resets keep it alive, the hard cap ends the episode.
+						UE_LOG(LogMw, Error, TEXT("walk_route: escort %d stayed out of reach for the %.0f s hard cap, the route fails at point %d"),
+							State.EscortRef, WalkRouteEscortHardWaitCapS, State.Leg);
+						if (bQuit)
+						{
+							FPlatformMisc::RequestExitWithStatus(true, 1);
+						}
+						return false;
+					}
+					// Still waiting: no movement command this frame, the real input stays paused.
+					return true;
+				}
+			}
+		}
 		// Interior points are in cell space; the placement offset brings them to UE space, as the save does.
 		const FVector Point = MwCoords::ToUePosition(Points[State.Leg]) + (Interior ? Interior->PlacementOffset : FVector::ZeroVector);
 		if (Now < State.DetourUntil)
@@ -9420,6 +9515,8 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 	TEXT("Walks the live pawn through points given as point=<x>:<y> in Morrowind units (1..64, no commas) by its own movement (no teleport, fly or SetActorLocation); "
 		 "optional after=<frames> delay, save=<slot> saves the game normally on success, checkpoints=<safe-slot-prefix> saves <prefix>-<1-based-leg> after each real leg "
 		 "except the final one (which uses save= only), quit exits afterwards (code 1 on a failure), "
+		 "escort=<ref> pauses the route while the active follow record of that ref is missing, not following "
+		 "or farther than 440 cm (XY) from the pawn and resumes it within 240 cm, failing after 10 s without a new best distance 50 cm closer or after a hard 30 s cap, "
 		 "sprint holds Shift through the route via the real input path and releases it when the route ends, "
 		 "probe logs the read-only walk_ground_probe grid at radius 20 once the final waypoint succeeds, "
 		 "cancel stops the running route without a save or a quit"),
@@ -9438,6 +9535,7 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 		bool bQuit = false;
 		bool bSprint = false;
 		bool bProbe = false;
+		int32 EscortRef = 0;
 		for (const FString& Arg : Args)
 		{
 			if (Arg.StartsWith(TEXT("point="), ESearchCase::IgnoreCase))
@@ -9477,6 +9575,23 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 					return;
 				}
 			}
+			else if (Arg.StartsWith(TEXT("escort="), ESearchCase::IgnoreCase))
+			{
+				// LexTryParseString stops at the first non-digit, so also reject any trailing characters.
+				const FString EscortNum = Arg.RightChop(7);
+				int32 ParsedRef = 0;
+				bool bAllDigits = !EscortNum.IsEmpty();
+				for (const TCHAR C : EscortNum)
+				{
+					bAllDigits &= FChar::IsDigit(C);
+				}
+				if (!bAllDigits || !LexTryParseString(ParsedRef, *EscortNum) || ParsedRef <= 0)
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_route: escort= needs a positive follow ref, got '%s'"), *Arg);
+					return;
+				}
+				EscortRef = ParsedRef;
+			}
 			else if (Arg == TEXT("quit"))
 			{
 				bQuit = true;
@@ -9503,6 +9618,8 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 		// The route runs on the ticker: it waits for the world, the scene and a live walk pawn, then walks each
 		// point by real movement; the route state is owned by the ticker's lambda, the world and pawn weakly.
 		TSharedRef<FMwWalkRouteState, ESPMode::ThreadSafe> State = MakeShared<FMwWalkRouteState, ESPMode::ThreadSafe>();
+		// The follow ref goes into the state here, before the ticker lambda, which does not capture it.
+		State->EscortRef = EscortRef;
 		TWeakObjectPtr<UWorld> WorldPtr;
 		TWeakObjectPtr<AMwWalkPawn> PawnPtr;
 		// The sprint token only holds Shift through the real input path; the controller stays weak and the
