@@ -2123,6 +2123,94 @@ static FAutoConsoleCommandWithWorldAndArgs GMwTakeAll(
 		}, TEXT("mw.take_all"), 1800, MwAfterArg(Args));
 	}));
 
+/* The two Slate helpers mw.take_stack clicks with, defined below in the anonymous namespace of
+   mw.talk_input_test and used there and by mw.ring_quest_test: the pointer of the player at a point, and the
+   screen coordinates a hit test routes a click with. Declared here so a command above them can use them. */
+namespace
+{
+	bool TalkInputPointer(UWorld* World, const TSharedPtr<SWidget>& Widget, const FVector2D& Point, bool bDown);
+	FVector2D TalkInputScreenPoint(const TSharedPtr<SWidget>& Widget, const FVector2D& Absolute);
+}
+
+/* Clicks one loot stack of the container window that is already open, with the pointer of the player: the
+   press goes through Slate to the cell of the grid, the same handler a real click of the mouse reaches
+   (SMwItemGrid::OnMouseButtonDown). It writes no state and names no reference: mw.take_stack only acts on the
+   open container, and does nothing when no container is open. The item id is not case sensitive; underscores
+   stay as they are (war_axe_airan_ammu), and an id with a space is written as several words, which are joined
+   with a space. The word close_window clicks the Close button of the window instead of a cell. */
+static FAutoConsoleCommandWithWorldAndArgs GMwTakeStack(
+	TEXT("mw.take_stack"),
+	TEXT("Clicks one loot stack of the open container window, as a player click on that cell does: "
+		"mw.take_stack <item id> [after=<frames>], or mw.take_stack close_window to click its Close button. "
+		"The id is case insensitive; underscores stay as they are (war_axe_airan_ammu); an id with a space is "
+		"written as several words, which are joined with a space (\"long sword\"). "
+		"For example mw.take_stack iron_dagger after=60"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		// The item id is every argument that is not after=<frames>, joined with a space; '_' stays as written.
+		TArray<FString> Words;
+		for (const FString& Arg : Args)
+		{
+			if (!Arg.StartsWith(TEXT("after=")))
+			{
+				Words.Add(Arg);
+			}
+		}
+		const FString Id = FString::Join(Words, TEXT(" "));
+		MwWhenWorldReady([Id](UWorld* World)
+		{
+			UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
+			if (Ui == nullptr)
+			{
+				UE_LOG(LogMw, Warning, TEXT("take_stack: no interface in this world"));
+				return;
+			}
+			if (Id.IsEmpty())
+			{
+				UE_LOG(LogMw, Warning, TEXT("take_stack: usage mw.take_stack <item id|close_window> [after=<frames>]"));
+				return;
+			}
+			if (!Ui->IsContainerOpen())
+			{
+				UE_LOG(LogMw, Warning, TEXT("take_stack: no container window is open (activate a container first)"));
+				return;
+			}
+			// The window the click goes to, the same widget the ring quest test clicks on.
+			const TSharedPtr<SWidget> Window = Ui->ContainerWindowWidget();
+			if (!Window.IsValid())
+			{
+				UE_LOG(LogMw, Warning, TEXT("take_stack: the container window widget is gone"));
+				return;
+			}
+			// The point the click goes to: a cell of the id (ContainerCellCenter names the first cell of the id,
+			// as mw.ring_quest_test step 4 does), or the Close button when the word is close_window.
+			FMwUiItemWindows& Windows = Ui->ItemWindows();
+			const bool bClose = Id.Equals(TEXT("close_window"), ESearchCase::IgnoreCase);
+			FVector2D Center;
+			const bool bFound = bClose ? Windows.ContainerCloseButtonCenter(Center)
+				: Windows.ContainerCellCenter(Id, Center);
+			if (!bFound)
+			{
+				if (bClose)
+				{
+					UE_LOG(LogMw, Warning, TEXT("take_stack: the container window has no Close button"));
+				}
+				else
+				{
+					UE_LOG(LogMw, Warning, TEXT("take_stack: the open container shows no stack of '%s'"), *Id);
+				}
+				return;
+			}
+			const FVector2D Point = TalkInputScreenPoint(Window, Center);
+			// The press and the release of the left button, the way the ring quest test sends one click.
+			const bool bDown = TalkInputPointer(World, Window, Point, true);
+			const bool bUp = TalkInputPointer(World, Window, Point, false);
+			UE_LOG(LogMw, Display, TEXT("take_stack: clicked %s at %.0f,%.0f (down=%d up=%d)"),
+				bClose ? TEXT("the Close button") : *FString::Printf(TEXT("the stack of '%s'"), *Id),
+				Point.X, Point.Y, bDown ? 1 : 0, bUp ? 1 : 0);
+		}, TEXT("mw.take_stack"), 1800, MwAfterArg(Args));
+	}));
+
 /* Turns the camera of the pawn onto a built reference, so that a frame of the HUD can show its label
    (mw.ui_shot window=hud). The cell key may write its comma as ';', which is what the command line of -ExecCmds
    needs: the comma there separates the commands of one run. */
