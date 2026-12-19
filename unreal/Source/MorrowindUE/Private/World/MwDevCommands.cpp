@@ -9027,6 +9027,14 @@ namespace
 	constexpr double WalkRouteDetourSweepCm = 450.0;
 	constexpr double WalkRouteDetourSideCm = 650.0;
 	constexpr double WalkRouteDetourS = 3.5;
+	// The trek token, for long exterior travel without an escort: intermediate waypoints count as reached
+	// within 380 cm (the final waypoint keeps the standard 100 cm), a leg stalled for the whole window may
+	// bypass its blocked intermediate and proceed to the next point when it is within 650 cm of the pawn,
+	// and a trek leg fails after 22 s instead of 60. Movement stays real: WalkTowards input only, no
+	// teleport, no state edits, no quest success, no save on a bypass.
+	constexpr double WalkRouteTrekReachCm = 380.0;
+	constexpr double WalkRouteTrekBypassCm = 650.0;
+	constexpr double WalkRouteTrekLegTimeoutS = 22.0;
 	// Bumped by 'mw.walk_route cancel'; a running route ticker compares its captured copy and stops itself.
 	uint64 WalkRouteCancelGeneration = 0;
 
@@ -9034,6 +9042,8 @@ namespace
 	struct FMwWalkRouteState
 	{
 		bool bStarted = false;
+		// The trek token of this run, captured here before the ticker lambda (which does not capture it).
+		bool bTrek = false;
 		FMwWalkState Walk;
 		int32 Leg = 0;
 		double LegStarted = 0.0;
@@ -9263,6 +9273,8 @@ namespace
 			return false;
 		}
 		const double Now = FPlatformTime::Seconds();
+		// A trek leg is bounded to 22 s instead of 60; the standard route keeps the normal bound.
+		const double LegTimeoutS = State.bTrek ? WalkRouteTrekLegTimeoutS : WalkRouteLegTimeoutS;
 		// The active interior, looked up exactly as the save does (MwSaveGame.cpp); never iterate cached cells.
 		UMwWorldSubsystem* Loader = World->GetSubsystem<UMwWorldSubsystem>();
 		const AMwCell* Interior = nullptr;
@@ -9271,10 +9283,10 @@ namespace
 			Interior = Loader ? Loader->FindInterior(Mode->CellTarget().File) : nullptr;
 			if (!Interior)
 			{
-				if (Now - State.RouteStarted > WalkRouteTotalTimeoutS || Now - State.LegStarted > WalkRouteLegTimeoutS)
+				if (Now - State.RouteStarted > WalkRouteTotalTimeoutS || Now - State.LegStarted > LegTimeoutS)
 				{
 					UE_LOG(LogMw, Error, TEXT("walk_route: active interior '%s' is not built after %.0f s, pawn at %s"),
-						*Mode->CellTarget().File, WalkRouteLegTimeoutS, *Pawn->GetActorLocation().ToString());
+						*Mode->CellTarget().File, LegTimeoutS, *Pawn->GetActorLocation().ToString());
 					if (bQuit)
 					{
 						FPlatformMisc::RequestExitWithStatus(1, 1);
@@ -9295,9 +9307,9 @@ namespace
 			}
 			return false;
 		}
-		if (Now - State.LegStarted > WalkRouteLegTimeoutS)
+		if (Now - State.LegStarted > LegTimeoutS)
 		{
-			UE_LOG(LogMw, Error, TEXT("walk_route: point %d took over %.0f s, pawn at %s"), State.Leg, WalkRouteLegTimeoutS,
+			UE_LOG(LogMw, Error, TEXT("walk_route: point %d took over %.0f s, pawn at %s"), State.Leg, LegTimeoutS,
 				*Pawn->GetActorLocation().ToString());
 			if (bQuit)
 			{
@@ -9420,6 +9432,29 @@ namespace
 			const double Progress = State.SampleDist - Distance;
 			State.SampleTime = Now;
 			State.SampleDist = Distance;
+			if (Progress < WalkRouteStallProgressCm && State.bTrek && State.Leg + 1 < Points.Num())
+			{
+				// The trek bypass: the current intermediate leg is blocked and the next waypoint is within
+				// 650 cm of the pawn, so the route proceeds to it by real movement from here on. Logged
+				// distinctly, no save, no checkpoint and no quest success; the final waypoint is never
+				// bypassed (State.Leg + 1 is the only candidate here).
+				const FVector NextPoint = MwCoords::ToUePosition(Points[State.Leg + 1])
+					+ (Interior ? Interior->PlacementOffset : FVector::ZeroVector);
+				const double NextDist = FVector::Dist2D(Pawn->GetActorLocation(), NextPoint);
+				if (NextDist <= WalkRouteTrekBypassCm)
+				{
+					UE_LOG(LogMw, Display, TEXT("walk_route: bypassing blocked intermediate %d (stalled %.0f cm in %.0f s, next point %d at %.0f cm), no save, no success"),
+						State.Leg, Progress, WalkRouteStallWindowS, State.Leg + 1, NextDist);
+					WalkNext(State.Walk, Pawn->GetActorLocation());
+					++State.Leg;
+					State.LegStarted = Now;
+					State.SampleTime = State.SampleDist = 0.0;
+					State.DetourTarget = FVector::ZeroVector;
+					State.DetourUntil = 0.0;
+					State.DetourAttempts = 0;
+					return true;
+				}
+			}
 			if (Progress < WalkRouteStallProgressCm && State.DetourAttempts < WalkRouteMaxDetours)
 			{
 				// Sweeps the pawn's own capsule along both side directions and picks the clearer one.
@@ -9450,7 +9485,9 @@ namespace
 					State.Leg, Progress, WalkRouteStallWindowS, State.DetourAttempts, Side == 0 ? TEXT("left") : TEXT("right"), Frac[0], Frac[1]);
 			}
 		}
-		if (Distance > WalkReachCm)
+		// The final waypoint always needs the standard reach; a trek intermediate counts within 380 cm.
+		const double Reach = (State.bTrek && State.Leg < Points.Num() - 1) ? WalkRouteTrekReachCm : WalkReachCm;
+		if (Distance > Reach)
 		{
 			return true;
 		}
@@ -9517,6 +9554,7 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 		 "except the final one (which uses save= only), quit exits afterwards (code 1 on a failure), "
 		 "escort=<ref> pauses the route while the active follow record of that ref is missing, not following "
 		 "or farther than 440 cm (XY) from the pawn and resumes it within 240 cm, failing after 10 s without a new best distance 50 cm closer or after a hard 30 s cap, "
+		 "trek enables long exterior travel without escort: intermediate waypoints count within 380 cm (the final keeps 100 cm), a stalled leg may bypass a blocked intermediate when the next point is within 650 cm, and a leg fails after 22 s instead of 60, "
 		 "sprint holds Shift through the route via the real input path and releases it when the route ends, "
 		 "probe logs the read-only walk_ground_probe grid at radius 20 once the final waypoint succeeds, "
 		 "cancel stops the running route without a save or a quit"),
@@ -9535,6 +9573,7 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 		bool bQuit = false;
 		bool bSprint = false;
 		bool bProbe = false;
+		bool bTrek = false;
 		int32 EscortRef = 0;
 		for (const FString& Arg : Args)
 		{
@@ -9604,6 +9643,10 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 			{
 				bProbe = true;
 			}
+			else if (Arg == TEXT("trek"))
+			{
+				bTrek = true;
+			}
 			else
 			{
 				UE_LOG(LogMw, Error, TEXT("walk_route: unknown argument '%s'"), *Arg);
@@ -9618,8 +9661,10 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 		// The route runs on the ticker: it waits for the world, the scene and a live walk pawn, then walks each
 		// point by real movement; the route state is owned by the ticker's lambda, the world and pawn weakly.
 		TSharedRef<FMwWalkRouteState, ESPMode::ThreadSafe> State = MakeShared<FMwWalkRouteState, ESPMode::ThreadSafe>();
-		// The follow ref goes into the state here, before the ticker lambda, which does not capture it.
+		// The follow ref and the trek token go into the state here, before the ticker lambda, which does not
+		// capture them; WalkRouteStep reads both from the state.
 		State->EscortRef = EscortRef;
+		State->bTrek = bTrek;
 		TWeakObjectPtr<UWorld> WorldPtr;
 		TWeakObjectPtr<AMwWalkPawn> PawnPtr;
 		// The sprint token only holds Shift through the real input path; the controller stays weak and the
