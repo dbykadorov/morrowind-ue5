@@ -1,6 +1,7 @@
 #include "Game/MwActorFollowTravel.h"
 
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Misc/Parse.h"
 #include "Data/MwActorFollow.h"
@@ -29,7 +30,7 @@ namespace
 	constexpr float FollowDoorSpawnBehindCm = 200.0f;
 }
 
-void MwMoveActorFollowsThroughDoor(UWorld* World, const FMwTravelTarget& Target)
+void MwMoveActorFollowsThroughDoor(UWorld* World, const FMwTravelTarget& Target, bool bPaidTravel)
 {
 	// The same opt-in flag as the follow movement and the combat pursuit gates this slice.
 	static const bool bCombatPilot = FParse::Param(FCommandLine::Get(), TEXT("MWCombatPilot"));
@@ -84,6 +85,10 @@ void MwMoveActorFollowsThroughDoor(UWorld* World, const FMwTravelTarget& Target)
 		/* The cell the record stands in by its physical key: an interior by its file first, else an exterior
 		   by its "x,y" grid key - the same reading as the follow movement of UMwWorldSubsystem. */
 		AMwCell* Cell = Loader->FindInterior(Follow.CurrentCell);
+		/* Whether the record stands in the exterior: the interior lookup missed and the "x,y" grid key
+		   resolves the cell. Captured before the missing/hidden branch below, so the paid waterline gate
+		   only ever relaxes exterior departures. */
+		bool bExteriorCell = Cell == nullptr;
 		if (Cell == nullptr)
 		{
 			FString X, Y;
@@ -134,17 +139,52 @@ void MwMoveActorFollowsThroughDoor(UWorld* World, const FMwTravelTarget& Target)
 		// Near the player: the gates above, measured on the poses in world units.
 		const USkeletalMeshComponent* Visual = Actor->Visual.Get();
 		const FVector ActorPos = Visual ? Visual->GetComponentLocation() : Actor->GetComponentLocation();
-		if (FVector::Dist2D(ActorPos, PawnPos) > FollowDoorMaxXYCm || FMath::Abs(ActorPos.Z - PawnPos.Z) > FollowDoorMaxZCm)
+		/* The waterline case of a paid exterior departure: the follower stands below sea level (Z 0) while the
+		   pawn stands above it - a swimmer at the dock, deep in the water. The raw centre-to-centre Z then
+		   overstates the height difference (the collider box sinks under the water), so the gate compares the
+		   actual vertical gap between the two collision bodies instead: the actor's collider box against the
+		   pawn's capsule (or root primitive) box. Both bounds must be valid; otherwise the raw Z gate stays
+		   as the fallback. Every other case - interior, door travel, unpaid travel, dry land - keeps the raw
+		   Z gate unchanged. The XY gate stays in all cases. */
+		float GapZCm = FMath::Abs(ActorPos.Z - PawnPos.Z);
+		bool bBodyGapMeasured = false;
+		if (bPaidTravel && bExteriorCell && ActorPos.Z < 0.0 && PawnPos.Z > 0.0)
+		{
+			const FBox ActorBox = Actor->Bounds.GetBox();
+			FBox PawnBox = FBox(ForceInit);
+			if (const AMwWalkPawn* WalkPawn = Cast<AMwWalkPawn>(Pawn))
+			{
+				if (const UCapsuleComponent* Capsule = WalkPawn->GetCapsuleComponent())
+				{
+					PawnBox = Capsule->Bounds.GetBox();
+				}
+			}
+			if (!PawnBox.IsValid)
+			{
+				if (const UPrimitiveComponent* Root = Pawn->FindComponentByClass<UPrimitiveComponent>())
+				{
+					PawnBox = Root->Bounds.GetBox();
+				}
+			}
+			if (ActorBox.IsValid && PawnBox.IsValid)
+			{
+				// The vertical gap between the two boxes: 0 while they overlap, the air between them otherwise.
+				GapZCm = FMath::Max(0.0f, FMath::Max(ActorBox.Min.Z - PawnBox.Max.Z, PawnBox.Min.Z - ActorBox.Max.Z));
+				bBodyGapMeasured = true;
+			}
+		}
+		if (FVector::Dist2D(ActorPos, PawnPos) > FollowDoorMaxXYCm || GapZCm > FollowDoorMaxZCm)
 		{
 			if (bFollowTrace)
 			{
 				const FVector SavedUe = MwCoords::ToUePosition(Follow.CurrentPosMw);
 				UE_LOG(LogMw, Display,
-					TEXT("follow travel trace: %s (%s, ref %u) rejected - over the door gates: live %s at %s, pawn at %s, saved pose %s (MW %s), dXY %.1f dZ %.1f (gates %.0f/%.0f)"),
+					TEXT("follow travel trace: %s (%s, ref %u) rejected - over the door gates: live %s at %s, pawn at %s, saved pose %s (MW %s), dXY %.1f dZ %.1f%s (gates %.0f/%.0f)"),
 					*Follow.BaseId, *Follow.CurrentCell, Follow.RefNum,
 					Visual ? TEXT("visual") : TEXT("collider"), *ActorPos.ToCompactString(), *PawnPos.ToCompactString(),
 					*SavedUe.ToCompactString(), *Follow.CurrentPosMw.ToCompactString(),
-					FVector::Dist2D(ActorPos, PawnPos), FMath::Abs(ActorPos.Z - PawnPos.Z),
+					FVector::Dist2D(ActorPos, PawnPos), GapZCm,
+					bBodyGapMeasured ? TEXT(" (body gap)") : TEXT(""),
 					FollowDoorMaxXYCm, FollowDoorMaxZCm);
 			}
 			continue;
@@ -179,10 +219,11 @@ void MwMoveActorFollowsThroughDoor(UWorld* World, const FMwTravelTarget& Target)
 		if (bFollowTrace)
 		{
 			UE_LOG(LogMw, Display,
-				TEXT("follow travel trace: %s (%s, ref %u) leaves - live %s at %s, pawn at %s, dXY %.1f dZ %.1f (gates %.0f/%.0f)"),
+				TEXT("follow travel trace: %s (%s, ref %u) leaves - live %s at %s, pawn at %s, dXY %.1f dZ %.1f%s (gates %.0f/%.0f)"),
 				*Follow.BaseId, *Follow.CurrentCell, Follow.RefNum,
 				Visual ? TEXT("visual") : TEXT("collider"), *ActorPos.ToCompactString(), *PawnPos.ToCompactString(),
-				FVector::Dist2D(ActorPos, PawnPos), FMath::Abs(ActorPos.Z - PawnPos.Z),
+				FVector::Dist2D(ActorPos, PawnPos), GapZCm,
+				bBodyGapMeasured ? TEXT(" (body gap)") : TEXT(""),
 				FollowDoorMaxXYCm, FollowDoorMaxZCm);
 		}
 		Follow.CurrentCell = TargetKey;

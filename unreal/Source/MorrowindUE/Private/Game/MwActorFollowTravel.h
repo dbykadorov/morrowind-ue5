@@ -10,5 +10,6 @@ struct FMwTravelTarget;
    destination and its CurrentPosMw to a spawn behind the player's facing there, and its old paired body (the
    skeletal visual and its collider) is destroyed. The stable identity of the record - OriginCell, BaseId,
    RefNum - and the logical bFollowing flag stay unchanged; the destination respawn and the source suppression
-   are another task. Fast travel and save loads never come through here. */
-void MwMoveActorFollowsThroughDoor(UWorld* World, const FMwTravelTarget& Target);
+   are another task. A paid travel that carries the followers (bCarryFollowers without bThroughDoor) comes
+   through here too with bPaidTravel set; save loads never come through here. */
+void MwMoveActorFollowsThroughDoor(UWorld* World, const FMwTravelTarget& Target, bool bPaidTravel);

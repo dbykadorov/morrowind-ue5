@@ -340,10 +340,11 @@ void UMwGameInstance::Travel(UWorld* World, const FMwTravelTarget& Target, bool 
 	/* Runtime step 45, part 2: the generic companion door departure. A travel through a door moves the
 	   followers that stand with the player before the map change; save loads never rewrite them. OpenMW
 	   s43 travelwindow: a paid travel (ActionTeleport(..., true)) carries the followers too, so
-	   bCarryFollowers joins the gate; the one-world interior and bDoorArrival stay door-only. */
+	   bCarryFollowers joins the gate; the one-world interior and bDoorArrival stay door-only. bPaidTravel marks
+	   the paid case (carriers, no door), where the follower slice relaxes the waterline Z gate. */
 	if (bThroughDoor || bCarryFollowers)
 	{
-		MwMoveActorFollowsThroughDoor(World, Target);
+		MwMoveActorFollowsThroughDoor(World, Target, bCarryFollowers && !bThroughDoor);
 	}
 	UE_LOG(LogMw, Display, TEXT("travel to %s (%s)"),
 		Target.Kind == EMwCellKind::Interior ? *Target.Name : *FString::Printf(TEXT("%s %d,%d"), *Target.Name, Target.Grid.X, Target.Grid.Y), *Map);
