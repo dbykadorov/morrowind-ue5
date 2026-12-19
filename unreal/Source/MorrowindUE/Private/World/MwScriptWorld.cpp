@@ -308,6 +308,9 @@ bool FMwScriptWorld::BeginPlayerFollow(const FString& Ref, const FString& Destin
 	Follow.CurrentYawMw = MwCoords::ToMwRotation(Visual->GetComponentQuat()).Z;
 	Follow.DestinationCell = Destination;
 	Follow.DestinationPosMw = PositionMw;
+	// An empty destination is the general, indefinite follow of the player (AiFollow): the record carries no
+	// arrival and stays active until it is stopped.
+	Follow.bIndefinite = Destination.IsEmpty();
 	for (const FMwActorFollow& Existing : State.ActorFollowRecords())
 	{
 		if (Existing.RefNum == Follow.RefNum && Existing.BaseId == Follow.BaseId

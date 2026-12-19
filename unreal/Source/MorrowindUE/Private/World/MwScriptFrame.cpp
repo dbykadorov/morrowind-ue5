@@ -666,7 +666,11 @@ namespace MwScriptRunner
 			{
 				FrameWorld->Note(TEXT("unknown_reference"), { MwScriptRunner::Field(TEXT("name"), Target),
 					MwScriptRunner::Field(TEXT("line"), static_cast<int64>(Line)) });
-				OutValue = FValue(static_cast<int64>(0));
+				/* A missing target has no position, so its distance is undefined. Reporting the largest
+				   finite float instead of 0 keeps proximity checks (distance comparisons against a
+				   threshold) from wrongly firing as if the target were right next to the reference;
+				   no real distance can reach float max. */
+				OutValue = FValue(static_cast<double>(TNumericLimits<float>::Max()));
 				return true;
 			}
 			OutValue = FValue(Distance);

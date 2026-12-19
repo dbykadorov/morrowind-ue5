@@ -62,4 +62,8 @@ struct FMwActorFollow
 	float TrailWatchStartDistCm = -1.f;
 	bool bTrailFallback = false;
 	uint32 TrailCursor = 0;
+	/* Whether the actor follows the player indefinitely, without a destination cell: the record has no travel
+	   target, so an active record may carry an empty DestinationCell and a zero DestinationPosMw. Saved as
+	   "indefinite" in the manual save; an older save without the key reads as false. */
+	bool bIndefinite = false;
 };

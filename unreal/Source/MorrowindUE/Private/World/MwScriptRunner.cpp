@@ -473,6 +473,33 @@ namespace MwScriptRunner
 			Unsupported(Node, Name, *Node->Kind);
 			return;
 		}
+		if (Name == TEXT("aifollow"))
+		{
+			/* AiFollow Player 0 0 0 0 with an optional trailing reset 0: the general, indefinite follow of the
+			   player. The numbers are read the way aifollowcell reads them - a text argument as a number, an
+			   expression as its float - and every one of them (the destination and the duration slots alike)
+			   has to be zero, so a call that asks for a destination, a duration, or anything else is left
+			   unsupported. The world records the follow with an empty destination and follows the player for as
+			   long as the record lives. */
+			if (Args.Num() == 5 || Args.Num() == 6)
+			{
+				const auto ArgNumber = [&Args](int32 Index)
+				{
+					return Args[Index].bText ? FCString::Atod(*Args[Index].Text) : Args[Index].Value.AsFloat();
+				};
+				if (Args[0].AsText().Equals(TEXT("player"), ESearchCase::IgnoreCase)
+					&& ArgNumber(1) == 0. && ArgNumber(2) == 0. && ArgNumber(3) == 0. && ArgNumber(4) == 0.
+					&& (Args.Num() == 5 || ArgNumber(5) == 0.))
+				{
+					if (World.BeginPlayerFollow(Ref, FString(), FVector::ZeroVector))
+					{
+						return;
+					}
+				}
+			}
+			Unsupported(Node, Name, *Node->Kind);
+			return;
+		}
 		if (Name.Equals(TEXT("disableplayercontrols"), ESearchCase::IgnoreCase)
 			|| Name.Equals(TEXT("enableplayercontrols"), ESearchCase::IgnoreCase))
 		{

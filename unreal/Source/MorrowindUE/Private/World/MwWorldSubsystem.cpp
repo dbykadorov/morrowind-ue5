@@ -4242,8 +4242,10 @@ void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
 		const FVector ActorPos = Visual ? Visual->GetComponentLocation() : Actor->GetComponentLocation();
 		const FVector ActorMw = MwCoords::ToMwPosition(ActorPos - Cell->PlacementOffset);
 		// Arrival: the actor itself within 256 Morrowind units XY and 96 Z of the destination, in the cell
-		// whose display name is the destination the script asked for.
-		if (DialogueCellName(Follow.CurrentCell).Equals(Follow.DestinationCell, ESearchCase::IgnoreCase)
+		// whose display name is the destination the script asked for. An indefinite record (the general AiFollow
+		// of the player) never arrives, so it is exempt from the completion.
+		if (!Follow.bIndefinite
+			&& DialogueCellName(Follow.CurrentCell).Equals(Follow.DestinationCell, ESearchCase::IgnoreCase)
 			&& FVector::Dist2D(ActorMw, Follow.DestinationPosMw) <= FollowArriveXYMw
 			&& FMath::Abs(ActorMw.Z - Follow.DestinationPosMw.Z) <= FollowArriveZMw)
 		{

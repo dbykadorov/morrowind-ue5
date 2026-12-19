@@ -875,7 +875,21 @@ bool UMwWorldState::ConsumeActorCombatHit(const FString& CellKey, uint32 RefNum,
 bool UMwWorldState::SetActorFollow(const FMwActorFollow& Follow)
 {
 	if (Follow.OriginCell.IsEmpty() || Follow.BaseId.IsEmpty() || Follow.CurrentCell.IsEmpty()
-		|| (Follow.bFollowing && Follow.DestinationCell.IsEmpty()) || Follow.RefNum == 0)
+		|| Follow.RefNum == 0)
+	{
+		return false;
+	}
+	/* An indefinite record (the general AiFollow of the player) carries no destination at all: the destination
+	   cell stays empty and the destination coordinates zero. An ordinary record keeps the old rule - the empty
+	   destination is allowed only for the indefinite kind, never for a following record of its own. */
+	if (Follow.bIndefinite)
+	{
+		if (!Follow.DestinationCell.IsEmpty() || !Follow.DestinationPosMw.IsNearlyZero())
+		{
+			return false;
+		}
+	}
+	else if (Follow.bFollowing && Follow.DestinationCell.IsEmpty())
 	{
 		return false;
 	}

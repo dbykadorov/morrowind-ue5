@@ -541,6 +541,23 @@ bool FMwScriptWorld::DistanceFrom(const FString& Ref, const FString& Other, doub
 	/* OpGetDistance: OpenMW subtracts the half extents of the two collision boxes; the model has none, so this
 	   is the plain distance of the two positions, in Morrowind units ("player" is the player). */
 	FVector Here = PlacedRef ? PlacedRef->Pos : FVector::ZeroVector;
+	if (PlacedRef && PlacedRef->CombatRefNum != 0)
+	{
+		/* PlacedRef->Pos is the spawn position from the cell record; a follower that moved has walked away from
+		   it. When the frame reference matches a following actor record - same RefNum, base id and cell, all
+		   compared case-insensitively - the live position from the record replaces the spawn position; every
+		   other reference keeps the position it was placed with. */
+		for (const FMwActorFollow& Follow : State.ActorFollowRecords())
+		{
+			if (Follow.bFollowing && Follow.RefNum == PlacedRef->CombatRefNum
+				&& Follow.BaseId.Equals(PlacedRef->BaseId, ESearchCase::IgnoreCase)
+				&& Follow.CurrentCell.Equals(PlacedRef->CombatCellKey, ESearchCase::IgnoreCase))
+			{
+				Here = Follow.CurrentPosMw;
+				break;
+			}
+		}
+	}
 	FVector There;
 	if ((!PlacedRef && !PositionOf(Ref, Here)) || !PositionOf(Other, There))
 	{

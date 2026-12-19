@@ -487,7 +487,8 @@ namespace
 									 Field(TEXT("destination_pos"), VectorArray(Follow.DestinationPosMw, Depth + 3)),
 									 Field(TEXT("scale"), NumberText(Follow.RefScale)),
 									 Field(TEXT("yaw"), NumberText(Follow.CurrentYawMw)),
-									 BoolField(TEXT("following"), Follow.bFollowing) }, Depth + 3));
+									 BoolField(TEXT("following"), Follow.bFollowing),
+									 BoolField(TEXT("indefinite"), Follow.bIndefinite) }, Depth + 3));
 		}
 		Fields.Add(Field(TEXT("actor_follows"), Array(ActorFollows, Depth)));
 		// Format 4 (runtime step 45): the equipment rows of the player, always written.
@@ -1503,6 +1504,15 @@ namespace
 				{
 					return false;
 				}
+				// The optional indefinite-follow flag: read only when present, so an older save without the
+				// key keeps the default false.
+				if (Row->TryGetField(TEXT("indefinite")).IsValid())
+				{
+					if (!ReadBool(*Row, TEXT("indefinite"), Follow.bIndefinite, Where, Error, Warnings))
+					{
+						return false;
+					}
+				}
 				auto ReadVector = [&](const TCHAR* Key, FVector& Out) -> bool
 				{
 					TArray<TSharedPtr<FJsonValue>> Values;
@@ -1533,11 +1543,16 @@ namespace
 				}
 				// The identity of a record is the origin cell and the reference number: both are needed, the
 				// reference number is never zero, and the cells and the id are never empty. An inactive follower
-				// may carry an empty destination (e.g. after a legitimate AiWander); an active one may not.
+				// may carry an empty destination (e.g. after a legitimate AiWander); an active one needs a
+				// destination unless it follows the player indefinitely, and an indefinite record is exactly the
+				// one without a destination: its destination cell stays empty and its destination position
+				// stays zero.
 				if (Follow.OriginCell.IsEmpty() || Follow.BaseId.IsEmpty() || Follow.CurrentCell.IsEmpty()
-					|| (Follow.bFollowing && Follow.DestinationCell.IsEmpty()))
+					|| (Follow.bFollowing && Follow.DestinationCell.IsEmpty() && !Follow.bIndefinite)
+					|| (Follow.bIndefinite && (!Follow.DestinationCell.IsEmpty()
+						|| !Follow.DestinationPosMw.IsNearlyZero())))
 				{
-					Error = FString::Printf(TEXT("%s row %d: the cells and the base id are never empty, and an active follower needs a destination"), *Where, I);
+					Error = FString::Printf(TEXT("%s row %d: the cells and the base id are never empty, an active follower needs a destination unless it is indefinite, and an indefinite record has no destination cell or destination position"), *Where, I);
 					return false;
 				}
 				if (RefNum < 1 || RefNum > static_cast<int64>(MAX_uint32))
