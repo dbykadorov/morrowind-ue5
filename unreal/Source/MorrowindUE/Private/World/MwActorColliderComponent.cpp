@@ -571,7 +571,7 @@ bool UMwActorColliderComponent::TryStepForFollower(const FVector& HorizontalDelt
 		return false;
 	}
 
-	// The bottom of the box must be in the water band: between the surface minus 155 cm and plus 45 cm.
+	// The bottom of the box must be in the water band: between the surface minus 320 cm and plus 45 cm.
 	const FVector Start = GetComponentLocation();
 	const FVector Half = GetScaledBoxExtent();
 	const double BottomZ = Start.Z - Half.Z;
@@ -604,7 +604,11 @@ bool UMwActorColliderComponent::TryStepForFollower(const FVector& HorizontalDelt
 	SweepParams.AddIgnoredComponent(this);
 	if (World->SweepTestByChannel(Start, Start + Step, GetComponentQuat(), ECC_Pawn, Shape, SweepParams))
 	{
-		if (Vertical >= 0.0
+		/* Even when the combined sweep is blocked, a submerged swimmer tracking a deeper target may
+		   continue with the plain horizontal step if that step is clear (e.g. under an overhang while
+		   ascending toward the target); the both-blocked branch below still applies otherwise. */
+		if (Vertical == 0.0
+			|| (Vertical > 0.0 && (!SwimTargetBottomZ.IsSet() || BottomZ > WaterZ - SwimFootBelowWaterCm + 1.0))
 			|| World->SweepTestByChannel(Start, Start + Horizontal, GetComponentQuat(), ECC_Pawn, Shape, SweepParams))
 		{
 			/* Both the combined XY+Z step and the horizontal fallback are blocked. A pure downward
