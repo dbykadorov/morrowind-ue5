@@ -167,13 +167,46 @@ bool UMwActorColliderComponent::TryStepOnGround(const FVector& HorizontalDelta, 
 		}
 		if (Landing.bStartPenetrating || Landing.ImpactNormal.Z < MinWalkableNormalZ)
 		{
-			if (bFollowTrace)
+			// Bounded fallback for a dry interior follower descending 34 cm treads: the capsule's rim
+			// can hit the steep riser edge before its centre reaches the lower walkable tread, which
+			// rejected the landing as steep and left the follower to a sideways bypass that stalls.
+			// A nonpenetrating contact with a positive normal Z, made at or behind the destination
+			// (the capsule's trailing edge, never a wall ahead of the movement direction), is accepted
+			// only when a short line at the destination XY confirms a walkable lower tread within
+			// 90 cm below the feet with no water under it. The swept landing height and the full
+			// horizontal collision above are kept unchanged; nothing is ignored and nothing teleports.
+			// This fallback never depends on the trace diagnostics, so their throttle cannot mask it.
+			bool bSteepTreadLanding = false;
+			if (!Landing.bStartPenetrating && Landing.ImpactNormal.Z > 0.0
+				&& bAllowDryFollowerDrop && CellKey.StartsWith(TEXT("interior/"))
+				&& (!WaterSurfaceZ.IsSet() || Bottom.Z > WaterSurfaceZ.GetValue()))
 			{
-				FollowTraceLog(Landing.bStartPenetrating
-					? TEXT("dry drop rejected: penetrating")
-					: TEXT("dry drop rejected: steep normal"), Landing);
+				const FVector MoveDirXY(HorizontalDelta.X, HorizontalDelta.Y, 0.0);
+				const FVector ImpactOffsetXY(Landing.ImpactPoint.X - Destination.X,
+					Landing.ImpactPoint.Y - Destination.Y, 0.0);
+				const bool bTrailingEdge = MoveDirXY.IsNearlyZero()
+					|| FVector::DotProduct(ImpactOffsetXY, MoveDirXY.GetSafeNormal()) <= 0.0;
+				if (bTrailingEdge)
+				{
+					const FVector TreadStart(Destination.X, Destination.Y, Bottom.Z);
+					const FVector TreadEnd(Destination.X, Destination.Y, Bottom.Z - MaxDropCm);
+					FHitResult TreadHit;
+					bSteepTreadLanding = World->LineTraceSingleByChannel(TreadHit, TreadStart, TreadEnd,
+						ECC_Pawn, GroundParams)
+						&& TreadHit.ImpactNormal.Z >= MinWalkableNormalZ
+						&& (!WaterSurfaceZ.IsSet() || TreadHit.ImpactPoint.Z > WaterSurfaceZ.GetValue());
+				}
 			}
-			return false;
+			if (!bSteepTreadLanding)
+			{
+				if (bFollowTrace)
+				{
+					FollowTraceLog(Landing.bStartPenetrating
+						? TEXT("dry drop rejected: penetrating")
+						: TEXT("dry drop rejected: steep normal"), Landing);
+				}
+				return false;
+			}
 		}
 		const double LandCentreZ = Landing.Location.Z + WallShrinkCm;
 		const double Drop = Start.Z - LandCentreZ;

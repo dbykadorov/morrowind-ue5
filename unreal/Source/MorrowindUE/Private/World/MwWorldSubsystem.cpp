@@ -4122,10 +4122,83 @@ void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
 				if (Follow.bFollowing && (bLocalInterior || bLocalDryExterior))
 				{
 					const FVector SavedUe = MwCoords::ToUePosition(Follow.CurrentPosMw) + Cell->PlacementOffset;
+					/* Interior continue fix: an active local interior follower whose saved pose still stands on
+					   walkable geometry keeps that saved vertical pose across the rebuild. A compact probe - the
+					   saved XY centre plus four cardinal offsets 20 cm out, inside the body's own footprint -
+					   fires a short Pawn-channel ray under each point (skipping actor collider boxes and
+					   activatable bounds, the same skips as the grounding and placement traces), so a pose whose
+					   support only its footprint edge still touches - a plank, a bridge deck whose centre line
+					   spans a gap - is supported where a centre-only trace missed it; the job then keeps the
+					   saved pose instead of AMwCell::GroundActors dropping the rebuilt body one level below. An
+					   unsupported saved pose falls through to the crossing fallback below unchanged; the dry
+					   exterior and swimming paths are untouched. */
+					if (bLocalInterior && !Job.bKeepSavedVerticalPose)
+					{
+						const TArray<FVector> SupportProbes = {
+							SavedUe,
+							SavedUe + FVector(20.0, 0.0, 0.0), SavedUe - FVector(20.0, 0.0, 0.0),
+							SavedUe + FVector(0.0, 20.0, 0.0), SavedUe - FVector(0.0, 20.0, 0.0)
+						};
+						// The deepest surface the probes actually met, for the failure log; unset = no surface.
+						TOptional<double> SampledZ;
+						for (const FVector& ProbeUe : SupportProbes)
+						{
+							if (Job.bKeepSavedVerticalPose)
+							{
+								break;
+							}
+							const FVector SupportFrom(ProbeUe.X, ProbeUe.Y, SavedUe.Z + 30.0);
+							const FVector SupportTo(ProbeUe.X, ProbeUe.Y, SavedUe.Z - 30.0);
+							TArray<FHitResult> SupportHits;
+							GetWorld()->LineTraceMultiByChannel(SupportHits, SupportFrom, SupportTo, ECC_Pawn,
+								FCollisionQueryParams(SCENE_QUERY_STAT(MwFollowSavedSupport), false));
+							SupportHits.Sort([](const FHitResult& A, const FHitResult& B) { return A.Distance < B.Distance; });
+							for (const FHitResult& Support : SupportHits)
+							{
+								if (Support.GetComponent() == nullptr
+									|| Support.GetComponent()->IsA<UMwActivatableBoxComponent>()
+									|| Support.GetComponent()->IsA<UMwActorColliderComponent>())
+								{
+									// An activatable bound or another body's box is not the floor: keep looking.
+									continue;
+								}
+								// The nearest remaining surface is the support: it must be a real blocking hit
+								// that starts outside the geometry, walkable within 25 cm of the saved feet, or
+								// the probe moves on to the next offset and the pose stays unsupported.
+								if (Support.bBlockingHit && !Support.bStartPenetrating
+									&& FMath::Abs(Support.ImpactPoint.Z - SavedUe.Z) <= 25.0
+									&& Support.ImpactNormal.Z >= 0.65)
+								{
+									Job.bKeepSavedVerticalPose = true;
+									if (bFollowTrace)
+									{
+										UE_LOG(LogMw, Display,
+											TEXT("follow trace: %s ref %u saved pose supported at %s (probe %s); vertical pose kept"),
+											*Follow.BaseId, Follow.RefNum, *Support.ImpactPoint.ToCompactString(),
+											*ProbeUe.ToCompactString());
+									}
+									break;
+								}
+								// A too-low or too-steep surface still counts as what this probe sampled.
+								const double SupportZ = static_cast<double>(Support.ImpactPoint.Z);
+								SampledZ = SampledZ.IsSet()
+									? FMath::Min(SampledZ.GetValue(), SupportZ) : SupportZ;
+								break;
+							}
+						}
+						if (!Job.bKeepSavedVerticalPose && bFollowTrace)
+						{
+							UE_LOG(LogMw, Display,
+								TEXT("follow trace: %s ref %u saved pose unsupported (saved Z=%.1f sampled Z=%s)"),
+								*Follow.BaseId, Follow.RefNum, SavedUe.Z,
+								!SampledZ.IsSet() ? TEXT("none") : *FString::Printf(TEXT("%.1f"), SampledZ.GetValue()));
+						}
+					}
 					const bool bCrossingNear = FVector::Dist2D(SavedUe, PawnPos) <= 650.0
 						&& FMath::Abs(SavedUe.Z - PlayerFeet.Z) <= 150.0
 						&& (!bLocalDryExterior || PlayerFeet.Z >= 0.0);
-					if (bCrossingNear)
+					// A saved pose kept by the support check above must not be re-grounded to a lower level.
+					if (!Job.bKeepSavedVerticalPose && bCrossingNear)
 					{
 						// The nearest walkable WorldStatic floor under an XY point, bounded to the band around
 						// the player's floor: the same activatable-box skip as AMwCell::GroundActors.
