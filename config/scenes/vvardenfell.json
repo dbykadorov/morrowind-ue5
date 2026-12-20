@@ -7,6 +7,6 @@
   "skip_models": [],
   "interiors": "all",
   "allowed_missing_models": [],
-  "no_collision_models": ["f\\flora_ash_grass_b_01.nif", "f\\flora_ash_grass_r_01.nif", "f\\flora_ash_grass_w_01.nif", "f\\flora_bc_grass_01.nif", "f\\flora_bc_grass_02.nif", "f\\flora_grass_01.nif", "f\\flora_grass_02.nif", "f\\flora_grass_03.nif", "f\\flora_grass_04.nif", "f\\flora_kelp_01.nif", "f\\flora_kelp_02.nif", "f\\flora_kelp_03.nif", "f\\flora_kelp_04.nif"],
+  "no_collision_models": ["f\\flora_ash_grass_b_01.nif", "f\\flora_ash_grass_r_01.nif", "f\\flora_ash_grass_w_01.nif", "f\\flora_bc_grass_01.nif", "f\\flora_bc_grass_02.nif", "f\\flora_grass_01.nif", "f\\flora_grass_02.nif", "f\\flora_grass_03.nif", "f\\flora_grass_04.nif", "f\\flora_kelp_01.nif", "f\\flora_kelp_02.nif", "f\\flora_kelp_03.nif", "f\\flora_kelp_04.nif", "f/furn_web00.nif", "f/furn_web10.nif"],
   "allowed_missing_textures": []
 }
