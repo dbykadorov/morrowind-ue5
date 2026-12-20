@@ -3,6 +3,8 @@
    how the windows are opened from the console and from a script of frames.
 
    mw.inventory                 toggles the inventory window
+   mw.inventory_click <item id> clicks the cell of one item of the open inventory through the same path a real
+                                click takes; the id may be written as several arguments, joined with spaces
    mw.container ref=<cell>:<n>  opens the contents of one container reference beside the inventory, e.g.
                                 mw.container ref=-2,-9:172851, the barrel the ring of the character creation
                                 stands in (cell -2,-9, reference 0x02a333, base "chargen barrel fatigue"). The
@@ -19,6 +21,7 @@
 #include "HAL/PlatformMisc.h"
 #include "Misc/DefaultValueHelper.h"
 #include "MwLog.h"
+#include "UI/MwUiItemWindows.h"
 #include "UI/MwUiSubsystem.h"
 #include "UI/MwUiWindowCommands.h"
 #include "World/MwWorldState.h"
@@ -101,6 +104,28 @@ static FAutoConsoleCommandWithWorldAndArgs GMwInventory(
 	const UMwWorldState* State = UMwWorldState::Get(World);
 	UE_LOG(LogMw, Display, TEXT("mw.inventory: %s, %d windows in the stack, %d stacks of the player"),
 		bOpen ? TEXT("open") : TEXT("closed"), Ui->WindowCount(), State ? State->SlotCount() : 0);
+}));
+
+static FAutoConsoleCommandWithWorldAndArgs GMwInventoryClick(
+	TEXT("mw.inventory_click"),
+	TEXT("Clicks the cell of one item of the open inventory: mw.inventory_click <item id>"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+{
+	UMwUiSubsystem* Ui = UMwUiSubsystem::Get(World);
+	if (Ui == nullptr || Args.Num() == 0)
+	{
+		UE_LOG(LogMw, Warning, TEXT("mw.inventory_click: usage mw.inventory_click <item id>"));
+		return;
+	}
+	const FString ItemId = FString::Join(Args, TEXT(" "));
+	if (Ui->ItemWindows().ClickVisibleInventoryItem(ItemId))
+	{
+		UE_LOG(LogMw, Display, TEXT("mw.inventory_click: clicked '%s'"), *ItemId);
+	}
+	else
+	{
+		UE_LOG(LogMw, Warning, TEXT("mw.inventory_click: no open inventory holds '%s'"), *ItemId);
+	}
 }));
 
 static FAutoConsoleCommandWithWorldAndArgs GMwContainer(

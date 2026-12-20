@@ -396,6 +396,16 @@ void FMwUiItemWindows::CloseContainer()
 	CloseInventory();
 }
 
+bool FMwUiItemWindows::ClickVisibleInventoryItem(const FString& ItemId)
+{
+	if (!IsInventoryOpen() || !InventoryGrid.IsValid() || InventoryGrid->IndexOfItem(ItemId) == INDEX_NONE)
+	{
+		return false;
+	}
+	OnInventoryCellClicked(ItemId);
+	return true;
+}
+
 void FMwUiItemWindows::OnInventoryCellClicked(const FString& Id)
 {
 	UMwWorldState* State = WorldState();
@@ -428,6 +438,16 @@ void FMwUiItemWindows::OnInventoryCellClicked(const FString& Id)
 		// Runtime step 42: a book of the inventory opens to be read, without the Take button.
 		if (Owner && Owner->OpenBookWindow(Id, nullptr))
 		{
+			return;
+		}
+		if (const FMwContent* C = Content(); C && State->TryDrinkLevitationPotion(*C, Id))
+		{
+			UE_LOG(LogMw, Display, TEXT("mw inventory: drank '%s'"), *Id);
+			if (Owner)
+			{
+				Owner->ShowMessage(TEXT("Levitation"));
+			}
+			Refresh();
 			return;
 		}
 		// Runtime step 45: -MWCombatPilot only, an inventory click equips or unequips the item; the book above

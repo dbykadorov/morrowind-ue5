@@ -148,6 +148,29 @@ void AMwWalkPawn::Tick(float DeltaSeconds)
 			}
 		}
 	}
+	// Levitation: fly while the player levitates, as in Morrowind.
+	{
+		const AMwGameMode* SceneMode = GetWorld()->GetAuthGameMode<AMwGameMode>();
+		UMwWorldState* State = UMwWorldState::Get(GetWorld());
+		if (State && SceneMode && SceneMode->IsSceneReady() && !MwUiBlocksGameInput(GetWorld()) && !ScriptControlsLocked())
+		{
+			State->TickPlayerLevitation(DeltaSeconds);
+		}
+		const float Levitation = State ? State->PlayerLevitationMagnitude() : 0.0f;
+		if (Levitation > 0.0f && MoveComp->MovementMode != MOVE_None)
+		{
+			MoveComp->MaxFlySpeed = FMath::Min(240.0f + Levitation * 6.0f, 900.0f);
+			MoveComp->BrakingDecelerationFlying = 2048.0f;
+			if (MoveComp->MovementMode != MOVE_Flying)
+			{
+				MoveComp->SetMovementMode(MOVE_Flying);
+			}
+		}
+		else if (MoveComp->MovementMode == MOVE_Flying)
+		{
+			MoveComp->SetMovementMode(MOVE_Falling);
+		}
+	}
 	if (WaterLevelZ.IsSet())
 	{
 		// The swim level of OpenMW (MwWalkRules::SwimCentreZ): the water over 0.9 of the height swims the pawn.
@@ -548,9 +571,9 @@ void AMwWalkPawn::Move(const FInputActionValue& Value)
 		DoorHoldMoveFrame = V.X > 0.5 ? GFrameCounter : 0;
 	}
 	FRotator Rot = GetControlRotation();
-	// Swimming goes where the camera looks, up and down too, as in the original; walking stays on the ground.
+	// Swimming and flying go where the camera looks, up and down too, as in the original; walking stays on the ground.
 	const UCharacterMovementComponent* MoveComp = GetCharacterMovement();
-	const FVector Forward = MoveComp && MoveComp->MovementMode == MOVE_Swimming ? Rot.Vector() : FRotator(0.0, Rot.Yaw, 0.0).Vector();
+	const FVector Forward = MoveComp && (MoveComp->MovementMode == MOVE_Swimming || MoveComp->MovementMode == MOVE_Flying) ? Rot.Vector() : FRotator(0.0, Rot.Yaw, 0.0).Vector();
 	Rot.Pitch = 0;
 	const FVector Right = FRotationMatrix(Rot).GetScaledAxis(EAxis::Y);
 	AddMovementInput(Forward, V.X);
@@ -597,7 +620,7 @@ void AMwWalkPawn::SwimUpInput()
 	}
 	if (UCharacterMovementComponent* MoveComp = GetCharacterMovement())
 	{
-		if (MoveComp->MovementMode == MOVE_Swimming)
+		if (MoveComp->MovementMode == MOVE_Swimming || MoveComp->MovementMode == MOVE_Flying)
 		{
 			AddMovementInput(FVector::UpVector);
 		}
@@ -612,7 +635,7 @@ void AMwWalkPawn::SwimDownInput()
 	}
 	if (UCharacterMovementComponent* MoveComp = GetCharacterMovement())
 	{
-		if (MoveComp->MovementMode == MOVE_Swimming)
+		if (MoveComp->MovementMode == MOVE_Swimming || MoveComp->MovementMode == MOVE_Flying)
 		{
 			AddMovementInput(FVector::DownVector);
 		}
@@ -880,6 +903,13 @@ void AMwWalkPawn::ResetMovementAfterTravel()
 	if (UCharacterMovementComponent* Move = GetCharacterMovement())
 	{
 		Move->StopMovementImmediately();
+		// A levitating player keeps flying across the travel instead of falling to the new floor.
+		const UMwWorldState* State = UMwWorldState::Get(GetWorld());
+		if (State && State->PlayerLevitationMagnitude() > 0.0f)
+		{
+			Move->SetMovementMode(MOVE_Flying);
+			return;
+		}
 		Move->SetMovementMode(MOVE_Falling);
 	}
 }
@@ -892,6 +922,13 @@ bool AMwWalkPawn::GroundAfterDoorArrival()
 		return false;
 	}
 	Move->StopMovementImmediately();
+	// A levitating player keeps flying across the door arrival; no grounding is applied, so false.
+	const UMwWorldState* State = UMwWorldState::Get(GetWorld());
+	if (State && State->PlayerLevitationMagnitude() > 0.0f)
+	{
+		Move->SetMovementMode(MOVE_Flying);
+		return false;
+	}
 	Move->SetMovementMode(MOVE_Falling);
 	const FVector Start = GetActorLocation();
 	const float Radius = GetCapsuleComponent()->GetScaledCapsuleRadius();

@@ -39,6 +39,9 @@ public:
 	bool ToggleInventory();
 	void CloseInventory();
 	bool IsInventoryOpen() const;
+	/* Clicks the cell of one item of the open inventory through the same path a real click takes
+	 (OnInventoryCellClicked). False when the inventory is closed or the grid holds no such item. */
+	bool ClickVisibleInventoryItem(const FString& ItemId);
 
 	// ------------------------------------------------------------------ the container
 
