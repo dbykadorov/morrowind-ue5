@@ -721,7 +721,13 @@ UMwActivatableComponent* AMwCell::AddActivatable(UStaticMesh* Mesh, const TArray
 	// lets collide - what the pawn walks into. A box shape of the physics scene: no BodySetup, no cooked triangles,
 	// no simulated body.
 	UMwActivatableBoxComponent* Box = NewObject<UMwActivatableBoxComponent>(this);
-	Box->SetMobility(EComponentMobility::Static);
+	/* Movable only for a reference whose record names a script - the same check that made the mesh Movable above -
+	   because a script turns the reference (Rotate, SetAngle) and the box hangs on the cell root: a Static body
+	   never moves in the physics scene, so the collider of a turned activator (the bar door of the Suran
+	   apothecary) would stay at the angle the cell record placed it while the mesh turned with it. A reference
+	   without a script stays Static, as before (FMwScriptWorld::ApplyBuiltScriptRotation turns the box of the
+	   scripted ones together with the mesh). */
+	Box->SetMobility(bScripted ? EComponentMobility::Movable : EComponentMobility::Static);
 	// The box hangs on the cell, not on the component of the reference: a primitive attached to another primitive
 	// shares that one's body in the physics scene, and the mesh has no body at all, so a box under the mesh never
 	// reaches the scene and the look ray walks through it (found with mw.goto and mw.look, 2026-10-20).

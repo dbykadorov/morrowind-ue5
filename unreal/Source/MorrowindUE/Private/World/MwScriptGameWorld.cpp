@@ -8,6 +8,7 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "GameFramework/Actor.h"
 #include "MwLog.h"
+#include "World/MwActivatableComponent.h"
 #include "World/MwCell.h"
 #include "World/MwScriptProfile.h"
 #include "World/MwSound.h"
@@ -101,6 +102,26 @@ static bool ApplyBuiltScriptRotation(UPrimitiveComponent* Component, UInstancedS
 	if (Component != nullptr)
 	{
 		Component->SetWorldRotation(Turn);
+		/* The collider of a scripted reference (the box of an activatable, AMwCell::AddActivatable) hangs on the
+		   cell root and not on the mesh, so the turn above leaves it standing where the cell record placed it:
+		   the mesh of a scripted activator (the bar door of the Suran apothecary, ref262987) turned to 105.6
+		   degrees and the box that blocks the pawn and answers the look ray stayed at the closed angle, so the
+		   player still walked into a door that looked open - and the same happens to the rotation a save
+		   restores, because the restore comes through this function too. The box is built Movable for a scripted
+		   reference, so its body follows; the offset of the box from the pivot of the mesh is carried from the
+		   angle the two currently share (the box mirrors the mesh since the cell built them both) into the new
+		   angle, which keeps the box where the pivot-relative geometry says it is under any turn. */
+		if (const UMwActivatableComponent* Item = Cast<UMwActivatableComponent>(Component))
+		{
+			if (UMwActivatableBoxComponent* Box = Item->Box.Get())
+			{
+				const FVector Pivot = Component->GetComponentLocation();
+				const FVector Offset = Box->GetComponentLocation() - Pivot;
+				const FVector Turned = Turn.RotateVector(Box->GetComponentQuat().Inverse().RotateVector(Offset));
+				Box->SetWorldLocation(Pivot + Turned);
+				Box->SetWorldRotation(Turn);
+			}
+		}
 		return true;
 	}
 	FTransform Place;
