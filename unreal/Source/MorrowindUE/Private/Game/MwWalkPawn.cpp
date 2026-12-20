@@ -103,7 +103,8 @@ AMwWalkPawn::AMwWalkPawn(const FObjectInitializer& ObjectInitializer)
 		MoveComp->JumpZVelocity = static_cast<float>(JumpVelocityCm);
 		MoveComp->GravityScale = static_cast<float>(GravityCm / 980.0);
 		MoveComp->MaxStepHeight = static_cast<float>(StepUpCm);
-		MoveComp->SetWalkableFloorAngle(static_cast<float>(MaxSlopeDeg));
+		// Generated triangle collision on original interior ramps can be slightly steeper than the reference slope.
+		MoveComp->SetWalkableFloorAngle(static_cast<float>(MaxSlopeDeg + 3.0));
 		MoveComp->AirControl = AirControlFactorVal;
 	}
 }
