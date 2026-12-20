@@ -4502,8 +4502,14 @@ static FAutoConsoleCommandWithWorldAndArgs GMwStrike(
 	   native strike band around one target - it walks back under ~174 cm and forward over ~196 cm with the real
 	   AddMovementInput, aims the camera at the actor bounds exactly like mw.face_actor, and presses the left mouse
 	   button through the real input path (the same FInputKeyEventArgs and ignores as mw.strike) only when the
-	   horizontal center distance is at least 165 and within 200 cm, at most every 0.65 s of game time, and only
-	   when the native 180 cm visibility ray from the camera stops at the target collider. The run stops and logs
+	   horizontal center distance is within 200 cm, at most every 0.65 s of game time, and only
+	   when the native 180 cm visibility ray from the camera stops at the target collider. When the retreat under
+	   174 cm is blocked - a pawn-channel capsule sweep along the retreat direction hits geometry - the pawn takes
+	   one bounded lateral step: it picks the perpendicular side with clearance (the alternate side on a sweep
+	   tie, and still a bounded lateral step when neither side sweeps clear), keeps that side for 1 s of game
+	   time and blends the backward move with the lateral one until the distance recovers or the retreat is clear
+	   again. While the UI blocks game input (MwUiBlocksGameInput) the ticker releases any held button and neither
+	   presses nor moves, so menus such as the inventory stay usable. The run stops and logs
 	   when the pawn dies (player state read), when the target dies (ActorCombatStats read), or after 55 s of game
 	   time. Nothing writes health, damage or positions and no gameplay rate is altered. Needs -MWCombatPilot. */
 	namespace
@@ -4516,7 +4522,36 @@ static FAutoConsoleCommandWithWorldAndArgs GMwStrike(
 			double Start = 0.0;
 			double LastPress = -1e9;
 			bool bHeld = false;
+			// 0 with no lateral step; +1 left, -1 right of the target direction while strafing.
+			int32 SideSign = 0;
+			// Sign of the most recently chosen side, kept separately so a sweep tie flips to the other one.
+			int32 LastSideSign = 0;
+			// Game time until which the current side is kept (0.8..1.2 s window, fixed at 1.0 s).
+			double StrafeUntil = -1e9;
 		};
+
+		/* True when a slightly shrunken pawn capsule swept at least one capsule radius along Dir2D on the pawn
+		   channel touches no movement blocker. The pawn channel is used so the probe sees exactly the geometry
+		   that blocks real movement, not merely visibility. Read-only; the pawn itself is the only ignore,
+		   exactly like the strike ray. */
+		bool MwMeleeSpacingSweepClear(const UWorld* W, AMwWalkPawn* Pawn, const FVector& Dir2D)
+		{
+			if (W == nullptr || Pawn == nullptr)
+			{
+				return false;
+			}
+			const UCapsuleComponent* Capsule = Pawn->GetCapsuleComponent();
+			const double Half = Capsule ? Capsule->GetScaledCapsuleHalfHeight() : 44.0;
+			const double Radius = Capsule ? Capsule->GetScaledCapsuleRadius() : 17.0;
+			// Shrink only so the swept capsule clears the floor while still spanning enough height to catch walls.
+			const FCollisionShape Shape = FCollisionShape::MakeCapsule(Radius * 0.9, FMath::Max(Radius * 0.9, Half * 0.85));
+			// GetActorLocation is already the capsule centre; sweeping from the feet would start below the floor.
+			const FVector Center = Pawn->GetActorLocation();
+			FCollisionQueryParams Params(SCENE_QUERY_STAT(MwMeleeSpacingSweep), false, Pawn);
+			TArray<FHitResult> Hits;
+			return !W->SweepMultiByChannel(Hits, Center, Center + Dir2D * FMath::Max(Radius, 35.0), FQuat::Identity,
+				ECC_Pawn, Shape, Params);
+		}
 	}
 
 	void MeleeSpacingStart(const FString& Id, int32 Args0)
@@ -4574,6 +4609,12 @@ static FAutoConsoleCommandWithWorldAndArgs GMwStrike(
 						IE_Released, 0.0f, false, FPlatformTime::Cycles64()));
 					return true;
 				}
+				// While the UI blocks game input the pawn must stand still and no button may be pressed, so the
+				// inventory, dialogue and journal stay usable; the held release above already ran this frame.
+				if (MwUiBlocksGameInput(W))
+				{
+					return true;
+				}
 				const double Now = W->GetTimeSeconds();
 				if (Now - Run->Start > 55.0)
 				{
@@ -4622,16 +4663,63 @@ static FAutoConsoleCommandWithWorldAndArgs GMwStrike(
 				const double Dist = FVector::Dist2D(Pawn->GetActorLocation(), ActorPos);
 				if (Dist < 174.0)
 				{
-					Pawn->AddMovementInput(-Flat, 1.0f);
+					const FVector Back = -Flat;
+					// Re-evaluate the lateral step: keep the chosen side for up to 1 s, drop it as soon as the
+					// retreat direction is clear again, and pick a fresh side when the capsule sweep along the
+					// retreat hits geometry - a wall behind the pawn. On a sweep tie the alternate side is chosen
+					// via the separately retained LastSideSign; even when neither side sweeps clear, a bounded
+					// lateral step is still applied so the pawn never stands frozen against the wall.
+					if (Run->SideSign != 0)
+					{
+						if (Now >= Run->StrafeUntil || MwMeleeSpacingSweepClear(W, Pawn, Back))
+						{
+							Run->SideSign = 0;
+						}
+					}
+					if (Run->SideSign == 0 && !MwMeleeSpacingSweepClear(W, Pawn, Back))
+					{
+						const FVector Side = FVector(-Flat.Y, Flat.X, 0.0);
+						const bool LeftClear = MwMeleeSpacingSweepClear(W, Pawn, Side);
+						const bool RightClear = MwMeleeSpacingSweepClear(W, Pawn, -Side);
+						int32 Chosen;
+						if (LeftClear != RightClear)
+						{
+							Chosen = LeftClear ? 1 : -1;
+						}
+						else
+						{
+							const int32 Other = Run->LastSideSign == 1 ? -1 : 1;
+							Chosen = Run->LastSideSign == 0 ? 1 : Other;
+						}
+						Run->SideSign = Chosen;
+						Run->LastSideSign = Chosen;
+						Run->StrafeUntil = Now + 1.0;
+					}
+					if (Run->SideSign != 0)
+					{
+						// Blend backward with the lateral step; the lateral weight fades as the distance recovers
+						// toward the band (full at 156 cm, none at 186 cm), all through the real AddMovementInput.
+						const double Lateral = FMath::Clamp((186.0 - Dist) / 30.0, 0.0, 1.0);
+						Pawn->AddMovementInput(Back + FVector(-Flat.Y, Flat.X, 0.0) * (double)Run->SideSign * Lateral, 1.0f);
+					}
+					else
+					{
+						Pawn->AddMovementInput(Back, 1.0f);
+					}
 				}
-				else if (Dist > 196.0)
+				else
 				{
-					Pawn->AddMovementInput(Flat, 1.0f);
+					Run->SideSign = 0;
+					if (Dist > 196.0)
+					{
+						Pawn->AddMovementInput(Flat, 1.0f);
+					}
 				}
-				// Strike only inside the band, at most every 0.65 s of game time, and only when the native
+				// Strike only within 200 cm - no minimum distance, so legitimate point-blank strikes land while
+				// the pawn retreats or strafes - at most every 0.65 s of game time, and only when the native
 				// 180 cm visibility ray from the camera stops at the target collider (the same reach and the
 				// same ignores as AMwWalkPawn::StrikeInput: the pawn is the only ignore).
-				if (Dist < 165.0 || Dist > 200.0 || Now - Run->LastPress < 0.65)
+				if (Dist > 200.0 || Now - Run->LastPress < 0.65)
 				{
 					return true;
 				}
@@ -4655,9 +4743,11 @@ static FAutoConsoleCommandWithWorldAndArgs GMwStrike(
 		TEXT("mw.melee_spacing"),
 		TEXT("Keeps the pawn in the native melee range band around one actor and strikes it through the real input "
 			"path: mw.melee_spacing <actor_base_id> [after=<frames>]. Walks back under ~174 cm and forward over "
-			"~196 cm, presses the left mouse button only within 165..200 cm with a clear 180 cm visibility ray, "
-			"at most every 0.65 s of game time; stops after 55 s or when the pawn or the target dies; "
-			"needs -MWCombatPilot"),
+			"~196 cm, taking a bounded lateral step along a wall when the retreat is blocked, presses the left "
+			"mouse button at up to 200 cm with a clear 180 cm visibility ray (no minimum distance, so point-blank "
+			"strikes land while retreating or strafing), at most every 0.65 s of game "
+			"time, and neither moves nor presses while the UI blocks game input; stops after 55 s or when the "
+			"pawn or the target dies; needs -MWCombatPilot"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
 		{
 			FString Id;
