@@ -1406,6 +1406,12 @@ namespace
 	// again once the camera has turned onto a reference.
 	void MwLogLook(UWorld* World)
 	{
+		// A caller from a delayed ticker re-checks its weak world first; this guard keeps a null world harmless
+		// even for a future caller, since MwLookOfPawn tolerates null but the blocker trace below does not.
+		if (World == nullptr)
+		{
+			return;
+		}
 		FMwLookTarget Target;
 		if (!MwLookOfPawn(World, Target))
 		{
@@ -2712,9 +2718,19 @@ static FAutoConsoleCommandWithWorldAndArgs GMwGoto(
 			const FVector Eye = Stand + FVector(0.0, 0.0, AMwWalkPawn::EyeAboveCentreCm());
 			PC->SetControlRotation((To - Eye).GetSafeNormal().Rotation());
 			UE_LOG(LogMw, Display, TEXT("goto: %s at %s, the pawn stands at %s"), *Component->Describe(), *To.ToString(), *Stand.ToString());
-			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([World](float) -> bool
+			// The world is held weak: an activation in these half a second can start a travel (OpenLevel), and a raw
+			// pointer to the world then outlives it and crashes the look. When the world is gone there is no pawn
+			// to log a look for, so the tick says so and stops.
+			const TWeakObjectPtr<UWorld> WeakWorld(World);
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([WeakWorld](float) -> bool
 			{
-				MwLogLook(World);
+				UWorld* LookWorld = WeakWorld.Get();
+				if (LookWorld == nullptr)
+				{
+					UE_LOG(LogMw, Warning, TEXT("goto: the world went away (a travel began) before the look could be logged"));
+					return false;
+				}
+				MwLogLook(LookWorld);
 				return false;
 			}), 0.5);
 		}, TEXT("mw.goto"));
@@ -2809,9 +2825,18 @@ static FAutoConsoleCommandWithWorldAndArgs GMwFace(
 			FRotationMatrix::MakeFromX(Dir).Rotator().Yaw);
 		// The pawn traces again in the Tick after the camera turned: log what he sees then, so the label of the HUD
 		// can be checked against what the frame shows.
-		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([World](float) -> bool
+		// The world is held weak: the pawn may activate a load door before this half second is up, and the travel
+		// destroys the world the tick would otherwise read through a raw pointer (FWeakObjectPtr::Get crash).
+		const TWeakObjectPtr<UWorld> WeakWorld(World);
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([WeakWorld](float) -> bool
 		{
-			MwLogLook(World);
+			UWorld* LookWorld = WeakWorld.Get();
+			if (LookWorld == nullptr)
+			{
+				UE_LOG(LogMw, Warning, TEXT("face: the world went away (a travel began) before the look could be logged"));
+				return false;
+			}
+			MwLogLook(LookWorld);
 			return false;
 		}), 0.5);
 		}, TEXT("mw.face"), 1800, MwAfterArg(Args));
