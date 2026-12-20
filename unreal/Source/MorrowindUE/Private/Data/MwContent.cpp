@@ -3,6 +3,7 @@
 #include "Data/MwEsmReader.h"
 #include "Data/MwEsmParse.h"
 #include "Data/MwTooltip.h"
+#include "Data/MwScript.h"
 #include "HAL/FileManager.h"
 #include "Misc/Paths.h"
 
@@ -830,7 +831,50 @@ bool MwLoadContent(const TArray<FString>& Files, FMwContent& Out, FString& Error
 			return false;
 		}
 	}
+	/* The explicit reference targets of every script of the load order, once, over the merged ScriptSources:
+	   a script that writes `Dagoth_door00->Rotate Z -15` names that reference even when the reference and
+	   its base record carry no SCRI, which is what keeps those references addressable for SetAngle / Rotate
+	   (FMwContent::ScriptReferencedIds, read by UMwWorldSubsystem::CollectScriptRefs). */
+	MwCollectScriptReferencedIds(Out.ScriptSources, Out.ScriptReferencedIds);
 	return true;
+}
+
+void MwCollectScriptReferencedIds(const TMap<FString, FString>& ScriptSources, TSet<FString>& OutIds)
+{
+	// The same tokens the parser reads an explicit reference with (Data/MwScript.cpp FParser::Explicit):
+	// a name or a keyword followed by the `->` special. `;` comments never reach the loop - the scanner
+	// drops them (scanner.cpp reads them to the newline) - and a quoted id arrives as one name token whose
+	// Value keeps its text without the quotes (NameToken), so a quoted target survives as written.
+	for (const TPair<FString, FString>& Pair : ScriptSources)
+	{
+		MwScript::FScanner Scanner(Pair.Value);
+		MwScript::FToken Token;
+		FString Pending;
+		bool bPending = false;
+		while (Scanner.Next(Token))
+		{
+			if (Token.IsSpecial(TEXT("ref")))
+			{
+				if (bPending)
+				{
+					OutIds.Add(Pending.ToLower());
+				}
+				bPending = false;
+			}
+			else if (Token.Kind == TEXT("name") || Token.Kind == TEXT("keyword"))
+			{
+				// Value is the dequoted text (Literal carries the raw source including quotes), so a
+				// quoted id survives as written; the set is casefolded on add regardless.
+				Pending = Token.Value;
+				bPending = true;
+			}
+			else
+			{
+				// A newline, a number, a special other than the arrow: nothing before an explicit reference.
+				bPending = false;
+			}
+		}
+	}
 }
 
 double FMwContent::Global(const TCHAR* Id, double Default) const

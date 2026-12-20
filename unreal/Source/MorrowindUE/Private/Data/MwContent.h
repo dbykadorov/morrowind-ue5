@@ -130,6 +130,13 @@ struct FMwContent
 	   read at the start of the game and the store is built for the first conversation. */
 	TMap<FString, FString> Scripts;
 	TMap<FString, FString> ScriptSources;
+	/* The casefolded ids that a script of the load order names by an explicit reference (`id->Func`), collected
+	   once after the last file of MwLoadContent merges its SCPT sources (MwCollectScriptReferencedIds below).
+	   A reference of a cell whose own and base records carry no SCRI is still addressable when a script names
+	   it this way - the main-quest gate of Dagoth_door00 / Dagoth_door01 turns them with Rotate and SetAngle
+	   although the static records run no script of their own - so UMwWorldSubsystem::CollectScriptRefs keeps
+	   those references listed with an empty script instead of dropping them. */
+	TSet<FString> ScriptReferencedIds;
 	// The value of a global, or Default without it.
 	double Global(const TCHAR* Id, double Default) const;
 	// The string of a GMST record, or Default without it; a number is written the way ToolTips::toString writes
@@ -143,6 +150,13 @@ struct FMwContent
 };
 
 bool MwLoadContent(const TArray<FString>& Files, FMwContent& Out, FString& Error);
+
+/* The explicit reference targets of the scripts, by casefolded id, into OutIds: every token the MwScript
+   scanner reads as a name or a keyword and that is followed by the `->` special is an id a script names a
+   reference by (scanner.cpp's S_ref). Quoted ids keep their text without the quotes, `;` comments are gone
+   with the scanner, and a member access (`id.Member`) is not a reference. MwLoadContent fills
+   FMwContent::ScriptReferencedIds with this over the merged ScriptSources. */
+void MwCollectScriptReferencedIds(const TMap<FString, FString>& ScriptSources, TSet<FString>& OutIds);
 
 /* The reference of a cell as the load order read it, by the key of the cell ("x,y" outside, the name of the cell
    inside, MwLeveled::CellKey) and the number of the reference. Null when the content has no such cell or no such

@@ -2736,7 +2736,15 @@ const TArray<FMwScriptRefDesc>& UMwWorldSubsystem::CollectScriptRefs() const
 						Script = *Named;
 					}
 				}
-				if (Script.IsEmpty())
+				/* The main-quest gate fix, kept generic: a reference that runs no script of its own stays out
+				   of the list - except when a script of the load order names it by an explicit reference
+				   (FMwContent::ScriptReferencedIds, scanned from every SCPT source at the load). Dagoth_doors
+				   turns Dagoth_door00 / Dagoth_door01 with `Rotate` and `SetAngle` although the static records
+				   carry no SCRI; the reference must be a frame reference of its own - bound to its instance, its
+				   angle readable and its rotation writable - or the instruction finds nothing to turn. Its
+				   Script stays empty: the frame runner skips an empty script (MwScriptFrame.cpp RunFrame), no
+				   script is faked for it, and an inert reference no script names is still left out here. */
+				if (Script.IsEmpty() && !Content->ScriptReferencedIds.Contains(BaseId))
 				{
 					continue;
 				}

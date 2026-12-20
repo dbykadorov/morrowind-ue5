@@ -229,6 +229,37 @@ bool FMwContentTest::RunTest(const FString&)
 		TestTrue(TEXT("Error contains nope.esm"), Err.Contains(TEXT("nope.esm")));
 	}
 
+	/* The explicit reference targets of the scripts (the main-quest gate fix): the ids a script names by
+	   `id->Func` are collected casefolded, a quoted id keeps its text, a `;` comment names nothing, a member
+	   access is not a reference, and an id no script names is left out. */
+	{
+		TMap<FString, FString> Sources;
+		Sources.Add(TEXT("dagoth_doors"), TEXT(
+			"begin dagoth_doors\r\n"
+			"if ( gate == 1 )\r\n"
+			"  Dagoth_door00->Rotate Z -15\r\n"
+			"  Dagoth_door01->Rotate Z 15\r\n"
+			"  ; an inert ref in a comment: inert_comment->Rotate Z 90\r\n"
+			"  \"Dagoth Quoted Door\"->SetAngle 0\r\n"
+			"  Dagoth_Member_Only.Member_Step\r\n"
+			"endif\r\n"
+			"end"));
+		Sources.Add(TEXT("some_other_script"), TEXT(
+			"begin some_other_script\r\n"
+			"set inert_set_line to 0\r\n"
+			"Dagoth_door00->GetAngle Z\r\n"
+			"end"));
+		TSet<FString> Ids;
+		MwCollectScriptReferencedIds(Sources, Ids);
+		TestTrue(TEXT("explicit target collected"), Ids.Contains(TEXT("dagoth_door00")));
+		TestTrue(TEXT("second explicit target collected"), Ids.Contains(TEXT("dagoth_door01")));
+		TestTrue(TEXT("quoted target keeps its text"), Ids.Contains(TEXT("dagoth quoted door")));
+		TestTrue(TEXT("casefolded"), !Ids.Contains(TEXT("Dagoth_door00")));
+		TestFalse(TEXT("comment names nothing"), Ids.Contains(TEXT("inert_comment")));
+		TestFalse(TEXT("member access is not a reference"), Ids.Contains(TEXT("dagoth_member_only")));
+		TestFalse(TEXT("set line is not a reference"), Ids.Contains(TEXT("inert_set_line")));
+		TestTrue(TEXT("no other ids"), Ids.Num() == 3);
+	}
 	{
 		FString MorrowindPath = FPaths::Combine(FPaths::ProjectDir(), TEXT(".."), TEXT("runtime"), TEXT("mw"), TEXT("Morrowind.esm"));
 		if (FPaths::FileExists(MorrowindPath))
