@@ -132,6 +132,10 @@ namespace MwScriptRunner
 		virtual void ModDisposition(const FString& Ref, int64 Value) = 0;
 		virtual void SetDisposition(const FString& Ref, int64 Value) = 0;
 
+		// -- the dead count (GetDeadCount and the `dead >= <name>` filters; UMwWorldState::NpcDeadCount).
+		// Zero for a world that keeps no death table: an id nobody died under counts zero deaths.
+		virtual int32 NpcDeadCount(const FString& NpcId) const { return 0; }
+
 		/* -- the stats of an actor (runtime step 41): GetHealth, ModCurrentFatigue, SetStrength, ModDestruction,
 		   GetLevel and the rest of MWScript::Stats, as MwStats::ScriptStat rules them. The defaults answer false,
 		   so a world without stats (a test world) still counts the function as unsupported, as before. */

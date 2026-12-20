@@ -1062,6 +1062,11 @@ void FMwScriptWorld::ModDisposition(const FString& Ref, int64 Value)
 			static_cast<int64>(New)) });
 }
 
+int32 FMwScriptWorld::NpcDeadCount(const FString& NpcId) const
+{
+	return State.NpcDeadCount(NpcId);
+}
+
 void FMwScriptWorld::SetDisposition(const FString& Ref, int64 Value)
 {
 	if (!Content.Npcs.Contains(Ref.ToLower()))

@@ -49,6 +49,20 @@ namespace MwScriptRunnerTest
 		}
 		return FString::Printf(TEXT("%u"), Raw);
 	}
+
+	/* The fake world that keeps a death table: GetDeadCount reads IWorld::NpcDeadCount, and the real world
+	   (World/MwScriptWorld.cpp) answers it from UMwWorldState::NpcDeadCount, a lookup of the lower-cased id. */
+	class FDeadFakeWorld : public FFakeWorld
+	{
+	public:
+		// lower-cased npc id -> the deaths recorded under it.
+		TMap<FString, int32> DeadCounts;
+
+		int32 NpcDeadCount(const FString& NpcId) const override
+		{
+			return DeadCounts.FindRef(NpcId.ToLower());
+		}
+	};
 }
 
 // --------------------------------------------------------------------------- the rules of the reference
@@ -247,6 +261,26 @@ bool FMwScriptRunnerTest::RunTest(const FString&)
 			&Locals, FString(TEXT("player")), 200000, &Instance);
 		TestEqual(TEXT("an unknown quest is at 0"), Instance.Get(TEXT("probe")).AsInt(), static_cast<int64>(0));
 		TestEqual(TEXT("and the function is supported"), UnsupportedText(Report), FString());
+	}
+
+	/* GetDeadCount reads the death table (IWorld::NpcDeadCount); the real world normalizes the id to the
+	   lower case (UMwWorldState::NpcDeadCount). The fake keeps a table so a nonzero count catches an
+	   implementation that pushes zero for every id. */
+	{
+		FDeadFakeWorld World;
+		World.DeadCounts.Add(TEXT("fargoth"), 2);
+		const TMap<FString, TCHAR> Locals = { { TEXT("probe"), TEXT('s') } };
+		FScriptInstance Instance;
+		const FReport Report = Run(World, TEXT("set probe to GetDeadCount \"Fargoth\"\n"), FString(),
+			&Locals, FString(TEXT("player")), 200000, &Instance);
+		TestTrue(TEXT("completed"), Report.bCompleted);
+		TestEqual(TEXT("the mixed-case id finds the two deaths recorded under the lower-cased id"),
+			Instance.Get(TEXT("probe")).AsInt(), static_cast<int64>(2));
+		TestEqual(TEXT("and the function is supported"), UnsupportedText(Report), FString());
+		Run(World, TEXT("set probe to GetDeadCount \"arrille\"\n"), FString(), &Locals,
+			FString(TEXT("player")), 200000, &Instance);
+		TestEqual(TEXT("an id nobody died under counts 0"), Instance.Get(TEXT("probe")).AsInt(),
+			static_cast<int64>(0));
 	}
 
 	// test_journal_index_can_drive_a_condition

@@ -813,6 +813,11 @@ namespace MwScriptRunner
 		{
 			return FValue(static_cast<int64>(World.GetDisposition(Ref)));
 		}
+		if (Name == TEXT("getdeadcount"))
+		{
+			// GetDeadCount answers the number of deaths under the id (MechanicsManager::countDeaths).
+			return FValue(static_cast<int64>(World.NpcDeadCount(Args.Num() > 0 ? Args[0].AsText() : FString())));
+		}
 		FValue FrameValue;
 		if (FrameWorld != nullptr && FrameFunction(Node, Args, Ref, FrameValue))
 		{

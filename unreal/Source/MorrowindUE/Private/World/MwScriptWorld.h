@@ -176,6 +176,8 @@ public:
 	bool CommandActorCombat(const FString& Ref, const FString& Op, int32 Amount) override;
 	void ModDisposition(const FString& Ref, int64 Value) override;
 	void SetDisposition(const FString& Ref, int64 Value) override;
+	// GetDeadCount over UMwWorldState::NpcDeadCount (the DeadNpcs table CommitActorDeath writes).
+	int32 NpcDeadCount(const FString& NpcId) const override;
 
 	int32 GetReputation(const FString& Ref) const override;
 	void ModReputation(const FString& Ref, int64 Value) override;
