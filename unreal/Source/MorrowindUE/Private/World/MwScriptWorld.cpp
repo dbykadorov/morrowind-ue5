@@ -930,6 +930,52 @@ bool FMwScriptWorld::GetKnownSpell(const FString& Ref, const FString& SpellId, b
 	return true;
 }
 
+bool FMwScriptWorld::CastSpell(const FString& SpellId, const FString& Target)
+{
+	// The narrow slice of Cast: only the explicit player target is served (shrine_stopmoon_sp: `Cast shrine_stopmoon_sp Player`).
+	if (!Target.Equals(TEXT("player"), ESearchCase::IgnoreCase))
+	{
+		return false;
+	}
+	// The canonical key of the content tables is the lower-cased id, the same rule ChangeKnownSpell follows.
+	const FString Key = SpellId.ToLower();
+	if (Key.IsEmpty())
+	{
+		return false;
+	}
+	const FMwEsmSpell* Spell = Content.Spells.Find(Key);
+	if (Spell == nullptr)
+	{
+		return false;
+	}
+	// The supported cast (the shape of shrine_stopmoon_sp, ENAM effect 10 touch range duration 1440 100..100):
+	// exactly one effect, Levitation (effect id 10) at a valid range 0..2 (self, touch or target), with a
+	// positive duration and a positive, ordered magnitude range. Anything else is unsupported and changes
+	// nothing - no partial effect is applied.
+	if (Spell->Effects.Num() != 1)
+	{
+		return false;
+	}
+	const FMwEsmEffect& Effect = Spell->Effects[0];
+	if (Effect.Effect != 10 || Effect.Range < 0 || Effect.Range > 2 || Effect.Duration <= 0
+		|| Effect.MagnitudeMin <= 0 || Effect.MagnitudeMax <= 0 || Effect.MagnitudeMax < Effect.MagnitudeMin)
+	{
+		return false;
+	}
+	/* The dose takes hold exactly the way TryDrinkLevitationPotion applies one: the same magnitude rule - the
+	   fixed value or a roll inside the range - written to the player stats the levitation ticker reads. No item
+	   is consumed, no known spell changes, no position moves; the script has already removed the offering. */
+	const float Magnitude = Effect.MagnitudeMin == Effect.MagnitudeMax
+		? static_cast<float>(Effect.MagnitudeMin)
+		: static_cast<float>(FMath::RandRange(Effect.MagnitudeMin, Effect.MagnitudeMax));
+	FMwActorStats& Stats = State.MutablePlayerStats(&Content);
+	Stats.LevitationSeconds = static_cast<float>(Effect.Duration);
+	Stats.LevitationMagnitude = Magnitude;
+	UE_LOG(LogMw, Display, TEXT("cast %s: levitation %gs for %.0fs at magnitude %g"), *Key,
+		static_cast<double>(Magnitude), static_cast<double>(Effect.Duration), static_cast<double>(Magnitude));
+	return true;
+}
+
 void FMwScriptWorld::FillPlayerDiseases(MwDialogue::FPlayer& Out) const
 {
 	/* The effective known spell list of the player: the base spells of the records (race and birthsign),

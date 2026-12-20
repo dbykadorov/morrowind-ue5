@@ -159,6 +159,11 @@ namespace MwScriptRunner
 		   before. */
 		virtual bool ChangeKnownSpell(const FString& Ref, const FString& SpellId, bool bAdd) { return false; }
 		virtual bool GetKnownSpell(const FString& Ref, const FString& SpellId, bool& bOut) const { return false; }
+		/* Cast (shrine_stopmoon_sp and friends): a spell of the load order cast at a target. The narrow slice:
+		   only the supported Levitation dose (one effect id 10, a valid range 0..2, a positive duration and a
+		   positive ordered magnitude) at the explicit Player target. False: not supported by this world, the
+		   name is counted as unsupported, as before. */
+		virtual bool CastSpell(const FString& SpellId, const FString& Target) { return false; }
 
 		/* Runtime combat (the script slice of the generic runtime combat): SetFight, ModFight, StartCombat
 		   and StopCombat over the script combat overrides of one placed reference (OpenMW mFight/mCombat).

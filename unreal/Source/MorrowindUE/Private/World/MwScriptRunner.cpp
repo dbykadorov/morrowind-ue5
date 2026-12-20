@@ -532,6 +532,19 @@ namespace MwScriptRunner
 			}
 			return;
 		}
+		if (Name.Equals(TEXT("cast"), ESearchCase::IgnoreCase))
+		{
+			/* Cast "spell" "target" (shrine_stopmoon_sp: `Cast shrine_stopmoon_sp Player` after the potion is
+			   consumed). The world decides what a spell can carry - the narrow Levitation slice at the explicit
+			   player target - and a world that cannot leaves the name unsupported, as before. */
+			const FString SpellId = Args.Num() > 0 ? Args[0].AsText() : FString();
+			const FString Target = Args.Num() > 1 ? Args[1].AsText() : FString();
+			if (!World.CastSpell(SpellId, Target))
+			{
+				Unsupported(Node, Name, *Node->Kind);
+			}
+			return;
+		}
 		if (Name.Equals(TEXT("positioncell"), ESearchCase::IgnoreCase))
 		{
 			/* PositionCell x y z yaw "cell" - the parser's "ffffczz": the four floats, the cell id, and the

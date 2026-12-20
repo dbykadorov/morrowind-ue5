@@ -167,6 +167,9 @@ public:
 	// Runtime step 45: AddSpell, RemoveSpell and GetSpell over the known spells of the reference.
 	bool ChangeKnownSpell(const FString& Ref, const FString& SpellId, bool bAdd) override;
 	bool GetKnownSpell(const FString& Ref, const FString& SpellId, bool& bOut) const override;
+	/* Cast (shrine_stopmoon_sp): the narrow Levitation slice at the explicit player target - one effect id 10,
+	   a range 0..2, a positive duration and a positive ordered magnitude; false for any other spell or target. */
+	bool CastSpell(const FString& SpellId, const FString& Target) override;
 	/* Runtime combat: SetFight, ModFight, StartCombat and StopCombat over the script combat overrides of
 	   one placed reference (UMwWorldState::SetPlacedActorCombatAi). Gated on -MWCombatPilot; false for an
 	   unknown or unloaded reference, which leaves the name unsupported. */
