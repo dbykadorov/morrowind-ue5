@@ -9228,6 +9228,8 @@ namespace
 	constexpr double WalkRouteStallWindowS = 3.0;
 	constexpr double WalkRouteStallProgressCm = 40.0;
 	constexpr int32 WalkRouteMaxDetours = 6;
+	// The bound of one swim-ascent E hold interval, in seconds; re-armed only while the leg keeps stalling.
+	constexpr double WalkRouteSwimEHoldS = 1.5;
 	constexpr double WalkRouteDetourSweepCm = 450.0;
 	constexpr double WalkRouteDetourSideCm = 650.0;
 	constexpr double WalkRouteDetourS = 3.5;
@@ -9258,6 +9260,12 @@ namespace
 		FVector DetourTarget = FVector::ZeroVector;
 		double DetourUntil = 0.0;
 		int32 DetourAttempts = 0;
+		// The QA-only ordinary swim ascent hold: bSwimEHeld says E is held through the real input path so the
+		// pawn's own Enhanced Input SwimUpInput acts; SwimCtrl remembers its controller for the guaranteed
+		// release and SwimEHoldUntil bounds the single hold interval (re-armed while the stall continues).
+		bool bSwimEHeld = false;
+		TWeakObjectPtr<APlayerController> SwimCtrl;
+		double SwimEHoldUntil = 0.0;
 		// The opt-in escort= pause: the follow ref the route waits for (0 = off, the default behaviour),
 		// whether the route is paused for that escort now, when the current pause episode started,
 		// when its no-progress timer was last reset and the best distance seen in the episode.
@@ -9460,6 +9468,24 @@ namespace
 		}
 	}
 
+	// Releases a held swim-ascent E exactly once and only through the same real input path that pressed it;
+	// called on leaving swimming, hold-interval expiry, waypoint acceptance and every route end, cancel and
+	// error path, so a held E never survives the route (and never rests on land).
+	static void ReleaseWalkRouteSwimE(FMwWalkRouteState& State)
+	{
+		if (State.bSwimEHeld)
+		{
+			if (State.SwimCtrl.IsValid())
+			{
+				State.SwimCtrl->InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, EKeys::E,
+					IE_Released, 0.0f, false, FPlatformTime::Cycles64()));
+				UE_LOG(LogMw, Display, TEXT("walk_route: releases E (swim ascent hold)"));
+			}
+			State.bSwimEHeld = false;
+		}
+		State.SwimCtrl.Reset();
+	}
+
 	// One frame of the route; false when it is over. State and weak captures live in the ticker's lambda.
 	bool WalkRouteStep(TWeakObjectPtr<UWorld> WorldPtr, TWeakObjectPtr<AMwWalkPawn> PawnPtr, FMwWalkRouteState& State,
 		const TArray<FVector>& Points, const FString& SaveSlot, const FString& CheckpointPrefix, bool bQuit, bool bProbe)
@@ -9526,6 +9552,15 @@ namespace
 			return true;
 		}
 		UCharacterMovementComponent* Movement = Pawn->GetCharacterMovement();
+		if (State.bSwimEHeld)
+		{
+			// The hold ends the moment the pawn leaves swimming or the bounded interval runs out; MOVE_None
+			// counts as leaving swimming too, so no E is ever left held on land.
+			if (Movement->MovementMode != MOVE_Swimming || Now >= State.SwimEHoldUntil)
+			{
+				ReleaseWalkRouteSwimE(State);
+			}
+		}
 		if (Movement->MovementMode == MOVE_None)
 		{
 			// Waiting for solid ground under the pawn: not stuck.
@@ -9636,6 +9671,27 @@ namespace
 			const double Progress = State.SampleDist - Distance;
 			State.SampleTime = Now;
 			State.SampleDist = Distance;
+			if (Progress < WalkRouteStallProgressCm && Movement->MovementMode == MOVE_Swimming)
+			{
+				// QA-only ordinary swim ascent: a stalled leg in MOVE_Swimming cannot surface, because
+				// WalkTowards pins pitch to 0 and gives horizontal input only, and the stuck Jump() does
+				// nothing in swimming. Engage E through the real input path so the pawn's own Enhanced
+				// Input SwimUpInput acts: a bounded hold interval, re-armed while the stall continues,
+				// released on exit/waypoint/route end. No teleport, no fly, no state or velocity change;
+				// the ordinary horizontal input and the detour below stay untouched.
+				if (!State.bSwimEHeld)
+				{
+					if (APlayerController* SwimPC = Cast<APlayerController>(Pawn->GetController()))
+					{
+						State.SwimCtrl = SwimPC;
+						SwimPC->InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, EKeys::E,
+							IE_Pressed, 1.0f, false, FPlatformTime::Cycles64()));
+						State.bSwimEHeld = true;
+						UE_LOG(LogMw, Display, TEXT("walk_route: point %d stalled while swimming, holding E for swim ascent"), State.Leg);
+					}
+				}
+				State.SwimEHoldUntil = Now + WalkRouteSwimEHoldS;
+			}
 			if (Progress < WalkRouteStallProgressCm && State.bTrek && State.Leg + 1 < Points.Num())
 			{
 				// The trek bypass: the current intermediate leg is blocked and the next waypoint is within
@@ -9698,6 +9754,9 @@ namespace
 		UE_LOG(LogMw, Display, TEXT("walk_route: reached point %d (%.0f, %.0f) pos=%s distance=%.0f cm time=%.1f s"),
 			State.Leg, Points[State.Leg].X, Points[State.Leg].Y, *Pawn->GetActorLocation().ToString(), Distance, Now - State.LegStarted);
 		WalkNext(State.Walk, Pawn->GetActorLocation());
+		// The accepted waypoint ends the leg's hold interval: release E here, before the next leg or the
+		// done branch below, so the hold never crosses a waypoint (and never persists on land).
+		ReleaseWalkRouteSwimE(State);
 		if (++State.Leg >= Points.Num())
 		{
 			UE_LOG(LogMw, Display, TEXT("walk_route: done"));
@@ -9891,7 +9950,8 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 			};
 			if (CancelGeneration != WalkRouteCancelGeneration)
 			{
-				// Cancelled: release any held Shift and stop before any movement; no save, no quit.
+				// Cancelled: release any held Shift and swim E, and stop before any movement; no save, no quit.
+				ReleaseWalkRouteSwimE(*State);
 				ReleaseSprint();
 				UE_LOG(LogMw, Display, TEXT("walk_route: cancelled at point %d, no save, no quit"), State->Leg);
 				return false;
@@ -9934,6 +9994,8 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 			const bool bContinueRoute = WalkRouteStep(WorldPtr, PawnPtr, *State, Points, SaveSlot, CheckpointPrefix, bQuit, bProbe);
 			if (!bContinueRoute)
 			{
+				// Every stop that is not a cancel (done, timeout or error) releases a held swim E too.
+				ReleaseWalkRouteSwimE(*State);
 				ReleaseSprint();
 			}
 			return bContinueRoute;
