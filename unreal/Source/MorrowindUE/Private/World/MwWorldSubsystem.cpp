@@ -1725,7 +1725,8 @@ void UMwWorldSubsystem::Pump(double BudgetMs)
 		// thread, because a reference he has taken is not built at all - and its mesh is not even launched.
 		const FString StateKey = Job.Plan->Interior.IsSet() ? MwLeveled::CellKey(Job.Plan->Interior->Name)
 																 : MwLeveled::CellKey(Job.Grid);
-			UMwWorldState* WorldState = UMwWorldState::Get(GetWorld());
+		Job.StateKey = StateKey;
+		UMwWorldState* WorldState = UMwWorldState::Get(GetWorld());
 		Job.ActivatablesTaken = MwActivatablesToBuild(*Job.Plan,
 			[WorldState, &StateKey](const FMwPlacedActivatable& Placed)
 			{
@@ -1733,7 +1734,6 @@ void UMwWorldSubsystem::Pump(double BudgetMs)
 			}, Job.Activatables);
 		for (FMwPlacedActivatable& Placed : Job.Activatables)
 		{
-			Job.StateKey = StateKey;
 			// The plain mesh of the group is the one to launch: a reference that collides with its cooked mesh
 			// (World/MwCell.cpp: AMwCell::UsesActivatableMeshCollision) is upgraded to its collision variant later,
 			// in StepCell, once the render mesh is built.
