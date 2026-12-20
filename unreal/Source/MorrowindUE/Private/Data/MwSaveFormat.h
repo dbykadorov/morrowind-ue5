@@ -34,7 +34,7 @@ namespace MwSave
 	// MorrowindUE.Save.FieldGuard.
 	// sizeof(UMwWorldState) minus the size of its base UGameInstanceSubsystem: the bytes of the fields the state
 	// owns itself. Measured by the test MorrowindUE.Save.FieldGuard.
-	constexpr size_t WorldStateFieldSize = 2304;
+	constexpr size_t WorldStateFieldSize = 2312;
 
 	// ------------------------------------------------------------------ the pieces of the snapshot
 

@@ -66,6 +66,12 @@ struct FMwActorStats
 	// inconsistent pair back to inactive. A repeated drink refreshes this single supported dose.
 	float LevitationSeconds = 0.f;
 	float LevitationMagnitude = 0.f;
+	// The active Restore Health potion dose (effect id 75): the seconds left and the health per second the
+	// drink rolled. Both zero means no dose; the save writes the pair only when both are positive and clamps
+	// an inconsistent pair back to inactive. A single dose is active at a time: a second drink while the dose
+	// is active is rejected, not wasted on a refresh.
+	float RestoreHealthSeconds = 0.f;
+	float RestoreHealthMagnitude = 0.f;
 	// The runtime half of OpenMW HitOnMe (mLastHitAttempt): the lower-case id of the item that last struck
 	// this actor, empty for an unarmed hit. Saved with the per-ref record as the optional combat_last_hit_item.
 	FString CombatLastHitItem;

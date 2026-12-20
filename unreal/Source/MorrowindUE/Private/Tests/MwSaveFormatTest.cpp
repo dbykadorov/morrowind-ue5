@@ -1547,6 +1547,111 @@ bool FMwSaveLevitationPotionTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+// --------------------------------------------------------------- the Restore Health dose in the file
+
+/* The supported dose of TryDrinkRestoreHealthPotion: an owned ALCH with exactly one self-target Restore Health
+   effect (id 75) for 5 seconds at a fixed magnitude of 2. The drink consumes exactly one unit and the dose
+   lives in the player stats, so the save writes restore_health_seconds and restore_health_magnitude and the
+   loaded world ticks the same dose down: it heals up to the base, expires, and dies out on a dead player
+   without ever resurrecting it. */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMwSaveRestoreHealthPotionTest, "MorrowindUE.Save.RestoreHealthPotion", MW_TEST_FLAGS)
+bool FMwSaveRestoreHealthPotionTest::RunTest(const FString& Parameters)
+{
+	UGameInstance* Instance = NewObject<UGameInstance>(GetTransientPackage());
+	UMwWorldState* State = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	UMwWorldState* Loaded = Instance ? NewObject<UMwWorldState>(Instance) : nullptr;
+	if (!TestNotNull(TEXT("the world state"), State) || !TestNotNull(TEXT("the second world state"), Loaded))
+	{
+		return false;
+	}
+	MwDialogue::FStore Store = MwSaveTest::MakeStore();
+	FMwContent Content;
+	Content.Files = { TEXT("Morrowind.esm") };
+
+	// The synthetic ALCH record of the supported dose: one Restore Health effect, self range, 5 seconds, fixed 2.
+	FMwEsmItem Potion;
+	Potion.Id = TEXT("test_restore_potion");
+	Potion.Record = TEXT("ALCH");
+	FMwEsmEffect Dose;
+	Dose.Effect = 75;
+	Dose.Range = 0;
+	Dose.Duration = 5;
+	Dose.MagnitudeMin = 2;
+	Dose.MagnitudeMax = 2;
+	Potion.Effects.Add(Dose);
+	Content.Items.Add(TEXT("test_restore_potion"), Potion);
+
+	State->Give(TEXT("test_restore_potion"), 2);
+	// The synthetic test state: the stats are set directly, so no race or class content is needed to build them.
+	// The current health sits below the base, so the heal has somewhere to go.
+	FMwActorStats Stats;
+	Stats.Health.Base = 105.f;
+	Stats.Health.Current = 100.f;
+	State->SetPlayerStats(Stats);
+
+	// The drink consumes exactly one of the two units and the dose takes hold at the fixed magnitude.
+	if (!TestTrue(TEXT("the supported dose is drunk"), State->TryDrinkRestoreHealthPotion(Content, TEXT("test_restore_potion"))))
+	{
+		return false;
+	}
+	TestEqual(TEXT("exactly one unit is consumed"), State->Count(TEXT("test_restore_potion")), 1);
+	TestEqual(TEXT("the dose holds 5 seconds"), State->CachedStats().RestoreHealthSeconds, 5.f);
+	TestEqual(TEXT("the effective magnitude is the fixed 2"), State->CachedStats().RestoreHealthMagnitude, 2.f);
+
+	// Two seconds pass: the dose heals 2 * 2 = 4 current health and 3 seconds remain.
+	State->TickPlayerRestoreHealth(2.f);
+	TestEqual(TEXT("the dose heals +4 over two seconds"), State->CachedStats().Health.Current, 104.f);
+	TestEqual(TEXT("two seconds leave 3"), State->CachedStats().RestoreHealthSeconds, 3.f);
+
+	// The second drink while the dose is active is refused, and the potion is not wasted on a refresh.
+	TestFalse(TEXT("the second drink while the dose is active is refused"),
+			  State->TryDrinkRestoreHealthPotion(Content, TEXT("test_restore_potion")));
+	TestEqual(TEXT("the refused drink consumes nothing"), State->Count(TEXT("test_restore_potion")), 1);
+	TestEqual(TEXT("the refused drink leaves the dose untouched"), State->CachedStats().RestoreHealthSeconds, 3.f);
+
+	// The save writes the remaining dose and the healed health: the loaded world holds 3 seconds at magnitude 2.
+	FMwEnvironment Environment;
+	FMwScriptWorld FrameWorld(*State, Content, &Store);
+	const FString Text = MwSave::ToJson(MwSave::Capture(*State, Environment, &Content, &FrameWorld,
+														MwSaveTest::TestPlayer(), TEXT("s")));
+	MwSave::FSnapshot Parsed;
+	FString Error;
+	TArray<FString> Warnings;
+	if (!TestTrue(TEXT("the file reads"), MwSave::FromJson(Text, Parsed, Error, Warnings)))
+	{
+		AddError(Error);
+		return false;
+	}
+	TestEqual(TEXT("no warnings"), Warnings.Num(), 0);
+	FMwScriptWorld LoadedFrame(*Loaded, Content, &Store);
+	FMwEnvironment LoadedEnvironment;
+	if (!TestTrue(TEXT("the file applies"), MwSave::Apply(Parsed, *Loaded, LoadedEnvironment, &Store, &LoadedFrame, Error)))
+	{
+		AddError(Error);
+		return false;
+	}
+	TestEqual(TEXT("the loaded dose holds the remaining 3 seconds"), Loaded->CachedStats().RestoreHealthSeconds, 3.f);
+	TestEqual(TEXT("the loaded dose keeps the magnitude 2"), Loaded->CachedStats().RestoreHealthMagnitude, 2.f);
+	TestEqual(TEXT("the loaded health keeps the healed 104"), Loaded->CachedStats().Health.Current, 104.f);
+
+	// The loaded dose expires: the elapsed seconds clamp to the remaining 3, so the heal is +6 and clamps to
+	// the base 105 (104 + 6 = 110), and seconds and magnitude go back to zero.
+	Loaded->TickPlayerRestoreHealth(10.f);
+	TestEqual(TEXT("the heal clamps to the base"), Loaded->CachedStats().Health.Current, 105.f);
+	TestEqual(TEXT("the dose expires to zero seconds"), Loaded->CachedStats().RestoreHealthSeconds, 0.f);
+	TestEqual(TEXT("the expired dose answers no magnitude"), Loaded->CachedStats().RestoreHealthMagnitude, 0.f);
+
+	// Death while the dose is active: the dead player loses the dose on the next tick and never resurrects.
+	FMwActorStats Dying = State->CachedStats();
+	Dying.Health.Current = 0.f;
+	State->SetPlayerStats(Dying);
+	State->TickPlayerRestoreHealth(1.f);
+	TestEqual(TEXT("the death clears the seconds"), State->CachedStats().RestoreHealthSeconds, 0.f);
+	TestEqual(TEXT("the death clears the magnitude"), State->CachedStats().RestoreHealthMagnitude, 0.f);
+	TestEqual(TEXT("the dose never resurrects"), State->CachedStats().Health.Current, 0.f);
+	return true;
+}
+
 // ------------------------------------------------------------------ the angle of a script reference survives the file
 
 /* The rotations a script assigned to references that are not actors (MwSave::FScriptRefState): the frame world

@@ -177,6 +177,26 @@ public:
 	   remaining seconds never grow, and when the last second runs out both the seconds and the magnitude
 	   go back to zero. */
 	void TickPlayerLevitation(float DeltaSeconds);
+
+	/* ------------------------------------------------------------------ the Restore Health potion dose
+
+	   The one supported magic recovery dose: a drink of an ALCH potion whose entire effect list is a single
+	   self-target Restore Health (effect id 75, Range 0) with a positive duration and a positive magnitude
+	   range. The state holds a single dose: a second drink while the dose is active is rejected, not wasted
+	   on a refresh. */
+	/* Drink the potion `Id`: false - with nothing changed in the stats or the inventory - when the id is
+	   empty, the content has no record for it, the record is not an ALCH, its effects are not exactly one
+	   self-target Restore Health with a positive duration and a positive magnitude range, the player is not
+	   alive (Health.Current of 0 or less), a dose is already active, or the player owns none of it. On
+	   success exactly one is taken out of the inventory (Remove) and the dose takes hold: the duration in
+	   seconds and the health per second, rolled inclusively between the record's minimum and maximum (the
+	   exact magnitude when they are equal). */
+	bool TryDrinkRestoreHealthPotion(const FMwContent& Content, const FString& Id);
+	/* Count the dose down by `DeltaSeconds` (the game-thread tick), healing the player `Elapsed * magnitude`
+	   current health, clamped to the base (never a resurrection and never a reduction). Only an active dose
+	   moves: the elapsed seconds clamp to the remaining seconds, and when the last second runs out both the
+	   seconds and the magnitude go back to zero. */
+	void TickPlayerRestoreHealth(float DeltaSeconds);
 	/* The statistics of one actor (a person or a creature): the changed value of the state first (the key is the
 	   id in the lower case), then MwStats::ForNpc and MwStats::ForCreature. False when neither builds. */
 	bool ActorStats(const FMwContent& Content, const FString& ActorId, FMwActorStats& Out);

@@ -414,6 +414,17 @@ void FMwUiItemWindows::OnInventoryCellClicked(const FString& Id)
 	}
 	if (!IsContainerOpen())
 	{
+		// The drink path: a supported Restore Health potion is consumed by the inventory click.
+		if (const FMwContent* C = Content(); C != nullptr && State->TryDrinkRestoreHealthPotion(*C, Id))
+		{
+			UE_LOG(LogMw, Display, TEXT("mw inventory: drank %s"), *Id);
+			if (Owner)
+			{
+				Owner->ShowMessage(TEXT("Restore Health"));
+			}
+			Refresh();
+			return;
+		}
 		// Runtime step 42: a book of the inventory opens to be read, without the Take button.
 		if (Owner && Owner->OpenBookWindow(Id, nullptr))
 		{

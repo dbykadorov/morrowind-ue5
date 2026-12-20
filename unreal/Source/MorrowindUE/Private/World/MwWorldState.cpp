@@ -631,6 +631,93 @@ void UMwWorldState::TickPlayerLevitation(float DeltaSeconds)
 	}
 }
 
+// The effect id of Restore Health (MGEF 75 of Morrowind.esm), the one effect the supported dose carries.
+static constexpr int32 MwRestoreHealthEffectId = 75;
+
+bool UMwWorldState::TryDrinkRestoreHealthPotion(const FMwContent& Content, const FString& Id)
+{
+	if (Id.IsEmpty())
+	{
+		return false;
+	}
+	// The canonical key of the content tables is the lower-cased id, the same rule Remove and Has follow.
+	const FMwEsmItem* Item = Content.Items.Find(Id.ToLower());
+	if (Item == nullptr || !Item->Record.Equals(TEXT("ALCH"), ESearchCase::IgnoreCase))
+	{
+		return false;
+	}
+	// The supported dose: exactly one effect, Restore Health at self range (Range 0), with a positive
+	// duration and a positive, ordered magnitude range. Anything else is unsupported and changes nothing.
+	if (Item->Effects.Num() != 1)
+	{
+		return false;
+	}
+	const FMwEsmEffect& Effect = Item->Effects[0];
+	if (Effect.Effect != MwRestoreHealthEffectId || Effect.Range != 0 || Effect.Duration <= 0
+		|| Effect.MagnitudeMin <= 0 || Effect.MagnitudeMax <= 0 || Effect.MagnitudeMax < Effect.MagnitudeMin)
+	{
+		return false;
+	}
+	// A dead player cannot drink, and the single active dose is not refreshed: a second drink while one is
+	// active is rejected so the potion is not wasted.
+	FMwActorStats& Stats = MutablePlayerStats(&Content);
+	if (Stats.Health.Current <= 0.f || Stats.RestoreHealthSeconds > 0.f)
+	{
+		return false;
+	}
+	// Consume exactly one, and only now does the dose take hold. Remove already checks ownership and does not
+	// mutate on failure.
+	if (!Remove(Id))
+	{
+		return false;
+	}
+	const float Magnitude = Effect.MagnitudeMin == Effect.MagnitudeMax
+		? static_cast<float>(Effect.MagnitudeMin)
+		: static_cast<float>(FMath::RandRange(Effect.MagnitudeMin, Effect.MagnitudeMax));
+	Stats.RestoreHealthSeconds = static_cast<float>(Effect.Duration);
+	Stats.RestoreHealthMagnitude = Magnitude;
+	LogChange(FString::Printf(TEXT("drink %s"), *Id));
+	return true;
+}
+
+void UMwWorldState::TickPlayerRestoreHealth(float DeltaSeconds)
+{
+	// Only an active dose moves; a non-finite or nonpositive delta heals nothing.
+	if (!bPlayerStatsBuilt || CachedPlayerStats.RestoreHealthSeconds <= 0.f)
+	{
+		return;
+	}
+	// The elapsed seconds clamp to the remaining seconds, so the healing never overshoots the dose.
+	const float Elapsed = FMath::IsFinite(DeltaSeconds) && DeltaSeconds > 0.f
+		? FMath::Min(DeltaSeconds, CachedPlayerStats.RestoreHealthSeconds)
+		: 0.f;
+	FMwDynamicStat& Health = CachedPlayerStats.Health;
+	// A dose never resurrects: a player at or below zero health loses the active dose and heals nothing more.
+	if (Health.Current <= 0.f)
+	{
+		CachedPlayerStats.RestoreHealthSeconds = 0.f;
+		CachedPlayerStats.RestoreHealthMagnitude = 0.f;
+		return;
+	}
+	// The heal only increases while health is below the base, clamped to the base: never a reduction, and no
+	// change when health already sits at or above the base.
+	if (Health.Current < Health.Base)
+	{
+		Health.Current = FMath::Min(Health.Current + Elapsed * CachedPlayerStats.RestoreHealthMagnitude, Health.Base);
+	}
+	const float Remaining = CachedPlayerStats.RestoreHealthSeconds - Elapsed;
+	if (Remaining <= 0.f)
+	{
+		// Expired: the seconds clamp to zero and the magnitude goes with them.
+		CachedPlayerStats.RestoreHealthSeconds = 0.f;
+		CachedPlayerStats.RestoreHealthMagnitude = 0.f;
+	}
+	else
+	{
+		CachedPlayerStats.RestoreHealthSeconds = Remaining;
+	}
+}
+
 const FMwActorStats& UMwWorldState::PlayerStats(const FMwContent* Content)
 {
 	RebuildPlayerStats(Content);

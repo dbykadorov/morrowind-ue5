@@ -314,6 +314,13 @@ namespace
 			Fields.Add(NumField(TEXT("levitation_seconds"), Stats.LevitationSeconds));
 			Fields.Add(NumField(TEXT("levitation_magnitude"), Stats.LevitationMagnitude));
 		}
+		// The optional active Restore Health dose: written only when both fields are positive, so the object of
+		// every other record stays as it was and no format version bump is needed.
+		if (Stats.RestoreHealthSeconds > 0.f && Stats.RestoreHealthMagnitude > 0.f)
+		{
+			Fields.Add(NumField(TEXT("restore_health_seconds"), Stats.RestoreHealthSeconds));
+			Fields.Add(NumField(TEXT("restore_health_magnitude"), Stats.RestoreHealthMagnitude));
+		}
 		return Object(Fields, Depth + 1);
 	}
 
@@ -718,7 +725,8 @@ namespace
 						 TEXT("fatigue"), TEXT("fortify_max_magicka"), TEXT("abilities"),
 						 TEXT("combat_death_pending"), TEXT("granted_spells"), TEXT("removed_spells"),
 						 TEXT("combat_last_hit_item"), TEXT("script_fight"), TEXT("script_combat"),
-						 TEXT("levitation_seconds"), TEXT("levitation_magnitude") },
+						 TEXT("levitation_seconds"), TEXT("levitation_magnitude"),
+						 TEXT("restore_health_seconds"), TEXT("restore_health_magnitude") },
 					Where, Warnings);
 		Out = FMwActorStats();
 		double Fortify = 0.0;
@@ -875,6 +883,35 @@ namespace
 		{
 			Out.LevitationSeconds = 0.f;
 			Out.LevitationMagnitude = 0.f;
+		}
+		// The optional Restore Health dose: read only when present, so an older save gets no warning. Each
+		// field must be a finite number; a negative one clamps to zero, and an inconsistent pair (one positive,
+		// one not) clamps the whole dose back to inactive.
+		auto ReadRestoreHealth = [&](const TCHAR* Key, float& Target)
+		{
+			const TSharedPtr<FJsonValue> Value = In.TryGetField(Key);
+			if (!Value.IsValid())
+			{
+				return true;
+			}
+			if (Value->Type != EJson::Number || !FMath::IsFinite(Value->AsNumber())
+				|| Value->AsNumber() > static_cast<double>(TNumericLimits<float>::Max()))
+			{
+				Error = FString::Printf(TEXT("%s: \"%s\" is not a finite number"), *Where, Key);
+				return false;
+			}
+			Target = static_cast<float>(FMath::Max(0.0, Value->AsNumber()));
+			return true;
+		};
+		if (!ReadRestoreHealth(TEXT("restore_health_seconds"), Out.RestoreHealthSeconds)
+			|| !ReadRestoreHealth(TEXT("restore_health_magnitude"), Out.RestoreHealthMagnitude))
+		{
+			return false;
+		}
+		if (Out.RestoreHealthSeconds <= 0.f || Out.RestoreHealthMagnitude <= 0.f)
+		{
+			Out.RestoreHealthSeconds = 0.f;
+			Out.RestoreHealthMagnitude = 0.f;
 		}
 		return true;
 	}

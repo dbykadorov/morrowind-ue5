@@ -125,6 +125,19 @@ void AMwWalkPawn::Tick(float DeltaSeconds)
 	{
 		return;
 	}
+	// An active Restore Health dose ticks with the frame, only while the game scene is ready and input flows.
+	if (!MwUiBlocksGameInput(GetWorld()) && !ScriptControlsLocked())
+	{
+		const AMwGameMode* TickMode = GetWorld()->GetAuthGameMode<AMwGameMode>();
+		UMwGameInstance* Instance = Cast<UMwGameInstance>(GetGameInstance());
+		if (TickMode && TickMode->IsSceneReady() && Instance)
+		{
+			if (UMwWorldState* State = Instance->GetSubsystem<UMwWorldState>())
+			{
+				State->TickPlayerRestoreHealth(DeltaSeconds);
+			}
+		}
+	}
 	if (MoveComp->MovementMode == MOVE_None)
 	{
 		if (UMwWorldSubsystem* Sub = GetWorld()->GetSubsystem<UMwWorldSubsystem>())
