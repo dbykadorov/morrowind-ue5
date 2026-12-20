@@ -11,11 +11,32 @@
 
 Historical entries summarize selected milestones from the development history. Entries predating the public integration use revision IDs from the original development repository.
 
+## 2026-12-20
+
+- Complete the main quest on Classic MSI Intel and record the close evidence.
+
+  The earlier complete main-quest playthrough verified 19/19 main-quest milestones across checkpoints, including Falura's actual escort, the Heart of Lorkhan ritual (`HeartDestroyed=1`), and Dagoth Ur's endgame. After the manual `mw.levitation_move swim` extension was excluded (patch kept locally), the targeted post-exclusion checks passed: the swim route with 3/3 water legs, the boat paid-travel follow-up, and one final save reload. In that last check on a clean MSI Intel build, Continue/save `quest59-stage45-release-smoke` from the authentic final Azura checkpoint succeeded (exit 0, 12.2 s) with `C3_DestroyDagoth` index 50 finished true, `DestroyBlight=-1`, Wraithguard, Sunder, Keening, and the Ring of Azura present, and player health 53/53. See the [playthrough note](docs/notes/2026-12-20-main-quest-playthrough.md) for the full evidence.
+
+- Support timed Restore Health potions and persist active doses (`5e8c79c`).
+- Apply timed levitation from supported player-targeted script casts (`3300873`) and preserve MSI levitation movement and inventory input integration (`8f0fa24`).
+- Keep scripted activatable collision aligned with rotation (`9a8a215`) and initialize cell identity even without activatable references (`fb3d81f`).
+- Restore saved player capsule coordinates without altitude drift (`ea5b1ab`).
+- Let stationary friendly NPCs yield to a blocked player (`f3ac9c5`).
+- Keep decorative cobwebs from blocking player movement (`ae85675`) and allow movement on steep original interior ramps (`6126561`).
+- Implement `GetDeadCount` in the script runtime (`75820bc`) and register explicit script targets without local scripts (`13a8761`); the live script-target regression gate entry and exit were validated, with no Editor automation suite run claimed.
+- Extend the gameplay QA driver: close-range melee input with wall steering (`25417a8`), ordinary swim ascent during stalled routes (`58a2a27`), precise waypoint arrival (`97b6ae1`), collision blocker reports (`f0c7dd6`) naming mesh assets (`01aede0`), apostrophes in dialogue topics (`371213d`), guarded deferred look diagnostics (`dd6f687`), and rejected QA progression and saves after death (`7e9e1a5`).
+
+## 2026-12-19
+
+- Improve indoor and underwater follower travel: submerged followers swim horizontally under overhangs (`30c029d`), indoor followers climb supported stair risers (`893c1cd`) and descend stair edges with poses kept on Continue (`d8b1572`), and player following is indefinite without false proximity on missing targets (`dc20788`).
+- Respect NIF camera-only collision markers on static mesh groups (`00e6c2e`).
+- Extend QA instrumentation: measure collision body separation for paid travel with followers (`903fac4`), wait for a tracked companion (`2c7298e`), wider intermediate waypoints for trek runs (`174103e`), Slate-click single-stack looting and container close (`2177189`), and the open book's Take button through the existing UI handler (`65efa6e`).
+
 ## 2026-12-16
 
-- Match companion swim depth to the player during deep-water following.
+- Match companion swim depth to the player during deep-water following (`767028b`).
 
-  Classic on MSI Intel confirmed that Falura crossed the deep section and stayed within 1.75 m horizontally. Boat boarding and recovery onto dry land still need verification.
+  Classic on MSI Intel confirmed that Falura crossed the deep section and stayed within 1.75 m horizontally. Boat boarding and recovery onto dry land were verified in the 2026-12-20 run (see the entry above).
 
 ## 2026-12-12
 
