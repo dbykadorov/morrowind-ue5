@@ -2031,6 +2031,15 @@ static FAutoConsoleCommandWithWorldAndArgs GMwActivatables(
 		}, TEXT("mw.activatables"), 1800, MwAfterArg(Args));
 	}));
 
+/* A dead player, read only: the world state holds built player stats and their health is at or below zero.
+   Shared by the mw.activate guard below and the walk route guard in WalkRouteStep; neither caller changes
+   anything, both only stop. */
+static bool MwPlayerIsDead(UMwWorldState* State, UMwGameInstance* Instance)
+{
+	return State != nullptr && Instance != nullptr && Instance->Content.IsValid()
+		&& State->HasPlayerStats() && State->PlayerStats(Instance->Content.Get()).Health.Current <= 0.f;
+}
+
 static FAutoConsoleCommandWithWorldAndArgs GMwActivate(
 	TEXT("mw.activate"),
 	TEXT("Activates what the pawn looks at, or a reference: mw.activate [ref=<cellkey>:<refnum> | ref=here:<refnum> (the interior the world loaded in)]"),
@@ -2038,6 +2047,12 @@ static FAutoConsoleCommandWithWorldAndArgs GMwActivate(
 	{
 		MwWhenWorldReady([Args](UWorld* World)
 		{
+		// The dead player: the world is ready but the pawn has no health left, so nothing is activated.
+		if (MwPlayerIsDead(UMwWorldState::Get(World), World ? World->GetGameInstance<UMwGameInstance>() : nullptr))
+		{
+			UE_LOG(LogMw, Warning, TEXT("activate: the player is dead, nothing is activated"));
+			return;
+		}
 		FString Ref;
 		for (const FString& Arg : Args)
 		{
@@ -9504,6 +9519,18 @@ namespace
 			if (bQuit)
 			{
 				FPlatformMisc::RequestExitWithStatus(true, 1);
+			}
+			return false;
+		}
+		// The dead player: the route ends here, before any movement, wait or checkpoint of this frame.
+		UMwWorldState* DeadCheckState = UMwWorldState::Get(World);
+		UMwGameInstance* DeadCheckInstance = World->GetGameInstance<UMwGameInstance>();
+		if (MwPlayerIsDead(DeadCheckState, DeadCheckInstance))
+		{
+			UE_LOG(LogMw, Error, TEXT("walk_route: the player died at point %d, the route stops"), State.Leg);
+			if (bQuit)
+			{
+				FPlatformMisc::RequestExitWithStatus(1, 1);
 			}
 			return false;
 		}

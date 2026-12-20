@@ -261,6 +261,14 @@ FString SaveBlockedReason(UWorld* World, bool bAllowDuringQuestRun)
 	{
 		return TEXT("a quest test is running");
 	}
+	// The dead player: the world state holds built player stats and their health is at or below zero (read only).
+	UMwGameInstance* Instance = InstanceOf(World);
+	UMwWorldState* State = World ? UMwWorldState::Get(World) : nullptr;
+	if (State != nullptr && State->HasPlayerStats() && Instance != nullptr && Instance->Content.IsValid()
+		&& State->PlayerStats(Instance->Content.Get()).Health.Current <= 0.f)
+	{
+		return TEXT("the player is dead");
+	}
 	return FString();
 }
 
