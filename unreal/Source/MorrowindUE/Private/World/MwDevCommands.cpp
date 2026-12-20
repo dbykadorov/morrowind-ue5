@@ -9274,6 +9274,9 @@ namespace
 		double EscortWaitStarted = 0.0;
 		double EscortWaitIdle = 0.0;
 		double BestEscortDist = 0.0;
+		// The QA-only tolerance= option: the reach distance (cm) the final and normal waypoints are
+		// accepted within, default the standard WalkReachCm = 100 cm; the trek intermediate keeps 380 cm.
+		double ToleranceCm = WalkReachCm;
 	};
 
 	// The escort= leash of mw.walk_route: pause above this XY distance from the followed actor, resume once
@@ -9650,8 +9653,9 @@ namespace
 		if (Now < State.DetourUntil)
 		{
 			// The sidestep runs by the same real WalkTowards; the leg is still only reached at the real point.
+			// This is the same arrival test the acceptance below uses, so it uses the tolerance= reach too.
 			WalkTowards(State.Walk, Pawn, State.DetourTarget);
-			if (FVector::Dist2D(Pawn->GetActorLocation(), Point) < WalkReachCm)
+			if (FVector::Dist2D(Pawn->GetActorLocation(), Point) < State.ToleranceCm)
 			{
 				State.DetourUntil = 0.0;
 			}
@@ -9745,8 +9749,9 @@ namespace
 					State.Leg, Progress, WalkRouteStallWindowS, State.DetourAttempts, Side == 0 ? TEXT("left") : TEXT("right"), Frac[0], Frac[1]);
 			}
 		}
-		// The final waypoint always needs the standard reach; a trek intermediate counts within 380 cm.
-		const double Reach = (State.bTrek && State.Leg < Points.Num() - 1) ? WalkRouteTrekReachCm : WalkReachCm;
+		// The final waypoint needs the tolerance= reach (default the standard 100 cm); a trek intermediate
+		// counts within 380 cm, untouched by tolerance=.
+		const double Reach = (State.bTrek && State.Leg < Points.Num() - 1) ? WalkRouteTrekReachCm : State.ToleranceCm;
 		if (Distance > Reach)
 		{
 			return true;
@@ -9818,6 +9823,7 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 		 "escort=<ref> pauses the route while the active follow record of that ref is missing, not following "
 		 "or farther than 440 cm (XY) from the pawn and resumes it within 240 cm, failing after 10 s without a new best distance 50 cm closer or after a hard 30 s cap, "
 		 "trek enables long exterior travel without escort: intermediate waypoints count within 380 cm (the final keeps 100 cm), a stalled leg may bypass a blocked intermediate when the next point is within 650 cm, and a leg fails after 22 s instead of 60, "
+		 "tolerance=<cm> sets the reach the final (and normal) waypoints are accepted within to a finite number within 20..200 (default 100; the trek intermediate keeps 380), "
 		 "sprint holds Shift through the route via the real input path and releases it when the route ends, "
 		 "probe logs the read-only walk_ground_probe grid at radius 20 once the final waypoint succeeds, "
 		 "cancel stops the running route without a save or a quit"),
@@ -9838,6 +9844,7 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 		bool bProbe = false;
 		bool bTrek = false;
 		int32 EscortRef = 0;
+		double Tolerance = WalkReachCm;
 		for (const FString& Arg : Args)
 		{
 			if (Arg.StartsWith(TEXT("point="), ESearchCase::IgnoreCase))
@@ -9894,6 +9901,23 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 				}
 				EscortRef = ParsedRef;
 			}
+			else if (Arg.StartsWith(TEXT("tolerance="), ESearchCase::IgnoreCase))
+			{
+				// Strict numeric: reject non-numbers, non-finite values and anything outside 20..200 cm.
+				const FString TolNum = Arg.RightChop(10);
+				if (!TolNum.IsNumeric())
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_route: tolerance= takes a number of cm, got '%s'"), *Arg);
+					return;
+				}
+				const double Tol = FCString::Atod(*TolNum);
+				if (!FMath::IsFinite(Tol) || Tol < 20.0 || Tol > 200.0)
+				{
+					UE_LOG(LogMw, Error, TEXT("walk_route: tolerance= needs a finite number of cm within 20..200, got '%s'"), *Arg);
+					return;
+				}
+				Tolerance = Tol;
+			}
 			else if (Arg == TEXT("quit"))
 			{
 				bQuit = true;
@@ -9928,6 +9952,7 @@ static FAutoConsoleCommandWithWorldAndArgs GMwWalkRoute(
 		// capture them; WalkRouteStep reads both from the state.
 		State->EscortRef = EscortRef;
 		State->bTrek = bTrek;
+		State->ToleranceCm = Tolerance;
 		TWeakObjectPtr<UWorld> WorldPtr;
 		TWeakObjectPtr<AMwWalkPawn> PawnPtr;
 		// The sprint token only holds Shift through the real input path; the controller stays weak and the
