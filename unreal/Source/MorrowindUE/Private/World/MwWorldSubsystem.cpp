@@ -1374,7 +1374,16 @@ bool UMwWorldSubsystem::StepCell()
 			{
 				if (Group->Mesh)
 				{
-					Cell->AddMeshGroup(Group->Mesh, Group->Materials, Instances, Part.bCollision, Part.bCastShadow, Part.bGroundcover, Group->bCameraOnlyCollision);
+					if (UInstancedStaticMeshComponent* GroupComponent = Cell->AddMeshGroup(Group->Mesh, Group->Materials, Instances, Part.bCollision, Part.bCastShadow, Part.bGroundcover, Group->bCameraOnlyCollision))
+					{
+						/* QA-only mesh identity: tag the created group with its Morrowind mesh key so a blocker hit
+						   can be told apart by name, e.g. a stair jamb against an ornamental cobweb. Tags only, no
+						   collision behaviour changes. */
+						if (!Part.MeshKey.IsEmpty())
+						{
+							GroupComponent->ComponentTags.Add(FName(*Part.MeshKey));
+						}
+					}
 					if (Part.bCollision)
 					{
 						CookBody(Part.MeshKey, Group->Mesh);

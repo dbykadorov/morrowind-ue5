@@ -9747,6 +9747,32 @@ namespace
 						*At.ToString(),
 						State.Leg,
 						Point.X, Point.Y, *Point.ToString(), FVector::Dist2D(At, Point));
+					/* QA-only mesh identity follow-up: the Morrowind mesh key the world subsystem tags every
+					   created group with, the hit instance index and that instance's world transform, so a blocker
+					   can be told apart by name, e.g. a stair jamb against an ornamental cobweb. Logging only. */
+					FString TagText;
+					if (const UActorComponent* HitComponent = Hit.GetComponent())
+					{
+						for (const FName& Tag : HitComponent->ComponentTags)
+						{
+							if (!TagText.IsEmpty())
+							{
+								TagText += TEXT(",");
+							}
+							TagText += Tag.ToString();
+						}
+					}
+					FString InstanceText = TEXT("none");
+					if (const UInstancedStaticMeshComponent* Group = Cast<UInstancedStaticMeshComponent>(Hit.GetComponent()))
+					{
+						FTransform InstanceTransform;
+						if (Group->GetInstanceTransform(Hit.Item, InstanceTransform, true))
+						{
+							InstanceText = FString::Printf(TEXT("pos=%s"), *InstanceTransform.GetLocation().ToString());
+						}
+					}
+					UE_LOG(LogMw, Display, TEXT("walk_route: blocker identity at point %d: component tags [%s], hit item %d, instance transform %s"),
+						State.Leg, *TagText, Hit.Item, *InstanceText);
 				}
 				else
 				{
