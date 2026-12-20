@@ -16,6 +16,7 @@
 #include "Game/MwFlyPawn.h"
 #include "Game/MwGameInstance.h"
 #include "Game/MwGameMode.h"
+#include "Game/MwWalkPawn.h"
 #include "HAL/FileManager.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Paths.h"
@@ -124,6 +125,18 @@ namespace
 			return Target;
 		}
 		Target.PosMw = Snapshot.Player.Pos;
+		/* PlayerSection stores the capsule CENTER in Morrowind units, but TravelTargetOf feeds PosMw to PlacePawn,
+		   which treats it as the feet position and lifts the pawn by CapsuleHalfHeightCmDefault()+2.0 UE cm. For a
+		   walking pawn that lift puts the pawn half a capsule above the saved spot, and the +2.0 cm margin makes the
+		   pawn climb a little with every reload. Subtract that same lift, in Morrowind units, from the stored center
+		   so a saved walk position lands the pawn at the saved feet again. Other modes and door travel keep the
+		   stored value as it is. */
+		if (Snapshot.Player.Mode.Equals(TEXT("walk"), ESearchCase::IgnoreCase))
+		{
+			FVector PosMw = Snapshot.Player.Pos;
+			PosMw.Z -= (AMwWalkPawn::CapsuleHalfHeightCmDefault() + 2.0) / MwCoords::UnitsToCm;
+			Target.PosMw = PosMw;
+		}
 		/* The rot of the file is the rotation of the pawn itself, read back with MwCoords::ToMwRotation. A travel
 		   turns the three degrees of a target into the yaw of the pawn with MwCoords::PlayerYaw, which takes 90 off
 		   (Morrowind actors face +Y, the camera of the player looks along X): to stand the pawn the way the save
