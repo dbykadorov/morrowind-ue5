@@ -1895,6 +1895,8 @@ void UMwWorldSubsystem::Tick(float DeltaTime)
 		TickCombatPursuit(DeltaTime);
 		// Runtime step 45 portion 2: the saved follow records walk toward the player in their own cell.
 		TickActorFollows(DeltaTime);
+		// The yield to a stuck player: a stationary NPC the stuck player walks into steps aside. Not opt-in.
+		TickYieldToPlayer(DeltaTime);
 	}
 	/* Spec 9 point 5: the saves asked for this frame are written here, after the script frame, so no global script
 	   is caught in the middle of a run. A save the game will not take (spec 6.3) is refused here too, with the
@@ -4690,6 +4692,185 @@ void UMwWorldSubsystem::TickActorFollows(float DeltaTime)
 		// The step may have carried the record across a grid boundary: hand the ownership over at once when the
 		// new cell is solid, and let the next tick's queue path rebuild the body there.
 		TryRelocateFollow(Follow, Actor, FollowGrid, bExterior);
+	}
+}
+
+/* The yield to a stuck player: the constants, all in centimetres and seconds. A horizontal velocity below
+   YieldStuckSpeedCm counts as stopped; the window must run YieldStuckWindowSeconds before the sweep starts;
+   the sweep then runs at 10 Hz while the player stays stuck. The sweep reaches YieldSweepReachCm ahead of the
+   player with a slightly shrunken copy of the player's own capsule, so a wall in between blocks the query the
+   way it blocks the player. The NPC steps: YieldScanStepCm sideways on each side, then the same along the
+   player's input direction, each through UMwActorColliderComponent::TryStepOnGround, which refuses a blocked
+   corridor, so no step goes through a wall. One step of at most YieldScanStepCm runs per sweep, which at
+   10 Hz is at most YieldScanStepCm * 10 = 200 cm/s - a scan of short steps, never a large jump. */
+namespace
+{
+	constexpr float YieldStuckSpeedCm = 12.0f;
+	constexpr float YieldStuckWindowSeconds = 0.5f;
+	constexpr float YieldSweepSeconds = 0.1f;
+	constexpr float YieldSweepReachCm = 45.0f;
+	constexpr float YieldScanStepCm = 20.0f;
+	// An NPC whose collider already moves faster than this horizontally is not stationary and is left alone.
+	constexpr float YieldStationarySpeedCm = 5.0f;
+}
+
+void UMwWorldSubsystem::TickYieldToPlayer(float DeltaSeconds)
+{
+	if (!bConfigured)
+	{
+		return;
+	}
+	const AMwGameMode* Mode = GetWorld()->GetAuthGameMode<AMwGameMode>();
+	UMwWorldState* State = UMwWorldState::Get(GetWorld());
+	const APlayerController* PlayerController = GetWorld()->GetFirstPlayerController();
+	const APawn* Pawn = PlayerController ? PlayerController->GetPawn() : nullptr;
+	const UCapsuleComponent* Capsule = Pawn ? Pawn->FindComponentByClass<UCapsuleComponent>() : nullptr;
+	if (Mode == nullptr || !Mode->IsSceneReady() || !IsIdle() || State == nullptr || Pawn == nullptr
+		|| Capsule == nullptr || !Content.IsValid())
+	{
+		YieldStuckSeconds = 0.0f;
+		YieldSweepElapsed = 0.0f;
+		return;
+	}
+	/* A window of the interface holds the input: no yield and no stuck window, so a menu does not leave a
+	   stale window that fires the moment it closes. */
+	if (MwUiBlocksGameInput(GetWorld()))
+	{
+		YieldStuckSeconds = 0.0f;
+		YieldSweepElapsed = 0.0f;
+		return;
+	}
+	/* The player is alive: the same cached player health TickCombatPursuit reads for the defeat modal. A dead
+	   player asks no one to yield. */
+	if (State->MutablePlayerStats(Content.Get()).Health.Current <= 0.f)
+	{
+		YieldStuckSeconds = 0.0f;
+		YieldSweepElapsed = 0.0f;
+		return;
+	}
+
+	// The ACTUAL input and the ACTUAL velocity: the window counts only while the player holds horizontal
+	// movement and the pawn's movement really is stopped.
+	const FVector Input = Pawn->GetLastMovementInputVector();
+	const FVector Direction = FVector(Input.X, Input.Y, 0.0).GetSafeNormal();
+	if (Direction.IsNearlyZero() || Pawn->GetVelocity().Size2D() >= YieldStuckSpeedCm)
+	{
+		// Moving freely or holding no key: no behaviour at all, and the window restarts from zero.
+		YieldStuckSeconds = 0.0f;
+		YieldSweepElapsed = 0.0f;
+		return;
+	}
+	YieldStuckSeconds += DeltaSeconds;
+	if (YieldStuckSeconds < YieldStuckWindowSeconds)
+	{
+		return;
+	}
+
+	// The 10 Hz sweep, once the window has run: the accumulator collects the frames, and once 100 ms passed
+	// one sweep runs and the accumulator is back to 0.
+	YieldSweepElapsed += DeltaSeconds;
+	if (YieldSweepElapsed < YieldSweepSeconds)
+	{
+		return;
+	}
+	YieldSweepElapsed = 0.0f;
+
+	// The player's own cell: the interior the game mode holds - in OneWorld the target is the actual current
+	// one - else the exterior grid cell under the pawn.
+	const FVector PawnPos = Pawn->GetActorLocation();
+	FString PlayerInterior;
+	if (Mode->IsOneWorldInterior() || Mode->CellTarget().Kind == EMwCellKind::Interior)
+	{
+		PlayerInterior = Mode->CellTarget().File;
+	}
+	AMwCell* Cell = PlayerInterior.IsEmpty()
+		? FindCell(MwCoords::GridOf(MwCoords::ToMwPosition(PawnPos)))
+		: FindInterior(PlayerInterior);
+	if (Cell == nullptr || Cell->IsHidden())
+	{
+		return;
+	}
+
+	/* The short forward sweep: a copy of the player's own capsule, 5 cm shorter in half-height and lifted 3 cm
+	   above the capsule centre, swept YieldSweepReachCm along the player's actual input direction, with
+	   ECC_Visibility and the whole pawn ignored. This is the physical reality of the narrow corridor: a first
+	   hit that is not an actor collider (a wall, a door frame, the ground) ends the sweep, so an NPC beyond a
+	   corner is never asked from a distance. */
+	const FVector CapsuleCentre = Capsule->GetComponentLocation();
+	const float YieldSweepRadius = Capsule->GetScaledCapsuleRadius();
+	const FCollisionShape SweepShape = FCollisionShape::MakeCapsule(YieldSweepRadius,
+		FMath::Max(YieldSweepRadius, Capsule->GetScaledCapsuleHalfHeight() - 5.0f));
+	const FVector From(CapsuleCentre.X, CapsuleCentre.Y, CapsuleCentre.Z + 3.0f);
+	FHitResult Hit;
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(MwYieldToPlayer), false);
+	Params.AddIgnoredActor(Pawn);
+	if (!GetWorld()->SweepSingleByChannel(Hit, From, From + Direction * YieldSweepReachCm,
+		Capsule->GetComponentQuat(), ECC_Visibility, SweepShape, Params))
+	{
+		return;
+	}
+	UMwActorColliderComponent* Actor = Cast<UMwActorColliderComponent>(Hit.GetComponent());
+	if (Actor == nullptr || Actor->bCreature || !Actor->IsQueryCollisionEnabled())
+	{
+		return;
+	}
+	// Stationary only: a body that already moves horizontally is not the one to ask.
+	if (Actor->GetComponentVelocity().Size2D() > YieldStationarySpeedCm)
+	{
+		return;
+	}
+	// The content record: only an NPC_ reference is asked; the Fight of the record is the natural hostility.
+	const FMwEsmNpc* NpcRecord = Content->Npcs.Find(Actor->BaseId);
+	if (NpcRecord == nullptr)
+	{
+		return;
+	}
+	// Alive: the per-ref combat stats of the state of the world.
+	FMwActorStats TargetStats;
+	if (!State->ActorCombatStats(*Content, Actor->CellKey, Actor->RefNum, Actor->BaseId, TargetStats)
+		|| TargetStats.Health.Current <= 0.f)
+	{
+		return;
+	}
+	/* The same hostility reading as the combat pursuit: ScriptCombat -1 stops a pursuit and 1 forces one;
+	   ScriptFight replaces the content Fight. Any combat override and any effective Fight >= 90 (the pursuit's
+	   own threshold) leaves the NPC alone - a yield is never asked of a hostile or a fighter. */
+	const int32 EffectiveFight = TargetStats.ScriptFight >= 0
+		? static_cast<int32>(TargetStats.ScriptFight) : static_cast<int32>(NpcRecord->Fight);
+	if (TargetStats.ScriptCombat != 0 || EffectiveFight >= static_cast<int32>(PursuitMinFight))
+	{
+		return;
+	}
+	// An active follower walks with the player: never asked to yield.
+	for (const FMwActorFollow& Follow : State->ActorFollowRecords())
+	{
+		if (Follow.bFollowing && Follow.RefNum == Actor->RefNum
+			&& Follow.CurrentCell.Equals(Actor->CellKey, ESearchCase::IgnoreCase))
+		{
+			return;
+		}
+	}
+
+	/* The yield itself: a short perpendicular step on each side first, then a short step along the player's
+	   input direction - the NPC backs up the narrow hall until space opens. At most one 20 cm step lands per
+	   10 Hz sweep, so the NPC drifts aside at most 200 cm/s, never jumps. Every step is the existing swept
+	   TryStepOnGround, which refuses a blocked corridor, moves only this NPC's box and its visual, and
+	   changes nothing else: no collision is disabled and no position or health is written directly. Only an
+	   accepted step is logged (the NPC id and the step it took). */
+	const FVector Right = FVector::CrossProduct(FVector::UpVector, Direction).GetSafeNormal();
+	const TArray<FVector> Steps = {
+		Right * YieldScanStepCm,
+		-Right * YieldScanStepCm,
+		Direction * YieldScanStepCm
+	};
+	for (const FVector& Step : Steps)
+	{
+		if (Actor->TryStepOnGround(Step))
+		{
+			UE_LOG(LogMw, Display, TEXT("yield: %s steps %s to let the stuck player past"),
+				*Actor->Describe(), *Step.ToCompactString());
+			return;
+		}
 	}
 }
 

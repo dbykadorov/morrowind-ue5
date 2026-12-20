@@ -603,6 +603,24 @@ private:
 	bool bPlayerTrailLastValid = false;
 	// The player cell key the trail was last sampled in ("" before the first sample): a change clears it.
 	FString PlayerTrailCellKey;
+	/* The yield to a stuck player: a small general gameplay improvement, not gated by -MWCombatPilot. Once per
+	   frame after TickActorFollows, inside the scene-running guard: while the player's actual movement input
+	   holds horizontal and the actual horizontal velocity stays nearly stopped, a window counts up; past half a
+	   second a 10 Hz sweep casts a short copy of the player's own capsule YieldSweepReachCm ahead of the player
+	   (ECC_Visibility, the pawn ignored) and asks the FIRST living, stationary, non-hostile, not actively
+	   following NPC_ collider it hits to step aside with UMwActorColliderComponent::TryStepOnGround - a 20 cm
+	   perpendicular step on each side first, then a 20 cm step along the player's input direction so the NPC
+	   backs up a narrow hall until space opens; at most one step lands per sweep, about 200 cm/s, no large jump.
+	   The player must be alive (the cached health TickCombatPursuit reads). Walls and floors (a first hit that is
+	   not an actor collider), creatures, anything
+	   with effective Fight >= 90 or a ScriptCombat override, active followers and dead references are left
+	   alone. No collision is ever disabled and no position or health is written directly; the offset is transient
+	   like a pursuit step. Nothing happens while a UI window holds the input or while the player moves freely. */
+	void TickYieldToPlayer(float DeltaSeconds);
+	// Seconds the player has held horizontal movement with the actual horizontal velocity nearly stopped.
+	float YieldStuckSeconds = 0.0f;
+	// The accumulator of the 10 Hz sweep of TickYieldToPlayer, seconds; reset to 0 at each sweep.
+	float YieldSweepElapsed = 0.0f;
 	// The clock of the scripts and the summary of their time.
 	int32 ScriptFrameNumber = 0;
 	double ScriptFrameMs = 0.0;
