@@ -9233,6 +9233,8 @@ namespace
 	constexpr double WalkRouteDetourSweepCm = 450.0;
 	constexpr double WalkRouteDetourSideCm = 650.0;
 	constexpr double WalkRouteDetourS = 3.5;
+	// QA-only: the forward blocker diagnostic sweep on the first stall, in centimetres; logging only.
+	constexpr double WalkRouteBlockerSweepCm = 120.0;
 	// The trek token, for long exterior travel without an escort: intermediate waypoints count as reached
 	// within 380 cm (the final waypoint keeps the standard 100 cm), a leg stalled for the whole window may
 	// bypass its blocked intermediate and proceed to the next point when it is within 650 cm of the pawn,
@@ -9717,6 +9719,39 @@ namespace
 					State.DetourUntil = 0.0;
 					State.DetourAttempts = 0;
 					return true;
+				}
+			}
+			if (Progress < WalkRouteStallProgressCm && State.DetourAttempts == 0)
+			{
+				// QA-only blocker diagnostic on the first stall, before any detour: sweeps the pawn's own
+				// capsule toward the waypoint (same shape, channel and ignore-self as the detour sweep)
+				// and logs what is in the way. Logging only; no movement or gameplay effect.
+				const FVector At = Pawn->GetActorLocation();
+				const UCapsuleComponent* Capsule = Pawn->GetCapsuleComponent();
+				const FCollisionShape Shape = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), Capsule->GetScaledCapsuleHalfHeight());
+				FCollisionQueryParams Params(SCENE_QUERY_STAT(WalkRouteBlocker), false, Pawn);
+				const FVector Start = At + FVector(0.0, 0.0, 10.0);
+				const FVector Dir = (Point - Start).GetSafeNormal2D();
+				FHitResult Hit;
+				if (World->SweepSingleByChannel(Hit, Start, Start + Dir * WalkRouteBlockerSweepCm, FQuat::Identity, ECC_Pawn, Shape, Params) && Hit.bBlockingHit)
+				{
+					UE_LOG(LogMw, Display, TEXT("walk_route: blocker at point %d: actor %s (%s), component %s (%s), hit at %s, normal %s, start penetration %.1f cm, pawn at %s, target point %d at (%.0f, %.0f) pos=%s distance=%.0f cm"),
+						State.Leg,
+						Hit.GetActor() ? *Hit.GetActor()->GetName() : TEXT("none"),
+						Hit.GetActor() ? *Hit.GetActor()->GetClass()->GetName() : TEXT("none"),
+						Hit.GetComponent() ? *Hit.GetComponent()->GetName() : TEXT("none"),
+						Hit.GetComponent() ? *Hit.GetComponent()->GetClass()->GetName() : TEXT("none"),
+						*Hit.ImpactPoint.ToString(),
+						*Hit.ImpactNormal.ToString(),
+						Hit.bStartPenetrating ? Hit.PenetrationDepth : 0.0f,
+						*At.ToString(),
+						State.Leg,
+						Point.X, Point.Y, *Point.ToString(), FVector::Dist2D(At, Point));
+				}
+				else
+				{
+					UE_LOG(LogMw, Display, TEXT("walk_route: blocker check at point %d: no hit within %.0f cm toward the waypoint (clear); pawn at %s, target (%.0f, %.0f) distance=%.0f cm"),
+						State.Leg, WalkRouteBlockerSweepCm, *At.ToString(), Point.X, Point.Y, FVector::Dist2D(At, Point));
 				}
 			}
 			if (Progress < WalkRouteStallProgressCm && State.DetourAttempts < WalkRouteMaxDetours)
