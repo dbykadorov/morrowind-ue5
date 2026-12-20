@@ -2442,7 +2442,7 @@ static FAutoConsoleCommandWithWorldAndArgs GMwBribe(
    scheduling argument removed from them. */
 static FAutoConsoleCommandWithWorldAndArgs GMwDialogueAsk(
 	TEXT("mw.dialogue_ask"),
-	TEXT("Asks a topic in the open dialogue window, as a topic click does: mw.dialogue_ask <topic words...> [after=<frames>]"),
+	TEXT("Asks a topic in the open dialogue window, as a topic click does: mw.dialogue_ask <topic words...> [after=<frames>]; use %27 for an apostrophe"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
 	{
 		TArray<FString> Words;
@@ -2453,7 +2453,9 @@ static FAutoConsoleCommandWithWorldAndArgs GMwDialogueAsk(
 				Words.Add(Arg);
 			}
 		}
-		const FString Topic = FString::Join(Words, TEXT(" "));
+		// The console quoting turns a literal apostrophe into a double quote and swallows the rest of the
+		// line, so topics are typed with %27 in place of the apostrophe; decoded here, nothing else touched.
+		const FString Topic = FString::Join(Words, TEXT(" ")).Replace(TEXT("%27"), TEXT("'"), ESearchCase::CaseSensitive);
 		if (Topic.IsEmpty())
 		{
 			UE_LOG(LogMw, Warning, TEXT("dialogue_ask: usage mw.dialogue_ask <topic words...> [after=<frames>]"));
